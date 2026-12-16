@@ -55,7 +55,7 @@ def settings(h, url, secret):
             import slicers
 
             # (12 Dec) the local slicer's setup as the page shows it (its state file only: no Docker call when Settings opens), through the
-            # slicer registry's adapter (slicers.py, D11: Cura's workshop_cura.py today)
+            # slicer registry's adapter (slicers.py: Cura's workshop_cura.py today)
             local = slicers.adapter().status() if not h._lan() else None
             return h._send(200, dict(W.workshop_state(db), local=local, localOwner=not h._lan()))
         if post and action in ("local-enable", "local-consent", "local-disable", "local-check"):

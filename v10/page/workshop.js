@@ -695,9 +695,9 @@ export function mountWorkshop(host, options) {
     if (target) {                                                     // (11 Dec) opened from a printer's row or an Add button: that part of the settings, open
       focused = true;
       if (target.tagName === 'DETAILS') target.open = true;
-      // (12 Dec) the focus at once (a frame later it came up to 2.7 s late while the 3D view was busy: check_ux_manufacturing M4, found by the
-      // open-source lane, 22c2ae9), on the first VISIBLE field, else the first visible button (Cura slicing's first input sits in its folded
-      // 'Another Cura server', so the focus fell back to the theme button); the scroll in the next frame
+      // (12 Dec) the focus at once (a frame later it came up to 2.7 s late while the 3D view was busy: check_ux_manufacturing M4), on the first
+      // VISIBLE field, else the first visible button (Cura slicing's first input sits in its folded 'Another Cura server', so the focus fell back
+      // to the theme button); the scroll in the next frame
       const shown = e => !e.disabled && (e.checkVisibility ? e.checkVisibility() : !!e.offsetParent);
       ([...target.querySelectorAll('input:not([type=checkbox]),select')].find(shown) || [...target.querySelectorAll('button')].find(shown))?.focus({ preventScroll: true });
       // (14 Dec) the scroll only when its top is out of sight: a method's part sits right under its tabs, and scrolling it to the top hid the tabs

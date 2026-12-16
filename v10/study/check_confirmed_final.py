@@ -1,4 +1,4 @@
-"""check_confirmed_final.py (12 Dec 2026) — D9: an assumed measurement counts once as an issue until it is confirmed; a confirmed value is
+"""check_confirmed_final.py (12 Dec 2026) — an assumed measurement counts once as an issue until it is confirmed; a confirmed value is
 remembered and never asked again. Every place a confirmed value could be asked again, in a throwaway data folder (no model, no network, no worker):
   C1 the agent's question tool (a batch) refuses a confirmed measurement and a confirmed typed answer (any case or end mark), names the
      value, and refuses one question twice in a batch; a choice with other options (a concept's new solutions) is another question

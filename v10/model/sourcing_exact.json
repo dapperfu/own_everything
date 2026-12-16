@@ -489,7 +489,7 @@
    "status": "exact",
    "vat_included": true,
    "ships_to_eu": true,
-   "note": "Read 4 Dec 2026 (cost path baseline P1, BOM_v2): EUR 0.82 a pack of 10; Sofort verfuegbar (in stock) | ships: AT and DE; rest of EU 13.90 EUR (Post.at); no non-EU / worldwide. Before: Wegertseder"
+   "note": "Read 4 Dec 2026 (cost path baseline P1): EUR 0.82 a pack of 10; Sofort verfuegbar (in stock) | ships: AT and DE; rest of EU 13.90 EUR (Post.at); no non-EU / worldwide. Before: Wegertseder"
   },
   "shim988_18x0.3": {
    "shop": "Wegertseder",
@@ -2467,7 +2467,7 @@
    "dropped": "4 Dec, cost set C2: class 8 in a pack of 100, the strut tip at 11.8 N m"
   }
  },
- "cost_set_4dec": "Applied 4 Dec 2026 from v10/ORDER/cost_4dec/BOM_v2.csv (prices read on 4 Dec): A (28 fastener lines to JLCMC), MP1 (shafts at JLCMC, the steering pin 20 x 34 M12), MP2 (JLCMC belt), B (made-to-size 26 x 37 x 2 washer), D (300 HV M5 and M6 washers), C2 (class 8 M6 flange nuts, strut tip 11.8 N m), E3 (JBD BMS, official AliExpress store), E5 (NPB-240-48TB from TME, the lead into its terminals), E8 (one iFlight order), MP4 (MBS wheel set, Enduro 16100-2RS bearings, spacer tubes, hub shims), E6 (no hub PCB, no 13-pin plug: 13 hand splices), E4 (no display in the public kit). C1 as decided (class 12 hex nut on a 300 HV washer in the M8 T-slots) presses the 6061 seat at 122 % of its yield at the highest clamping (the washer spreads the nut to Ø14.8, the flange bears on Ø15.8 at 99.6 %): applied instead as the same flange nut in class 8 (rule 6 holds; geometry unchanged). Not applied: E1, E2, X, O4. RU85 and K1-K4 were already right in the order list and the drawings. Also carried over from BOM_v2's baseline (the same item, re-read on 4 Dec at a reputable shop): blindgrommet, vhb, hbolt M10x35, hbolt M12x220, hbolt M12x30, hbolt M12x45, hnut M12, nyloc M10, nyloc M3, nyloc M4, oring18, sealP, shim988_10, thumbM5, xt90, public:balleads, public:caps, public:checker, public:harness, public:diode, public:labels, public:ptc, public:fuse30, public:fuse5, public:motor, public:switch, public:vesc. Not carried over: P1's Flipsky VX3 remote (a product change: the order list keeps Trampa's WAND), its unsealed fuse holder 0FHM0002LXN (keeps the 58 V IP67 ZXJN), its 3 mm foam strip and Rotorama wiring basket (the list's Lindinger items are complete), its Pollin sealing tape (not available in quantity); the box's newer lines (display, jack, port, pads, foam) stay as merged at 18:25",
+ "cost_set_4dec": "Applied 4 Dec 2026 from the 4 Dec cost study (prices read on 4 Dec): A (28 fastener lines to JLCMC), MP1 (shafts at JLCMC, the steering pin 20 x 34 M12), MP2 (JLCMC belt), B (made-to-size 26 x 37 x 2 washer), D (300 HV M5 and M6 washers), C2 (class 8 M6 flange nuts, strut tip 11.8 N m), E3 (JBD BMS, official AliExpress store), E5 (NPB-240-48TB from TME, the lead into its terminals), E8 (one iFlight order), MP4 (MBS wheel set, Enduro 16100-2RS bearings, spacer tubes, hub shims), E6 (no hub PCB, no 13-pin plug: 13 hand splices), E4 (no display in the public kit). C1 as decided (class 12 hex nut on a 300 HV washer in the M8 T-slots) presses the 6061 seat at 122 % of its yield at the highest clamping (the washer spreads the nut to Ø14.8, the flange bears on Ø15.8 at 99.6 %): applied instead as the same flange nut in class 8 (rule 6 holds; geometry unchanged). Not applied: E1, E2, X, O4. RU85 and K1-K4 were already right in the order list and the drawings. Also carried over from the cost study's baseline (the same item, re-read on 4 Dec at a reputable shop): blindgrommet, vhb, hbolt M10x35, hbolt M12x220, hbolt M12x30, hbolt M12x45, hnut M12, nyloc M10, nyloc M3, nyloc M4, oring18, sealP, shim988_10, thumbM5, xt90, public:balleads, public:caps, public:checker, public:harness, public:diode, public:labels, public:ptc, public:fuse30, public:fuse5, public:motor, public:switch, public:vesc. Not carried over: P1's Flipsky VX3 remote (a product change: the order list keeps Trampa's WAND), its unsealed fuse holder 0FHM0002LXN (keeps the 58 V IP67 ZXJN), its 3 mm foam strip and Rotorama wiring basket (the list's Lindinger items are complete), its Pollin sealing tape (not available in quantity); the box's newer lines (display, jack, port, pads, foam) stay as merged on 4 Dec",
  "freeze_4dec": "Design freeze, 4 Dec 2026: the sheet-metal branch's countersinks (axles 20, steering pin base 16.3, latch key 10.8, hatch lug 6.5 across at the face) take DIN 7991 heads, so these lines come from Wegertseder's DIN 7991 10.9 (art. 2606: its Norm field says DIN 7991), read on 4 Dec: axbolt130 2606-426 (as before), axbolt100 2606-420, fhcs M8x25 2606-354, fhcs M5x14 2606-282, fhcs M3x12 2606-236 (new: right hatch lug); bhcs M3x12 ISO 7380 10.9 2572-808 (new: left hatch lug). Each names the JLCMC item as its alternative (only with a head at most 2 d across)",
  "dropped_5dec": {
   "why": "5 Dec 2026: the Maytech MTMSKW08FBK wheels are the personal kit's own SYL-08 wheels (same look, \"HW\" inside): the public kit buys the full Maytech set (public:wheels); the MBS route is the alternative line public:wheels_mbs",
@@ -2632,7 +2632,7 @@
    "status": "exact",
    "vat_included": true,
    "ships_to_eu": true,
-   "note": "Read 4 Dec 2026 (cost path baseline P1, BOM_v2): EUR 23.1; In stock except 12 AWG: 'on the way - 1 Jan 2027' | ships: EU only (no worldwide). Basket: https://www.rotorama.com/product/12awg-kabel-1-metr ; https://www.rotorama.com/product/18awg-kabel-1-metr ; https://www.rotorama.com/product/jst-xh-prodluzovaci-balancni-konektor ; https://www.rotorama.com/product/sada-smrstovacich-trubicek"
+   "note": "Read 4 Dec 2026 (cost path baseline P1): EUR 23.1; In stock except 12 AWG: 'on the way - 1 Jan 2027' | ships: EU only (no worldwide). Basket: https://www.rotorama.com/product/12awg-kabel-1-metr ; https://www.rotorama.com/product/18awg-kabel-1-metr ; https://www.rotorama.com/product/jst-xh-prodluzovaci-balancni-konektor ; https://www.rotorama.com/product/sada-smrstovacich-trubicek"
   },
   "public:labels": {
    "shop": "DigiKey (digikey.de)",
@@ -2645,7 +2645,7 @@
    "status": "exact",
    "vat_included": false,
    "ships_to_eu": true,
-   "note": "Read 4 Dec 2026 (cost path baseline P1, BOM_v2): EUR 8.83; 838 | ships: worldwide."
+   "note": "Read 4 Dec 2026 (cost path baseline P1): EUR 8.83; 838 | ships: worldwide."
   }
  },
  "design_to_cost_6dec": "6 Dec 2026: applied S1 (one JLCMC order), S4 (Reichelt -> DigiKey: t-Global TG-A3500 pads, Phoenix 3240029 ring terminals), S5 in part (the foam strip from diconfa; the wire and bullets stay at Lindinger: Rotorama ships to the EU only), E4 (one heat-shrink kit). Kept: S2, S7, S8, S10 (JLCMC's part pages could not be read today), S3 (no live listing with price and stock of a 58 V MINI in-line holder with 12 AWG leads; Littelfuse's own pages refuse reads and its 2022 data sheet says 32 V for the FHM series), S6 (diconfa sells no P-profile), E3 (the XT60H's \"caps\" are solder-cup sleeves, not dust covers), E5 (Rotorama sells no 22 AWG by the metre; its set is on the way till 1 Jan 2027), E7 (GetFPV refuses automated reads)",

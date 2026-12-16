@@ -186,7 +186,7 @@ def status():
         s.update(phase="error", message="The setup stopped without finishing (the computer slept or the dashboard restarted). Enable again.")
     s.update(steps=steps(s), downloadMB=DOWNLOAD_MB, diskMB=DISK_MB, image=IMAGE, source=REPO, commit=COMMIT[:7], name=NAME,
              engines=str(engines_dir()), getDocker=get_docker(), busy=s["phase"] in BUSY,
-             slicer=slicers.public("cura"))          # (12 Dec, D11) its name and how to bring a printer's own Cura profile (the page's setup box)
+             slicer=slicers.public("cura"))          # (12 Dec) its name and how to bring a printer's own Cura profile (the page's setup box)
     return s
 
 

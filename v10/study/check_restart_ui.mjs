@@ -1,4 +1,4 @@
-// check_restart_ui.mjs (12 Dec 2026) — D13: after a code merge an item offers the restart, and the user starts it when it suits them. Run through
+// check_restart_ui.mjs (12 Dec 2026) — after a code merge an item offers the restart, and the user starts it when it suits them. Run through
 // restart_check.sh: a scratch dashboard on a COPY of the code, whose modules this check edits (never the code under test, never :8765). Real
 // pointer clicks:
 //   S1 nothing changed, a console running on this code: no item, not stale; a restart needs the page's token (refused without it, or with another project's)

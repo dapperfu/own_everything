@@ -199,7 +199,7 @@ with P.database() as db:
     # 8 the review stays clean on the final revision
     passing(db, pid, mid, 'review')
 
-    # 10-13 the owner's rules on this design: a phantom desk for fit only, made by the owner's processes, no staircase; and the render
+    # 10-13 the three project rules on this design: a phantom desk for fit only, made by the owner's processes, no staircase; and the render
     references = passing(db, pid, mid, 'references')
     assert '1 reference object' in references['detail'], references
     passing(db, pid, mid, 'geometry')

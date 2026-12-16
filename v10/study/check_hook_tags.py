@@ -157,7 +157,7 @@ assert (first.day, first.hour, first.minute, last.day, last.hour, last.minute) =
 first, last = serve.wait_span(["23:40", "23:55", "00:10", "02:00"], datetime.datetime(2026, 12, 9, 2, 5))
 assert (first.day, first.hour, last.day, last.hour) == (8, 23, 9, 2), (first, last)
 assert serve.wait_span([], end) is None
-# (12 Dec) serve.RATE, the fixed AWS price table, went with the hard-coded instance in e6e36a8: a server's cost per hour is now the owner's own
+# (12 Dec) serve.RATE, the fixed AWS price table, is gone: a server's cost per hour is now the owner's own
 # setting in Compute (compute.py, check_compute.py covers it)
 # ---------------- (10 Dec) TASKS: what the owner sees. Their sources, the platform's standard, pictures, PAUSE and MESSAGE ----------------
 import contextlib  # noqa: E402

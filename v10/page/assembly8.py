@@ -112,7 +112,7 @@ def cut_lengths(kit='mine'):
     return {row.get('id'):row for row in result.get('cut_list',[])}
 
 
-# (10 Dec, final fix round, D9) the HD75's USB port is a USB-C on its motor-lead end (the face opposite its battery lead's exit),
+# (10 Dec, final fix round) the HD75's USB port is a USB-C on its motor-lead end (the face opposite its battery lead's exit),
 # a little above one of the three phase leads. The CAD lane shows the reach: its result is cad8_bay.HD75_USB (a dict: 'room', the free depth in front of the
 # port, mm, and 'plug', the USB-C plug that fits, e.g. 'a right-angle USB-C plug'); until it is merged the guide keeps a short bench check (USB_BENCH) instead
 USB_PORT=('the HD75\'s USB-C port, on its motor-lead end (the face its three phase leads leave from, opposite its battery lead), just above the phase leads')
@@ -142,26 +142,26 @@ def usb_room(check,parts):
         P=P[(P[:,1]>lo[1])&(P[:,1]<hi[1])&(P[:,2]>lo[2])&(P[:,2]<hi[2])&(P[:,0]<lo[0]+.5)]
         if len(P):gaps[k]=float(lo[0]-P[:,0].max())
     leads=[d for k,d in gaps.items() if d>.5 and k.startswith('w_')]
-    # (11 Dec; D9: the cue said 'the motor leads 5 mm or more' while the HD75's own phase leads leave that face just under the port) its own leads, which start at the face,
+    # (11 Dec: the cue said 'the motor leads 5 mm or more' while the HD75's own phase leads leave that face just under the port) its own leads, which start at the face,
     #   are counted too: the third figure is how many of them leave it (0 mm in front of it)
     own=sorted(k for k,d in gaps.items() if d<=.5 and k.startswith('w_'))
     return (round(gaps['bulk_r'],1),round(min(leads),1),len(own)) if 'bulk_r' in gaps and leads else None
 
 
 def usb_words(room=None):
-    """(10 Dec, final fix round, D9) the VESC Tool step's words and, while the CAD lane's reach is not merged, the bench check's: where the USB-C goes, and
+    """(10 Dec, final fix round) the VESC Tool step's words and, while the CAD lane's reach is not merged, the bench check's: where the USB-C goes, and
     what reaches it. room: usb_room()'s figures for the bench check"""
     fit=usb_fit()
     if fit:
         return (f"Plug a USB-C lead into {USB_PORT}: {fit['room']:g} mm stay free in front of it, so {fit.get('plug','a right-angle USB-C plug')} reaches it.",'')
-    # (integration, 11 Dec; D9: the step holds until the port is measured) the CAD lane placed the port from a description (cad8_bay.HD75_USB, est=True) and swept a
+    # (integration, 11 Dec: the step holds until the port is measured) the CAD lane placed the port from a description (cad8_bay.HD75_USB, est=True) and swept a
     #   right-angle plug over it: at every place its body met the phase leads (usb_probe, final fix round). So the bench check is the hold point, not a choice of plug alone
     try:
         import cad8_bay as BAY
         est=bool((getattr(BAY,'HD75_USB',None) or {}).get('est'))
     except ImportError:
         est=False
-    # (11 Dec; D9) one consistent order: measure, have the box re-checked, and only then buy a right-angle lead (it said 'try a right-angle lead' before 'even a right-angle
+    # (11 Dec) one consistent order: measure, have the box re-checked, and only then buy a right-angle lead (it said 'try a right-angle lead' before 'even a right-angle
     #   plug's body meets the phase leads', and the printed card carried neither); the HD75's own leads under the port are named
     room_words=((f'In the box the bulkhead is {room[0]:.0f} mm in front of that face and the motor\'s leads pass {room[1]:.0f} mm or more in front of it'
                  +(f'; the HD75\'s own {room[2]} leads (its phases and its sensor cable) leave that face just under the port' if len(room)>2 and room[2] else '')+'. ')
@@ -176,7 +176,7 @@ def usb_words(room=None):
 
 
 def pad_hold():
-    """(11 Dec; D5's new problem) the HD75's squeezed thermal pad pushes it off the side plate: t-Global's TG-A3500 data sheet (V17; its test samples 1.0 mm thick, so for this 6 mm pad an upper estimate) gives 10 psi at 30 % deflection, 30 at 42 %,
+    """(11 Dec: a new problem) the HD75's squeezed thermal pad pushes it off the side plate: t-Global's TG-A3500 data sheet (V17; its test samples 1.0 mm thick, so for this 6 mm pad an upper estimate) gives 10 psi at 30 % deflection, 30 at 42 %,
     so about 15 psi at the 33 % the CAD squeezes it, about 59 N over its 574 mm2, while the personal kit's two strips (make unknown) hold roughly 43 to 87 N. With the battery in, its side foam
     presses the HD75 back (about 22 N); with the battery out, nothing does. A HD75 that creeps off its strips moves its lid into the lane where the bullet pairs keep only their
     cables8 gap to the battery. So the guide measures it, after a day, before the bay is wired: (the step's words, its HOLD line), or None without the CAD's figures"""
@@ -490,7 +490,7 @@ def sequence(parts, kit, rear, notes, check):
     g.station='fork'
     add('sp_in','Keep the bearing face horizontal and place the thin spacer ring on it. Use two removable locating pins so the ring stays centred as the carriage comes down.',behind,'brg_i',cue='Bearing horizontal. Centre ring on two temporary pins.')
     g.transfer('carriage','Align the carriage front plate to the inner bearing ring. Keep the steering pin clear. Start two fasteners before removing the locating pins and fitting the remaining screws.',behind,'sp_in st_pin',62,cue='Start two fasteners before removing the locating pins.')
-    # (9 Dec, D1) The screws behind the carriage rib, with the rib fitted: a head or washer that cannot pass the rib's hole goes
+    # (9 Dec) The screws behind the carriage rib, with the rib fitted: a head or washer that cannot pass the rib's hole goes
     # into the 22.5 mm gap between the front plate and the rib sideways from above, then along the screw's axis.
     plate=g.fasteners('P0','brg_i')
     def through_rib(keys,axis):return not g.base_check.path(keys,{'rib'},tuple(40*np.asarray(axis)))
@@ -814,7 +814,7 @@ def sequence(parts, kit, rear, notes, check):
     chapter('Route the motor leads',14)
     lead_plate=next((k for k in LEAD_PLATE if k in g.parts),None)
     if lead_plate:
-        # (10 Dec, final fix round, D1: PLACEHOLDER until the CAD lane's lead plate is merged; its part ids are LEAD_PLATE and LEAD_GROMMETS, the integration
+        # (10 Dec, final fix round: PLACEHOLDER until the CAD lane's lead plate is merged; its part ids are LEAD_PLATE and LEAD_GROMMETS, the integration
         # renames them here if the CAD names them otherwise) the motor's four leads through four single-lead grommets in a 2 mm lead plate, screwed over the
         # bulkhead's window: each grommet rated for its lead's outer diameter, so nothing is pierced and no tape is needed
         grommets=[k for k in sorted(g.parts) if any(fnmatchcase(k,q) for q in LEAD_GROMMETS)]
@@ -900,22 +900,22 @@ def sequence(parts, kit, rear, notes, check):
         add('vhb','Apply the switch mounting tape to the clean left side plate.',near='side_l',manual='flex')
         add('antispark','Press the switch onto its tape, leaving the harness space shown.',near='vhb',manual='alignment')
         add('velcro_*','Stick the two hook-and-loop strips on the clean left side plate, below the side plate\'s M5 heads.',near='side_l',manual='flex')
-        if has('hd75_pad'):          # (10 Dec, item 6) the HD75's heat path: the pad beside its strips (10 Dec, final fix round: its thickness the CAD's, D5 changes it)
+        if has('hd75_pad'):          # (10 Dec, item 6) the HD75's heat path: the pad beside its strips (10 Dec, final fix round: its thickness the CAD's, which that round changes)
             thick=re.search(r'pad ([\d.]+) mm',g.parts['hd75_pad'].get('name',''))
             add('hd75_pad',f"Stick the {thick[1] + ' mm ' if thick else ''}thermal pad on the side plate above the strips, its two holes round the side plate\'s M5 heads: the HD75\'s base presses onto it.",near='side_l velcro_2',manual='flex')
         room=usb_room(g.check,g.parts)
         _,bench=usb_words(room)
-        if bench:          # (10 Dec, final fix round, D9) until the CAD lane's reach is merged: a short bench check of the USB-C plug, before the HD75 goes in
-            # (11 Dec; D9) the card printed only a short cue (no word of the CAD's own finding, no hold): it prints the whole bench text now, and a HOLD line for chapter 23
+        if bench:          # (10 Dec, final fix round) until the CAD lane's reach is merged: a short bench check of the USB-C plug, before the HD75 goes in
+            # (11 Dec) the card printed only a short cue (no word of the CAD's own finding, no hold): it prints the whole bench text now, and a HOLD line for chapter 23
             note(bench,'side_l',cue=bench)
             g.chapters[-1]['ops'][-1]['action']='Check your USB-C plug on the bench'
             g.chapters[-1]['ops'][-1]['holdCue']=('Chapter 23 (VESC Tool with the HD75 in the box) waits for this check. The port\'s place in the CAD is an estimate: measure it on the HD75 '
                                                  'and have the box checked with it before you buy a right-angle lead.')
-        # (integration, 11 Dec; D5) the pad is thicker than the gap (the CAD lane's designed squeeze): the step says how far it is pressed, so the strips are pressed home
+        # (integration, 11 Dec) the pad is thicker than the gap (the CAD lane's designed squeeze): the step says how far it is pressed, so the strips are pressed home
         sq_=re.search(r'pad ([\d.]+) mm.*?squeezed to (?:the )?([\d.]+) mm',g.parts['hd75_pad'].get('name','')) if has('hd75_pad') else None
         add('vesc','Offer the controller through the open bottom and press it onto the hook-and-loop strips'+((f' and its thermal pad: press it home until the strips engage (the pad squeezes from {sq_[1]} to {sq_[2]} mm).' if sq_ else ' and its thermal pad.') if has('hd75_pad') else '.'),near='velcro_1 velcro_2 side_l',manual='alignment')
         hold_=pad_hold() if has('hd75_pad') else None
-        if hold_:          # (11 Dec; D5's new problem) the squeezed pad pushes the HD75 off its strips while the battery is out: a measured hold point before the bay is wired
+        if hold_:          # (11 Dec: a new problem) the squeezed pad pushes the HD75 off its strips while the battery is out: a measured hold point before the bay is wired
             note(hold_[0],'vesc side_l',cue=hold_[0])
             g.chapters[-1]['ops'][-1]['action']='Check the HD75 stays on its strips (after 24 h)'
             g.chapters[-1]['ops'][-1]['holdCue']=hold_[1]
@@ -972,14 +972,14 @@ def sequence(parts, kit, rear, notes, check):
         note('Board upside down on the bench, both wheels free and nothing touching them. Switch on with the LED button. If anything smells, smokes or gets warm, switch off at once.',
              'antispark button vesc',cue='Upside down, wheels free. Switch on. Smell, smoke or heat: switch off at once.')
         g.chapters[-1]['ops'][-1]['action']='Switch on, the wheels free'          # (10 Dec, final fix round: a short name; its first sentence printed as a 3-line title)
-        # (10 Dec, final fix round, D9 answered) a normal step: the USB-C goes into the port on the HD75's motor-lead end, where it lies; the HD75 stays on
+        # (10 Dec, final fix round, the USB port's place answered) a normal step: the USB-C goes into the port on the HD75's motor-lead end, where it lies; the HD75 stays on
         # its strips and its pad (until 10 Dec a HOLD that said to turn the HD75 out on leads cut too short for it)
         plug,_=usb_words()
         note(plug+' Connect VESC Tool, the VESC project\'s own setup program. The motor\'s phase pairing and its sensor pins have changed: run the motor setup wizard again '
              '(motor and hall-sensor detection), set the battery current limits for your pack, and write the configuration. The HD75 stays on its strips and its pad.',
              'vesc antispark',cue='USB-C into the HD75\'s motor-lead end, above the phase leads. VESC Tool: the motor setup wizard again (motor and halls), your pack\'s battery limits, write.')
         g.chapters[-1]['ops'][-1]['action']='Set up the controller again in VESC Tool'
-        if usb_words()[1]:          # (11 Dec; D9: on HOLD until the port is measured) the step carries the hold its bench check sets
+        if usb_words()[1]:          # (11 Dec: on HOLD until the port is measured) the step carries the hold its bench check sets
             g.chapters[-1]['ops'][-1]['holdCue']='Only once the chapter 21 bench check of your USB-C plug has cleared (the port\'s place in the CAD is an estimate until you measure it).'
         note('On a small throttle the rear wheel must turn the way the board rides. If it turns backwards, invert the motor direction in VESC Tool and try again. Then switch off.',
              'vesc rtyre',cue='Small throttle: the rear wheel turns the riding way (else invert it in VESC Tool). Switch off.')
@@ -1023,7 +1023,7 @@ def sequence(parts, kit, rear, notes, check):
 
 
 WIRED={}          # (10 Dec) (kit, rear): the parts its wiring chapter places
-# (10 Dec, final fix round, D1) the part ids the guide expects of the CAD lane's motor-lead plate and its four single-lead grommets (fnmatch patterns): the
+# (10 Dec, final fix round) the part ids the guide expects of the CAD lane's motor-lead plate and its four single-lead grommets (fnmatch patterns): the
 # first id found is the plate; the integration renames them here if the CAD names them otherwise
 LEAD_PLATE=('lplate','lead_plate')
 LEAD_GROMMETS=('lgrom_*','lead_grommet_*')
@@ -1051,7 +1051,7 @@ def energy_spec(kit,instructions):
                         'or connected. Never solder or crimp with the pack connected. You need a soldering iron of at least 80 W with a chisel tip (the 8 AWG leads and the XT90-S cups), solder, heat shrink, a heat gun and a multimeter.'),
         texts={'xt90_hrn':'Place the XT90-S pair on edge at the pan in the passage in front of the battery, its two halves apart: the harness half (male, at the left) gets its leads W3 and W5 in this chapter, '
                           'the battery half (female) goes onto the pack\'s leads at its end. It flies on its leads: they are cut with their slack (the cut list), laid as a bow above it.',
-               # (10 Dec, final fix round: D2 and D3 move the charge and display fuses: these words name no wire or place the move changes; the viewer shows where)
+               # (10 Dec, final fix round: the round moves the charge and display fuses: these words name no wire or place the move changes; the viewer shows where)
                'xt30':'Place the XT30 pair on edge at the pan in the passage, right of the XT90-S, its two halves apart: its harness half (male) gets its lead in this chapter, its female half goes onto the pack\'s charge leads at its end. It flies like the XT90-S.',
                'fuse_cap':'The main fuse holder\'s splash cap stays on its holder (as sold, its strap at the rear end); the 50 A fuse goes in under it near the end of this chapter, just before the meter check.',
                'fuse_disp':'The display\'s 0.5 A fuse (Littelfuse 0477.500MXEP): solder it into the + of the display pair between W13 and W13b, slide its heat shrink over it and lay it along the lead where the viewer shows it.'},

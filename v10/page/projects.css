@@ -125,7 +125,7 @@ body:has(#project:not([hidden])) main,body:has(#library:not([hidden])) main{max-
 #questions .question.reading-only{grid-template-columns:1fr}#questions .question.reading-only>*{grid-column:1}
 @media(max-width:480px){.bar{gap:6px}.bar .logo{flex:none}.bar #brief-open span{display:none}.bar #back{padding:0 4px;font-size:0;gap:0}.bar #back svg{width:16px;height:16px}.bar>.btn:last-child{padding:0 8px;white-space:nowrap}}
 
-/* (12 Dec, D12) Archive: one icon per row hides a project here; the Archived list at the bottom restores it */
+/* (12 Dec) Archive: one icon per row hides a project here; the Archived list at the bottom restores it */
 .lib-active :is(td,th):nth-child(3){text-align:right}
 .project-table :is(td,th):has(.lib-archive,.lib-restore),.project-table th:empty{width:1%;white-space:nowrap}
 .lib-archive{width:30px;height:30px;padding:0;color:var(--muted)}.lib-archive:hover{color:var(--ink);border-color:var(--ink)}.lib-archive .pi{width:16px;height:16px}

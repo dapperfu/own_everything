@@ -5,7 +5,7 @@ if [ -z "$BOARD_JOB" ] && [ -f "$(dirname "$0")/../work/job_run.py" ]; then exec
 python3 "$(dirname "$0")/../parts/fetch_vendor_parts.py" --check >/dev/null || { echo "the board's CAD needs a vendor file that is not shipped: python3 v10/parts/fetch_vendor_parts.py"; exit 1; }          # (12 Dec, the public example)
 P=${PY:-$(python3 "$(dirname "$0")/../work/local_settings.py" BOARD_CAD_PYTHON)}; cd "$(dirname "$0")"; mkdir -p ../out; n=0; rm -f ../out/checked.json; h=$($P design_hash.py)          # (12 Dec: PY, else the CAD Python of the local settings)
 wlog() { [ -f ../work/log.py ] && "$P" ../work/log.py event --actor checks --kind check --stage checks --text "$1: $([ "$2" = 0 ] && echo pass || echo "fail ($2)")" --result "$([ "$2" = 0 ] && echo pass || echo fail)" >/dev/null 2>&1; return 0; }          # the work dashboard (v10/work/log.py); never fails a check
-# (10 Dec, final fix round D7) crown_nuts_room.py joins the loop: the crown's M5 fallback nuts (the order's conditional lines) are measured on every design
+# (10 Dec, final fix round) crown_nuts_room.py joins the loop: the crown's M5 fallback nuts (the order's conditional lines) are measured on every design
 # (9 Dec) the files PCBWay gets are made first and checked at the end by dxf_check.py: every hole, thread and countersink of each flat part in the CAD, its STEP, its DXF and its drawing's hole table
 #    (EXPORTED=1: the files were just made by hand from this very code, so the round skips making them again)
 if [ "$EXPORTED" = 1 ]; then echo "=== export8.py + drawings8.py: made before this round (EXPORTED=1)"

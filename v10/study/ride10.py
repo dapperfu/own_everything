@@ -1,8 +1,8 @@
-"""ride10.py — is suspension worth it for commuting? (3 Dec: only if it makes commuting significantly better; front, back, both or none).
+"""ride10.py — is suspension worth it for commuting, at the front, the back, both or neither? Only if it makes commuting clearly better (the pass mark below).
 Pitch-plane ride model: the board (bounce + pitch) on two pneumatic tyres (200 x 50, springs that cannot pull), each wheel its own mass, the rider as a mass on legs (spring and
 damper) at both feet; optional suspension (spring + damper, limited travel) at the front, the rear or both. Roads: ISO 8608 classes A-C (random, the tyre's contact patch smooths
 what is shorter than it), cobbles (a bump every 140 mm), a 25 mm kerb edge. Scores: the vibration a standing rider feels (ISO 2631-1 Wk weighting, RMS at the feet), the kerb's
-peak jolt (Wk-weighted peak), how much the tyres' load swings (std / static: grip), suspension travel used. The pass mark was set before the first run (STATUS): suspension only if
+peak jolt (Wk-weighted peak), how much the tyres' load swings (std / static: grip), suspension travel used. The pass mark was set before the first run: suspension only if
 it cuts the felt vibration or the kerb jolt by about 30 % or more without losing grip or stability. ASSUMPTIONS (printed): tyre 100 N/mm (70-150 checked), rider legs 5.5 Hz at
 damping 0.4 with 85 % of the body on them (standing-posture literature range 4-7 Hz), feet 0.30 and 0.80 m from the rear axle, suspension travel 40 mm, sag 30 %, damping 0.3.
     python ride10.py"""

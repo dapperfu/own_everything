@@ -2,11 +2,11 @@
 # ui_checks_all.sh [code: a checkout or a worktree] : every browser check of the builder, on scratch dashboards (never :8765, never the live data):
 # check_needs_inplace, the UX checks (tasks, tree, selection, layout, look, menu, manufacturing, dialogs), the assembly view and the project analysis view,
 # Compute (check_ux_compute.mjs, then check_compute.py on the server side: the scratch dashboard runs with BOARD_COMPUTE_MOCK=1, so only a mock server
-# acts and nothing real is ever contacted), then the approvals, questions and workbench flows. The checks come from the main checkout: they hold the owner's decisions, and a branch is tested
+# acts and nothing real is ever contacted), then the approvals, questions and workbench flows. The checks come from the main checkout: they hold the decisions already made, and a branch is tested
 # against them, never against its own copies of them; a check that a branch adds (not in main yet) runs from the branch. A worktree has none of the
 # gitignored stress maps (v10/out/cases/*.npz): main's are cloned in (APFS, instant), so the Analysis views draw.
 # Run it on your worktree before you report a change to the builder; merge_gate.sh runs it before a merge. Uses UI_PORT (default 8992) and the three
-# ports below it, and the fourth below it for restart_check.sh (12 Dec, D13: 'The builder was updated' and RESTART on a copy of the code). About 30 minutes. Logs: $BOARD_UI_SCRATCH/run_<port> (default ${TMPDIR:-/tmp}/board-ui). Exit 0 only when every check passes.
+# ports below it, and the fourth below it for restart_check.sh (12 Dec: 'The builder was updated' and RESTART on a copy of the code). About 30 minutes. Logs: $BOARD_UI_SCRATCH/run_<port> (default ${TMPDIR:-/tmp}/board-ui). Exit 0 only when every check passes.
 set -u
 MAIN=$(git -C "$(dirname "$0")" worktree list --porcelain | awk 'NR==1{print $2}')
 CODE=$(cd "${1:-$MAIN}" && pwd); T=$MAIN/v10/study; cd "$MAIN"          # (the checks run from the main checkout, as they always have)
@@ -24,7 +24,7 @@ if [ "$CODE" != "$MAIN" ] && [ -d "$MAIN/v10/cad" ] && [ ! -d "$CODE/v10/cad" ];
   { cp -cR "$MAIN/v10/cad" "$CODE/v10/" 2>/dev/null || cp -R "$MAIN/v10/cad" "$CODE/v10/"; } && echo "main's CAD outputs cloned into $CODE/v10/cad (gitignored)"
 fi
 # main's copy; a check the branch adds runs from the branch; UI_ACCEPT="check_x.mjs ..." uses the branch's copy of a changed check, only after the
-# coordinator has read that change against the owner's decisions (merge_gate.sh lists every changed check)
+# coordinator has read that change against the decisions already made (merge_gate.sh lists every changed check)
 chk() { case " ${UI_ACCEPT:-} " in *" $1 "*) if [ -f "$CODE/v10/study/$1" ]; then echo "$CODE/v10/study/$1"; return; fi;; esac
   if [ -f "$T/$1" ]; then echo "$T/$1"; elif [ -f "$CODE/v10/study/$1" ]; then echo "$CODE/v10/study/$1"; fi; }
 [ -n "${UI_ACCEPT:-}" ] && echo "the branch's own copies, accepted after review: $UI_ACCEPT"
@@ -46,7 +46,7 @@ pkill -f "serve.py --port $P" 2>/dev/null; trap - EXIT
 UI_REPO=$CODE BOARD_UI_SCRATCH=$S run approvals bash "$T/ui_check.sh" approvals $((P - 1))
 UI_REPO=$CODE BOARD_UI_SCRATCH=$S run questions bash "$T/ui_check.sh" questions $((P - 2))
 UI_REPO=$CODE BOARD_UI_SCRATCH=$S run workbench bash "$T/ui_check.sh" workbench $((P - 3))
-f=$(chk restart_check.sh); [ -n "$f" ] && BOARD_UI_SCRATCH=$S UI_SCREENSHOTS=$O/shots_restart run restart bash "$f" "$CODE" $((P - 4))          # (12 Dec, D13) its own copy of the code and port
+f=$(chk restart_check.sh); [ -n "$f" ] && BOARD_UI_SCRATCH=$S UI_SCREENSHOTS=$O/shots_restart run restart bash "$f" "$CODE" $((P - 4))          # (12 Dec) its own copy of the code and port
 bad=0
 for n in needs tasks $UX assembly analysis_view compute computepy approvals questions workbench restart; do
   [ -f "$O/$n.log" ] || continue

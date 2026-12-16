@@ -15,7 +15,7 @@ sys.path.insert(0, str(WORK))
 from cad_history import cad_python
 
 AGENT_CHECKS = {"generator_queue", "project_workspace", "hook_tags", "hook_waiting", "answer_followup", "assembly_planner", "page_reader", "approvals", "agent_cad_tools", "typed_questions", "turn_flow", "quote_drivers",
-                "confirmed_final", "console_brief", "slicer_registry",          # (12 Dec: D9, D8 and D11)
+                "confirmed_final", "console_brief", "slicer_registry",          # (12 Dec)
                 "login_guard", "agent_shells", "turn_task", "bom_xlsx",          # (12 Dec: the login guard, which agents have a shell, a turn as a task, the BOM workbook)
                 "gcode_ready", "slicer_setup", "supplier_choice",          # (11-12 Dec checks that no list ran)
                 "brief_agent_folder",          # (12 Dec, NEXT 4.1b: the brief agent's own folder)

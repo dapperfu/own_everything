@@ -337,7 +337,7 @@ def destination_needed(db, pid):
     return bool(signal(dest)) if callable(signal) else not (dest or {}).get('country')
 
 
-# ---------------------------------------------------------------- (12 Dec, D9) a confirmed value is final
+# ---------------------------------------------------------------- (12 Dec) a confirmed value is final
 def ident(kind, title, options=None):
     """what makes two questions the same one: the kind and the title (case, spacing and end marks aside); a choice also its options
     (a concept's 'Which solution do you prefer?' with other solutions is another question)"""
@@ -509,7 +509,7 @@ def ask(db, pid, mid, items, deadline_min=None, why='', blocking=True):
     specs = [clean_item(db, pid, raw) for raw in items]
     settle(db, pid)
     final, seen = confirmed(db, pid), set()
-    for spec in specs:          # (12 Dec, D9) never a confirmed value again, never one question twice in a batch
+    for spec in specs:          # (12 Dec) never a confirmed value again, never one question twice in a batch
         key = ident(spec['kind'], spec['title'], spec.get('options'))
         if key in seen:
             raise ValueError('Asked twice in this batch: ' + spec['title'] + '.')
@@ -580,7 +580,7 @@ def assume(db, pid, mid, entries):
                 raise ValueError('Each ASSUMED value needs its source (https) or basis.')
             spec = None
             if not raw.get('id'):
-                # (12 Dec, D9) never over a confirmed value; the same question already open or ASSUMED takes this value (it counts once)
+                # (12 Dec) never over a confirmed value; the same question already open or ASSUMED takes this value (it counts once)
                 spec = clean_item(db, pid, {k: v for k, v in raw.items() if k not in ('value', 'unit', 'source', 'basis')})
                 twin = same_open(db, pid, spec)
                 if twin is None:
@@ -705,7 +705,7 @@ def pending(db, pid):
     """what waits for the owner (the badges and the phone's button): the open items of batches still before their deadline and the
     measurement cards asked before batches existed; a sent or expired batch's unanswered items continue as ASSUMED values instead"""
     ensure(db)
-    settle(db, pid)          # (12 Dec, D9) a card whose question the owner confirmed waits no more
+    settle(db, pid)          # (12 Dec) a card whose question the owner confirmed waits no more
     rows = [dict(id=r['id'], title=r['title'], guide=r['guide'], kind='number') for r in db.execute(
         '''SELECT id,title,guide FROM question WHERE project=? AND value IS NULL AND id NOT IN
            (SELECT question FROM ask_item WHERE project=? AND question IS NOT NULL) ORDER BY created DESC''', (pid, pid))]
@@ -775,7 +775,7 @@ def answer(db, pid, data):
         except Exception:
             pass
     mark_ready(db, row['batch'])
-    settle(db, pid)          # (12 Dec, D9) the same question asked again elsewhere takes this answer
+    settle(db, pid)          # (12 Dec) the same question asked again elsewhere takes this answer
     touch(pid)
     return public_item(db, item_row(db, pid, row['id']))
 
@@ -861,7 +861,7 @@ def assume_fallbacks(db, bid, by):
 
 def due(db, pid=None):
     """expire every open batch whose deadline passed (their unanswered items take the agent's fallbacks) -> the expired batch ids.
-    (12 Dec, D9) first, a card whose question the owner already confirmed takes that answer: it never becomes ASSUMED"""
+    (12 Dec) first, a card whose question the owner already confirmed takes that answer: it never becomes ASSUMED"""
     ensure(db)
     settle(db, pid)
     rows = db.execute("SELECT id,project FROM ask_batch WHERE state='open' AND deadline<=?" + (' AND project=?' if pid else ''),
@@ -913,7 +913,7 @@ def news_text(db, answers, batches, *, running):
     if lines:
         lines.append('Replace the matching ASSUMED values, recheck everything that depends on them' +
                      (' and continue.' if running else ', then continue the design.'))
-        if answers:          # (12 Dec, D9)
+        if answers:          # (12 Dec)
             lines.append('Owner answers are confirmed and final: never ask them again or record them as ASSUMED.')
     return ' '.join(lines)
 
@@ -975,7 +975,7 @@ def turn_context(db, pid, mid):
     return dict(news=text or None, waitingForOwner=waiting,
                 assumptions=[dict(id=x['id'], title=x['title'], value=x['assumed']['display'], source=x['assumed'].get('source') or x['assumed'].get('basis'))
                              for x in state['assumptions']],
-                # (12 Dec, D9) the owner's answers: confirmed and final, never asked again or ASSUMED over
+                # (12 Dec) the owner's answers: confirmed and final, never asked again or ASSUMED over
                 confirmed=state['confirmed'],
                 destination=destination, deadlineDefaultMin=state['settings']['deadlineMin'])
 

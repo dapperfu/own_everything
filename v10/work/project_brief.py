@@ -46,7 +46,7 @@ def console_snapshot(row):
 
 
 def sources(db,pid):
-    """the owner's inputs of one project, oldest first. (12 Dec, D8) a console message is no input, so a brief traces back to the owner's own
+    """the owner's inputs of one project, oldest first. (12 Dec) a console message is no input, so a brief traces back to the owner's own
     messages; console messages captured before stay in the database (brief_input 'console:...' and their snapshots) and are left out here"""
     rows=[]
     media=set()
@@ -69,7 +69,7 @@ def sources(db,pid):
     for r in db.execute("SELECT * FROM brief_input WHERE project=? AND source NOT LIKE 'console:%' ORDER BY id",(pid,)):
         item=json.loads(r['content']);item.update(key=r['source'],kind=r['kind'],created=r['created']);rows.append(item)
         if r['kind']=='measurement':seen.add(item['question'])
-    try:          # (12 Dec, D9) a card asked twice took the owner's one answer (project_questions.settle): that copy is no input of its own
+    try:          # (12 Dec) a card asked twice took the owner's one answer (project_questions.settle): that copy is no input of its own
         copies={r[0] for r in db.execute('SELECT id FROM ask_same WHERE project=?',(pid,))}
     except sqlite3.OperationalError:
         copies=set()
@@ -87,7 +87,7 @@ def remember(db,pid,kind,key,item,created=None):
 
 
 def capture_console(db,event):
-    """(12 Dec, D8) a message typed in the board's console is no brief input:
+    """(12 Dec) a message typed in the board's console is no brief input:
     nothing is recorded. -> the console turn's key ('console:<conversation>:<seq>'), which console.py keeps beside the brief version that
     turn used (brief_console_turn), or None for an event that is not the owner's message"""
     seq=event.get('seq');text=event.get('x');created=event.get('t')
@@ -95,7 +95,7 @@ def capture_console(db,event):
     return 'console:'+str(event.get('c',0))+':'+str(seq)
 
 
-# (12 Dec, D8) where a brief and the requirements live:
+# (12 Dec) where a brief and the requirements live:
 # the dashboard's records (the projects database with every brief, answer and measurement, the project workspaces) and the owner's own
 # requirement documents. The console agent edits none of them by itself: console.py asks the owner first (the ALLOW card in the page).
 REQUIREMENT_DOCS=('docs/RULES.md','docs/STATUS.md','docs/NEXT.md','AGENTS.md')

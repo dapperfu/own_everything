@@ -48,7 +48,7 @@ browser checks on the branch's code. A branch is merged only when it passes.
 
 ## Decisions are tests
 
-The owner's decisions about the builder are written in [AGENTS.md](AGENTS.md) and held by the checks. Change a check only when that
+The builder's decisions are written in [AGENTS.md](AGENTS.md) and held by the checks. Change a check only when that
 decision has changed, and say so, with the decision's new words, when you hand the change in. If a decision is in your way, say so instead
 of working round it.
 

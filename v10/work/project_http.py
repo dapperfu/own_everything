@@ -453,7 +453,7 @@ def route(h, url, secret, lan):
     if path == '/projects':
         if not full: return h._notpaired()
         if not post: return page(h, scoped_token(secret, 'library'), 'library', secret)
-    if path == '/projects/archive':          # (12 Dec, D12) the Projects page hides a project, or restores it (projects.archive)
+    if path == '/projects/archive':          # (12 Dec) the Projects page hides a project, or restores it (projects.archive)
         if not full: return h._notpaired()
         if not post: return h._send(405, {'error':'Method unavailable.'})
         if not hmac.compare_digest(scoped_token(secret, 'library').encode(), h.headers.get('X-Project-Token','').encode()):

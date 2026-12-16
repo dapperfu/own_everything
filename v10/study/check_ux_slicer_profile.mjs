@@ -1,4 +1,4 @@
-// check_ux_slicer_profile.mjs (12 Dec 2026) — D11: only Cura (CuraEngine); the curaengine-slicer-api repository explains how anyone exports
+// check_ux_slicer_profile.mjs (12 Dec 2026) — only Cura (CuraEngine); the curaengine-slicer-api repository explains how anyone exports
 // their own printer profile, and the platform carries those instructions. On a scratch dashboard
 // (never :8765; nothing here starts Docker: Settings reads only the slicer's state file), real pointer clicks:
 //   P1 the slicer setup box (Settings > WORKSHOP > CURA SLICING) holds the steps, folded: 'Your printer's Cura profile'; no paragraph; the box's

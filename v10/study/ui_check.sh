@@ -6,7 +6,7 @@ set -u
 MODE=${1:?usage: ui_check.sh approvals|questions|workbench [port]}; PORT=${2:-8781}
 [ "$PORT" = 8765 ] && { echo "REFUSED: 8765 is the live dashboard"; exit 2; }
 MAIN=$(git -C "$(dirname "$0")" worktree list --porcelain | awk 'NR==1{print $2}')
-R=${UI_REPO:-$MAIN}; V=$R/v10; LIVE=$MAIN/v10; T=$MAIN/v10/study          # (the flows themselves come from the main checkout: they hold the owner's decisions)
+R=${UI_REPO:-$MAIN}; V=$R/v10; LIVE=$MAIN/v10; T=$MAIN/v10/study          # (the flows themselves come from the main checkout: they hold the decisions already made)
 S=${BOARD_UI_SCRATCH:-${TMPDIR:-/tmp}/board-ui}/${MODE}_$PORT
 rm -rf "$S"; mkdir -p "$S/data" "$S/reg" "$S/repo/v10/study" "$S/shots"
 rsync -a --exclude projects --exclude quote_browser --exclude '*_res' --exclude serve.log --exclude jobs --exclude approvals --exclude 'events*.jsonl' "$LIVE/work/data/" "$S/data/"

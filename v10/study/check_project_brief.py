@@ -105,7 +105,7 @@ def run():
         for i in range(53):q.enqueue(db,pid,'Followup '+str(i),'message-extra-'+str(i),'codex')
         top=brief.view(db,pid);assert any(s['text']==user for s in top['sources']);assert len(q.history(db,pid))==50
         p.entry(db,pid,p.uid(),'media','capture.mp4','video/mp4',800);assert top['version']<brief.view(db,pid)['version']
-        # (12 Dec, D8) a console message names its turn and is no brief input
+        # (12 Dec) a console message names its turn and is no brief input
         event=dict(k='user',seq=8,c=1,t=12.3,x='Make a legacy part.')
         assert brief.capture_console(db,event)=='console:1:8' and brief.capture_console(db,event)=='console:1:8'
         assert not [r for r in brief.view(db,p.BOARD)['sources'] if r['kind']=='prompt']

@@ -1,4 +1,4 @@
-"""check_console_brief.py (12 Dec 2026) — D8: a console prompt never becomes the brief; the brief stays traceable to the owner's own inputs, and the console
+"""check_console_brief.py (12 Dec 2026) — a console prompt never becomes the brief; the brief stays traceable to the owner's own inputs, and the console
 never changes the requirements on its own. In a throwaway data folder (no model, no network):
   B1 a message typed in the board's console records nothing in the brief (no input, no snapshot entry): it only names its turn
   B2 the console prompts captured before stay in the database and are left out of the Inputs, the brief and its next version

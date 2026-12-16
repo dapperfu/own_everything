@@ -184,7 +184,7 @@ def build_pack(staged, review=False):
         rows.append(['PCBWay', '3D print, public kit', f, q, 'PA12, HP MJF (as its drawing)', what, ' + '.join((take('stl', f, d3), take('pdf', f, d3))), '', 'quote on upload'])          # (10 Dec: as its drawing now states, like the personal kit's prints)
     BUY = sourcing8.lines(parts)
     for x in BUY:
-        c_ = x.get('conditional')          # (final fix round, D7) a CONDITIONAL line: quantity 0, what it costs if it is bought
+        c_ = x.get('conditional')          # (final fix round) a CONDITIONAL line: quantity 0, what it costs if it is bought
         rows.append([x['shops'][0][0], x['group'], x['key'], x['qty'], '', x['what'] + (' (%s)' % x['note'] if x['note'] else ''), x['pick'], ' | '.join('%s %s' % s for s in x['shops'] if s[1]),
                      ('0.00 (bought in line %s)' % x['merged_into']) if x.get('merged_into') else
                      ('0.00 now; %.2f if bought (%d pieces, %s, with VAT)' % (c_['cost'], c_['qty'], x['how'])) if c_ else
@@ -250,7 +250,7 @@ def build_pack(staged, review=False):
             w.writerow([o['shop'], '%.2f' % o['goods'], '%.2f' % o['shipping'], '%.2f' % o['fees'], '%.2f' % o['total'], 'read' if o['known'] else 'ESTIMATE (see terms)', o['lead'], o['fees_what'], o['note'], ' '.join(o['lines'])])
         w.writerow(['ALL BOUGHT PARTS', '%.2f' % sum(o['goods'] for o in dl), '%.2f' % sum(o['shipping'] for o in dl), '%.2f' % sum(o['fees'] for o in dl), '%.2f' % sum(o['total'] for o in dl), '', '', '',
                     'PCBWay (cut, bent and printed parts) is quoted on upload through the approvals queue: not in this sum', ''])
-        cond_ = [x for x in BUY if x.get('conditional') and x.get('kit') in ('both', 'yours')]          # (final fix round, D7) what a 'no' from PCBWay adds
+        cond_ = [x for x in BUY if x.get('conditional') and x.get('kit') in ('both', 'yours')]          # (final fix round) what a 'no' from PCBWay adds
         if cond_:
             add_ = round(sum(x['conditional']['cost'] for x in cond_), 2)
             w.writerow(['IF PCBWAY SAYS NO TO THE CROWN\'S M5 THREADS', '%.2f' % add_, '0.00', '0.00', '%.2f' % add_, 'read', '', '',
@@ -293,7 +293,7 @@ def build_pack(staged, review=False):
     q_mp, q_bg, q_cr = num_('left_plate', 'motor plate'), num_('left_plate', 'belt guard'), sourcing8.crown_questions(qs_)
     rest = [n for n, _ in qs_ if n not in q_mp + q_bg + q_cr]
     nn_ = lambda ns: ' or '.join(str(n) for n in ns) if ns else '(none: check the file)'
-    # (final fix round, 10 Dec; D8) the customs declaration of the PCBWay parcel: finished custom-made parts by material, three lines (not one per part, not 'aluminium sheet')
+    # (final fix round, 10 Dec) the customs declaration of the PCBWay parcel: finished custom-made parts by material, three lines (not one per part, not 'aluminium sheet')
     HS = (('7616.99', 'other articles of aluminium', r'^Aluminium', 'laser-cut and bent aluminium parts (6061-T6 and 5052-H32)'),
           ('7326.90', 'other articles of iron or steel', r'steel', 'zinc-plated steel parts'),
           ('3926.90', 'other articles of plastics', r'^PA12|^Acrylic', 'PA12 printed parts (HP Multi Jet Fusion)'))
@@ -304,7 +304,7 @@ def build_pack(staged, review=False):
         if h is None: raise SystemExit('PCBWay part %s (%s) fits none of the three customs lines (aluminium 7616, steel 7326, plastics 3926): give it its line' % (r[2], r[4]))
         decl[h[0]][0] += pn['panels'][r[2]]['pieces'] if r[1] == 'flat, pre-nested panel' else r[3]; decl[h[0]][1] += 1
     kinds_ = sum(v[1] for v in decl.values()) + sum(len(p_['parts']) - 1 for p_ in pn['panels'].values())          # the kinds of part (a panel holds several)
-    # (11 Dec; D8's new problem: the cost estimate charged 2.7 % on the whole parcel, the steel line's rate, while about 90 % of its value is the aluminium line) the three
+    # (11 Dec; a new problem: the cost estimate charged 2.7 % on the whole parcel, the steel line's rate, while about 90 % of its value is the aluminium line) the three
     #   lines' third-country duties from China, read live on TARIC (ec.europa.eu/taxation_customs/dds2/taric, reference date 11-12-2026, last update 10-12-2026, area China):
     #   7616 99 90 99 6.00 %, 7326 90 98 90 2.70 %, 3926 90 97 90 6.50 %; none of the three carries an anti-dumping measure from China. The value split by line: the last stored
     #   PCBWay pre-quote (out/quotes/quotes.csv, 5 Dec: the metal parts only; the prints were never pre-quoted)
@@ -329,7 +329,7 @@ def build_pack(staged, review=False):
     paste_ = ('Customs: please declare the goods as finished custom-made parts by material, on three lines of the commercial invoice: '
               + '; '.join('(%d) HS %s %s: %d %s' % (i + 1, h[0], h[1], decl[h[0]][0], h[3]) for i, h in enumerate(HS) if decl[h[0]][0])
               + '. Not as aluminium sheet or plate (HS 7606). Please send the commercial invoice electronically with the FedEx shipment (paperless trade documents), no paper copy needed.')
-    # (final fix round, 10 Dec; D7) the crown's M5 fallback: its conditional lines and their room, read from out/crown_nuts_room.json (crown_nuts_room.py, in the check round)
+    # (final fix round, 10 Dec) the crown's M5 fallback: its conditional lines and their room, read from out/crown_nuts_room.json (crown_nuts_room.py, in the check round)
     cond_ = [x for x in BUY if x.get('conditional')]
     cr_ = os.path.join(ROOT, 'out', 'crown_nuts_room.json'); cr_ = json.load(open(cr_)) if os.path.exists(cr_) else {}
     room_ = ''

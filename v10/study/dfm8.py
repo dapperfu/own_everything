@@ -129,7 +129,7 @@ CONFIRM = [
      "PCBWay cuts them to T + R: then the last 4 mm of each relief is filled from below with a 3 x 4 mm piece of the butyl tape, pressed flush with the pan's top, so the bulb is squeezed onto it, "
      "and the hose test checks those two places"),
 ]
-# (9 Dec) the public kit's front panel is the personal one's sheet without the charge jack's cut-out (cad8_bay, frozen c64d82d): the same places, the same answers
+# (9 Dec) the public kit's front panel is the personal one's sheet without the charge jack's cut-out (cad8_bay, both panels frozen): the same places, the same answers
 CONFIRM_AS = {'bay_front_panel_public': 'bay_front_panel'}
 PEM_HOLE = {6.39: 'M5', 5.45: 'M4', 8.79: 'M6', 10.54: 'M8'}          # cad8_base.pem_hole_r() diameters
 PCBWAY_NAME = {'al5052': 'Aluminium 5052-H32', 'al6061': 'Aluminium 6061-T6', 'st235': 'Mild steel 1018', 'ss304': 'Stainless steel 304', 'pmma': 'PMMA'}

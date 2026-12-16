@@ -1,4 +1,4 @@
-"""check_slicer_registry.py (12 Dec 2026) — D11: no other slicers yet, but built so that the community can add more later; only the slicer
+"""check_slicer_registry.py (12 Dec 2026) — no other slicers yet, but built so that the community can add more later; only the slicer
 used, Cura (CuraEngine). The curaengine-slicer-api repository explains how anyone can export their own printer profile; the platform carries
 those instructions. In a throwaway data folder, no Docker call:
   R1 the engines are data: one entry, Cura, with its id, name, install, adapter, api and profile; an unknown slicer is refused

@@ -28,7 +28,7 @@ YTOP = Y_BOX
 HK_LEN = HATCH['fl_f']                    # flange length
 TPAD = dict(t=2.0, k=1.5, z1=76.5, x0=BX0 + 4.5)                        # (4 Dec) the thermal pad between the battery's top and the deck: 2 mm soft gap pad, 1.5 W/mK or better; its right edge 1.5 mm
 #   inside the deck's foam strip over the right wall (z 78), its rear edge 1 mm in front of the strip over the bulkhead: it covers the battery's flat top (its edges are rounded R5)
-# (11 Dec, final fix round D4) the battery 0.7 mm further right (a derived place: its side foam sets it): the lane between the HD75's lid and its left face is 9.1 mm, so the
+# (11 Dec, final fix round) the battery 0.7 mm further right (a derived place: its side foam sets it): the lane between the HD75's lid and its left face is 9.1 mm, so the
 #   three bullet pairs (Ø7) lying on the lid keep 2.1 mm from it, the wires' rule for a pack that slides out (cables8; until 11 Dec 1.4 mm, a named deviation). Right of it 2.7 mm
 #   remain to the right side plate, for its right foam block (BFOAM foam_s2, made narrower so the two blocks still push it a little to the right, as before)
 BAT_DZ = 0.0          # (11 Dec) 0.7 tried with the bullets on the HD75's lid: the re-solve did not converge tonight (charge leads); kept where the solved layout has it
@@ -39,13 +39,13 @@ VESC = dict(x0=BX0 + 13.0, L=PT['vesc_W'], H=PT['vesc_L'], T=PT['vesc_H'])
 
 SOLVED_MINE = dict(wires={}, parts={})          # (the public board) the personal kit's layout is not published: the bay's shared parts stay where its solved layout put them
 HD75_STANDOFF = 4.0                                    # (8 Dec, decided: the HD75 on hook-and-loop, about 4 mm engaged; until 8 Dec 0.5 mm thermal pads and 2 x M3 through it)
-# (10 Dec, final fix round D5) the pad under the HD75 is cut from a thicker sheet than the gap, so it is squeezed by design: t-Global's TG series is used at 20 to 45 % of its
+# (10 Dec, final fix round) the pad under the HD75 is cut from a thicker sheet than the gap, so it is squeezed by design: t-Global's TG series is used at 20 to 45 % of its
 #   original thickness (t-Global's TG series training module on DigiKey, slide 15, read 10 Dec 2026: 'Ideally, this should be from 20 - 45% based on the original thickness').
 #   A 6.0 mm TG-A3500 in the 4.0 mm the strips leave: 33 %; it stays in t-Global's range for strips engaged anywhere from 3.3 to 4.8 mm (measure them on arrival).
 #   Until 10 Dec the pad was 4.0 mm in a gap of about 4: with the strips engaged a little thicker it touched one face only (heat8: 78.9 C without it)
 HD75_PAD = dict(t0=6.0, squeeze=(0.20, 0.45))          # the sheet's thickness before it is squeezed, mm; t-Global's range of squeeze (of t0)
 SPACER_HOLE = 12.0          # (11 Dec) mm: the holes in the right plate's filler tape and the left plate's rail pad round the side plates' M5 spacer washers (Ø10; the punch set's 12)
-# (11 Dec, final fix round D9) the HD75's USB-C port, ESTIMATED from a description (on the motor-lead end, a little above one of the three phase cables; no drawing found):
+# (11 Dec, final fix round) the HD75's USB-C port, ESTIMATED from a description (on the motor-lead end, a little above one of the three phase cables; no drawing found):
 #   in vesc_v4's frame, x across (0.125: over the middle phase cable, world y 125), z up from the base (13: 1.5 mm over that cable's top). study usb room: see the lane's report
 HD75_USB = dict(x=0.125, z=13.0, est=True)
 
@@ -55,8 +55,8 @@ HD75_USB = dict(x=0.125, z=13.0, est=True)
 DISP_POS = {}          # (10 Dec) where the solve put the display fuse on W13 (near_mm from the tap)
 DISP_FUSE = dict(d=7.0, L=24.0, near=16.0, off=(0.0, -0.5, -3.5))          # (probed on the 10 Dec solve: 1.0 mm to the switch, 2.8 to the deck, 4.8 to the battery, 0.6 to W4)
 VESC['x1'] = VESC['x0'] + VESC['L']; VESC['y0'] = 102.0; VESC['y1'] = VESC['y0'] + VESC['H']; VESC['z0'] = -SIDE_IN + HD75_STANDOFF; VESC['z1'] = VESC['z0'] + VESC['T']
-# (10 Dec, final fix round D2/D4) the switch 1 mm further forward (6.6 mm after the HD75, was 5.6; W6/W7 1 mm longer): with the main fuse holder 2.8 mm behind its front end (its cap 1.2 mm from
-#   the switch's button plug, D4) the slot between the HD75's front end and the holder's rear end is 9.3 mm, room for the display fuse (Ø7 in its heat shrink) standing within 30 mm of its tap (D2)
+# (10 Dec, final fix round) the switch 1 mm further forward (6.6 mm after the HD75, was 5.6; W6/W7 1 mm longer): with the main fuse holder 2.8 mm behind its front end (its cap 1.2 mm from
+#   the switch's button plug) the slot between the HD75's front end and the holder's rear end is 9.3 mm, room for the display fuse (Ø7 in its heat shrink) standing within 30 mm of its tap
 ASP = dict(x0=VESC['x1'] + 5.6, L=PT['as_L'], H=PT['as_W'], T=PT['as_H'])          # (11 Dec: +6.6 tried for the display fuse's slot; not converged, kept)
 ASP['x1'] = ASP['x0'] + ASP['L']; ASP['y0'] = 102.5; ASP['y1'] = ASP['y0'] + ASP['H']; ASP['z0'] = -SIDE_IN + SIDE['tape']; ASP['z1'] = ASP['z0'] + ASP['T']      # on the same 1.1 mm tape
 FOAM_K = 25.0 / (30.0 * 15.0) / 0.30     # the soft pad grade (closed-cell EPDM): 25 N to squeeze 30 x 15 by 30 %, taken as linear (N per mm2 per unit of squeeze)

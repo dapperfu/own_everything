@@ -42,7 +42,7 @@ function table(labels){
   for(const name of labels){const th=element('th',name);th.scope='col';row.append(th);}
   t.createTBody();return t;
 }
-// (12 Dec, D12) archiving hides a project from this list; the Archived list at the bottom restores it (nothing else changes)
+// (12 Dec) archiving hides a project from this list; the Archived list at the bottom restores it (nothing else changes)
 function shelve(p,archived){
   const b=element('button',archived?undefined:'Restore','btn'+(archived?' ib lib-archive':' lib-restore'));b.type='button';
   if(archived){b.append(icon('archive'));b.title='Archive';}

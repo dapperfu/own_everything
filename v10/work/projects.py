@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS access(hash TEXT PRIMARY KEY, project TEXT NOT NULL R
 """
 COLUMNS = (          # (16 Dec: one list, read by outdated and written by initialize) columns added after their table: an older database gets them
     ('project', 'generator', "TEXT NOT NULL DEFAULT 'claude'"),
-    ('project', 'archived', 'REAL'),          # (12 Dec, D12) archived: hidden from the Projects page, restored from its Archived list
+    ('project', 'archived', 'REAL'),          # (12 Dec) archived: hidden from the Projects page, restored from its Archived list
     ('project', 'untitled', 'INTEGER'),          # (13 Dec) 1: the placeholder name, until the brief agent's title or the owner's own name
     ('project_message', 'provider', "TEXT NOT NULL DEFAULT 'claude'"),
     ('project_message', 'worker_pid', 'INTEGER'),
@@ -127,7 +127,7 @@ def initialize():
         db.execute('INSERT OR IGNORE INTO project(id,name,created) VALUES(?,?,?)', (BOARD, edition.get('name') or 'Folding Board V9', 0))
         db.execute('INSERT OR IGNORE INTO entry VALUES(?,?,?,?,?,?,?)',
                    (BOARD_BRIEF, BOARD, 'note', edition.get('brief') or 'Build a folding electric longboard. The current V9 design, analysis, parts list and assembly guide are in the design workspace.', None, None, 0))
-        # (12 Dec, D8) the board's console messages are no longer imported into its brief (project_brief.capture_console)
+        # (12 Dec) the board's console messages are no longer imported into its brief (project_brief.capture_console)
 
 
 @contextmanager
@@ -233,7 +233,7 @@ def project(db, pid):
 def detail(db, pid):
     result = project(db, pid)
     result['entries'] = [dict(r) for r in db.execute("SELECT * FROM entry WHERE project=? AND kind!='frame' ORDER BY created DESC", (pid,))]
-    try:          # (12 Dec, D9) a card asked twice took the owner's one answer (project_questions.settle): only the original shows
+    try:          # (12 Dec) a card asked twice took the owner's one answer (project_questions.settle): only the original shows
         rows = db.execute('SELECT * FROM question WHERE project=? AND id NOT IN (SELECT id FROM ask_same WHERE project=?) ORDER BY value IS NOT NULL, created DESC', (pid, pid)).fetchall()
     except sqlite3.OperationalError:
         rows = db.execute('SELECT * FROM question WHERE project=? ORDER BY value IS NOT NULL, created DESC', (pid,)).fetchall()
@@ -254,7 +254,7 @@ def agent_detail(db, pid):
     result = detail(db, pid)
     record=project_brief.snapshot(db,pid)
     result['workingBrief']=project_brief.record_for_agent(record,db) if record is not None else None
-    import project_questions          # (12 Dec, D9) the owner's confirmed answers: final, never asked again
+    import project_questions          # (12 Dec) the owner's confirmed answers: final, never asked again
     result['confirmed']=project_questions.confirmed_list(db,pid)
     for e in result['entries']:
         if e['kind'] in ('media', 'file'):          # (13 Dec: 'file', an attachment that is not a picture or a video)
@@ -269,7 +269,7 @@ def generator(value):
 
 
 def archive(db, pid, archived=True):
-    """(12 Dec, D12) archiving hides a project from the Projects page; its Archived list restores it. Nothing else changes."""
+    """(12 Dec) archiving hides a project from the Projects page; its Archived list restores it. Nothing else changes."""
     project(db, pid)
     if type(archived) is not bool:
         raise ValueError('archived: true or false.')
@@ -384,7 +384,7 @@ def ask(db, pid, title, instructions, guide, unit=None, photo=None, points=None)
     quantity=quantities.spec(guide)
     unit=quantity['units'][0] if unit is None else unit
     if unit not in quantity['units']:raise ValueError('Choose a supported unit for '+quantity['title'].lower()+'.')
-    import project_questions          # (12 Dec, D9) a measurement the owner confirmed is final, and one already asked waits for its answer
+    import project_questions          # (12 Dec) a measurement the owner confirmed is final, and one already asked waits for its answer
     project_questions.refuse_again(db, pid, 'number', title)
     if photo is not None or points is not None:
         if not db.execute("SELECT 1 FROM entry WHERE id=? AND project=? AND mime LIKE 'image/%'", (photo, pid)).fetchone():
@@ -420,7 +420,7 @@ def answer(db, pid, data):
     if existing['value'] is not None:
         project_brief.remember(db,pid,'measurement',f'measurement:{qid}:{rev}',reading(existing['value'],existing['answer_unit']))
     project_brief.remember(db,pid,'measurement',f'measurement:{qid}:{rev+1}',reading(value,unit))
-    import project_questions          # (12 Dec, D9) the same measurement asked again before this answer reached it takes this answer
+    import project_questions          # (12 Dec) the same measurement asked again before this answer reached it takes this answer
     project_questions.settle(db,pid)
 
 

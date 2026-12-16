@@ -1,7 +1,7 @@
 {
  "read": "2026-12-06, automated reads of the live pages (WebFetch)",
  "part": "Spintend's latching power button, in the accessory pack that comes with the Single Ubox Aluminium 85V 150A (the public kit's controller, order line public:vesc)",
- "why": "E1 (design to cost, 6 Dec): use the Ubox's own button instead of the Flipsky Anti-Spark Switch Pro V3. NOT applied in the CAD: removing the anti-spark switch was refused by the permission check (E1 is still to be decided). These reads are for that decision.",
+ "why": "E1 (design to cost, 6 Dec): use the Ubox's own button instead of the Flipsky Anti-Spark Switch Pro V3. Decided on 9 Dec and applied (v10/model/cad8_public.py): no anti-spark switch; the Ubox's latching button is the public kit's power button. These reads were made for that decision.",
  "needs": {
   "panel_hole": "the front panel's existing 16 mm hole at (y 137, z -21): the front panel is in the stress runs, so the hole cannot change",
   "seal": "leaks8 counts the button as sealed by an O-ring behind its rim; no rating may be claimed without the hose test",

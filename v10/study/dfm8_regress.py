@@ -3,7 +3,7 @@ corner, every bend a sharp corner): the pan of commit OLD (the last one before t
 It copies the model into a scratch folder, puts that commit's cad8_belly.py in, and runs dfm8 there on the pan alone; then on the real tree.   python dfm8_regress.py"""
 import os, sys, shutil, subprocess, tempfile, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); V10 = os.path.join(ROOT, 'v10')
-OLD = '99c99bd'                      # main on 4 Dec 2026 17:20, the pan as it was then
+OLD = '99c99bd'                      # the pan before the sheet-metal rework (its copy: fixtures/regress/99c99bd)
 PY = sys.executable
 NEED = ('[real_bend]', '[no_loop]')  # what must be found in the old pan: its sharp (R0) bends and the closed corner
 

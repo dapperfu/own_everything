@@ -1,4 +1,4 @@
-"""rules_check.py — does the V8 CAD follow the rules at the top of docs/RULES.md? Run it before any stress run.
+"""rules_check.py — does the V8 CAD follow the design rules listed below? Run it before any stress run.
 
   1 process     every made part is cut flat, cut and bent, or 3D-printed. Printed parts must say in their name that they carry no riding load (or be a cord guide, pressed onto metal by
                 the cords). Milled or turned parts fail unless the owner approved them (APPROVED, empty). A part labelled flat must be flat

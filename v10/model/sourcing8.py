@@ -309,7 +309,7 @@ def _mm(x):
 
 
 def charge_path(cl=None):
-    """(D3) the charge leads from the pack's BMS charge pair to the jack, split at the 5 A fuse: (before, after); ([], []) without a solve"""
+    """the charge leads from the pack's BMS charge pair to the jack, split at the 5 A fuse: (before, after); ([], []) without a solve"""
     p = wire_path(cut_list() if cl is None else cl, 'battery.chg', 'dcjack')
     k = next((i for i, w in enumerate(p) if _dev(w['to']) == 'fuse_chg'), None)
     return (p[:k + 1], p[k + 1:]) if k is not None else ([], [])
@@ -611,18 +611,18 @@ def lines(parts):
         x['merged_into'] = y['key']; x['qty'] = 0; x['cost'] = 0.0
     _from_cad(res, parts)          # (final fix round, 10 Dec) the words and the article that follow the CAD's own parts: the O-ring's squeeze, the HD75 pad's sheet
     _thin_enough()                 # the thin wire bought covers what the cut list cuts
-    res += conditional(res)        # (D7) the crown's M5 fallback: lines marked CONDITIONAL, quantity 0
+    res += conditional(res)        # the crown's M5 fallback: lines marked CONDITIONAL, quantity 0
     return res
 
 
 # ---------------------------------------------------------------- (final fix round, 10 Dec) what follows the CAD's own parts
 _SQ = re.compile(r'squeezed to (?:the )?([\d.]+) mm')          # (integration, 11 Dec: the CAD's pad says 'squeezed to the 4.0 mm the strips leave')
-# (D5) the t-Global TG-A3500 sheet the HD75's pad is cut from follows the pad's FREE thickness, as its CAD part hd75_pad names it; each sheet read live at DigiKey DE (DigiKey's
+# the t-Global TG-A3500 sheet the HD75's pad is cut from follows the pad's FREE thickness, as its CAD part hd75_pad names it; each sheet read live at DigiKey DE (DigiKey's
 #   own stock, not marketplace items). There is no 4.5 mm sheet (DigiKey DE search for TG-A3500-100-100-4.5, read 10 Dec 2026 23:22: 0 results)
 HD75PAD_SHEETS = {
     4.0: ('TG-A3500-100-100-4.0', '1168-TG-A3500-100-100-4.0-ND', DK + 'detail/t-global-technology/TG-A3500-100-100-4-0/10464981', 14.75, '205 in stock', '10 Dec 2026'),
     5.0: ('TG-A3500-100-100-5.0', '1168-TG-A3500-100-100-5.0-ND', DK + 'detail/t-global-technology/TG-A3500-100-100-5-0/10464885', 17.95, '87 in stock', '10 Dec 2026 23:22 CET'),
-    # (integration, 11 Dec; D5) the CAD lane's pad: a 6.0 mm sheet squeezed to the 4.0 mm the strips leave (33 %, cad8_bay.HD75_PAD). Read live on DigiKey DE's own page
+    # (integration, 11 Dec) the CAD lane's pad: a 6.0 mm sheet squeezed to the 4.0 mm the strips leave (33 %, cad8_bay.HD75_PAD). Read live on DigiKey DE's own page
     #   11 Dec 2026 01:02 CET: unit price EUR 16.62 without VAT, EUR 19.78 with VAT, In-Stock 18 (DigiKey's stock, not a marketplace item)
     6.0: ('TG-A3500-100-100-6.0', '1168-TG-A3500-100-100-6.0-ND', DK + 'detail/t-global-technology/TG-A3500-100-100-6-0/27512898', 16.62, '18 in stock', '11 Dec 2026 01:02 CET'),
 }
@@ -668,11 +668,11 @@ def _from_cad(res, parts):
                          'the DigiKey parcel already in the order' % (read, mpn, ex, ex * (1 + VAT), stock, rm, rex, rex * (1 + VAT), rstock))
             x['stock'] = '%s + %s' % (stock.split(' ')[0], rstock); x['checked'] = '2026-12-%02d' % int(read.split(' ')[0])          # (the day the sheet was read: 11 Dec for the 6.0 mm)
             x['arrival'] = 'two yellow t-Global TG-A3500 sheets, 100 x 100: one %.1f mm, one 0.5 mm (calipers), tacky on both sides under their liners' % t
-    # (integration, 11 Dec; the CAD lane's D5 handoff) the pad is squeezed in its maker's range only while the strips, pressed together, are as thick as its name says
+    # (integration, 11 Dec; the CAD lane's handoff) the pad is squeezed in its maker's range only while the strips, pressed together, are as thick as its name says
     p = next((p for p in parts if p.id == 'hd75_pad'), None)
     m = re.search(r'strips may engage ([\d.]+) to ([\d.]+) mm', p.name) if p is not None else None
     if m:
-        # (11 Dec; D5's new problem) the upper end is the CAD's standoff, not the pad's: strips thicker than the 4.0 mm drawn put the HD75's lid nearer the battery by as much, in
+        # (11 Dec: a new problem) the upper end is the CAD's standoff, not the pad's: strips thicker than the 4.0 mm drawn put the HD75's lid nearer the battery by as much, in
         #   the lane where the bullet pairs keep only their cables8 gap to it (1.4 mm on design ea501eb0), so they fail the box although the pad would still be in its range
         import cad8_bay as BAY_
         hi_ = min(float(m.group(2)), float(BAY_.HD75_STANDOFF))
@@ -692,7 +692,7 @@ def _thin_enough(cl=None):
                            % '; '.join('%s %.0f mm needed, %.0f bought' % s for s in short))
 
 
-# ---------------------------------------------------------------- (final fix round, 10 Dec; D7) the crown's M5 fallback, sourced as CONDITIONAL lines
+# ---------------------------------------------------------------- (final fix round, 10 Dec) the crown's M5 fallback, sourced as CONDITIONAL lines
 # If PCBWay answers no to its question on the crown's six M5 threads (dfm8: fork_crown [tap_edge] / [tap_feature]), the crown gets plain 5.5 holes and the RU85 is held by six
 # M5 x 30 12.9 with hardened washers and class 10 nuts under it (ORDER SEQUENCE.txt; out/crown_nuts_room.json measures their room, screws8 checks them on paper). PCBWay answers
 # before the bought parts are ordered, so these are bought in the same orders, only then: quantity 0 here, what they would add under your_kit_shops.csv's total. Both shops are in
@@ -854,12 +854,12 @@ TOOLS = [
          use='the deck screws\' rubber washers squeezed to 1.5 mm, the pivot stack (ring length L and strut t) for its shims, the axle bolts\' full shank (9.8 to 10.0 for 66 mm), the arrival checks\' thicknesses'),
     dict(kind='tool', item='A phone app that shows a sound\'s frequency', mpn='any (free)', use='the belt\'s tension: its span, plucked at its middle, rings at the frequency the guide gives', have='owned (your phone)'),
     dict(kind='tool', item='Optional: a spring scale or luggage scale to 2.5 kg and a ruler', mpn='any', use='the belt\'s other tension check: the guide\'s force (about 1.7 to 1.9 kg) pressed on the middle of the span moves it 4 mm', have='optional (the phone app is enough)'),
-    # (integration, 11 Dec; D9 and the CAD lane's handoff) VESC Tool on the HD75 in the box: the CAD's estimate of its USB-C port (cad8_bay.HD75_USB, a description) leaves no
+    # (integration, 11 Dec; the CAD lane's handoff) VESC Tool on the HD75 in the box: the CAD's estimate of its USB-C port (cad8_bay.HD75_USB, a description) leaves no
     #   room for a straight plug in front of it; the chapter 21 bench check decides. Read live on DigiKey DE 11 Dec 2026 01:02 CET: EUR 15.12 without VAT, 17.99 with VAT,
     #   In-Stock 675; its data sheet (StarTech): USB 2.0 (480 Mbps), right-angle USB-C to straight USB-A, 30 cm. In the DigiKey parcel the kit already has
     dict(kind='tool', item='Right-angle USB-C lead, 30 cm (USB-A to USB-C, USB 2.0 data)', mpn='StarTech R2ACR-30C-USB-CABLE (DigiKey 5214-R2ACR-30C-USB-CABLE)', shop='DigiKey',
          url=DK + 'detail/startech-com/R2ACR-30C-USB-CABLE/21397926', price=17.99, stock='675 in stock', read='11 Dec 2026 01:02 CET',
-         # (11 Dec; D9's new problem: at the CAD's estimated port even a right-angle plug's body meets the phase leads, so bought blind it is likely wasted) not with the kit:
+         # (11 Dec; a new problem: at the CAD's estimated port even a right-angle plug's body meets the phase leads, so bought blind it is likely wasted) not with the kit:
          #   only once the port is measured and the box re-checked with it shows this plug clears
          use='VESC Tool on the HD75 in the box (chapter 23). Do not buy it with the kit: only after the chapter 21 bench check has measured where the HD75\'s port sits and the box, '
              're-checked with that place, shows a right-angle plug clears (at the CAD\'s estimated place even this plug\'s body meets the phase leads)',
@@ -874,7 +874,7 @@ TOOLS = [
              'the 12 mm: the HD75 pad\'s two Ø12 holes, and (11 Dec) the rail pad\'s and the right filler tape\'s, round the side plates\' M5 spacer washers', punch=(4, 6, 8, 10, 12, 14, 16)),
     dict(kind='tool', item='Hollow punch 5 mm', mpn='Gedore 570005 (DIN 7200)', shop='Galaxus', url='https://www.galaxus.de/en/s4/product/gedore-570005-henkelli-iron-5-mm-punching-tools-10258811', price=10.41, stock='more than 10 at its supplier; delivered 14-15 Dec',
          use='the 5 mm holes of the pan\'s rubber washers (5.3 inside)', punch=(5,)),
-    # (integration, 11 Dec) the HD75 pad's two holes are Ø12 since the CAD lane's D5 (cad8_bay make_velcro_mount: the set's 12 mm punch, 1.25 mm round the Ø9.5 heads): the
+    # (integration, 11 Dec) the HD75 pad's two holes are Ø12 since the CAD lane's fix (cad8_bay make_velcro_mount: the set's 12 mm punch, 1.25 mm round the Ø9.5 heads): the
     #   13 mm punch the order lane added for the old Ø13 holes is not needed (tool_check still asks a listed punch for every punched hole)
     dict(kind='tool', item='Junior hacksaw 150 mm', mpn='C.K T0836A', shop='reichelt', url=RE_ + 'buegelsaege_metall_150_mm-126648', price=8.65, stock='in stock, 1-2 working days', use='cutting the temporary studs and pins from threaded rod'),
     dict(kind='tool', item='M6 hand taps (3) and tap wrench', mpn='reichelt GB M6 (3 taps) + WINDEISEN 1 (M3 to M10)', shop='reichelt', url=RE_ + 'handgewindebohrer_m6_3_-teilig-44241', price=13.65, stock='in stock, 1-2 working days',
@@ -930,7 +930,7 @@ def tool_check(lines_, plan=None, torques=(), parts=None):
     line's screws and nuts need their tools too"""
     out, need_hex, need_af = [], {}, {}
     for x in lines_:
-        if x.get('conditional'):          # (D7) a conditional line's screws and nuts need their tools too, if they are bought
+        if x.get('conditional'):          # a conditional line's screws and nuts need their tools too, if they are bought
             k_ = x['key'].split(':', 1)[-1]
             m = re.match(r'^(\w+) M(\d+)', k_)
             if m and (m.group(1), int(m.group(2))) in HEX_KEY: need_hex.setdefault(HEX_KEY[(m.group(1), int(m.group(2)))], []).append(x['key'])
@@ -1092,7 +1092,7 @@ def _apply_wiring(cl):
                          '(the wiring takes them as about 125 mm; an earlier guess was 100): measure them before you cut. Each must reach its bullet as it is: %s at least (its route '
                          'plus 5 %%); a longer one is cut to its length in the cut list (%s) and its bullet soldered on again, a shorter one is used as it is. A lead shorter than its '
                          'route is not cut: the wiring is solved again for it' % (', '.join('%s %s' % (w['id'], _mm(need(w))) for w in ph), ids(ph)))
-    # the 5 A charge fuse (D3) and the 50 A main fuse: how much lead the pack drives before each
+    # the 5 A charge fuse and the 50 A main fuse: how much lead the pack drives before each
     pre, post = charge_path(cl); main = main_path(cl)
     if pre:
         run = lambda ws: ', then '.join('%s (%s, cut %s) to the %s' % (w['id'], w['gauge'], _mm(w['cut_mm']), _label(w['to'])) for w in ws)
@@ -1100,13 +1100,13 @@ def _apply_wiring(cl):
                                         'limited to 5 A; %s %s the BMS\'s charge protection only' % (
                                             run(pre), run(post) if post else 'nothing', _mm(sum(w['cut_mm'] for w in pre)), _via(pre),
                                             _mm(sum(w['cut_mm'] for w in main)), _via(main), ' and '.join(w['id'] for w in pre), 'has' if len(pre) == 1 else 'have'))
-    # the XT30 in the charge leads: which wire goes into each half (D3 may move the fuse to its pack side)
+    # the XT30 in the charge leads: which wire goes into each half (the fuse may move to its pack side)
     into, outof = by_to('xt30'), by_frm('xt30')
     if into and outof and 'xt30' in PARTS:
         PARTS['xt30']['what'] = re.sub(r'the female \(XT30U-F\) on .*?(?=\. It flies)', 'the female (XT30U-F) on %s, the male (XT30U-M) on %s on to the %s' % (
             ', '.join('%s (%s)' % (w['id'], 'the pack\'s two charge leads' if w['frm'] == 'battery.chg' else 'from the %s' % _label(w['frm'])) for w in into),
             ', '.join(w['id'] for w in outof), _label(outof[0]['to'])), PARTS['xt30']['what'])
-    # the display fuse (D2)
+    # the display fuse
     tap = next((w for w in cl if w['frm'].startswith('antispark.T') and _dev(w['to']) == 'fuse_disp'), None)
     if tap:
         on = by_frm('fuse_disp')

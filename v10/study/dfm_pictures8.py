@@ -65,7 +65,7 @@ def compose(out, ids, audit=None):
         d.text((pad, 30), ('%s - before / after' % a.get('file', pid)).upper().replace('_', ' '), font=ft, fill=(16, 16, 18))
         d.text((pad, 96), (a.get('name') or '')[:150], font=fb, fill=(90, 92, 98))
         for col, tag, m in ((0, 'before', mb), (1, 'after', ma)):
-            x = pad + col * (cell[0] + pad); d.text((x, top - 40), ('BEFORE (main, 4 Dec 17:20)' if tag == 'before' else 'AFTER (sheet-metal rules)'), font=fs, fill=(192, 57, 43) if tag == 'before' else (30, 30, 34))
+            x = pad + col * (cell[0] + pad); d.text((x, top - 40), ('BEFORE (4 Dec, before the rework)' if tag == 'before' else 'AFTER (sheet-metal rules)'), font=fs, fill=(192, 57, 43) if tag == 'before' else (30, 30, 34))
             for row, kind in enumerate(rows):
                 f = os.path.join(out, '%s_%s_%s.png' % (pid, tag, kind)); y = top + row * (cell[1] + 64)
                 if os.path.exists(f):

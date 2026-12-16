@@ -1,4 +1,4 @@
-  /* restart.js — (12 Dec, D13: after a code merge, an item the user clicks when it suits them) (13 Dec: on the platform's own page too, not only
+  /* restart.js — (12 Dec: after a code merge, an item the user clicks when it suits them) (13 Dec: on the platform's own page too, not only
      in the projects) The code under the running server changed since it started (serve.py CodeWatch, GET /api/server: stale): ONE item,
      'The builder was updated' with RESTART, in the Activity of the board and of a project (work8.js) and at the top of the Projects page
      (projects.js). RESTART (POST /api/restart with the page's token) runs the server again; the

@@ -1,4 +1,4 @@
-// check_ux_archive.mjs (12 Dec 2026) — D12: the Projects page gets an archive: archiving hides a project, and an 'Archived' list at the
+// check_ux_archive.mjs (12 Dec 2026) — the Projects page gets an archive: archiving hides a project, and an 'Archived' list at the
 // bottom restores it. On a scratch dashboard (never :8765), with two throwaway projects this check makes (never the owner's), real pointer clicks:
 //   A1 every project row has the same one archive icon, named 'Archive <project>'
 //   A2 a click on it: the row leaves the list, ARCHIVED at the bottom holds it with Restore; the server keeps it (archived), nothing else moved

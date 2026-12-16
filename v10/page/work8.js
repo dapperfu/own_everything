@@ -118,7 +118,7 @@
     }, true);
     if (/^https?:$/.test(location.protocol)) {
       connect();
-      SRV.watch(); setInterval(SRV.watch, 20000); document.addEventListener('visibilitychange', SRV.watch);          // (12 Dec, D13) the server's own code
+      SRV.watch(); setInterval(SRV.watch, 20000); document.addEventListener('visibilitychange', SRV.watch);          // (12 Dec) the server's own code
       document.addEventListener('visibilitychange',refreshAppearance);
       if(project){refreshAppearance();setInterval(refreshAppearance,30000);}
       if(project)setInterval(()=>{if(!document.hidden)connect();},5000);
@@ -1300,7 +1300,7 @@
     if (ck) R.push({ k: 'checks', h: ck });
     return { rows: R.length ? R : [{ k: 'none', h: '<p class="ag0">Nothing finished in the last 12 hours.</p>' }], n: L.length + (c ? 1 : 0) };
   }
-  // (12 Dec, D13) a restart after a code merge is the user's click, when it suits them: the code under the running server changed since it started
+  // (12 Dec) a restart after a code merge is the user's click, when it suits them: the code under the running server changed since it started
   // (serve.py CodeWatch): ONE item, 'The builder was updated' with RESTART, acted on here. The server runs again, the page waits for it and
   // reloads; it never restarts by itself. While a stress run runs, or the console with old code answers, RESTART waits and the item says why.
   // A new build of the page alone keeps its RELOAD. (13 Dec) restart.js, at the mark below: the one copy, the Projects page shows the same item.

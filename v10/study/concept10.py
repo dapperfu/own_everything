@@ -1,5 +1,5 @@
-"""concept10.py — V10 with every requested feature, as a ROUGH 3D concept on the real CAD (3 Dec 2026: how it would look and how every component expected
-for the last version would be arranged, with the fold of the board itself triggering a mechanism).
+"""concept10.py — V10 with front and rear suspension, a wheel shift driven by the fold of the board itself and a single hinge lock, as a ROUGH 3D concept on
+the real CAD: how the board would look and where every component would sit.
 It starts from the checked V10 build (cad8.build(), plain rear plates), takes out what the new mechanisms replace and adds the new parts where they really go. NOT CHECKED
 FOR STRENGTH: rough shapes, gross clash checks in the main poses only. What it shows:
   REAR SUSPENSION  the two rear plates become a swingarm on a Ø16 shaft through both rear rails at P_S, just behind the motor ON the motor-wheel line (the belt's length

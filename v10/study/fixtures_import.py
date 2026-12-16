@@ -1,10 +1,10 @@
 """fixtures_import.py <scratch data folder> (13 Dec 2026) — a scratch dashboard's UX fixtures (ui_serve.sh, after its clone of the live data).
 
-The browser checks open fixture projects (ux_cdp.mjs FIXTURES: kart, tray, camera mount, clip, empty; spoken). On 13 Dec three of them left the live
-projects and two were archived, so every check on a copy made after that failed on any branch. Their
-copy as it was at 21:20 is kept in the live data folder's fixtures/ (local, ignored by git: its database holds only these projects, its folders their
-files). This puts a fixture the copy lacks back INTO THE SCRATCH COPY ONLY, and shows each fixture archived or not as it was then. The owner's own
-projects are never touched: this runs on the copy ui_serve.sh made, and only moves files inside that copy."""
+The browser checks open fixture projects (ux_cdp.mjs FIXTURES: kart, tray, camera mount, clip, empty; spoken) and fail on a copy of the live data
+that no longer holds them or holds them archived. A copy of these projects is kept in the live data folder's fixtures/ (local, ignored by git: its
+database holds only these projects, its folders their files). This puts a fixture the copy lacks back INTO THE SCRATCH COPY ONLY, and shows each
+fixture archived or not as that kept copy has it. The owner's own projects are never touched: this runs on the copy ui_serve.sh made, and only moves
+files inside that copy."""
 import sqlite3
 import sys
 from pathlib import Path
@@ -38,4 +38,4 @@ for sub in ('workspaces', 'guides', 'chats', 'reviews', 'supplier-document-check
             dst.parent.mkdir(parents=True, exist_ok=True)
             src.rename(dst)
             moved += 1
-print('UX fixtures: %d project(s) put back, %d as they were at 21:20 on 13 Dec, %d folder(s) or file(s)' % (len(missing), len(ids), moved))
+print('UX fixtures: %d project(s) put back, %d as kept, %d folder(s) or file(s)' % (len(missing), len(ids), moved))

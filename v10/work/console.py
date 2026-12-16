@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """console.py — the work dashboard's own Claude session: the CONSOLE in the page's chat (no VS Code needed).
   v10/work/.venv/bin/python v10/work/console.py        (serve.py starts it when the page first sends; it keeps running when serve.py restarts; one per data folder;
-  (12 Dec, D13) it writes what it loaded to data/console/code.json, and the owner's RESTART in NEEDS YOU ends it between turns when that code changed)
+  (12 Dec) it writes what it loaded to data/console/code.json, and the owner's RESTART in NEEDS YOU ends it between turns when that code changed)
 The venv (not committed): /opt/homebrew/bin/python3.12 -m venv v10/work/.venv && v10/work/.venv/bin/pip install claude-agent-sdk==0.2.190 (tested; it bundles the
 Claude Code CLI 2.1.337). The session uses this Mac's Claude
 Code login, as the CLI finds it; nothing here reads, prints or copies a credential.
@@ -342,7 +342,7 @@ class Console:
         return out('allow', W.LS.owner(True) + ' allowed it in the page') if allow else out('deny', self.denied(note))
 
     async def pre_edit(self, inp, tool_use_id, ctx):
-        """(12 Dec, D8: the console never changes requirements on its own) an edit of a brief or of the requirements
+        """(12 Dec: the console never changes requirements on its own) an edit of a brief or of the requirements
         (project_brief.requirement_store) waits for the owner's ALLOW card; acceptEdits runs any other edit in the repo"""
         import project_brief
         name, ti = str(inp.get('tool_name') or 'Edit'), inp.get('tool_input') or {}
@@ -519,7 +519,7 @@ async def main():
     try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: print('console.py already runs for %s' % W.DATA, flush=True); return
     con = Console()
-    import codewatch                                                              # (12 Dec, D13) what this process loaded, before its socket answers: serve.py's
+    import codewatch                                                              # (12 Dec) what this process loaded, before its socket answers: serve.py's
     code = codewatch.Publish(os.path.join(CDIR, 'code.json'), W.V10)              # CodeWatch compares it, and RESTART restarts this console when its code is old
     if os.path.lexists(SOCK): os.remove(SOCK)                                     # (ours: the lock is held)
     old = os.umask(0o077)

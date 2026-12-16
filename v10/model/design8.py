@@ -3,7 +3,7 @@
 Frame: X forward, Y up, Z to the rider's right; ground y = 0; rear axle x = 0; mm, N, s.
 Run: python design8.py  ->  ../out/design.json (values + the derivation of each one, shown on the page).
 
-V8 against V7 (28-30 Nov 2026; docs/RULES.md, docs/V8.md): nothing milled or turned, every cut part from one worldwide shop (PCBWay), 6061-T6 up to 10 mm
+V8 against V7 (28-30 Nov 2026): nothing milled or turned, every cut part from one worldwide shop (PCBWay), 6061-T6 up to 10 mm
 instead of 7075, screws only; both wheels held on both sides; the front wheel slides aside by itself as the board closes; one frame for two kits.
 """
 import math, json, os, sys

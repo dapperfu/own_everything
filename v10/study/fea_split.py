@@ -6,7 +6,7 @@ dashboard's compute runs (v10/work/compute.py: this computer or the owner's own 
   python fea_split.py case <base> <kind> <i>  one case in its own copy of the tree, waits for it (its exit code is the case's)
   python fea_split.py run <base> [kinds]     kinds: front,plain,rear (default all three); each case gets its own copy of the tree (<root>/<base>_<kind>_<i>)
                                              and runs `fea8.py <half>` with FEA_INDEX=i, so no two processes share a file. How many run at once is read from
-                                             <root>/<base>_jobs.txt every minute (default 4: 28 GB and 4 threads each on the 16-core, 123 GB box). Threads per case: FEA_OMP (default 4; 9 Dec: 6 on the 48-core r7a.12xlarge).
+                                             <root>/<base>_jobs.txt every minute (default 4: 28 GB and 4 threads each, sized for a 16-core machine with 123 GB). Threads per case: FEA_OMP (default 4; 6 suits a 48-core machine).
   python fea_split.py merge <base> <dest>    the per-case results of each kind combined into the files the page reads: fea8_front_m.json, fea8_rear_m.json,
                                              fea8_rear_plain.json (cases in their usual order), their stress maps (the envelope: the largest value at each node),
                                              and the halves' hinge files (front: hinge_split.json, rear: rear_turn.json).

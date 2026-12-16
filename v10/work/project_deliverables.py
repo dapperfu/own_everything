@@ -562,7 +562,7 @@ def guide_ops(pid, rid):
 
 
 def check_rules(db, pid, mid, rid, doc):
-    """the owner's three rules: real curves, only their processes, phantom reference objects; and the render that looked at it"""
+    """the three project rules (project_rules.py): real curves, only the owner's processes, phantom reference objects; and the render that looked at it"""
     import project_rules as R
     if not doc['parts']:
         return [item(k, label, True, 'No CAD yet.', na=True) for k, label in (('geometry', 'Real curves'), ('render', 'Looked at the model'),

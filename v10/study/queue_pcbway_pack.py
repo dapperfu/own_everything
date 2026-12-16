@@ -26,7 +26,7 @@ PLAIN = 'none, deburred'
 FOLDER = {'flat': '1 PCBWay flat parts', 'bent': '2 PCBWay bent parts', 'print': '3 3D-printed parts'}
 TITLE = dict(flat='flat parts (laser cut)', nested='flat parts cut in the nested panels, priced one by one (the upper bound)', bent='bent parts (laser + press brake)', print='PA12 prints (HP MJF, as drawn)')
 # (final fix round, 10 Dec) the tolerances each drawing states (until 10 Dec '+/-0.2 mm' for all: five drawings ask their M8 hole stack within +/-0.1), and the customs
-#   declaration the order asks for (D8: finished custom-made parts by material on three lines, not 'aluminium sheet' 7606; the invoice electronically)
+#   declaration the order asks for (finished custom-made parts by material on three lines, not 'aluminium sheet' 7606; the invoice electronically)
 REMARK = ('Make each part exactly as its PDF drawing: every thread, countersink (on the face drawn) and pressed-in nut (on the side drawn), the finish and the tolerances it states '
           '(+/-0.2 mm unless the drawing asks tighter). If one place cannot be made as drawn, tell us before production. Customs, when it ships: finished custom-made parts by material, '
           'three invoice lines (HS 7616.99 aluminium, 7326.90 steel, 3926.90 plastics), not aluminium sheet (7606); the invoice electronically, please.')

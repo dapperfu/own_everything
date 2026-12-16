@@ -1,4 +1,4 @@
-"""quote_status.py — which cut and bent parts are still the ones PCBWay priced on 1 Dec 2026 (V8 manual)? Builds V8 (../../v8m) and this version in child processes and compares every
+"""quote_status.py — which cut and bent parts are still the ones PCBWay priced on 1 Dec 2026 (V8 manual)? Builds V8 (its folder v8m beside v10, not in the public repository) and this version in child processes and compares every
 cut part by volume, surface area and size. Writes ../out/quote_status.json: same (the 1 Dec price holds), changed (needs a new quote), new.   python quote_status.py"""
 import os, sys, json, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); V8 = os.path.abspath(os.path.join(ROOT, '..', 'v8m'))

@@ -102,7 +102,7 @@ import project_http
 import projects
 import approvals
 import compute          # (11 Dec) Settings > Compute: this computer or the owner's own servers, and the stress runs on them
-import codewatch, signal          # (12 Dec, D13) the code under this server and under the console (CodeWatch, RESTART)
+import codewatch, signal          # (12 Dec) the code under this server and under the console (CodeWatch, RESTART)
 import page_sources          # (13 Dec) the page sources as this server started: served while its own code is stale, so its pages always match its code
 import closing          # (15 Dec) when this server ends for real, the agents and jobs it started end with it
 
@@ -118,7 +118,7 @@ STARTED = time.time()
 
 
 class CodeWatch:
-    """(12 Dec, D13: after a code merge, a restart is an item the user clicks when it suits them) Has the code under this running server changed
+    """(12 Dec: after a code merge, a restart is an item the user clicks when it suits them) Has the code under this running server changed
     since it started? Every Python module of the builder it loaded (v10/work, v10/page: not a project's CAD) is fingerprinted when first seen (at the
     start, or within 5 s of a later import) and checked again every 5 s: a changed or removed file makes the server stale. So does the console's
     code (console.py, its own process: it publishes what it loaded, codewatch.Publish), and a running console that published nothing started
@@ -195,7 +195,7 @@ def console_stop(limit=40):
 
 
 def end_own_jobs():
-    """(12 Dec, D13) at the start nothing runs under this process yet: a job still running in its name is from before RESTART (os.execv keeps
+    """(12 Dec) at the start nothing runs under this process yet: a job still running in its name is from before RESTART (os.execv keeps
     the PID, so the owner sweep would think it alive forever, e.g. a stress run whose start was cut short): it ends, stopped"""
     for j in W.job_list(since=time.time()):
         if j.get('owner_pid') == os.getpid() and j.get('state') in ('queued', 'running', 'waiting'):
@@ -1139,7 +1139,7 @@ class Handler(BaseHTTPRequestHandler):
                 if u.query: return self._send(302, b'', 'text/plain', {'Location': project_http.workspace(projects.BOARD) + ('?' + rest if rest else '')})
                 return self._send(303, b'', 'text/plain', {'Location': '/projects'})
             if path == '/api/devices': return self._send(200, self._devices())
-            if path == '/api/server': return self._send(200, CODE.state())          # (12 Dec, D13) has the server's own code changed since it started?
+            if path == '/api/server': return self._send(200, CODE.state())          # (12 Dec) has the server's own code changed since it started?
             if path.startswith('/api/console/'):
                 q = parse_qs(u.query)
                 if not self._tok(q) or not self._console_ok(False): return self._refuse()
@@ -1195,7 +1195,7 @@ class Handler(BaseHTTPRequestHandler):
         if project_http.matches(path): return project_http.dispatch(self, urlparse(self.path), TOKEN, LANW)
         if path == '/pair': return self._pair(True)
         if not self._device(): return self._notpaired()
-        if path == '/api/restart':          # (12 Dec, D13) RESTART in NEEDS YOU: the owner's click only (the page's token, the board's or its project's, and an Origin)
+        if path == '/api/restart':          # (12 Dec) RESTART in NEEDS YOU: the owner's click only (the page's token, the board's or its project's, and an Origin)
             try: d = self._json_body()
             except ValueError as e: return self._send(400, dict(error=str(e)))
             pid = str(d.get('project') or '') if isinstance(d, dict) else ''
@@ -1366,12 +1366,12 @@ def main():
     if not os.path.exists(W.PLAN): W.write_plan(dict(title='V9 FINAL', steps=[]))                # (the coordinator fills it: log.py plan)
     try: W.part_map()                                                             # for hook.py: which parts each CAD file defines
     except Exception as e: print('part map not built: %s' % e)
-    try: end_own_jobs()          # (12 Dec, D13) a job in this PID's name is from before RESTART
+    try: end_own_jobs()          # (12 Dec) a job in this PID's name is from before RESTART
     except Exception as e: print('jobs of the last start: %s' % e, flush=True)
     srv = ThreadingHTTPServer(('127.0.0.1', a.port), Handler); srv.daemon_threads = True; srv.lan = False
     threading.Thread(target=WATCH.run, name='pictures', daemon=True).start(); threading.Thread(target=owners_loop, name='owners', daemon=True).start(); threading.Thread(target=compute.recover, name='compute-recover', daemon=True).start()
     page_stamp()          # (13 Dec) the page's own code (dashboard_document, review_page: its SHELL_FILES) loaded now, with the page sources kept at the start
-    CODE.check(); threading.Thread(target=CODE.loop, name='code-watch', daemon=True).start()          # (12 Dec, D13) the code it started with
+    CODE.check(); threading.Thread(target=CODE.loop, name='code-watch', daemon=True).start()          # (12 Dec) the code it started with
     if not a.no_lan: LANW.port = a.port; threading.Thread(target=LANW.run, name='wifi', daemon=True).start()
     url = 'http://127.0.0.1:%d/' % a.port; print('work dashboard: %s  (Ctrl-C stops it)' % url, flush=True)
     W.add_event('dashboard', 'start', 'dashboard', 'serve.py started')

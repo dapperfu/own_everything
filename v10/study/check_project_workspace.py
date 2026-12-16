@@ -40,7 +40,7 @@ def run(provider):
     async def exercise(prompt,instructions,handlers):
         assert cad_playbook([]) in instructions and 'V9 hinge' not in instructions          # (9 Dec: the core; modules by relevance)
         assert 'Separate fixture' not in prompt
-        assert set(handlers) == {'approval','assembly_guide','brief_source','calculate','check','component','component_status','concept','deliverables','design','design_step','destination','edit','eta','guide','inspect_export','manufacturing_method','printing','playbook','print_plan','product_document','questions','read_page','reference','render','review','sourcing','static_study','suppliers','web_image','zoom'}, sorted(handlers)          # (12 Dec: + component_status and manufacturing_method (06380b3), suppliers (a49f578))
+        assert set(handlers) == {'approval','assembly_guide','brief_source','calculate','check','component','component_status','concept','deliverables','design','design_step','destination','edit','eta','guide','inspect_export','manufacturing_method','printing','playbook','print_plan','product_document','questions','read_page','reference','render','review','sourcing','static_study','suppliers','web_image','zoom'}, sorted(handlers)          # (12 Dec: + component_status, manufacturing_method and suppliers)
         async def call(name,args):
             result=await handlers[name].handler(args)
             return json.loads(result['content'][0]['text'])

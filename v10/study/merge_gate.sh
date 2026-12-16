@@ -1,7 +1,7 @@
 #!/bin/bash
 # merge_gate.sh <branch> : run before a branch of the builder is merged into main. It refuses a branch that does not contain main (made from an older
 # main, it would undo what main holds), or whose worktree has uncommitted changes (the checks would test something else than what is merged); it
-# names the checks the branch changes (review each against the owner's decisions); then it runs main's browser checks on the branch's code (ui_checks_all.sh)
+# names the checks the branch changes (review each against the decisions already made); then it runs main's browser checks on the branch's code (ui_checks_all.sh)
 # and, at the same time, the builder's Python checks on the branch's code (check_builder.py: the agent SDK's Python and the CAD Python). It refuses the
 # merge when either fails (12 Dec, NEXT 4.4: two Python checks had failed unnoticed since 11 Dec).
 # The Python checks are main's copies too, check_builder.py and its list among them: a Python check tests the code beside it, so they run in a clone
@@ -19,9 +19,9 @@ W=$(git worktree list --porcelain | awk -v b="branch refs/heads/$B" '/^worktree 
 [ -n "$W" ] || { echo "REFUSED: no worktree has $B checked out (the checks run on a worktree's files)"; exit 2; }
 [ -z "$(git -C "$W" status --porcelain --untracked-files=no)" ] || { echo "REFUSED: $W has uncommitted changes; commit them first"; exit 1; }
 CH=$(git diff --name-only "main...$B" -- 'v10/study/check_*.mjs' 'v10/study/ux_cdp.mjs' 'v10/study/ui_*.sh' 'v10/study/merge_gate.sh')
-[ -n "$CH" ] && { echo "the branch changes these checks (main's copies are used; after reading a change against the owner's decisions, UI_ACCEPT=\"<names>\" uses the branch's copy):"; echo "$CH" | sed 's/^/   /'; }
+[ -n "$CH" ] && { echo "the branch changes these checks (main's copies are used; after reading a change against the decisions already made, UI_ACCEPT=\"<names>\" uses the branch's copy):"; echo "$CH" | sed 's/^/   /'; }
 PY=$(git diff --name-only "main...$B" -- 'v10/study/check_*.py')
-[ -n "$PY" ] && { echo "the branch changes these Python checks (main's copies run; after reading a change against the owner's decisions, PY_ACCEPT=\"<names>\" uses the branch's copy):"; echo "$PY" | sed 's/^/   /'; }
+[ -n "$PY" ] && { echo "the branch changes these Python checks (main's copies run; after reading a change against the decisions already made, PY_ACCEPT=\"<names>\" uses the branch's copy):"; echo "$PY" | sed 's/^/   /'; }
 S=${BOARD_UI_SCRATCH:-${TMPDIR:-/tmp}/board-ui}; mkdir -p "$S"; PL=$S/python_${UI_PORT:-8992}.log; PC=$S/python_${UI_PORT:-8992}
 # (12 Dec, the first run: a plain copy is no checkout to the login guard, which knows a file by its place in a checkout, so check_login_guard refused 8 of
 # its everyday cases there) a detached git worktree of the branch's commit (what is merged; the worktree is clean), removed at the end; then main's

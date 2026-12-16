@@ -3,7 +3,7 @@ real bends, so the bulkhead's lower edge stood off the pan's seal over both flan
 today's must PASS. It copies the study folder and OLD's model folder into a scratch folder and runs seal8 there; then on the real tree.   python seal8_regress.py"""
 import os, sys, shutil, subprocess, tempfile, io, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); V10 = os.path.join(ROOT, 'v10')
-OLD = 'df50190'                      # the sheet-metal rework as reviewed (4 Dec 2026, 20:27)
+OLD = 'df50190'                      # the sheet-metal rework as first reviewed (its copy: fixtures/regress/df50190)
 PY = sys.executable
 
 

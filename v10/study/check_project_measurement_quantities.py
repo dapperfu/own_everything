@@ -42,7 +42,7 @@ class MeasurementTests(unittest.TestCase):
             self.assertEqual((q['value'],q['unit'],q['answer_unit']),(value,unit,unit))
             self.assertIn(unit,q['quantity']['units'])
             with self.assertRaises(ValueError):self.answer(id,1,'mm' if guide!='width' else 'kg',1)
-        # (12 Dec, D9: a confirmed value is never asked again) each further request is its own fact, with its own title
+        # (12 Dec: a confirmed value is never asked again) each further request is its own fact, with its own title
         id=self.ask('codex','angle',title='Hinge angle');self.answer(id,0,'rad')
         id=self.ask('codex','friction',photo=img,title='Pad friction');self.answer(id,1.25,'1')
         with self.assertRaises(ValueError):self.answer(id,-1,'1',1)
