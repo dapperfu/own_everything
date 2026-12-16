@@ -1,0 +1,33 @@
+{
+ "id": "home-depot",
+ "name": "The Home Depot",
+ "kind": "diy-store",
+ "url": "https://www.homedepot.com/",
+ "market": "US",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://www.homedepot.com/",
+  "webfetch": "HTTP 403 (home and customer-service pages)",
+  "pageReader": "captcha/blocked (Akamai 'Access Denied')"
+ },
+ "notes": "Both readers were refused on 9 Dec 2026 (WebFetch HTTP 403; headless reader 'Access Denied'). Whether its cutting service can be ordered online or only in store, and whether third-party marketplace sellers are on the site, could not be checked; re-check by hand.",
+ "category": "diy",
+ "unverified": {
+  "items": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "sells": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "shipsFrom": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "shipsTo": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "buyers": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "minimumOrder": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "smallOrderFee": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "importCharges": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "leadTime": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "madeToOrder": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "returns": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader.",
+  "lookup": "Blocked on 9 Dec 2026: WebFetch HTTP 403 and 'Access Denied' (Akamai) in the headless reader."
+ },
+ "items": [],
+ "shipsFrom": [],
+ "shipsTo": [],
+ "buyers": []
+}

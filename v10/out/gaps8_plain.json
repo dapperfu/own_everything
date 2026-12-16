@@ -1,0 +1,957 @@
+[
+ {
+  "a": "piv_c_l4",
+  "b": "strut_l",
+  "gap": 0.0,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "shims that guide the strut sideways (they set its play)",
+  "fail": false
+ },
+ {
+  "a": "piv_c_r4",
+  "b": "strut_r",
+  "gap": 0.0,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "shims that guide the strut sideways (they set its play)",
+  "fail": false
+ },
+ {
+  "a": "piv_c_l5",
+  "b": "strut_l",
+  "gap": 0.1,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "shims that guide the strut sideways (they set its play)",
+  "fail": false
+ },
+ {
+  "a": "piv_c_r5",
+  "b": "strut_r",
+  "gap": 0.1,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "shims that guide the strut sideways (they set its play)",
+  "fail": false
+ },
+ {
+  "a": "lt_sp_l",
+  "b": "cbar",
+  "gap": 0.202,
+  "motion": "latch_out",
+  "at": {
+   "latch": 0.47,
+   "wheel": 1.0
+  },
+  "why": "the latch's springs lie just behind the lock bar: a light touch does no harm",
+  "fail": false
+ },
+ {
+  "a": "lt_sp_r",
+  "b": "cbar",
+  "gap": 0.202,
+  "motion": "latch_pull",
+  "at": {
+   "latch": 0.8
+  },
+  "why": "the latch's springs lie just behind the lock bar: a light touch does no harm",
+  "fail": false
+ },
+ {
+  "a": "rail_rl",
+  "b": "rail_fl",
+  "gap": 0.365,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": "folded: the rails' lower edges rest on each other: that is the fold's stop (0.4 mm apart as drawn)",
+  "fail": false
+ },
+ {
+  "a": "rail_rr",
+  "b": "rail_fr",
+  "gap": 0.365,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": "folded: the rails' lower edges rest on each other: that is the fold's stop (0.4 mm apart as drawn)",
+  "fail": false
+ },
+ {
+  "a": "washer_M6_1",
+  "b": "leaf_l",
+  "gap": 0.4,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "the lock strut's washer runs flat along the leaf; touching does no harm",
+  "fail": false
+ },
+ {
+  "a": "washer_M6_2",
+  "b": "leaf_r",
+  "gap": 0.4,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "the lock strut's washer runs flat along the leaf; touching does no harm",
+  "fail": false
+ },
+ {
+  "a": "endp_l",
+  "b": "strut_l",
+  "gap": 0.5,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "endp_r",
+  "b": "strut_r",
+  "gap": 0.5,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "washer_M10_1",
+  "b": "leafo_r",
+  "gap": 0.5,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 2.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "washer_M10_2",
+  "b": "leafo_l",
+  "gap": 0.5,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 2.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "latch",
+  "b": "cup",
+  "gap": 0.534,
+  "motion": "wheel_home",
+  "at": {
+   "wheel": 0.91
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "piv_c_l6",
+  "b": "strut_l",
+  "gap": 0.6,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "shims that guide the strut sideways (they set its play)",
+  "fail": false
+ },
+ {
+  "a": "piv_c_r6",
+  "b": "strut_r",
+  "gap": 0.6,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": "shims that guide the strut sideways (they set its play)",
+  "fail": false
+ },
+ {
+  "a": "tape_l",
+  "b": "rail_fl",
+  "gap": 0.6,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "tape_r",
+  "b": "rail_fr",
+  "gap": 0.6,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "pan",
+  "b": "cfs_hold",
+  "gap": 0.6,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "dsp_3",
+  "b": "web_r",
+  "gap": 0.7,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "dsp_4",
+  "b": "web_r",
+  "gap": 0.7,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "st_pin",
+  "b": "web_r",
+  "gap": 0.854,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 65.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "rail_rl",
+  "b": "lshim_l",
+  "gap": 0.864,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "rail_rr",
+  "b": "lshim_r",
+  "gap": 0.864,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fnut_M8_1",
+  "b": "rplt",
+  "gap": 0.89,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bsh_1r",
+  "b": "bush_1r",
+  "gap": 0.9,
+  "motion": "wheel_out",
+  "at": {
+   "latch": 1.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bsh_2r",
+  "b": "bush_2r",
+  "gap": 0.9,
+  "motion": "wheel_out",
+  "at": {
+   "latch": 1.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_i",
+  "b": "st_base",
+  "gap": 0.971,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 22.75
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bayf",
+  "b": "strut_l",
+  "gap": 0.972,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 1.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bayf",
+  "b": "strut_r",
+  "gap": 0.972,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 1.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "deck_f",
+  "b": "latch",
+  "gap": 0.974,
+  "motion": "latch_pull",
+  "at": {
+   "latch": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x25_1",
+  "b": "P0",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 65.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x25_2",
+  "b": "P0",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 19.5
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "shcs_M5x20_8",
+  "b": "yoke",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -42.25
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "shcs_M5x20_10",
+  "b": "yoke",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 48.75
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "shcs_M5x20_11",
+  "b": "yoke",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -65.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "pemk_1",
+  "b": "cup",
+  "gap": 1.0,
+  "motion": "latch_pull",
+  "at": {
+   "latch": 0.2
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "shcs_M5x20_9",
+  "b": "yoke",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -65.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M5x14_1",
+  "b": "cup",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 130.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "P0",
+  "b": "espr_r",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 32.5
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M5x20_1",
+  "b": "espr_r",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 55.25
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bayf",
+  "b": "rail_fl",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 174.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bayf",
+  "b": "rail_fr",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 174.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "hnut_M12_1",
+  "b": "strut_l",
+  "gap": 1.0,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "hnut_M12_2",
+  "b": "strut_r",
+  "gap": 1.0,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "pan",
+  "b": "rail_fl",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 170.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "pan",
+  "b": "rail_fr",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 170.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "seal_pan",
+  "b": "rail_fl",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 172.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "seal_pan",
+  "b": "rail_fr",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 172.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "thumb_1",
+  "b": "rail_fl",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 178.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "thumb_2",
+  "b": "rail_fr",
+  "gap": 1.0,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 178.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "P0",
+  "b": "espr_l",
+  "gap": 1.0,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -65.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "grip",
+  "b": "strut_l",
+  "gap": 1.015,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "grip",
+  "b": "strut_r",
+  "gap": 1.015,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.2,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "rail_fl",
+  "b": "side_l",
+  "gap": 1.1,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 176.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "rail_fr",
+  "b": "side_r",
+  "gap": 1.1,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 176.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "pin",
+  "b": "strut_r",
+  "gap": 1.133,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.4,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "pin",
+  "b": "strut_l",
+  "gap": 1.133,
+  "motion": "hinge_unlock",
+  "at": {
+   "hlock": 0.4,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "bush_ring_2",
+  "b": "cup",
+  "gap": 1.214,
+  "motion": "wheel_out",
+  "at": {
+   "latch": 1.0,
+   "wheel": 0.03
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fnut_M6_11",
+  "b": "web_r",
+  "gap": 1.25,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 56.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fnut_M6_10",
+  "b": "web_l",
+  "gap": 1.25,
+  "motion": "wheel_home",
+  "at": {
+   "latch": 0.86,
+   "wheel": -0.01
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x25_1",
+  "b": "web_r",
+  "gap": 1.3,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 65.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_o",
+  "b": "rail_rr",
+  "gap": 1.454,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 180.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_i",
+  "b": "sp_out",
+  "gap": 1.47,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 39.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_o",
+  "b": "P0",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -29.25
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_i",
+  "b": "crown",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -45.5
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x30_3",
+  "b": "brg_i",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -58.5
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x30_1",
+  "b": "brg_i",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 32.5
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x30_2",
+  "b": "brg_i",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -35.75
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_o",
+  "b": "fhcs_M8x30_7",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -35.75
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x30_4",
+  "b": "brg_i",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 39.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_o",
+  "b": "fhcs_M8x30_8",
+  "gap": 1.5,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -3.25
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fnut_M8_4",
+  "b": "GROWN_f",
+  "gap": 1.659,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -61.75
+  },
+  "why": "the smooth flanges of the legs' two upper nuts, beside the tyre's wall: 3 mm from a 50 mm wide tyre, 1.7 mm from this grown one",
+  "fail": false
+ },
+ {
+  "a": "fnut_M8_2",
+  "b": "GROWN_f",
+  "gap": 1.659,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 61.75
+  },
+  "why": "the smooth flanges of the legs' two upper nuts, beside the tyre's wall: 3 mm from a 50 mm wide tyre, 1.7 mm from this grown one",
+  "fail": false
+ },
+ {
+  "a": "crown",
+  "b": "GROWN_f",
+  "gap": 2.099,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -6.5
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_o",
+  "b": "GROWN_f",
+  "gap": 2.579,
+  "motion": "fold",
+  "at": {
+   "hlock": 1.0,
+   "fold": 94.0,
+   "wheel": 1.0
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x25_1",
+  "b": "GROWN_f",
+  "gap": 2.616,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 61.75
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "fhcs_M8x25_2",
+  "b": "GROWN_f",
+  "gap": 2.616,
+  "motion": "ride_steer",
+  "at": {
+   "steer": -61.75
+  },
+  "why": null,
+  "fail": false
+ },
+ {
+  "a": "brg_i",
+  "b": "GROWN_f",
+  "gap": 3.048,
+  "motion": "ride_steer",
+  "at": {
+   "steer": 65.0
+  },
+  "why": null,
+  "fail": false
+ }
+]

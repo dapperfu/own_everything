@@ -1,0 +1,46 @@
+{
+ "read": "2026-12-06, automated reads of the live pages (WebFetch)",
+ "part": "Spintend's latching power button, in the accessory pack that comes with the Single Ubox Aluminium 85V 150A (the public kit's controller, order line public:vesc)",
+ "why": "E1 (design to cost, 6 Dec): use the Ubox's own button instead of the Flipsky Anti-Spark Switch Pro V3. NOT applied in the CAD: removing the anti-spark switch was refused by the permission check (E1 is still to be decided). These reads are for that decision.",
+ "needs": {
+  "panel_hole": "the front panel's existing 16 mm hole at (y 137, z -21): the front panel is in the stress runs, so the hole cannot change",
+  "seal": "leaks8 counts the button as sealed by an O-ring behind its rim; no rating may be claimed without the hose test",
+  "lead": "from the controller's front end (x 466) to the button's back end (x 485.5): about 0.2 m routed"
+ },
+ "pages": [
+  {
+   "url": "https://spintend.com/products/single-ubox-aluminum-controller-85v-150a-based-on-vesc",
+   "quotes": ["Latching power button*1", "Power button LED lights functional indication:", "Running--Green light", "Stop/begin throttling--Dim green", "Abnormal--Blinking Red",
+              "Three ways to turn on off controller, choose either one by your convinience"],
+   "not_stated": "diameter, panel hole, thread or nut, body length behind the panel, lead length, connector, IP or seal rating, the controller's current when switched off"
+  },
+  {
+   "url": "https://spintend.com/products/single-ubox-aluminum-controller-80v-100a-based-on-vesc",
+   "quotes": ["Latching power button ×1", "Power button port"],
+   "not_stated": "the same as above"
+  },
+  {
+   "url": "https://spintend.com/products/ubox-v1-v2-harness-cables-accessory-pack",
+   "quotes": ["Latching button (press, power on, re-press, power off)"],
+   "price": "USD 8.00 for the 'Single Ubox Alum 85V 150A' pack",
+   "not_stated": "any size or rating of the button"
+  },
+  {
+   "url": "https://spintend.com/products/momentary-button-for-single-ubox-100v-controller-supports-auto-shutdown-feature",
+   "quotes": ["with GH1.25 connector in end"],
+   "note": "the momentary button for the Ubox Alum controllers (20S 150A, 85V 250A, 100V Lite): its plug; no size or rating either"
+  },
+  {
+   "url": "http://175.178.7.90/index.php?title=Ubox_ALU_100A_manual",
+   "note": "the manual linked from the product page: connection refused on 6 Dec (not read)"
+  }
+ ],
+ "search_summary_unchecked": "an esk8.news post (search summary only, not opened) says the Ubox sleeps at under 3 mA when switched off: that would be about 27 % of the public kit's 8 Ah a month",
+ "seal_option": {
+  "url": "https://www.simplybearings.co.uk/products/2x16-nbr",
+  "item": "2mm Section 16mm Bore NITRILE 70 Shore Rubber O-Ring (SKU 2x16.NBR): ID 16, cross-section 2, OD 20",
+  "price": "GBP 0.85 ex VAT (GBP 1.02 with VAT); 'In stock' with Add to cart",
+  "shop": "Simply Bearings, already in the order (bush20, oring18)"
+ },
+ "open": ["the button's thread and body length (measure on arrival: it must be a 16 mm panel button)", "its seal (an O-ring under its rim if it has none)", "the controller's off current at 50 V"]
+}

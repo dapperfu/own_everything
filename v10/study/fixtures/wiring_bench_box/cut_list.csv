@@ -1,0 +1,9 @@
+id,tag,frm_name,to_name,gauge,color,od_mm,route_mm,cut_mm,bends,min_bend_mm,factory_lead,status
+A1,A1 INLET>F1 18 AWG,INLET L,F1 line,18 AWG,brown,2.4,48.3,70.0,4,4.3,False,routed
+A2,A2 F1>SW 18 AWG,F1 load,SW in,18 AWG,brown,2.4,56.4,75.0,3,4.8,False,routed
+A3,A3 SW>PSU 18 AWG,SW out,PSU AC L,18 AWG,brown,2.4,36.0,55.0,3,3.1,False,routed
+A4,A4 INLET>PSU 18 AWG,INLET N,PSU AC N,18 AWG,blue,2.4,74.3,95.0,2,4.8,False,routed
+D1,D1 PSU>DC-DC 18 AWG,PSU +12 V,DC-DC IN+,18 AWG,red,2.2,36.2,55.0,5,2.2,False,routed
+D2,D2 PSU>DC-DC 18 AWG,PSU 0 V,DC-DC IN-,18 AWG,black,2.2,37.3,55.0,4,2.2,False,routed
+D3,D3 DC-DC>USB 18 AWG,DC-DC OUT+,USB 5 V,18 AWG,red,2.2,63.8,85.0,3,4.4,False,routed
+D4,D4 DC-DC>USB 18 AWG,DC-DC OUT-,USB GND,18 AWG,black,2.2,63.8,85.0,3,4.4,False,routed

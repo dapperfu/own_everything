@@ -1,0 +1,195 @@
+{
+ "ok": true,
+ "search_mm": 12.0,
+ "stack": {
+  "washer_mm": [
+   19.1,
+   20.1
+  ],
+  "nut_mm": [
+   20.1,
+   24.1
+  ],
+  "tip_mm": 30.0
+ },
+ "poses": 229,
+ "unmeshed": [],
+ "riding": [
+  [
+   1.52,
+   "leg_l",
+   "steer"
+  ],
+  [
+   1.52,
+   "leg_r",
+   "steer"
+  ],
+  [
+   3.15,
+   "fnut_M8_1",
+   "steer"
+  ],
+  [
+   3.15,
+   "fnut_M8_3",
+   "steer"
+  ],
+  [
+   3.66,
+   "fnut_M8_2",
+   "steer"
+  ],
+  [
+   3.66,
+   "fnut_M8_4",
+   "steer"
+  ],
+  [
+   5.21,
+   "fhcs_M8x30_1",
+   "steer"
+  ],
+  [
+   5.21,
+   "fhcs_M8x30_3",
+   "steer"
+  ],
+  [
+   5.8,
+   "fhcs_M8x30_2",
+   "steer"
+  ],
+  [
+   5.8,
+   "fhcs_M8x30_4",
+   "steer"
+  ],
+  [
+   9.71,
+   "brg_i",
+   "car"
+  ],
+  [
+   12.0,
+   "P0",
+   "car"
+  ]
+ ],
+ "motions": [
+  [
+   8.59,
+   "dsp_3",
+   "rear",
+   "fold",
+   {
+    "hlock": 1.0,
+    "fold": 180.0,
+    "wheel": 1.0
+   }
+  ],
+  [
+   9.05,
+   "xb_2",
+   "rear",
+   "folded",
+   {
+    "hlock": 1.0,
+    "fold": 180.0,
+    "wheel": 1.0
+   }
+  ],
+  [
+   9.71,
+   "brg_i",
+   "car",
+   "wheel_home",
+   {}
+  ],
+  [
+   10.17,
+   "rail_rr",
+   "rear",
+   "fold",
+   {
+    "hlock": 1.0,
+    "fold": 180.0,
+    "wheel": 1.0
+   }
+  ],
+  [
+   11.8,
+   "rtyre",
+   "rwheel",
+   "fold",
+   {
+    "hlock": 1.0,
+    "fold": 180.0,
+    "wheel": 1.0
+   }
+  ],
+  [
+   12.0,
+   "deck_f",
+   "front",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ],
+  [
+   12.0,
+   "fhcs_M8x30_7",
+   "car",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ],
+  [
+   12.0,
+   "shcs_M5x20_7",
+   "car",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ],
+  [
+   12.0,
+   "shcs_M5x20_10",
+   "car",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ],
+  [
+   12.0,
+   "bush_ring_1",
+   "car",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ],
+  [
+   12.0,
+   "sp_in",
+   "car",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ],
+  [
+   12.0,
+   "web_r",
+   "car",
+   "ride_steer",
+   {
+    "steer": -65.0
+   }
+  ]
+ ]
+}

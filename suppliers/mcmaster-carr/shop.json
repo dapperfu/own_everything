@@ -1,0 +1,130 @@
+{
+ "id": "mcmaster-carr",
+ "name": "McMaster-Carr",
+ "kind": "distributor",
+ "url": "https://www.mcmaster.com/",
+ "market": "US",
+ "sells": "Industrial supplies (700,000+ products): fastening and joining, power transmission, hardware, raw materials, sealing, hand tools, material handling, electrical, pipe and fittings and more",
+ "items": [
+  "screws",
+  "threaded-rod",
+  "nuts",
+  "washers",
+  "threaded-inserts",
+  "standoffs",
+  "pins",
+  "rivets",
+  "retaining-rings",
+  "magnets",
+  "adhesives",
+  "tools"
+ ],
+ "shipsFrom": [
+  "US"
+ ],
+ "shipsTo": [
+  "US",
+  "CA"
+ ],
+ "businessShipsTo": [
+  "WORLD"
+ ],
+ "buyers": [
+  "business",
+  "individual"
+ ],
+ "minimumOrder": {
+  "amount": 0,
+  "currency": "USD",
+  "basis": "no order minimums"
+ },
+ "importCharges": "buyer-pays",
+ "leadTime": "98% of products ship from stock the same day; international delivery to commercial addresses in 1–4 days (standard: DHL Express prepaid)",
+ "returns": "No time limit on returns of new and used products, subject to inspection under the terms; no restocking fees; returns from outside the US are arranged by email",
+ "prices": "javascript",
+ "priceCheck": {
+  "url": "https://www.mcmaster.com/91290A115/",
+  "webfetch": "empty page",
+  "pageReader": "prices visible"
+ },
+ "lookup": "Browse the catalog by category (e.g. Fastening & Joining > Screws & Bolts) and narrow the product family by its attribute filters; part pages give the price per pack and a free CAD model",
+ "notes": "Outside the US and Canada it delivers only to commercial addresses (no residential addresses, traders or resellers), so a private buyer in Germany or the UK cannot receive at home. Duties and taxes are collected by the carrier in transit (Canada: customs clearance included). Payment terms for accounts: net 30. Item tags come from the Fastening & Joining menu and the Hand Tools heading; the Power Transmission, Hardware, Raw Materials, Sealing and Material Handling menus were not read (renders timed out).",
+ "unverified": {
+  "smallOrderFee": "No small-order surcharge published.",
+  "madeToOrder": "Raw-materials and other category pages timed out in the headless reader (WebFetch returns an empty page), so cut-to-size or custom options were not checked."
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.mcmaster.com/products/fastening-and-joining/",
+   "quote": "Screws & Bolts | Threaded Rods & Studs | Eyebolts | U-Bolts | Nuts | Washers | Shims | Helical & Threaded Inserts | Spacers & Standoffs | Pins | Anchors | Nails | … | Rivets | … | Retaining Rings | … | Magnets | Adhesives & Tape",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://www.mcmaster.com/products/fastening-and-joining/",
+   "quote": "Hand Tools",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.mcmaster.com/termsandconditions",
+   "quote": "Individuals under 18 years of age may not use our websites, mobile applications or other McMaster-Carr Properties, whether to purchase Products, submit information or otherwise.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "We do not ship to residential addresses, traders, or resellers outside the United States and Canada.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "Place an order on our website, by email, by phone, or via CXML. We have no order minimums.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "We deliver to commercial addresses worldwide in 1–4 days.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "All international orders ship from our warehouses in the United States, and we do not have distributors outside the United States.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "The carrier will contact you during transit to arrange customs clearance and payment of duties and taxes.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "98% of products ship from stock same day. Carriers will contact you to arrange payment for duties and taxes.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.mcmaster.com/returns",
+   "quote": "There is no time limit on returns of new and used products, subject to inspection in accordance with our Terms & Conditions.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.mcmaster.com/returns",
+   "quote": "There are no restocking fees.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.mcmaster.com/international",
+   "quote": "Standard shipping is DHL Express prepaid. You can also use your DHL, FedEx, or UPS collect number.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

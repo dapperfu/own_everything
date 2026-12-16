@@ -1,0 +1,128 @@
+{
+ "id": "accu",
+ "name": "Accu",
+ "kind": "distributor",
+ "url": "https://www.accu.co.uk/",
+ "market": "GB",
+ "sells": "Precision fasteners and components: screws, washers and spacers, nuts, pins, rivets and rivet nuts, circlips and retaining rings, linear and rotary components, hand and machining tools, plus custom-manufactured components.",
+ "items": [
+  "screws",
+  "washers",
+  "standoffs",
+  "nuts",
+  "pins",
+  "rivets",
+  "threaded-inserts",
+  "retaining-rings",
+  "linear-motion",
+  "tools"
+ ],
+ "shipsFrom": [
+  "GB"
+ ],
+ "shipsTo": [
+  "WORLD"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "importCharges": "buyer-pays",
+ "leadTime": "Express Stock dispatches the same day before the cut-off; warehouse stock one extra working day; to Germany Standard 3 days or Express 2 days.",
+ "madeToOrder": "some",
+ "madeToOrderItems": [],
+ "returns": "Standard components: 90-day returns if unused, resaleable and in original packaging. Consumers have no right to change their mind for products made to their custom specification or altered to their requirement. Custom-manufactured or modified parts can be returned only if faulty or not to the ordered specification.",
+ "returnsCustom": "excluded",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://www.accu.co.uk/shop/precision-components/precision-screws",
+  "webfetch": "HTTP 403",
+  "pageReader": "captcha/blocked (Cloudflare 'Just a moment...')"
+ },
+ "lookup": "Category tree (Precision Screws, Nuts, Washers & Spacers, ...) with filters for thread size, length, material and head type; GBP by default with a currency selector.",
+ "notes": "UK seller, so EU deliveries cross a customs border. The consumer terms make the buyer pay import fees, duties and tariffs unless the order states otherwise (trade terms at /p/3-terms-and-conditions not read); a help-hub search for 'duties' returned no articles. Delivery to Germany costs £23.95 + £2/kg standard (3 days) or £24.95 + £2/kg express (2 days); AccuPro free express is UK-only. Separate Consumer, Trade and Custom Manufacture terms. WebFetch gets HTTP 403 site-wide; the headless reader met an intermittent Cloudflare challenge (home, delivery, returns and terms pages loaded at other times).",
+ "unverified": {
+  "minimumOrder": "Not stated for normal orders; 'No minimum order.' appears only in the box for the UK-only AccuPro delivery membership.",
+  "smallOrderFee": "No small-order surcharge is mentioned on the delivery, returns or consumer terms pages."
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.accu.co.uk/",
+   "quote": "Precision Screws / Washers & Spacers / Nuts / Drilling & Tapping Fasteners / Pins / Assembly Hardware / Rivets & Rivet Nuts / Metrology & Measuring Tools / Linear & Rotary Components / Circlips & Retaining Rings / Screwdrivers, Drive Bits & Hand Tools",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.accu.co.uk/p/321-consumer-terms-conditions",
+   "quote": "1.2 Who these terms apply to. These terms apply to any customer who purchases products from us in the capacity of a consumer. They do not apply to business customers, to which different Trade Customer Terms and Conditions will apply.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.accu.co.uk/p/1-delivery-rates",
+   "quote": "Warehouse stock is held in our wider UK-based warehouse network and takes one additional working day to prepare because it passes through Accu's quality control department for pre-shipment checks before leaving the hub.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.accu.co.uk/p/1-delivery-rates",
+   "quote": "Accu delivers worldwide, with UK Express next-day shipping available from £7.75 excl. VAT and same-day dispatch on all Express Stock components.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.accu.co.uk/p/1-delivery-rates",
+   "quote": "Germany / 3 Days / £23.95 / + £2.00 per kg / 2 Days / £24.95 / + £2.00 per kg",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.accu.co.uk/p/321-consumer-terms-conditions",
+   "quote": "7.14 Unless we otherwise state in your order, you will be responsible for paying any import fees, duties and tariffs, and for meeting the requirements of any restrictions, which apply to the delivery of the products you have ordered, to the address you request the order is delivered to .",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.accu.co.uk/p/1-delivery-rates",
+   "quote": "Our Express Stock components dispatch on the same day when ordered before the cut-off time shown on the product page. Warehouse stock takes one additional working day, as it passes through Accu's quality control department",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://www.accu.co.uk/p/321-consumer-terms-conditions",
+   "quote": "If we are amending or making the goods to measurements you have given us (for example if you ask us to cut a product to a particular non-standard size) (bespoke amendments) you are responsible for ensuring that these measurements are correct.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://www.accu.co.uk/",
+   "quote": "Custom Design Precision Components",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.accu.co.uk/p/321-consumer-terms-conditions",
+   "quote": "8.5 When you don’t have the right to change your mind. You do not have a right to change your mind in respect of: / 8.5.1 any products which are made to a custom manufacturing specification provided by you; / 8.5.2 any products which are altered to a particular requirement you ask us to meet;",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.accu.co.uk/p/31-returns",
+   "quote": "Q: Can I return custom-manufactured components? / A: Custom-manufactured or modified components can be returned if they are faulty or do not meet the specification outlined at the time of order.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.accu.co.uk/p/31-returns",
+   "quote": "Accu offers a 90-day returns policy on all standard components",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://www.accu.co.uk/p/1-delivery-rates",
+   "quote": "£30 one time charge, no recurring costs. / Express delivery up to 6:30pm. / No minimum order. / Exclusive to UK customers.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

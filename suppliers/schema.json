@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "own-everything/supplier@1",
+ "title": "A supplier's manifest (supplier.json)",
+ "description": "One folder per supplier: supplier.json (this) and the add-on files it names. Every fact comes from the supplier's own public pages, listed in sources with the date they were read.",
+ "type": "object",
+ "required": ["schema", "id", "name", "site", "kind", "based", "processes", "items", "materials", "delivery", "buyers", "quote", "fileFormats", "designRules", "addons", "sources", "reviewed"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "own-everything/supplier@1"},
+  "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Lowercase words joined by hyphens; the folder's name."},
+  "name": {"type": "string", "minLength": 1, "maxLength": 80},
+  "site": {"type": "string", "pattern": "^https://", "description": "The supplier's own website."},
+  "kind": {"enum": ["maker", "service", "distributor", "diy-store", "marketplace"], "description": "service: makes parts from the buyer's files; maker: makes and sells its own products; distributor and diy-store: resell."},
+  "based": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2}$"}, "description": "ISO countries it makes or dispatches from (decides import, speed and 'local')."},
+  "processes": {"type": "array", "items": {"enum": ["printing", "laser", "bend", "cnc", "pcb"]}, "description": "The making methods it takes (the builder's methods.json)."},
+  "items": {"type": "array", "items": {"type": "string"}, "description": "What it sells or makes, in the builder's item words (screws, laser-cutting, metal-stock, ...)."},
+  "materials": {"type": "array", "items": {"type": "object", "required": ["process", "material"], "additionalProperties": false, "properties": {
+   "process": {"type": "string"},
+   "material": {"type": "string", "description": "The exact grade and temper, e.g. EN AW-6061-T6."},
+   "thicknessMm": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "description": "Listed sheet gauges."},
+   "thicknessRangeMm": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}}},
+  "delivery": {"type": "object", "required": ["countries"], "additionalProperties": false, "properties": {
+   "countries": {"type": "array", "items": {"type": "string", "pattern": "^([A-Z]{2}|EU|WORLD)$"}, "description": "ISO countries it delivers to; EU and WORLD only when its terms say so."},
+   "note": {"type": "string"}}},
+  "buyers": {"type": "array", "items": {"enum": ["individual", "business"]}, "description": "Who may order (its terms)."},
+  "quote": {"type": "object", "required": ["how", "url"], "additionalProperties": false, "properties": {
+   "how": {"enum": ["page", "driver"], "description": "page: the buyer or agent quotes on its site; driver: a script in this folder fills the quote form."},
+   "url": {"type": "string", "pattern": "^https://"},
+   "steps": {"type": "string"},
+   "driver": {"type": ["string", "null"], "description": "With how=driver: the driver file in this folder."}}},
+  "fileFormats": {"type": "array", "items": {"type": "string"}, "description": "Files an order accepts (DXF, STEP, Gerber, ...)."},
+  "designRules": {"type": "integer", "minimum": 0, "description": "How many design rules provider.json carries."},
+  "addons": {"type": "object", "additionalProperties": false, "properties": {
+   "provider": {"const": "provider.json", "description": "Design rules, stock, PCB rules, delivery and buyer evidence of a supplier that makes parts (version 1 records, validated by v10/work/manufacturers.py)."},
+   "shop": {"const": "shop.json", "description": "What it sells, delivery, buyers, minimum order, lead time and returns, each with a quote from its site (validated by manufacturers.validate_shop)."}}},
+  "sources": {"type": "array", "items": {"type": "object", "required": ["url", "reviewed"], "properties": {
+   "url": {"type": "string", "pattern": "^https://"},
+   "reviewed": {"type": "string", "format": "date"},
+   "what": {"type": "string"}}}},
+  "reviewed": {"type": "string", "format": "date", "description": "The newest date any source was read."}
+ }
+}

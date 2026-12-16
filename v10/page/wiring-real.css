@@ -1,0 +1,29 @@
+/* wiring-real.css - the realistic wiring drawing (wiring-real.js): its colours from the page's tokens, so light and dark both read; the parts'
+   pictures carry their own colours and an outline in the page's ink */
+.ew-real-svg rect.hit{fill:transparent;stroke:none}
+.ew-real-svg .frame{fill:none;stroke:transparent;stroke-width:1.2}
+.ew-real-svg .ew-c.hov .frame{stroke:var(--line)}
+.ew-real-svg .ew-c.on .frame{stroke:var(--sel-edge);stroke-width:2.2}
+.ew-real-svg .box{fill:var(--soft);stroke:var(--ink);stroke-width:1.2}
+.ew-real-svg .mate{fill-opacity:.3;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:3.5 2.5}          /* (a mated half with no solid: the solve's box, dashed) */
+.ew-real-svg .stub{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}          /* (a terminal past its solid and any box: its lead from the solid's edge) */
+.ew-real-svg .term .pad{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
+.ew-real-svg .term .dotc{fill:var(--ink)}
+.ew-real-svg .term.off .pad{stroke:var(--muted)}
+.ew-real-svg .wo{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ew-real-svg .wc{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ew-real-svg .end{stroke:var(--ink);stroke-width:1.2}
+.ew-real-svg path.end{fill:none;stroke-width:1.6}
+.ew-real-svg .ew-w.hov .wo{stroke:var(--sel-edge);opacity:1}
+.ew-real-svg .ew-w.on .wo{stroke:var(--sel-edge);opacity:1}
+.ew-real-svg .ew-w.on{filter:drop-shadow(0 0 2.5px var(--sel))}
+/* the words, over the wires: a part's name and size, a terminal's name, a wire's tag; a thin leader to its pad or its curve where it stands off */
+.ew-real-svg .nm text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}          /* (a part's name: a rim of the page's background where a wire passes under it, no box over its pads) */
+.ew-real-svg .tl .tbg{fill:var(--bg);opacity:.9}
+.ew-real-svg .tl.off{opacity:.85}
+.ew-real-svg .lab .bg{fill:var(--bg);opacity:.94;stroke:var(--line);stroke-width:.8}
+.ew-real-svg .lab .sw{stroke:var(--ink);stroke-width:.8}
+.ew-real-svg .ld{fill:none;stroke:var(--muted);stroke-width:.8}
+.ew-real-svg .ew-tags .on .tbg,.ew-real-svg .ew-tags .on .bg,.ew-real-svg .ew-tags .hov .tbg,.ew-real-svg .ew-tags .hov .bg{stroke:var(--sel-edge);stroke-width:1}
+.ew-real-svg .link{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
+#ew-print .ew-real-svg .ew-w.on{filter:none}

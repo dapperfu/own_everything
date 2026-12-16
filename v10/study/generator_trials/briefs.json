@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Adjustable document camera stand",
+    "reference": "document-camera-reference.png",
+    "brief": "I want a small freestanding document-camera stand for photographing postcards on my desk. In the photo the cardboard mock-up is just the idea; the little black USB camera is the one I own. Make a real mechanical product that I could build and adjust by hand. I am a private customer in Germany.\n\nI measured the camera: body 48 mm wide (left/right) × 32 mm deep (front/back) × 18 mm tall. Its bottom lens is centered, flush and points straight down. There is one flat mounting ear centered on each side, 12 mm wide × 12 mm deep × 3 mm thick. Their undersides are flush with the body underside; each has a vertical Ø4.5 mm through hole in its center. The holes are 60 mm apart. A permanently attached Ø4 mm cable exits at the middle of the rear face, 9 mm above the lens plane; give it ≥15 mm bend radius. The whole module and its moving cable allowance are 0.18 kg. It must come off on its own removable carrier without dismantling either arm adjustment. Keep everything out of the downward viewing cone (70° horizontal, 50° vertical) after the carrier; flat paper and the tabletop are of course allowed.\n\nI need two independent adjustments: lens height 180, 225 and 270 mm above the desk, and fore/aft reach of 160, 190 and 220 mm measured forward from the rearmost edge of the fixed base to the optical axis. Keep the optical axis over the width centerline. All nine settings should work within ±2 mm and let me adjust one without disturbing the other. The locks must stay with the mechanism when released; the slides must have positive end stops against accidentally pulling them out. With the camera fitted, the stand must stay up without a clamp, slide or tip under a gentle 2 N horizontal cable tug in any direction at its highest, furthest setting. Counterweight is fine if it is specified. Max fixed footprint 260 mm front-to-back × 210 mm left-to-right. I can put a rigid flat white card on the base as the background, but raised feet, rails, handles and the mast must not obstruct the field on its way to the desk.\n\nI have a 180 × 180 × 180 mm PETG printer with a 0.4 mm nozzle and ordinary hand tools. Use German private-buyer sources for commercial hardware, stock and any laser-cut flat metal. No custom milling, welding, adhesives or special tools. Design the parts, real locks, assembly and service procedure, not just an illustrative rigid model. I'd like to see the settings, loads, stability and fit evidence, actual manufacturing drawings and assembly guide here in the project. Separate what the CAD proves from any physical tests or shop confirmations still needed. Do not spend money, contact shops or place orders.",
+    "request": "Please build the document-camera stand from my saved brief and reference photo, then finish and verify the mechanical design, all useful settings, manufacturing and assembly deliverables in this project. Show what I can build and what still needs an actual shop or physical test. No purchases or messages to suppliers.",
+    "followups": [
+      "Please continue from the saved camera stand after the interrupted turn. Finish the product against my original brief. I’d like to use and inspect the height and reach settings, see the engineering evidence, and get the real assembly, service and manufacturing files. Work through any outstanding issues you can resolve here. Keep shop confirmations and physical tests explicit. No orders or supplier contact.",
+      "I need to move this stand between desks with one hand. Please redesign it to weigh 3.0 kg or less fully assembled, including my 180 g camera and any ballast it needs, if that is feasible. Keep the original footprint, nine lens positions, clear field of view, independent captive adjustments, removable camera, manufacturing options and freestanding 2 N tug requirement. I want to see the actual settings and evidence in the dashboard and know what still needs a physical test. If a target genuinely conflicts, quantify the tradeoff. No purchases or supplier contact."
+    ]
+  },
+  {
+    "name": "Steel setup puck nest",
+    "brief": "I keep a 110 g steel setup puck beside my calipers. It is Ø32.00 ±0.05 mm, 18.0 mm tall, flat on both faces. Make a small, single-piece natural-grey PETG desk nest for it. I have a 150 × 150 × 150 mm printer with a 0.4 mm nozzle. The puck should rest on a flat 3 mm floor with its top 8 mm above the rim, so I can lift it straight up. Use a nominal Ø32.8 mm pocket, at least 3 mm of wall, and no more than 43 mm overall diameter. Show my real puck in the design. I would like to see its resting weight applied to the circular area where it actually contacts the floor. Give me the dimensioned drawing, guide and print setup. I own the puck and filament. No printing or orders.",
+    "request": "Please make the nest and show the actual fit, the straight lift-out and where the load falls. Tell me the worst-case radial gap from my measurements and what I still need to verify on a print.",
+    "followups": [
+      "Can you send me the files I can use to try this on my bed and remind me what to check on the first print? Please don't print it."
+    ]
+  },
+  {
+    "name": "Bench lever calibration",
+    "brief": "I already have a horizontal bench lever and an unmarked, removable calibration weight. I want to know the static torque produced by that weight at the pivot, in N·m. The vertical line of the hanging load is 120.0 mm horizontally from the pivot axis, the hanger and lever are tared, and I want to use standard gravity (9.80665 m/s²). I own a scale that reads either pounds or grams. I can weigh the actual sample and later replace it with a different one. I want the readings and the results retained.",
+    "request": "Please work out the torque for my existing calibration lever. I can weigh the hanging piece when you need its reading. I want the result recorded and easy to check later.",
+    "followups": [
+      "I weighed it and saved the reading. Please record the resulting static torque.",
+      "I replaced the hanging piece and updated its saved scale reading. Please update the torque and keep both results so I can check the original and the replacement separately."
+    ],
+    "ownerReadings": [
+      {
+        "beforeFollowup": 1,
+        "question": "Mass of the removable calibration weight",
+        "guide": "mass",
+        "value": 2.5,
+        "unit": "lb"
+      },
+      {
+        "beforeFollowup": 2,
+        "question": "Mass of the removable calibration weight",
+        "guide": "mass",
+        "value": 365,
+        "unit": "g"
+      }
+    ]
+  }
+]

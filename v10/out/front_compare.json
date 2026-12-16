@@ -1,0 +1,104 @@
+[
+ {
+  "option": "A  today (V9)",
+  "ok": false,
+  "g15": [
+   0.15,
+   0.21,
+   0.28
+  ],
+  "g30": 0.089,
+  "osc": -7.7,
+  "flop": 1.85,
+  "lean6": 33.1,
+  "lean25": 44.1,
+  "travel": 38.8,
+  "fit": "fits (as built)",
+  "hardware": "as V9"
+ },
+ {
+  "option": "A1 trail 87, spring 13.5",
+  "ok": false,
+  "g15": [
+   0.31,
+   0.47,
+   0.76
+  ],
+  "g30": 0.133,
+  "osc": -9.1,
+  "flop": 0.96,
+  "lean6": 33.1,
+  "lean25": 44.1,
+  "travel": 38.8,
+  "fit": "NO: the head rises 9 mm; folded, the bearing and front plate hit the rear rail, pan and motor (3 Dec)",
+  "hardware": "same parts, longer legs"
+ },
+ {
+  "option": "A3 today, spring by weight",
+  "ok": true,
+  "g15": [
+   0.32,
+   0.33,
+   0.47
+  ],
+  "g30": 0.134,
+  "osc": -7.6,
+  "flop": 1.26,
+  "lean6": 33.1,
+  "lean25": 44.1,
+  "travel": 38.8,
+  "fit": "fits (as built: pin 8.5 from the axis)",
+  "hardware": "red die spring up to 90 kg, yellow above (+EUR 4)"
+ },
+ {
+  "option": "B  45\u00b0 axis",
+  "ok": false,
+  "g15": [
+   0.29,
+   0.4,
+   0.53
+  ],
+  "g30": 0.129,
+  "osc": -13.0,
+  "flop": 1.42,
+  "lean6": 25.8,
+  "lean25": 31.0,
+  "travel": 29.7,
+  "fit": "head 16 mm into the deck nose: nose must change",
+  "hardware": "same parts, new head angle, nose reshaped"
+ },
+ {
+  "option": "D  own linkage",
+  "ok": true,
+  "g15": [
+   0.62,
+   0.68,
+   0.73
+  ],
+  "g30": 0.179,
+  "osc": -11.0,
+  "flop": 99.0,
+  "lean6": 16.4,
+  "lean25": 11.4,
+  "travel": 25.0,
+  "fit": "wheel ahead of the nose; folded +18 % (arms 23-25 mm deep, 3 Dec)",
+  "hardware": "- RU85, crown, spacer rings (est. -1.0 kg, -EUR 80); + 2 arms, 4 pivots, sleeves"
+ },
+ {
+  "option": "D2 = D + damper",
+  "ok": true,
+  "g15": [
+   0.62,
+   0.68,
+   0.73
+  ],
+  "g30": 0.179,
+  "osc": -99,
+  "flop": 99.0,
+  "lean6": 16.4,
+  "lean25": 11.4,
+  "travel": 25.0,
+  "fit": "as D",
+  "hardware": "as D + a small shock as spring and damper (est. +EUR 15-25)"
+ }
+]

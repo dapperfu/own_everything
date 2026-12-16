@@ -1,0 +1,33 @@
+{
+ "id": "lowes",
+ "name": "Lowe's",
+ "kind": "diy-store",
+ "url": "https://www.lowes.com/",
+ "market": "US",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://www.lowes.com/",
+  "webfetch": "HTTP 403 (shipping-delivery page)",
+  "pageReader": "captcha/blocked (home page timed out after 100 s; shipping page 'Access Denied')"
+ },
+ "notes": "Both readers were refused on 9 Dec 2026 (WebFetch HTTP 403; headless reader timed out on the home page and got 'Access Denied' on the shipping page). Cutting service (online or in store) and marketplace sellers could not be checked; re-check by hand.",
+ "category": "diy",
+ "unverified": {
+  "items": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "sells": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "shipsFrom": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "shipsTo": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "buyers": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "minimumOrder": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "smallOrderFee": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "importCharges": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "leadTime": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "madeToOrder": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "returns": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai).",
+  "lookup": "Blocked on 9 Dec 2026: WebFetch HTTP 403; the headless reader timed out or got 'Access Denied' (Akamai)."
+ },
+ "items": [],
+ "shipsFrom": [],
+ "shipsTo": [],
+ "buyers": []
+}

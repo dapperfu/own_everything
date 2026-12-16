@@ -1,0 +1,125 @@
+{
+ "id": "misumi",
+ "name": "MISUMI",
+ "kind": "distributor",
+ "url": "https://de.misumi-ec.com/",
+ "market": "DE",
+ "sites": {
+  "GB": "https://uk.misumi-ec.com/"
+ },
+ "sells": "Configurable mechanical components (linear motion, positioning, indexing and clamping elements, rotary components, linear shafts), third-party brands, make-to-order configured parts and the meviy on-demand manufacturing service.",
+ "items": [
+  "linear-motion",
+  "shafts",
+  "clamps",
+  "operating-parts"
+ ],
+ "shipsFrom": [
+  "DE"
+ ],
+ "shipsTo": [
+  "DE"
+ ],
+ "buyers": [
+  "business"
+ ],
+ "refuses": [
+  "individual"
+ ],
+ "leadTime": "Stock items ordered Mon-Thu by 16:00 (Fri 15:00) ship the same day; configured parts add the production time shown on the product page; delivery within Germany takes one more working day.",
+ "madeToOrder": "some",
+ "returns": "Returns are excluded in principle; stock items may come back only with prior consent of customer service, with a 20 % restocking fee (for products under clause 2 B) and return shipping paid by the customer; special orders (including meviy-configured parts) and third-party products cannot be returned or cancelled.",
+ "returnsCustom": "excluded",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://de.misumi-ec.com/vona2/mech/M0300000000/M0310000000/",
+  "webfetch": "HTTP 403",
+  "pageReader": "captcha/blocked (bot-protection page 'Powered and protected by')"
+ },
+ "lookup": "Browse the category tree (Mechanische Komponenten > Linearbewegung, ...) or search by part type, then set the dimensions in the product configurator; the configured part number determines price and production days.",
+ "notes": "Business only: the footer on every page, the AGB and uk.misumi-ec.com all exclude private individuals. Prices excl. VAT; ordering and quotes need an account ('Zum Bestellen und Angebot erstellen bitte anmelden.'). For a limited time all orders ship free Europe-wide (express excluded); otherwise 5 EUR freight within Germany, other countries per its shipping-cost overview (not read, so shipsTo lists only DE). Cancelling later than 2 hours after the order confirmation costs 50 % of the order value; special and express orders cannot be cancelled. Sells third-party brands (e.g. KIPP, GANTER, NORELEM, MÄDLER) alongside its own configurable parts. WebFetch gets HTTP 403; the headless reader read the home and policy pages but met a bot-protection page on the category page and, at times, on the home page.",
+ "unverified": {
+  "minimumOrder": "No general minimum order value is stated; the shipping page only says the time-limited free Europe-wide shipping applies 'ohne Mindestbestellwert'.",
+  "smallOrderFee": "No small-order surcharge is mentioned on the shipping page or in the AGB sections read."
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://de.misumi-ec.com/",
+   "quote": "Mechanische Komponenten / Zu \"Mechanische Komponenten\" / Linearbewegung / Positionierungselemente, Anschläge, Rastelemente, Spannelemente, Prüfelemente",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Auf Lager: Linearwellen CF53 Standardgrößen / Solution Center / Services / D-JIT - Erweiterung für Großbestellungen / Clevere Sparvorteile / Make-to-Order - Konfigurierbare Komponenten / meviy - On-Demand-Fertigungsservice",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://de.misumi-ec.com/",
+   "quote": "MISUMI Europa handelt ausschließlich mit Unternehmern, Gewerbetreibenden, Freiberuflern und öffentlichen Einrichtungen. Kein Verkauf an Privatpersonen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Die nachfolgenden AGB gelten ausschließlich für Geschäftsbeziehungen gegenüber einem Unternehmer im Sinne des § 14 BGB, einer juristischen Person des öffentlichen Rechts oder einem öffentlich-rechtlichen Sondervermögen im Sinne von § 310 Abs. 1 BGB, soweit nicht schriftlich etwas anderes vereinbart worden ist.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://uk.misumi-ec.com/",
+   "quote": "MISUMI Europe deals exclusively with businesses, tradespeople, freelancers and public institutions. No sales to private individuals.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Die Preise gelten in Euro ab dem Sitz von MISUMI in Frankfurt am Main zuzüglich der gesetzlichen Umsatzsteuer, Verpackung, Versandkosten, Aufwand der Versendung, bei Exportlieferungen zuzüglich Zoll sowie Gebühren und anderer öffentlicher Abgaben.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://de.misumi-ec.com/de/service/informationen-service-und-zahlung/",
+   "quote": "Die Frachtkosten für den Versand variieren je nach Zielland und je nachdem, ob Standardversand oder Expressversand genutzt wird. Innerhalb Deutschlands betragen die Frachtkosten 5 €.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://de.misumi-ec.com/de/service/informationen-service-und-zahlung/",
+   "quote": "Für einen begrenzten Zeitraum liefert MISUMI alle Bestellungen europaweit versandkostenfrei – ohne Mindestbestellwert und ohne Aktionscode (ausgenommen Expressversand).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://de.misumi-ec.com/de/service/informationen-service-und-zahlung/",
+   "quote": "Wir versenden verfügbare Lagerartikel bei Bestellung bis Mo-Do 16 Uhr (Fr 15 Uhr) noch am selben Tag. Bei konfigurierten Teilen kommt die Produktionszeit hinzu […] Die anschließende Lieferzeit innerhalb Deutschlangs beträgt einen Werktag, ins Ausland entsprechend länger.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Sonderbestellung: Bestellungen von Produkten, die abweichend von der durch MISUMI angebotenen Katalog-Produktpalette bzw. des elektronisch veröffentlichten Warenangebots mit besonderen Spezifikationen vom Kunden versehen, einschließlich der Produkte, die über den meviy-Service konfiguriert worden sind",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Die Rücksendung von bestellten Produkten ist grundsätzlich ausgeschlossen. / Ausnahmsweise kann der Kunde nach vorheriger Rücksprache mit dem Kundenservice von MISUMI und dessen Zustimmung Produkte zurücksenden, wenn es sich um sog. Lagerwaren im Sinne von Ziffer 8 handelt.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Für Produkte gem. 2 B) wird dem Kunden eine Wiedereinlagerungsgebühr von 20 % des Kaufpreises in Rechnung gestellt. Der Kunde trägt auch die Kosten der Rücksendung der Produkte",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "quote": "Die Rücksendung und Rücknahme von Sonderbestellungen und Drittanbieterprodukten gemäß Ziffer 7 und 1.9 ist grundsätzlich ausgeschlossen.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

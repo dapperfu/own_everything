@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script type="application/json" id="cad-appearance">{{APPEARANCE}}</script>
+<title>{{TITLE}}</title>
+<script>try{if(localStorage.getItem('folding-board-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<style>
+/*FONTS*/
+/*WORKBENCH*/
+/* (10 Dec, layout) the header in three columns: Projects on the left, the project's title in the middle with the brief's one line beside it (a click opens
+   the brief), Find and Settings on the right. The side columns share the width, so the title stays centred until it needs the room */
+.bar{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);column-gap:18px}
+.bar-l,.bar-c,.bar-r{display:flex;align-items:center;min-width:0}.bar-l{gap:14px}.bar-r{gap:10px;justify-content:flex-end}.bar-c{gap:12px;justify-content:center}
+.bar h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 0 auto;max-width:100%;margin:0}
+.bar-c:has(>#brief-open:not([hidden])) h1{max-width:calc(100% - 46px)}          /* (round 2) the title keeps its full width: the brief line beside it shrinks first, down to its icon (34 px and the gap) */
+@media (min-width:700px) and (max-width:1100px){.bar .logo{display:none}.bar{column-gap:12px}.bar #q{width:150px}}          /* (round 2) a narrow desk or tablet: the brand gives way so the project's title shows whole */
+.bar h1 a{color:inherit;text-decoration:none}.bar h1 a:hover{text-decoration:underline}          /* (a revision's assembly page: its title leads back to the board's timeline) */
+.projects-menu{display:inline-flex;align-items:center;gap:3px}.projects-menu svg{display:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bar>*{flex:none}
+.grow{flex:1 1 0 !important;min-width:4px}
+.chip{font-weight:500;font-size:10.5px;letter-spacing:.03em;padding:4px 8px;border:1px solid currentColor;border-radius:2px;background:none;cursor:default;white-space:nowrap}
+#status{flex:0 1 auto !important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}.chip.more{cursor:pointer}.chip.more::after{content:' \25BE'}
+.grp{display:inline-flex;align-items:center;gap:7px}
+.grp>span{font-size:9.5px;font-weight:500;letter-spacing:.1em;color:var(--muted)}
+.seg button.warn::after{content:'';position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:1px;background:var(--bad)}
+.find{position:relative}
+#q{width:180px;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:5px 8px;font-size:11px}
+#q:focus{outline:none;border-color:var(--ink)}
+#q::placeholder{color:var(--muted);letter-spacing:.06em}
+.drop{position:absolute;top:calc(100% + 6px);z-index:20;background:var(--bg);border:1px solid var(--ink);border-radius:2px;min-width:100%;max-height:60vh;overflow:auto}
+#qres{right:0;width:340px}
+#qres [role=option]{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:6px 9px;cursor:pointer;font-size:11.5px}
+#qres [role=option]:last-child{border-bottom:0}#qres [role=option]>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qres [role=option]:hover,#qres [role=option].on{background:var(--soft)}#qres .all{font-weight:500}#qres .none{cursor:default}
+#qres small{color:var(--muted);white-space:nowrap}
+#open{top:calc(100% - 4px);left:14px;min-width:0;width:min(640px,90vw);padding:10px 12px}
+#open h3{font-size:11px;margin-bottom:6px}
+#open ul{margin:0;padding-left:16px}#open li{margin:0 0 5px}
+.stage{flex:1;min-height:0;display:flex}
+.view{flex:1;min-width:0;position:relative;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.hud{position:absolute;background:var(--hud);border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-size:11px}
+.fold{left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-weight:500;font-size:10px;letter-spacing:.1em}
+.fold input{width:min(340px,48vw);accent-color:var(--ink)}
+.legend{left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;pointer-events:none;max-width:calc(100% - 28px);white-space:nowrap}#legt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ramp{display:inline-block;width:120px;height:8px;border-radius:2px;background:linear-gradient(90deg,#2c5cbf,#29a89e,#9ecc3d,#fab91f,#db3324)}
+.legend small{color:var(--muted)}
+.hidn{left:50%;top:44px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:3px 3px 3px 10px;font-weight:500;letter-spacing:.06em;white-space:nowrap;z-index:3}
+.hidn .btn{padding:3px 7px;font-size:10px}
+.tip{position:absolute;max-width:340px;background:var(--hud);border:1px solid var(--ink);border-radius:2px;padding:4px 8px;font-size:11px;font-weight:500;pointer-events:none;z-index:4;white-space:nowrap}
+.tip b,.tip small{display:block;overflow:hidden;text-overflow:ellipsis}.tip small{font-weight:300;font-size:10.5px;color:var(--muted)}.tip small i{font-style:normal;color:var(--orange);font-weight:500}
+.center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+.tree{flex:none;width:286px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.th{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 14px;border-bottom:1px solid var(--line)}
+.th h3{font-size:12px;letter-spacing:.1em}.th small{flex:1;color:var(--muted);font-size:10px;letter-spacing:.06em}
+.th .ib{width:24px;height:24px}
+.tree.folded{width:34px}.tree.folded .tl,.tree.folded h3,.tree.folded small{display:none}.tree.folded .th{padding:10px 4px;border-bottom:0}.tree.folded .ib svg{transform:rotate(180deg)}
+.tl{flex:1;min-height:0;overflow:auto;padding:4px 0 12px;overscroll-behavior:contain;position:relative}
+.tr{display:flex;align-items:center;min-height:25px;padding:0 14px 0 calc(var(--lvl,0) * 14px);cursor:pointer;outline:none}          /* (14 px on the right: the eye clear of an overlay scrollbar) */
+/* (10 Dec, UX lane A) ONE row look: the Browser, the BOM and Manufacturing lists (14 Dec: no Drawings). Selected: --sel fill and weight 500; some of its parts: a --sel-edge bar; hover: --soft */
+.tr:not(.is-selected):hover,.br:not(.is-selected):hover,.project-bom tbody tr[data-members]:not(.is-selected):hover,#print-parts button:not(.is-selected):hover,.as-parts li[data-members]:not(.is-selected):hover{background:var(--soft)}
+.tr.is-selected,.br.is-selected,.project-bom tbody tr.is-selected,#print-parts button.is-selected,.as-parts li.is-selected{background:color-mix(in srgb,var(--sel) 34%,var(--bg))}
+.tr.is-selected .tn,.br.is-selected>span:first-child,.project-bom tbody tr.is-selected th,#print-parts button.is-selected,.as-parts li.is-selected{font-weight:500}
+.tr.is-partial,.br.is-partial,.project-bom tbody tr.is-partial,#print-parts button.is-partial,.as-parts li.is-partial{box-shadow:inset 2px 0 0 var(--sel-edge)}
+.as-parts li[data-members]{cursor:pointer;padding:2px 4px;margin-left:-4px}
+.tr:focus-visible{box-shadow:inset 0 0 0 2px var(--sel-edge)}.tr.menu-target,.br.menu-target,.project-bom tbody tr.menu-target,#print-parts button.menu-target,.as-parts li.menu-target{box-shadow:inset 0 0 0 1px var(--sel-edge)}
+.tr.off .tn,.tr.iso-off .tn{opacity:.42}.tr.see .tn{font-style:italic}
+.tr button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+.tt{flex:none;width:22px;height:25px;display:grid;place-items:center;color:var(--muted)}
+.tt svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.tr[aria-expanded=true]>.tt svg{transform:rotate(90deg)}
+.tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;padding:3px 0}
+.tr small{flex:none;color:var(--muted);font-size:10px;margin-left:6px}
+.tg{margin-top:2px}.tg .tn{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ti .tn{font-size:10.5px;color:var(--muted)}.ti.is-selected .tn{color:var(--ink)}
+.side{flex:none;width:384px;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.side.folded{width:34px;cursor:pointer}.side.folded .tabs,.side.folded .pane,.side.folded .livedot{display:none}.side.folded .sh{padding:10px 4px;border-bottom:0;justify-content:center}.side.folded #sfold svg{transform:rotate(180deg)}
+.sh{display:flex;align-items:center;gap:8px;padding:8px 10px 0 12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex:1;gap:2px;min-width:0;overflow:hidden}
+.tabs button{font:inherit;font-weight:500;font-size:10px;letter-spacing:.08em;background:none;border:0;border-bottom:2px solid transparent;padding:7px 6px 8px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.sh .ib{width:24px;height:24px;margin-bottom:6px}
+.livedot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--line);margin-bottom:6px}.livedot.on{background:var(--ok)}.livedot.off{background:var(--bad)}
+.pane{flex:1;min-height:0;overflow:auto;padding:14px 16px 24px;overscroll-behavior:contain}
+.mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.mk.on{pointer-events:auto;cursor:crosshair}.mk.erase{cursor:cell}
+.tools{position:absolute;top:12px;right:118px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100% - 132px)}
+
+.trow{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center}
+.tools .btn,.tools .seg button{font-size:9.5px;padding:4px 6px;background:var(--hud)}
+.tools .seg button[aria-pressed="true"],.tools .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools .btn:disabled{opacity:.4;cursor:default}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px}.sw.ink{background:#121314}:root[data-theme="dark"] .sw.ink{background:#f2f3f4}
+.muted{color:var(--muted)}.small{font-size:10.5px}
+.wl{margin:0 0 10px}.wh{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px}.wh:first-child{margin-top:0}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11px}
+.ev time{color:var(--muted);font-size:10px}.ev .who{font-weight:500}.ev .stg{display:inline-block;font-size:9px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:0 4px;margin-left:4px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.chips button{font:inherit;font-size:9.5px;background:var(--soft);border:1px solid var(--line);border-radius:2px;padding:0 5px;cursor:pointer;color:inherit}.chips button:hover{border-color:var(--ink)}
+.act{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-right:6px;vertical-align:1px}.act.on{background:var(--ok)}
+.job{display:flex;gap:8px;align-items:baseline;font-size:11px;padding:3px 0}.job .pdot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+/* LIVE: the pictures the agents make, newest first */
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.lv figure{margin:0;min-width:0}
+.lv figure>button{display:block;position:relative;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--soft);cursor:zoom-in;overflow:hidden}.lv figure>button>i{position:absolute;top:4px;right:4px;font-style:normal;font-weight:500;font-size:10px;line-height:16px;padding:0 5px;border-radius:2px;background:var(--ink);color:var(--bg)}.lv figure>button:hover{border-color:var(--ink)}
+.lv img{display:block;width:100%;height:100%;object-fit:contain}.lv figcaption{font-size:10px;line-height:1.45;margin-top:4px;color:var(--muted);overflow:hidden}
+.lv figcaption b{display:block;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv figcaption span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv .chips{margin-top:2px}
+.tabs button.dot::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--orange);margin-left:4px;vertical-align:1px}
+.filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:10px}.filters .seg button{font-size:9.5px;padding:4px 6px}
+.card{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.card:hover{background:var(--soft)}
+.card img,.card .noimg{width:86px;height:58px;object-fit:cover;border:1px solid var(--line);border-radius:2px;background:var(--soft)}
+.card b{display:block;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card small{display:block;color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stt{display:inline-block;font-weight:500;font-size:9px;letter-spacing:.08em;padding:0 5px;border:1px solid currentColor;border-radius:2px;text-transform:uppercase;white-space:nowrap}
+.stt.s-need,.stt.s-f3{color:var(--bad)}.stt.s-f2{color:var(--orange)}.stt.s-f1{color:var(--warn)}.stt.s-work{color:var(--ok)}.stt.s-done{color:var(--muted)}.stt.s-quiet{color:var(--ink)}.ev .stt{margin-right:6px}.ev .ad{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl .btn{margin-left:6px;padding:2px 7px;font-size:9.5px}.wh.chg{color:var(--mark)}.chgl{margin:6px 0 0;font-size:10.5px;letter-spacing:.06em;color:var(--mark)}
+.chips.cr{flex-wrap:nowrap;justify-content:space-between;align-items:baseline;gap:8px}.chips.cr button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chips.cr span{flex:none;font-size:10.5px;font-variant-numeric:tabular-nums}
+.stt.open,.stt.reopened{color:var(--bad)}.stt.in-progress{color:var(--warn)}.stt.ready-for-review{color:var(--link)}.stt.closed{color:var(--ok)}
+.iss h3{font-size:13px;line-height:1.3;margin:6px 0}.iss .shot{display:block;width:100%;border:1px solid var(--line);border-radius:2px;margin:8px 0;cursor:pointer}
+.cm{border-top:1px solid var(--line);padding:8px 0;font-size:11.5px}.cm .who{font-weight:500}.cm time{color:var(--muted);font-size:10px;margin-left:6px}.cm img{display:block;max-width:100%;margin-top:6px;border:1px solid var(--line);border-radius:2px}
+.form input,.form textarea{width:100%;font:inherit;font-size:11.5px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:6px 8px;margin:0 0 8px}
+.form textarea{min-height:64px;resize:vertical}.form input:focus,.form textarea:focus{outline:none;border-color:var(--ink)}
+.acts2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.acts2 label{display:inline-flex;align-items:center;gap:6px}.acts2 input[type=checkbox]{width:auto;margin:0;accent-color:var(--ink)}.acts2 .btn{font-size:10px;padding:6px 9px}.acts2 .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.prim{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{width:100%;border-collapse:collapse;font-size:10.5px}.grid th{font-weight:500;font-size:9px;letter-spacing:.08em;color:var(--muted);text-align:right;padding:3px 4px;border-bottom:1px solid var(--line)}.grid th:first-child{text-align:left}
+.grid td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.grid td:first-child{text-align:left;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.grid td.ok{color:var(--ok);font-weight:500}.grid td.bad{color:var(--bad);font-weight:500}.grid td.na{color:var(--muted)}
+.panel{background:var(--bg)}
+.ph{display:flex;align-items:flex-start;gap:10px}
+.ph h2{flex:1;font-size:15px;line-height:1.25;padding-top:2px}
+
+
+.ib:hover{border-color:var(--ink)}.ib[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.src{display:inline-block;margin-top:6px;font-weight:500;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.what{margin:10px 0 0}
+.sec{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+.sec h3{font-size:11px;letter-spacing:.1em;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 10px;align-items:baseline}
+.kv>span{font-size:9.5px;font-weight:500;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.kv>div{min-width:0;overflow-wrap:anywhere}
+.kv small{color:var(--muted);font-size:10.5px}
+.listing{font-weight:500;margin:0 0 8px}
+.tag{display:inline-block;font-weight:500;font-size:9.5px;letter-spacing:.06em;padding:0 5px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.kv .tag{white-space:normal}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:10.5px;letter-spacing:.06em}
+details p{margin:6px 0 0}
+.evp{margin:10px 0 0}.evp img{display:block;width:100%;border:1px solid var(--line);border-radius:2px;cursor:zoom-in;background:#fff}.evp figcaption{font-size:10px;color:var(--muted);margin-top:3px}
+.chk{margin:0;padding-left:16px}.chk li{margin:0 0 3px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;cursor:zoom-out}#lb img{max-width:94vw;max-height:90vh;background:#fff}#lb p{margin:0;color:#e9eaeb;font-size:11px;letter-spacing:.03em;max-width:94vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:4px 8px;align-items:baseline}
+.st>span{font-size:9.5px;font-weight:500;letter-spacing:.09em;color:var(--muted)}
+.st>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .n{text-align:right;font-variant-numeric:tabular-nums}
+.st .lo{color:var(--bad);font-weight:500}
+.st .hi{font-weight:500}
+.pend{margin:0}.pend b{color:var(--warn)}.pend small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.sbtn{margin-top:10px;width:100%;padding:8px 10px}
+.sbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* v4: the left panel's MECHANISMS and MOVE; the work markers over the 3D (dot, leader, badge with a progress ring), their card, a picture beside the 3D; NOW's plan; LIVE's kinds */
+.kin{flex:none;max-height:58%;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain}.tree.folded .kin{display:none}
+.ks+.ks{border-top:1px solid var(--line)}
+.kh{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:8px 12px 6px 14px;cursor:pointer;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.kh::after{content:'\25BE';font-size:10px}.kh[aria-expanded="false"]::after{content:'\25B8'}
+.kb{padding:0 12px 10px 14px}
+.km{margin:4px 0 8px}.km label{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}.km label b{font-weight:500;font-variant-numeric:tabular-nums}
+.km input,.mv input{width:100%;margin:2px 0 0;accent-color:var(--ink)}.km small{display:block;min-height:13px;color:var(--muted);font-size:9.5px;letter-spacing:.04em}
+.km.off label span,.km.off input{opacity:.38}.km .hint{color:var(--warn);font-size:9.5px;letter-spacing:.08em}
+.kn{margin:2px 0 6px;font-size:10.5px;color:var(--muted)}.kn b{color:var(--ink);font-weight:500}
+.mv{display:grid;grid-template-columns:46px 1fr 50px 40px;gap:4px;align-items:center;font-size:10px;margin:2px 0}.mv span:first-child{font-weight:500;letter-spacing:.04em}.mv output{text-align:right;font-variant-numeric:tabular-nums}
+.mv .pm{display:flex}.mv .pm button,.lk{font:inherit;font-size:11px;line-height:1;width:20px;height:20px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:2px;cursor:pointer;padding:0;margin-left:-1px}.lk{width:auto;padding:0 5px;font-size:9.5px;letter-spacing:.06em}
+.view>.kin{position:absolute;left:8px;bottom:8px;z-index:3;width:min(300px,calc(100% - 16px));max-height:62%;background:var(--hud);border:1px solid var(--line);border-radius:2px}
+.wm{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}.wm svg.wl{position:absolute;inset:0;width:100%;height:100%}
+.wm line{stroke-width:1.2}.wm circle.d{fill:var(--bg);stroke-width:2}.wm .g{stroke:var(--ok)}.wm .a{stroke:var(--warn)}.wm .r{stroke:var(--bad)}.wm .z{stroke:var(--muted)}
+.wmb{position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;font:inherit;color:var(--ink)}
+.wmb svg{position:absolute;inset:0;width:38px;height:38px;transform:rotate(-90deg)}.wmb .bg{fill:var(--hud);stroke:var(--line);stroke-width:4}.wmb .pr{fill:none;stroke-width:4}
+.wmb.g .pr{stroke:var(--ok)}.wmb.a .pr{stroke:var(--warn)}.wmb.r .pr{stroke:var(--bad)}.wmb.z .pr{stroke:var(--muted)}.wmb.dash .pr{stroke-dasharray:3 3}
+.wmb b{position:relative;display:flex;align-items:center;justify-content:center;height:100%;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:10px;letter-spacing:.03em}
+.wmb span{position:absolute;top:39px;left:50%;transform:translateX(-50%);max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:var(--hud);border-radius:2px;padding:0 4px}
+.wmb:hover .bg,.wmb.on .bg{stroke:var(--ink)}.wm.pen .wmb{pointer-events:none;opacity:.45}
+.wcard{position:absolute;z-index:6;width:300px;max-height:calc(100% - 16px);overflow:auto;background:var(--bg);border:1px solid var(--ink);border-radius:2px;padding:10px 12px 12px;font-size:11px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+.wcard h4{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 28px 4px 0}.wcard>p{margin:0 0 4px}.wcard .x{position:absolute;top:6px;right:6px;width:24px;height:24px}
+.wcard .mt{color:var(--muted);font-size:10.5px}.wcard .mt b{font-weight:500}.wcard .g{color:var(--ok)}.wcard .a{color:var(--warn)}.wcard .r{color:var(--bad)}.wcard .z{color:var(--muted)}
+.wcard .th4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}.wcard .th4 button{aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--soft);cursor:zoom-in;overflow:hidden}.wcard .th4 img{display:block;width:100%;height:100%;object-fit:cover}
+.wcard .sn{margin:6px 0;font-size:10.5px}.wcard .sn div{display:flex;justify-content:space-between;gap:8px}.wcard .sn span:last-child{font-variant-numeric:tabular-nums}
+.wcard .msg{font-size:10px;color:var(--muted);margin:2px 0}.wcard textarea,.wcard input[type=text]{width:100%;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);padding:5px 7px;margin:4px 0}.wcard textarea{min-height:52px;resize:vertical}
+.wcard .acts2{margin-top:8px}.wcard .err{color:var(--bad);font-size:10.5px;margin:4px 0 0}
+.wpic{position:absolute;left:12px;bottom:12px;z-index:5;width:min(46%,560px);background:var(--bg);border:1px solid var(--ink);border-radius:2px;padding:6px}
+.wpic img{display:block;width:100%;max-height:54vh;object-fit:contain;background:var(--soft);cursor:zoom-in}.wpic p{margin:5px 2px 0;font-size:10.5px;display:flex;gap:8px;align-items:baseline}.wpic p span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan{list-style:none;margin:0 0 6px;padding:0}.plan li{display:grid;grid-template-columns:14px 1fr;gap:6px;font-size:11px;line-height:1.45;padding:1px 0}.plan li>i{font-style:normal;font-weight:500;text-align:center}
+.plan .done>i{color:var(--ok)}.plan .running>i{color:var(--warn)}.plan .next>i{color:var(--muted)}.plan .blocked>i{color:var(--bad)}.plan .done b{font-weight:300;color:var(--muted)}.plan b{font-weight:500}.plan small{color:var(--muted);font-size:10px}
+.lvbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:10.5px;color:var(--muted)}
+.kt{display:inline-block;font-size:8.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:2px;padding:0 3px;margin-right:4px;vertical-align:1px}
+.lv figcaption .kt{display:inline-block}.kt.qa{color:var(--muted)}.kt.plot,.kt.stress{color:var(--orange)}.kt.render{color:var(--link)}.kt.drawing{color:var(--ok)}
+.ad b{font-weight:500}
+/* v5: the tools (left in the 3D: select, move, rotate, measure, section, markup), their fly-outs, the gizmo and the measures (an SVG over the 3D); display modes (top right) */
+.vt{position:absolute;left:10px;top:12px;z-index:4;display:flex;flex-direction:column;gap:3px}
+.vt .ib{width:30px;height:30px;background:var(--hud)}.vt .ib[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fly{position:absolute;left:48px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:3px 5px;max-width:calc(100% - 60px);font-size:10.5px}
+.fly label{font-weight:500;font-size:10.5px;margin-left:2px}.fly small{color:var(--muted);font-size:10px;letter-spacing:.06em;font-weight:500}
+.fly input{width:62px;font:inherit;font-size:11px;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:2px 4px}.fly input:focus{outline:none;border-color:var(--ink)}
+.fly .ib{width:24px;height:24px}.fly .ib svg{width:13px;height:13px}
+.fly .ab{font:inherit;font-weight:500;font-size:10.5px;width:24px;height:24px;border:1px solid var(--line);border-radius:2px;background:var(--bg);cursor:pointer;padding:0}.fly .ab[aria-pressed="true"]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.ic button{padding:5px 7px;line-height:0}.ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tools .ib{width:27px;height:27px;background:var(--hud)}.tools .ib:disabled{opacity:.4;cursor:default}
+.gz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.gz .h{pointer-events:stroke;cursor:grab}.gzdrag,.gzdrag *{cursor:grabbing !important}.gz .dot{fill:var(--ink)}
+.gz .secp{fill:color-mix(in srgb,var(--mark) 9%,transparent);stroke:var(--mark);stroke-width:1.2;stroke-dasharray:5 4}
+.gz .ml{stroke:var(--ink);stroke-width:1.5}.gz .mlh{stroke:var(--bg);stroke-width:4.5;stroke-linecap:round;opacity:.9}.gz .mp{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.gz .mlab{pointer-events:all}.gz .mlab rect{fill:var(--ink)}.gz .mlab text{fill:var(--bg);font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:11px}
+#cv.meas{cursor:crosshair}
+/* v5 markers: one per part and job, on that part; the card: ring, title, one line, one picture, three icons */
+.wmb span{display:none}.wcard{width:260px}.wc1{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;margin-right:26px}
+.wc1 .rg{position:relative;display:block;width:42px;height:42px;margin:0;pointer-events:none}.wc1 .rg svg{width:42px;height:42px}.wc1 .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:10px;letter-spacing:0}
+.wc1 h4{margin:0 0 2px}.wc1 p{margin:0;font-size:11px;line-height:1.4;max-height:4.2em;overflow:hidden}
+.wpic1{display:block;width:100%;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--soft);cursor:zoom-in}.wpic1 img{display:block;width:100%;max-height:150px;object-fit:contain}
+/* 5 Dec: stress markers' labels; several cards, dragged by the header, a leader to each; the side panels' widths; ANALYSIS (units, the case's colours); BOM */
+.wmb.lbl span{display:block;max-width:200px}.wmb.z span{color:var(--muted)}.wmb b.sm{font-size:8px;letter-spacing:0}
+.wm line.cl{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}.wcard .wc1{cursor:grab;touch-action:none}.wcard.drag{user-select:none}.wcard.drag .wc1{cursor:grabbing}
+.rsz{position:absolute;top:0;bottom:0;width:7px;z-index:4;cursor:col-resize;touch-action:none}.rsz.right{right:-4px}.rsz.left{left:-4px}.rsz:hover,.rsz.on{background:var(--line)}.folded>.rsz{display:none}
+@media (min-width:821px){.tree:not(.folded){position:relative;width:var(--tw,300px)}.side:not(.folded){position:relative;width:var(--sw,384px)}}
+@media(min-width:821px){
+  .stage>.view{min-width:min(40vw,460px)}
+  .stage>.tree:not(.folded),.stage>.side:not(.folded){flex-shrink:1;min-width:0}
+}
+@media (max-width:820px){.rsz{display:none}}
+.lhd{display:flex;align-items:center;gap:8px;margin:0 0 10px}.lhd .wsum{margin:0;flex:1}.ib.un{width:auto;min-width:28px;padding:0 6px;font-size:10px;font-weight:500;letter-spacing:.04em;color:var(--ink)}
+.bsw{position:sticky;top:-14px;z-index:1;background:var(--bg);display:flex;gap:6px;align-items:center;padding:4px 0 8px}.bsw input{flex:1;min-width:0;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);padding:4px 7px}
+.bgp h4{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 4px}
+/* (10 Dec, layout) the delivery destination: one plain line and its edit button (a making method's suppliers) */
+.shop-destination{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0 0 10px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.shop-destination>span{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}.shop-destination strong{font-weight:500;font-size:12px;overflow-wrap:anywhere}
+.shop-destination small{color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}.shop-destination>span>small{flex:none;white-space:nowrap}.shop-destination .ib{width:28px;height:28px;flex:none}
+.shop-destination .shop-destination-note{flex-basis:100%;font-size:10.5px;letter-spacing:0;text-transform:none}
+.bom-review-line a{font-weight:500;font-size:12px;color:var(--ink);overflow-wrap:anywhere}.bom-review-line{margin-top:-4px}          /* (round 2: the review records' list, linked from the BOM) */
+@media(max-width:520px){.project-sheet .project-component-form label{grid-template-columns:1fr;gap:3px}}
+:is(.component-sheet,.face-loads) .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* (10 Dec, layout) the component sheet (the timeline's Edit: features, sizes, roll back, a new feature, drawing notes, mounting) and the Analysis face loads */
+.project-sheet.component-sheet{width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(86vh,860px);padding:0;border:1px solid var(--ink);border-radius:2px;flex-direction:column}.component-sheet[open]{display:flex}          /* (.project-sheet comes later in this sheet: the two classes win) */
+.component-sheet .cs-head{display:flex;align-items:baseline;gap:10px;padding:12px 10px 10px 16px;border-bottom:1px solid var(--line)}.component-sheet .cs-head h3{margin:0;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.component-sheet .cs-head small{flex:1;color:var(--muted);font-size:10.5px}.component-sheet .cs-head .ib{width:30px;height:30px;font-size:18px}
+.component-sheet .cs-body{flex:1;min-height:0;overflow:auto;padding:4px 16px 14px}.component-sheet .cs-status{margin:0;padding:6px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.component-sheet .cs-status:empty{display:none}
+.cs-sec{padding:10px 0;border-bottom:1px solid var(--line)}.cs-sec:last-child{border-bottom:0}.cs-sec h4{margin:4px 0 8px;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.cs-feature{border-bottom:1px solid var(--line);padding:6px 0}.cs-feature summary{cursor:pointer;overflow-wrap:anywhere}.cs-feature[data-suppressed=true] summary{color:var(--muted)}.cs-feature p{margin:4px 0;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.cs-moves p{margin:3px 0;overflow-wrap:anywhere}.cs-moves a{font-weight:500;color:var(--ink)}          /* (round 2: a component's assembly steps, each a link) */
+.cs-param{display:flex;align-items:center;gap:6px;margin:5px 0}.cs-param label{display:flex;align-items:center;gap:6px;font-size:11.5px}.cs-param input{width:7em;min-height:28px}
+.cs-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.component-sheet :is(input,select,textarea,button),.face-loads :is(input,select,button){font:inherit;color:inherit}.component-sheet :is(input,select,textarea),.face-loads :is(input,select){background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:0 6px}:root[data-theme=dark] :is(.component-sheet,.face-loads) :is(input,select,textarea){color-scheme:dark}.component-sheet .project-component-form label{grid-template-columns:150px minmax(0,1fr)}.component-sheet .project-component-form :is(input,select,textarea){width:100%;box-sizing:border-box;min-height:28px}
+.face-loads{padding:12px 14px;border-top:1px solid var(--line)}.face-loads h4{margin:0 0 8px;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.face-loads h4 small{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:300;text-transform:none;letter-spacing:0;color:var(--muted)}
+.face-loads .face-load{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0;padding:5px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.face-loads .face-load-form{margin-top:10px}.face-loads .face-load-form label{grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px}.face-loads .face-load-form :is(input,select){width:100%;min-width:0;box-sizing:border-box;min-height:28px}          /* (beats the shared form's 145 px label column: the panel is ~300 px) */
+@media(max-width:520px){.project-sheet.component-sheet{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}}
+#print-parts[data-empty=true]::before{content:'No component uses this method: the whole unit shows in X-ray.';display:block;padding:4px 0 8px;color:var(--muted);font-size:11px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 26px 62px 54px;gap:3px 6px;padding:5px 2px;border-bottom:1px solid var(--line);font-size:11px;cursor:pointer;align-items:baseline}
+.br>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br>span:nth-child(2),.br>span:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}.br>span:nth-child(3){font-size:9.5px;letter-spacing:.06em;color:var(--muted)}.br>span:first-child{font-weight:500}
+.br>.bx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:10px;white-space:normal}.bdl{display:inline-block;border:1px solid var(--ink);border-radius:2px;padding:0 5px;font-size:9.5px;font-weight:500;letter-spacing:.06em;text-decoration:none;color:var(--ink)}.bdl:hover{background:var(--ink);color:var(--bg)}.bdl.ok{border-color:var(--ok);color:var(--ok)}.bdl.bad{border-color:var(--bad);color:var(--bad)}
+.br>.bn{grid-column:1/-1;margin:0;font-size:10px;color:var(--warn)}
+.br>span:first-child{white-space:normal;overflow-wrap:anywhere}          /* (12 Dec) a component's name is never cut: 'Button head scr…' twelve times, each with its own price, told no part apart; a long name takes a second line */
+.view.nomk .wm,.view.nomk .wcard{display:none !important}.wcard.prev{pointer-events:none}
+.project-sheet{max-width:min(95vw,1100px);max-height:92vh;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px}.project-sheet img{max-width:100%;max-height:76vh;display:block;margin-top:8px}
+.project-positions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 12px}.project-positions label{display:flex;align-items:center;gap:4px}.project-positions select{font:inherit;max-width:100%}.project-positions button[aria-pressed=true]{color:var(--bg);background:var(--ink)}
+#review-tools{margin:4px 12px;font-size:12px;flex:none}#review-tools summary{cursor:pointer}#review-tools p{margin:5px 0;color:var(--muted)}#review-tools button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:3px;padding:4px 7px;cursor:pointer}#review-tools div{display:flex;gap:4px}#review-status{display:block}
+#design-actions{margin:6px 12px}
+
+.project-component-form label{display:grid;grid-template-columns:145px 1fr;gap:8px;margin-bottom:8px}.project-component-form input{width:12em}.project-component-form button+button{margin-left:7px}
+.projects-menu{color:var(--muted);font:inherit;font-weight:500;text-decoration:none}.projects-menu:hover{color:var(--ink);text-decoration:underline}
+.lsep{display:block;width:1px;height:16px;background:var(--line);margin:0 12px;flex:none}
+.sh .tabs{order:0}.sneeds{order:1}.livedot{order:3}.lcar{order:4}.rcount{order:2;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;margin:0 0 0 10px;font:inherit;font-size:10px;font-weight:500;letter-spacing:.08em;border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 2px;white-space:nowrap}.rcount.on{color:var(--ink)}.rcount .pdot{margin-right:5px}
+@media (max-width:820px){.lsep{margin:0 8px}}
+/* 6 Dec, round 7: tool options in a column beside the tool rail; CONFIGURATIONS and PARAMETRIC like MECHANISMS; chat snapshots; the lower right section folds to its header; the ACTIVITY board */
+.fly{flex-direction:column;flex-wrap:nowrap;align-items:stretch;max-width:none;gap:4px;padding:5px}.fly .fr{display:flex;align-items:center;gap:4px}.fly input{width:64px}.fly .ib{align-self:center}
+.seg.col{display:flex;flex-direction:column}.seg.col button{margin:0 0 -1px 0;width:28px;height:26px;display:flex;align-items:center;justify-content:center;padding:0}.seg.col button svg{width:14px;height:14px}
+.dot{display:inline-block;border-radius:50%;background:var(--ink)}.seg button[aria-pressed="true"] .dot{background:var(--bg)}.prm input[type=range]{width:100%;accent-color:var(--ink)}@media (min-width:821px){.tools{left:52px}.tools .trow{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}}
+.cfg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px}.cfg>span:first-child{font-size:10px;letter-spacing:.1em;font-weight:500}.cfg .seg button{font-size:9.5px;padding:4px 7px}
+.prm{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 8px;align-items:center;margin:4px 0 8px}.prm label{grid-column:1/-1;font-size:10.5px}.prm input[type=number]{width:64px;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);padding:2px 4px}
+.chsn{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px 0 14px}.chsn .sn{position:relative;width:64px;height:42px;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--soft)}.chsn img{display:block;width:100%;height:100%;object-fit:cover}
+.chsn .sn button{position:absolute;top:2px;right:2px;width:16px;height:16px;padding:0;border:0;border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:11px;line-height:16px}
+.lcar{margin-left:auto;width:22px;height:22px;flex:none}.lcar svg{width:12px;height:12px}.side.lowfold .lcar svg{transform:rotate(-90deg)}.side.folded .lcar{display:none}.side.lowfold .pane{display:none !important}.side.lowfold .chat{flex:1 1 0}.sh{cursor:pointer}.sh .tabs button{cursor:pointer}
+.acth{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}.acth .grow{flex:1}.acth .seg button{font-size:9.5px;padding:3px 7px}
+.board{container-type:inline-size}.lanes{display:flex;flex-direction:column;gap:12px}.lane h5{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.12em;margin:0 0 6px;display:flex;justify-content:space-between}.lane h5 small{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;color:var(--muted)}
+@container (min-width:700px){.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}}
+.bc{border:1px solid var(--line);border-radius:2px;padding:7px 8px;margin:0 0 6px;font-size:11px;background:var(--bg);cursor:default}.bc.iss{cursor:pointer}.bc.need{border-color:var(--warn)}.bc.bad{border-color:var(--bad)}
+.bc .bk{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;letter-spacing:.08em;color:var(--muted)}.bc .bt{font-weight:500;margin:2px 0 1px;font-size:11px}.bc .ba{margin:0 0 4px;line-height:1.35}.bc img{display:block;width:100%;max-height:110px;object-fit:cover;border:1px solid var(--line);border-radius:2px;margin:4px 0}
+.bc .pb{height:3px;background:var(--line);margin:5px 0 2px}.bc .pb i{display:block;height:100%;background:var(--ink)}.bc .qa{display:flex;gap:6px;margin-top:6px}.bc .chips{margin:3px 0 0}.wcard .jt{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em;margin:0 0 2px}.st3{margin:8px 0 0;padding-left:16px;font-size:10.5px;line-height:1.4}.st3 time{color:var(--muted);margin-right:6px}
+.wmb.spin .pr{stroke-dasharray:22 72;transform-box:fill-box;transform-origin:center;animation:wspin 1.1s linear infinite}@keyframes wspin{to{transform:rotate(360deg)}}.chf .ib.rec{color:var(--bad);border-color:var(--bad)}
+.ut{width:100%;font-size:10px;margin:2px 0 6px}.ut td,.ut th{text-align:right;padding:2px 4px}.ut td:first-child,.ut th:first-child{text-align:left}
+.sh #sfold{order:5;width:24px;height:24px;flex:none}.side.folded .sh{flex-direction:column;align-items:center;justify-content:flex-start;gap:6px}.side.folded .sh>:not(#sfold):not(.sneeds){display:none}.side.folded #sfold{order:-1;margin:0}
+.hdiv{flex:none;height:7px;margin:-3px 0 -4px;position:relative;z-index:2;cursor:row-resize;touch-action:none}.hdiv:hover,.hdiv.on{background:var(--line)}.side.folded .hdiv{display:none}
+.side.chsz .chat{flex:0 0 var(--chh)}.side.tabsoff .sh,.side.tabsoff .pane{display:none !important}.side.tabsoff .chat{flex:1 1 0;border-bottom:0}.wca{display:flex;gap:4px;margin-top:8px}.wca .ib{width:28px;height:28px}.wca .ib:disabled{opacity:.4;cursor:default}
+/* v5 workspaces: the rail (left), each workspace's panel; mechanisms as compact rows */
+.rail{flex:none;width:46px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;background:var(--bg)}
+.rail button{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid transparent;border-radius:2px;color:var(--muted);cursor:pointer;padding:0}
+.rail button[hidden]{display:none}.rail button:hover{color:var(--ink);border-color:var(--line)}.rail button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.rail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rail button.act::after{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:1px solid var(--bg);animation:pl 1.2s ease-in-out infinite}
+.tree{width:300px}.ws{flex:1;min-height:0}#ws-design{display:flex;flex-direction:column;--insp-h:clamp(150px,30%,300px)}
+#tree.folded .ws,#tree.folded #texp{display:none}          /* (10 Dec, round 2) folded: only the chevron; an id rule (#ws-design, #ws-manufacturing) never shows a workspace in the strip */
+#ws-design>#panel{flex:0 1 var(--insp-h);min-height:0;border-top:1px solid var(--line);padding:12px 14px 10px;overflow:auto}          /* the Inspector dock: its own height, with or without a selection */
+/* (10 Dec, round 3) the dock's splitter: the owner sets the dock's height (kept on this device); all the way down the dock folds to its title line (one fixed height,
+   empty or not); the Browser keeps at least 35 % of the column however far up it is dragged. A selection changes neither height. */
+.psplit{flex:none;height:7px;margin:-3px 0 -4px;position:relative;z-index:2;cursor:row-resize;touch-action:none;outline:0}.psplit[hidden]{display:none}.psplit:hover,.psplit.on{background:var(--line)}.psplit:focus-visible{box-shadow:inset 0 0 0 2px var(--sel-edge)}
+@media(min-width:821px){#ws-design>#tl{min-height:35%}}
+#ws-design>#panel.folded{flex:0 0 42px;padding-top:9px;padding-bottom:9px;overflow:hidden}#panel.folded #pb{display:none}#panel.folded .ph{align-items:center;min-height:24px;cursor:pointer}#panel.folded .ph h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree .pane{padding:12px 14px 20px}.wsum{margin:0 0 10px;font-size:11px}.wsum b{font-weight:500}
+.cfl{margin:0;padding-left:18px;font-size:10.5px}.cfl li{margin:0 0 6px}.grid.shop td:first-child{max-width:190px}
+.km{display:grid;grid-template-columns:16px minmax(0,1fr) 84px 52px;gap:6px;align-items:center;margin:0;min-height:26px}.km small{display:none}
+.km>span{font-size:10.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km.off>span{opacity:.38}
+.km>b{font-weight:500;font-size:10.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}.km input{margin:0}
+.ki{display:block;line-height:0}.ki svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lcl{display:flex;flex-direction:column;margin:0 0 10px;border-top:1px solid var(--line)}
+.lcl button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:5px 4px;font:inherit;font-size:11px;cursor:pointer;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcl button:hover{background:var(--soft)}.lcl button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.lcl b{font-weight:500;display:inline-block;min-width:66px}
+.led{display:flex;align-items:center;gap:5px;margin:0 0 6px;font-size:10.5px}.led label{font-weight:500;font-size:10px;letter-spacing:.06em;min-width:42px}
+.led input{width:52px;font:inherit;font-size:11px;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:2px 4px}.led input:focus{outline:none;border-color:var(--ink)}
+.led span,.led small{color:var(--muted)}.lty{font-size:10.5px;color:var(--muted);margin:8px 0 4px}
+.gz .lpad{fill:color-mix(in srgb,var(--orange) 24%,transparent);stroke:var(--orange);stroke-width:1.5}.gz .h2{pointer-events:all;cursor:grab}
+/* v5 chat: the coordinator's conversation on top of the right panel */
+.chat{flex:1.3 1 0;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}.side.lowfold .chat{border-top:0}.side.folded .chat{display:none}
+/* 9 Dec 23:40: the activity on top, closed by default; the chat below it with the message box at the bottom. What waits for the owner shows as icons in the header, also on the folded panel */
+.sneeds{display:flex;align-items:center;gap:4px;margin-bottom:6px;flex:none}.sneeds[hidden]{display:none!important}.sneeds button{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 5px 0 4px;border:1px solid var(--warn);border-radius:2px;background:var(--bg);color:var(--warn);font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;font-variant-numeric:tabular-nums}.sneeds button.rv{border-color:var(--line);color:var(--ink)}.sneeds button:hover{background:var(--warn);border-color:var(--warn);color:var(--bg)}.sneeds button.rv:hover{background:var(--soft);border-color:var(--ink);color:var(--ink)}.sneeds button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}.sneeds svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.side.folded .sneeds{flex-direction:column;margin:0}.side.folded .sneeds button{flex-direction:column;width:26px;height:auto;padding:4px 0;gap:2px}
+.chh{display:flex;align-items:center;gap:8px;padding:10px 12px 8px 14px;border-bottom:1px solid var(--line)}.chh h3{font-size:12px;letter-spacing:.1em}.chh small{flex:1;text-align:right;color:var(--muted);font-size:10px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chl{flex:1;min-height:0;overflow:auto;padding:10px 14px;overscroll-behavior:contain}
+.cm2{margin:0 0 12px}.cm2 header{font-size:9.5px;font-weight:500;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}.cm2>div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11.5px;line-height:1.5}
+.cm2.me>div{border-left:2px solid var(--ink);padding-left:8px}.cm2.me header{padding-left:10px}
+/* (11 Dec) who wrote what, at a glance: your messages lean right on a light panel, the agent's lean left with a thin rule; sharp corners, no bubbles */
+.cm2.me{margin-left:14%;background:var(--soft);border-radius:2px;padding:6px 10px}.cm2.me>div{border-left:0;padding-left:0}.cm2.me header{padding-left:0;text-align:right}.cm2.co{margin-right:14%;border-left:2px solid var(--line);padding:2px 0 2px 10px}
+.cm2 .long{max-height:15em;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.chf{display:flex;gap:6px;align-items:flex-end;padding:8px 10px 10px 14px;border-top:1px solid var(--line)}
+.chf textarea{flex:1;min-height:38px;max-height:140px;resize:vertical;font:inherit;font-size:11.5px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:6px 8px}.chf textarea:focus{outline:none;border-color:var(--ink)}
+.side .pane{flex:1 1 0}
+/* 5 Dec: the console (the page's own session) in the chat; ACTIVITY = now + history with pictures */
+.chh .seg button{font-size:9.5px;padding:4px 7px}.chh .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chh .ib{width:24px;height:24px;flex:none}.chh .ib:disabled{opacity:.35;cursor:default}
+#chat-provider{max-width:102px;height:26px;padding:2px 4px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;font:inherit}.chh small.wk{color:var(--warn)}.chh small.nd{color:var(--bad)}.side.vsc #chnew{display:none}
+.ct{display:flex;gap:6px;align-items:baseline;margin:0 0 4px;font-size:10.5px;color:var(--muted);min-width:0}.ct b{flex:none;font-weight:500;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.ct span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct i{flex:none;font-style:normal;font-size:10px}.ct.run i::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);animation:pl 1.2s ease-in-out infinite}
+.ct.bad i,.ct.bad b{color:var(--bad)}.ct.sub{padding-left:12px}.ct+.cm2,.cask+.cm2{margin-top:10px}
+.cask{border:1px solid var(--ink);border-radius:2px;padding:7px 9px;margin:4px 0 10px;font-size:11px}.cask b{font-weight:500;font-size:9.5px;letter-spacing:.08em}.cask code{display:block;margin:4px 0;font:inherit;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere;max-height:9em;overflow:auto}
+.cask small{display:block;color:var(--muted);font-size:10px}.cask .acts2{margin:6px 0 0}.cask.done{border-color:var(--line)}.cask.done .acts2{display:none}.cask .stt{margin-left:6px}
+.cnote,.cerr{margin:0 0 8px;font-size:10.5px;color:var(--muted)}.cerr{color:var(--bad)}.caret{display:inline-block;width:6px;height:11px;background:var(--ink);vertical-align:-1px;margin-left:2px;animation:pl 1s steps(2) infinite}
+#act-feed{margin-top:14px}.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px}.fh .wh{margin:0}.fh .btn{padding:2px 7px;font-size:9.5px}.fh .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fp{display:grid;grid-template-columns:52px 112px minmax(0,1fr);gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11px}.fp time{color:var(--muted);font-size:10px}
+.fp>button{display:block;position:relative;width:112px;aspect-ratio:4/3;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--soft);cursor:zoom-in;overflow:hidden}.fp img{display:block;width:100%;height:100%;object-fit:contain}
+.fp>button>i{position:absolute;top:3px;right:3px;font-style:normal;font-weight:500;font-size:9.5px;line-height:1;padding:2px 4px;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.fp>div{min-width:0;font-size:10px;line-height:1.45;color:var(--muted)}.fp>div b{display:block;color:var(--ink);font-weight:500;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fp>div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stt.toapp{color:var(--mark)}.iw{margin:6px 0;font-size:10.5px;color:var(--muted)}.iw q{color:var(--ink)}
+/* (10 Dec, tasks lane) THE RIGHT PANEL. Its header: ACTIVITY (a title: no tab underline while it is the only tab), the icons of what matters with their counts,
+   the live dot and the left panel's fold chevron, mirrored, at the corner. Folded: a slim strip, the chevron on top and the icons stacked under it.
+   Activity: NEEDS YOU, RUNNING, DONE and a History row; the chat right under it, no gap */
+#side .sh{padding:10px 10px 8px 14px;gap:8px;cursor:default;min-height:43px;border-bottom:1px solid var(--line)}
+#side .sh .tabs{flex:none}#side .sh .ib{margin:0}#side .livedot{margin:0 0 0 auto}#side .sneeds{margin:0}
+#stabs:not(:has(#tabpart:not([hidden]))) [data-t=activity]{border-bottom-color:transparent;color:var(--ink);font:800 12px/1.2 'Gabarito',system-ui,sans-serif;letter-spacing:.1em;padding:0;cursor:default}
+#side.folded .sh{padding:10px 4px;border-bottom:0;min-height:0}#side.folded .sh .livedot{display:none}
+#sneeds button{border-color:var(--line);color:var(--ink);min-width:28px;justify-content:center}#sneeds button.k-need{border-color:var(--warn);color:var(--warn)}#sneeds button.k-issues{border-color:var(--mark);color:var(--mark)}
+#sneeds button.k-run svg{stroke:var(--orange)}#sneeds button.k-new svg{stroke:var(--ok)}#sneeds button:hover,#sneeds button.k-need:hover,#sneeds button.k-issues:hover{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+#side.folded #sneeds button{width:26px;min-width:0;padding:4px 0}
+/* (11 Dec) the folded strip: the chat's icon at its bottom, with the number of new replies */
+#schat{display:none}#side.folded{position:relative}#side.folded #schat{display:flex;flex-direction:column;align-items:center;gap:3px;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:26px;padding:5px 0;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}#side.folded #schat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4}#side.folded #schat b{font:500 10px/1 'JetBrains Mono',ui-monospace,monospace}#side.folded #schat.has{border-color:var(--ink)}#side.folded #schat:hover{background:var(--soft);border-color:var(--ink)}
+
+/* (11 Dec) open panel: the icons are the second row under the ACTIVITY title; needs you is a red '!', grey at 0 */
+#side:not(.folded) .sh{flex-wrap:wrap;row-gap:6px;padding-top:5px;padding-bottom:9px;min-height:0;flex:none}          /* (11 Dec: never squeezed by a long chat: its second row stayed under the CHAT title on the project pages) */
+#side:not(.folded) #sneeds{order:10;flex:1 0 100%;display:flex;gap:6px;padding:0}          /* (11 Dec: the same height as the chat's header) */#sneeds button.k-need{border-color:var(--bad);color:var(--bad)}#sneeds button.k-need svg{stroke:var(--bad)}#sneeds button.k-need.zero{border-color:var(--line);color:var(--muted);cursor:default}#sneeds button.k-need.zero svg{stroke:var(--muted)}#sneeds button.k-need.zero:hover{background:none;border-color:var(--line);color:var(--muted)}/* (11 Dec) ACTIVITY closed by default (its two rows), one group at a time from its icon, all groups only when dragged open; CHAT has its own title row */
+@media (min-width:700px){#side.act-closed #pane-activity{display:none !important}#side.chsz #pane-activity{min-height:0 !important}#side.chsz #pane-activity{overflow:auto}#side.chat-min .chat>:not(.chtitle):not(.chh){display:none !important}#side.chat-min .chat{flex:0 0 auto !important}#side.chat-min #pane-activity{display:block !important;flex:1 1 auto !important;max-height:none !important;overflow:auto}#side.act-closed .chat{flex:1 1 auto !important}#side.act-one #pane-activity>.ag:not(.act-sel),#side.act-one #pane-activity>#approvals:not(.act-sel){display:none !important}}          /* (11 Dec: the panel states are the desktop column's and the tablet's panel under the 3D; a phone shows Activity as its own view) */.chtitle{display:flex;align-items:center;justify-content:space-between;min-height:24px}.chtitle{font:800 12px/1.2 'Gabarito',system-ui,sans-serif;letter-spacing:.1em;padding:10px 12px 0 14px;color:var(--ink);text-transform:uppercase}.chtitle+.chh{padding-top:6px}
+#bom-status{margin:12px 0 4px}#bom-status>summary{cursor:pointer;font-size:11px;letter-spacing:.04em;color:var(--muted)}#bom-status>summary:hover{color:var(--ink)}#bom-status .bom-review-line{margin-top:6px}#sneeds button.k-done svg{stroke:var(--ok)}#sneeds button.k-hist svg{stroke:var(--muted)}#p-need-none,#need-none{display:none !important}
+/* (11 Dec) the tablet (700-820 px): the panel sits under the 3D, so folded it is a strip along the bottom: the icons in a row, the chat icon and the chevron at its right; the chevron points down while open, up while folded */
+@media (min-width:700px) and (max-width:820px){#side.folded .sh{flex-direction:row;justify-content:flex-start;align-items:center;gap:6px;padding:4px 10px;height:34px}#side.folded #sfold{order:5;margin:0 0 0 auto}#side.folded #sneeds{display:flex;flex-direction:row;gap:6px}#side.folded #schat{left:auto;right:44px;top:4px;bottom:auto;transform:none;flex-direction:row;width:auto;height:26px;padding:0 6px}#side #sfold svg{transform:rotate(90deg)}#side.folded #sfold svg{transform:rotate(-90deg)}}
+
+#side #pane-activity{padding:2px 14px 12px;min-height:96px}#side .chat{border-top:1px solid var(--line)}
+@media (min-width:700px){#side:not(.chsz) #pane-activity{flex:0 1 auto;max-height:62%}}          /* (round 2) Activity as tall as what it shows (at most 62 %), the chat (the one that grows) right under it: no blank band; the splitter sets the chat's height */
+#pane-activity .apv.ag{margin:0;padding:0 0 6px;border-bottom:1px solid var(--line)}#pane-activity .apv-h{min-height:38px}
+#pane-activity details.ag{border-bottom:1px solid var(--line)}#pane-activity details.ag:last-child{border-bottom:0}
+#pane-activity .ag>summary{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;list-style:none}#pane-activity .ag>summary::-webkit-details-marker{display:none}
+#pane-activity .ag>summary strong{font:800 12px/1.3 'Gabarito',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+#pane-activity .ag>summary:focus-visible,.atk:focus-visible,.wti:focus-visible,.slive:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.agn{min-width:18px;height:18px;padding:0 5px;border:1px solid var(--line);border-radius:2px;color:var(--ink);font:500 10px/16px 'JetBrains Mono',ui-monospace,monospace;text-align:center}.agn[hidden]{display:none}
+.ag-run>summary .agn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.agc{width:12px;height:12px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.ag[open]>summary .agc{transform:rotate(90deg)}
+.ag-run>summary .act-icon{color:var(--orange)}.ag-done>summary .act-icon{color:var(--ok)}.ag-hist>summary .act-icon,.ag-hist>summary strong{color:var(--muted)}
+.ag[open]>summary{margin-bottom:2px}.ag0{margin:0 0 10px;font-size:10.5px;color:var(--muted)}
+#pane-activity.one>:not(#act-now){display:none !important}#need-iss{border-bottom:0 !important;border-top:1px solid var(--line);margin-top:4px}#need-iss>summary{min-height:32px}#need-iss>summary strong{font-size:11px}#need-iss>summary .act-icon{color:var(--mark)}#need-iss[hidden]{display:none}#need-iss #activity-needs>a:first-child{display:inline-block;margin:2px 0 6px;font-size:10.5px}#ag-done .geometry-changes{border-top:1px solid var(--line);margin:0}
+.atk,.slive,.wti{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;padding:7px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.atk:first-child{border-top:0}.atk:hover,.slive:hover,.wti:hover{background:var(--soft)}
+:is(.atk,.slive,.wti) .rg{position:relative;left:auto;top:auto;display:block;width:24px;height:24px;margin:0;pointer-events:none}:is(.atk,.slive,.wti) .rg svg{width:24px;height:24px}
+:is(.atk,.slive,.wti) .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px}.atk.done .rg.g b{color:var(--ok)}.atk.done .rg.r b{color:var(--bad)}
+.atk-t,.slive>span:last-child,.wti>span:last-child{min-width:0}.atk-t b,.slive b,.wti b{display:block;font-weight:500;font-size:11.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atk-t small,.slive small,.wti small{display:block;color:var(--muted);font-size:10.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slive small em{font-style:normal;color:var(--bad)}
+.atk-w{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:9.5px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}.atk-w i{font-style:normal;color:var(--ink)}
+.atk-w em{font-style:normal;border:1px solid var(--line);border-radius:2px;padding:0 4px;line-height:15px}.atk-w em.bld{border-color:var(--ink);color:var(--ink)}.atk.paused .atk-t b{color:var(--muted)}
+/* a tab's tasks with no parts in the model: compact items in the view's corner */
+.wtl{position:absolute;left:52px;top:100px;z-index:4;display:flex;flex-direction:column;gap:4px;width:min(260px,calc(100% - 64px));pointer-events:none}.wtl[hidden]{display:none}
+.wtl .wti{pointer-events:auto;grid-template-columns:20px minmax(0,1fr);padding:5px 8px;border:1px solid var(--line);border-radius:2px;background:var(--hud);backdrop-filter:blur(4px)}
+.wtl .wti.on{border-color:var(--ink)}.wtl .wti .rg,.wtl .wti .rg svg{width:20px;height:20px}.wtl .wti.more{display:block;font-size:10px;color:var(--muted);padding:4px 8px}
+.view.nomk .wtl{display:none !important}
+/* the card: what is being done now, its tab and time, its parts, its picture; PAUSE and MESSAGE only */
+.wcard .wnow{margin:0;font-size:11px;line-height:1.4;max-height:4.2em;overflow:hidden}.wcard .wmeta{margin:8px 0 2px;font-size:10px;letter-spacing:.04em;color:var(--muted)}
+.wcard .wparts{margin:2px 0;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wca .ib.pz{border-color:var(--ink)}.wca .ib[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Analysis: the stress run going now, beside the stress results; a warning only when the map shown is not this case's current result */
+.stress-live{margin:10px 0 0}.stress-live:empty{display:none}.stress-live .slive{border:1px solid var(--line);border-radius:2px;padding:6px 8px;margin:0 0 4px}.stress-live .slive small{white-space:normal}
+.map-warn{margin:8px 0 0;padding:5px 8px;border-left:2px solid var(--warn);font-size:10.5px;color:var(--ink)}.map-warn[hidden]{display:none}
+/* a tab icon's heartbeat, listed on hover */
+.wsl{position:fixed;z-index:60;max-width:300px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink);font-size:11px;box-shadow:0 6px 20px rgba(0,0,0,.12);pointer-events:none}.wsl[hidden]{display:none}
+.wsl b{display:block;font:800 10.5px/1.3 'Gabarito',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}.wsl p{display:grid;grid-template-columns:8px minmax(0,1fr);gap:0 7px;margin:3px 0 0}
+.wsl p i{width:7px;height:7px;margin-top:4px;border-radius:50%;background:var(--orange)}.wsl p.z i{background:var(--muted)}.wsl p span{font-weight:500}.wsl p small{grid-column:2;color:var(--muted);font-size:10px}
+/* MESSAGE: a task attached to the chat as a chip, on the message being written and on the message sent */
+.chsn .sn.tchip{display:inline-flex;align-items:center;gap:6px;width:auto;max-width:260px;height:auto;min-height:30px;padding:4px 22px 4px 7px;background:var(--bg);border-color:var(--ink)}
+.sn.tchip svg{flex:none;width:12px;height:12px;fill:none;stroke:var(--orange);stroke-width:2}.sn.tchip>span{min-width:0;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sn.tchip b{font-weight:500}
+.tchips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;white-space:normal}.tchips .sn.tchip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 7px;border:1px solid var(--line);border-radius:2px}
+@media (max-width:820px){.wtl{left:8px;top:92px}.atk,.wti,.slive{min-height:44px}}
+@media (max-width:820px){.rail{display:none}}
+@media (max-width:820px){.wcard{left:6px !important;right:6px;top:auto !important;bottom:6px;width:auto;max-height:76%}.wpic{left:6px;right:6px;top:6px;bottom:auto;width:auto}.wpic img{max-height:26vh}}
+@media (max-width:1180px){.bar{flex-wrap:wrap}}
+@media (max-width:820px){
+  .tree{display:none}.side{width:auto;height:52%;border-left:0;border-top:1px solid var(--line);order:2}.side.folded{height:34px;width:auto}.tools{top:8px;right:112px;max-width:calc(100% - 120px)}
+  .stage{flex-direction:column}
+  #q{width:150px}#qres{width:min(340px,90vw)}.legend{bottom:46px}
+}
+/* 6 Dec, the PHONE (narrower than 700 px): one screen at a time and a tab bar at the bottom (CHAT, ACTIVITY, ISSUES, 3D; work8.js sets body[data-pm]); the 3D view keeps its
+   size behind the other screens (it does not draw there); large touch targets, nothing only on hover, the safe areas, no sideways scroll. Wider: as before */
+.ptabs,.pagent,.card .qa,#lb .lbx,#lb .lbn{display:none}@media (min-width:821px){.bar .pgear{width:30px;height:30px;flex:none}.bar .pgear svg{width:16px;height:16px}}
+.tools .ib[aria-pressed="true"]{background:var(--ink)}.fp>div .kt{display:inline-block}          /* (a pressed tool showed its icon white on white; a picture's kind tag took the whole line) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (max-width:699px){
+  html,body{height:var(--vvh,100%)}
+  body{padding:0;font-size:13px}
+  button,.chips button,.ptabs button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .bar{flex-wrap:nowrap;gap:8px;padding:calc(6px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))}
+  .bar h1{font-size:13px;letter-spacing:.06em}.bar .find,.bar .grp,#theme{display:none}#status{font-size:10px;padding:6px 8px}#open{left:8px;width:calc(100vw - 16px)}
+  .bar{grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px}.bar .logo{display:none}.projects-menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .projects-menu{min-width:40px;min-height:40px;justify-content:center;margin-left:-8px}.projects-menu svg{display:block;width:18px;height:18px}.bar-c{gap:6px;justify-content:flex-start}
+  .bar h1{flex:0 1 auto}.bar-l,.bar-r{flex-shrink:0}          /* (10 Dec, layout) a phone: the title takes the width; the back arrow to Projects, the brief icon and Settings stay */
+  .pgear{display:inline-flex;width:40px;height:40px}.pgear svg{width:18px;height:18px}
+  .stage{position:relative;flex-direction:column}
+  .stage>.view{position:absolute;inset:0}
+  .stage>.side{position:absolute;inset:0;width:auto;height:auto;border:0;z-index:5;order:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  body:not([data-pm="3d"]) .stage>.view{visibility:hidden}
+  body[data-pm="3d"] .stage>.side{display:none}
+  body[data-pm="3d"].psheet .stage>.view{bottom:55%}
+  body[data-pm="3d"].psheet .stage>.side{display:flex;top:45%;border-top:1px solid var(--ink)}
+  .side>.hdiv,.side>.sh,#sfold{display:none !important}
+  body[data-pm="chat"] .side>:not(.chat),body[data-pm="activity"] .side>:not(#pane-activity),body[data-pm="issues"] .side>:not(#pane-issues),body[data-pm="3d"] .side>:not(#panel){display:none !important}
+  body[data-pm="chat"] .side>.chat{flex:1 1 auto;border:0}
+  .ptabs{display:flex;flex:none;position:relative;z-index:7;border-top:1px solid var(--line);background:var(--bg);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .ptabs button{flex:1 1 0;min-width:0;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;margin-top:-1px;background:none;border:0;border-top:2px solid transparent;color:var(--muted);font:inherit;font-weight:500;font-size:10px;letter-spacing:.1em;cursor:pointer;position:relative}
+  .ptabs button[aria-pressed="true"]{color:var(--ink);border-top-color:var(--ink)}
+  .ptabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .ptabs i{display:none;position:absolute;top:6px;left:calc(50% + 7px);min-width:17px;height:17px;padding:0 4px;border-radius:2px;background:var(--bad);color:#fff;font-style:normal;font-weight:500;font-size:10px;line-height:17px;letter-spacing:0;text-align:center}
+  .ptabs i.on{display:block}.ptabs i.dot{min-width:0;width:8px;height:8px;padding:0;top:9px;background:var(--orange)}
+  /* (13 Dec) the agent at work, over the tab bar on every screen but the chat (which says it itself): what it does now and by when; a tap opens the chat */
+  .pagent:not([hidden]){display:flex;align-items:center;gap:8px;flex:none;position:relative;z-index:7;width:100%;min-height:40px;margin:0;padding:6px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));
+    border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font:300 12px/1.3 'JetBrains Mono',ui-monospace,monospace;text-align:left;cursor:pointer}
+  .pagent i{flex:none;width:8px;height:8px;border-radius:2px;background:var(--orange)}.pagent span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pagent b{font-weight:500}body[data-pm="chat"] .pagent,body.kb .pagent{display:none !important}
+  body.kb .ptabs{display:none}
+  .pane{padding:12px max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left));overflow-x:hidden}
+  .small{font-size:11.5px}.wh{font-size:12px}
+  .btn,.seg button{min-height:40px;font-size:11px;padding:6px 11px}
+  .acts2{gap:8px}.acts2 .btn{min-height:44px;font-size:11.5px;padding:8px 13px}
+  .chips{gap:6px;margin-top:6px}.chips button{min-height:32px;padding:4px 10px;font-size:11px}
+  input,textarea,select{font-size:16px !important}
+  /* CHAT */
+  .chh{gap:8px;padding:8px max(10px,env(safe-area-inset-right)) 8px 12px}.chh .seg button{min-height:40px;font-size:10.5px;padding:6px 10px}.chh .ib{width:40px;height:40px}.chh .ib svg{width:17px;height:17px}
+  .chh small{font-size:10.5px}.chh small.nd{cursor:pointer}
+  .chl{padding:12px 14px}.cm2{margin-bottom:14px}.cm2 header{font-size:10.5px}.cm2>div{font-size:14px;line-height:1.55}
+  .ct{font-size:12px;margin-bottom:6px}.ct b{font-size:10px}.cnote,.cerr{font-size:12px}
+  .cask{font-size:13px;padding:10px 12px}.cask b{font-size:11px}.cask small{font-size:11.5px}.cask .acts2 .btn{flex:1 1 0;min-height:48px;font-size:12.5px}
+  .chf{gap:8px;padding:8px max(10px,env(safe-area-inset-right)) 10px 12px}.chf textarea{min-height:48px;max-height:32vh;resize:none;padding:11px 10px}
+  .chf .ib{width:48px;height:48px;flex:none}.chf .ib svg{width:21px;height:21px}
+  /* ACTIVITY */
+  .wl{font-size:12px}.wl .btn{min-height:36px;padding:4px 10px}.job,.plan li{font-size:12.5px}.fh .btn{min-height:36px}
+  .ev{grid-template-columns:62px minmax(0,1fr);font-size:12.5px}.ev time{font-size:11px}
+  .fp{grid-template-columns:132px minmax(0,1fr);grid-template-areas:"p t" "p d";gap:2px 10px;padding:9px 0;font-size:12px}
+  .fp>time{grid-area:t;font-size:11px}.fp>button{grid-area:p;width:132px}.fp>div{grid-area:d;font-size:11.5px}.fp>div b{font-size:12.5px;white-space:normal}
+  /* ISSUES */
+  .filters{gap:8px}.filters .seg button{font-size:10.5px;padding:6px 9px}
+  .card{grid-template-columns:96px minmax(0,1fr);gap:6px 10px;padding:10px 0}.card img,.card .noimg{width:96px;height:66px}.card b{font-size:13px;white-space:normal}.card small{font-size:11px}
+  .card .qa{display:flex;grid-column:1/-1;gap:8px;margin-top:4px}.card .qa .btn{flex:1 1 0;min-height:46px;font-size:12px}
+  .iss h3{font-size:16px}.iss>p,.cm{font-size:13px}
+  /* 3D, and the part's sheet over it */
+  .vt,#penrow,.fly{display:none !important}
+  .tools{top:8px;left:8px;right:116px;align-items:flex-start;max-width:none}.tools .trow{justify-content:flex-start;gap:6px}
+  .tools .seg button{min-width:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}.tools .ib{width:40px;height:40px}.tools .ib svg,.tools .ic svg{width:17px;height:17px}
+
+  .view>.kin .kh{min-height:40px}.km{min-height:36px}
+  .ph .acts{gap:6px}.ph .acts .ib{width:40px;height:40px}.ph h2{font-size:15px}.kv{grid-template-columns:96px minmax(0,1fr)}
+  .wca .ib,.wcard .x{width:44px;height:44px}.wcard{font-size:12.5px}.wc1{margin-right:46px}.wcard .acts2 .btn{min-height:44px}
+  .ut{font-size:11px}          /* (the token table; Settings: settings.css) */
+  /* a picture, full screen: × closes, ‹ › (or a swipe) the next ones */
+  #lb{background:rgba(0,0,0,.94);padding:calc(60px + env(safe-area-inset-top)) 0 calc(76px + env(safe-area-inset-bottom));gap:10px}#lb img{max-width:100vw;max-height:calc(100% - 44px);min-height:0;object-fit:contain}
+  #lb p{font-size:11.5px;padding:0 16px;white-space:normal;text-align:center}
+  #lb .lbx,#lb .lbn{display:flex;align-items:center;justify-content:center;position:fixed;width:52px;height:48px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:2px;background:rgba(0,0,0,.35);color:#fff;cursor:pointer}
+  #lb .lbx{top:calc(8px + env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+  #lb .lbn{bottom:calc(14px + env(safe-area-inset-bottom))}#lb .lbn.prev{left:calc(50% - 60px)}#lb .lbn.next{left:calc(50% + 8px)}
+  #lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+}
+/* 6 Dec: Settings, DEVICES: the pairing link's QR code (black on white in both themes, as cameras read best), the devices, REVOKE */
+.qr{display:inline-block;margin:4px 0 6px;padding:0;background:#fff;border:1px solid var(--line);border-radius:2px;line-height:0}.qr svg{display:block;width:180px;height:180px}
+.lnk{display:block;margin:2px 0;font:inherit;font-size:10.5px;font-weight:500;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.dv{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.dv>div{min-width:0}.dv b{display:block;font-weight:500}.dv small{margin:0}.dv .stt{margin-left:4px;color:var(--ok)}
+.dv .btn{flex:none}.dv .btn.arm{border-color:var(--bad);color:var(--bad)}.devl{border-top:1px solid var(--line);margin:6px 0}
+
+.aw{padding:0;min-height:0;overflow:auto}
+.aw-work,.aw-tools,.aw-more{padding:10px 12px}
+.aw-work{border-bottom:1px solid var(--line)}
+.aw-field{display:block;color:var(--muted);font:500 9.5px/1.5 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px}
+.aw select{width:100%;min-width:0;height:30px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;font:inherit;padding:3px 5px}
+.aw-nav{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:4px;align-items:center;margin-bottom:9px}
+.aw-nav .ib{height:30px;width:30px;font-size:19px}
+#as-step{margin-bottom:8px;font-weight:500}
+#as-detail{position:absolute;z-index:2;right:12px;bottom:12px;width:clamp(145px,31%,230px);max-width:42%;margin:0;border:1px solid var(--line);background:var(--bg);pointer-events:none}
+#as-detail canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:1.6}
+#as-detail figcaption{padding:3px 6px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+#as-detail[hidden],body:not(.in-assembly) #as-detail{display:none}
+/* (13 Dec) the part a click in the chapter's parts list chose: its side view and its name in a small panel at the bottom of the 3D view (asPart, review8.js);
+   the 3D frames in what it leaves; with the wiring dock at the bottom it lies on the dock */
+:root{--asp-h:96px}
+#as-part{position:absolute;z-index:6;left:0;right:0;bottom:0;height:var(--asp-h);margin:0;display:flex;align-items:center;gap:14px;padding:8px 14px;box-sizing:border-box;background:var(--bg);border-top:1px solid var(--line)}
+#as-part[hidden],body:not(.in-assembly) #as-part,#as-part img[hidden]{display:none}
+#as-part img{flex:none;height:100%;width:auto;max-width:45%;object-fit:contain}
+#as-part figcaption{min-width:0;font-size:13px;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+body.in-assembly.as-part-on #as-detail{bottom:calc(var(--asp-h) + 12px)}
+body.in-assembly.as-part-on #triad{bottom:calc(var(--asp-h) + 10px)}
+body.in-assembly.ew-on:not(.ew-top) .view:has(>#ew-dock) #as-part{bottom:var(--ew-h)}
+body.in-assembly.ew-on.as-part-on:not(.ew-top) .view:has(>#ew-dock) #as-detail{bottom:calc(var(--ew-h) + var(--asp-h) + 12px)}
+body.in-assembly.ew-on.as-part-on:not(.ew-top) .view:has(>#ew-dock) #triad{bottom:calc(var(--ew-h) + var(--asp-h) + 10px)}
+body.in-assembly.ew-on.as-part-on:not(.ew-top) .view:has(>#ew-dock) #ew-legend3d{bottom:calc(var(--ew-h) + var(--asp-h) + 12px)}
+body.in-assembly.ew-on.ew-top.as-part-on .view:has(>#ew-dock) #ew-legend3d{bottom:calc(var(--asp-h) + 12px)}
+@media(max-width:820px){:root{--asp-h:80px}body.in-assembly.as-part-on #as-mobile{bottom:calc(var(--asp-h) + 8px)}}
+#as-content h3{margin:0 0 5px;font-size:17px}
+#as-content p{margin:4px 0 8px;line-height:1.55}
+.aw-chapter{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.as-locator{display:block;width:100%;margin:12px 0 2px;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--muted);text-align:left;cursor:pointer}.as-locator img{display:block;width:100%;height:88px;object-fit:contain;background:#f9f9f9}.as-locator span{display:block;font:10px/1.5 inherit;padding:3px 6px}.as-direction{pointer-events:none;fill:none}
+.aw-chapter #as-fit-count{border:0;padding:2px 0;color:var(--warn);background:transparent;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#as-content .aw-fit{border-left:2px solid var(--warn);padding-left:8px}
+#as-content small{color:var(--muted);overflow-wrap:anywhere}
+.aw-tools{display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--line)}
+.aw-tools .btn,.aw-more .btn{line-height:1.35}
+.aw-why{flex-basis:100%;color:var(--muted);font-size:10.5px;line-height:1.4}
+.aw .btn[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.aw-more{padding-top:0}
+.aw details{border-bottom:1px solid var(--line)}
+.aw summary{padding:7px 0;cursor:pointer;font:800 11px/1.5 Gabarito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.aw details p{margin:4px 0 8px}
+.aw ul{margin:0;padding:0 0 7px 14px}
+.aw [data-fit-step],.aw [data-contact]{color:var(--ink);background:none;border:0;text-align:left;font:inherit;padding:3px;cursor:pointer}
+.aw [data-fit-step]:hover,.aw [data-contact]:hover{text-decoration:underline}
+.aw-view{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:8px}
+.aw-pdf{display:inline-flex;color:var(--ink);font-weight:500;text-underline-offset:3px;margin:9px 0}
+.aw-pdf[aria-busy=true]{text-decoration:none;padding:2px 6px;margin-left:-6px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--sel) 45%,transparent) var(--pdf-done,0%),var(--soft) 0)}          /* (12 Dec) a PDF being made: how far, under its words */
+#as-pdf-note{margin:0 0 9px;color:var(--warn)}
+.as-wiring-files{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.as-tools{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 8px}
+.as-tools span{display:inline-flex;align-items:center;gap:5px;font-weight:500}
+.as-tools svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wire-swatch{display:inline-block;width:9px;height:9px;margin-right:6px;border:1px solid var(--line);vertical-align:0}
+.aw .btn:disabled,.aw .ib:disabled{opacity:.45}
+#as-mobile{display:none}
+@media(max-width:820px){
+  #as-mobile{display:block;position:absolute;bottom:8px;left:8px;z-index:5;min-height:40px;background:var(--bg)}
+  :is(.in-assembly,.in-analysis,.in-manufacturing) .stage{position:relative}
+  :is(.in-assembly,.in-analysis,.in-manufacturing) .stage>.view{position:absolute;inset:0 0 52%}
+  :is(.in-assembly,.in-analysis,.in-manufacturing) .stage>.tree{display:flex;position:absolute;inset:48% 0 0;width:auto;height:auto;z-index:5;background:var(--bg);border-top:1px solid var(--line);overflow:auto}
+  :is(.in-assembly,.in-analysis,.in-manufacturing) .stage>.tree>.th,:is(.in-assembly,.in-analysis,.in-manufacturing) .stage>.side,:is(.in-assembly,.in-analysis,.in-manufacturing) .view>.kin,:is(.in-assembly,.in-analysis,.in-manufacturing) .view>.tools,:is(.in-assembly,.in-analysis,.in-manufacturing) .view>.vbar{display:none}
+  :is(.in-assembly,.in-analysis,.in-manufacturing) .aw{overflow:auto;min-height:0}
+  .aw-work{padding:8px 12px}.aw-tools{padding:7px 12px}
+  .aw-tools .btn,.aw-view .btn,.aw-nav .ib,.aw select{min-height:38px}
+  .aw-nav{grid-template-columns:38px minmax(0,1fr) 38px}.aw-nav .ib{width:38px}
+
+}
+@media(max-width:699px){
+  body:not([data-pm="3d"]) .stage>.tree{display:none}
+  body:is(.in-assembly,.in-analysis,.in-manufacturing):not([data-pm="3d"]) .stage>.side{display:flex}
+  body:is(.in-assembly,.in-analysis,.in-manufacturing)[data-pm="3d"] .stage>.view{bottom:52%}
+  body:is(.in-assembly,.in-analysis,.in-manufacturing)[data-pm="3d"] .stage>.side{display:none}
+}
+/* Dashboard input and review surfaces */
+.chf{display:block;padding:9px 12px 8px;border-top:0}.compose-field{position:relative}.chf textarea{display:block;width:100%;min-height:62px;padding:10px 38px 9px 10px;line-height:1.55}.compose-field #chmic{position:absolute;right:5px;top:5px}.compose-tools{display:flex;align-items:center;gap:4px;padding-top:5px}.compose-tools .ib,.compose-field .ib{background:transparent;border-color:transparent}.compose-tools .ib:hover,.compose-field .ib:hover{background:var(--soft);border-color:var(--line)}.compose-tools [type=submit]{margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink)}.compose-tools [type=submit]:hover{background:var(--ink);color:var(--bg)}.compose-tools [type=submit].stop svg path{fill:currentColor}.compose-tools [type=submit].stop:disabled{opacity:.55}#compose-status{font-size:10px;line-height:1.3;color:var(--muted);max-width:65%;overflow-wrap:anywhere}
+.chsn{flex-wrap:wrap}.chsn .sn{display:inline-flex;align-items:center;gap:4px;padding-right:15px;max-width:130px;border:1px solid var(--line);background:var(--soft)}.chsn .sn img,.chsn .sn video{width:37px;height:31px;object-fit:cover}.chsn .sn span{font-size:9px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chsn .sn button{top:0;right:0}
+.acth{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.act-sort{background:none;border:0;color:var(--muted);font:inherit;font-size:10px;cursor:pointer}
+.lanes{display:flex;flex-direction:column;gap:0}.lane{padding:7px 0;border-bottom:1px solid var(--line)}.lane>summary,.compact-job>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}.lane>summary::-webkit-details-marker,.compact-job>summary::-webkit-details-marker{display:none}.lane>summary{min-height:32px}.lane>summary>strong{font:800 12px/1.3 Gabarito,system-ui,sans-serif;letter-spacing:.07em}.lane>summary>span{margin-left:auto;color:var(--muted)}.lane>summary::after,.compact-job>summary::after{content:'›';font:15px/1 sans-serif;color:var(--muted)}.lane[open]>summary::after,.compact-job[open]>summary::after{transform:rotate(90deg)}
+.act-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex:none}.lane-need>summary .act-icon{color:var(--warn)}.lane-done>summary .act-icon{color:var(--ok)}.compact-job{border:0;border-top:1px solid var(--line);margin:0;padding:8px 0}.compact-job summary strong{font:500 11px/1.45 'JetBrains Mono',monospace;overflow-wrap:anywhere}.compact-job summary small{margin-left:auto;font-size:9px;color:var(--muted);white-space:nowrap}.compact-job summary::after{margin-left:auto}.compact-job summary small+*{margin-left:0}.compact-job .ba{margin:8px 0;line-height:1.5}.recent-row{display:flex;align-items:flex-start;gap:8px}.recent-row>.act-icon{margin-top:10px;color:var(--muted)}.recent-row>.bc,.recent-row>.measurement-link{flex:1}
+.measurement-link{display:flex;gap:9px;align-items:center;text-decoration:none;color:var(--ink);padding:11px 9px;margin:4px 0;background:var(--soft);border-left:2px solid var(--orange)}.measurement-link span{min-width:0}.measurement-link small{display:block;color:var(--muted);font-size:9px}.measurement-link strong{display:block;font:800 14px/1.35 Gabarito,system-ui,sans-serif}.measurement-link i{margin-left:auto}
+.analysis-label{display:block;color:var(--muted);font-weight:500;letter-spacing:.07em;text-transform:uppercase;font-size:10px;margin-bottom:5px}#load-case{width:100%;padding:8px 5px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;font:500 12px 'JetBrains Mono',monospace}
+.force-sketch{margin:10px 0 5px;padding:9px 8px;background:var(--soft)}.force-sketch svg{display:block;width:100%;max-height:150px}.force-sketch svg text,.force-sketch figcaption{font:9px 'JetBrains Mono',monospace;fill:var(--muted);color:var(--muted)}.force-sketch figcaption{margin-top:5px}.sk-deck,.sk-wheel{stroke:var(--ink);fill:var(--line);stroke-width:1.2}.sk-dash{fill:none;stroke:var(--muted);stroke-dasharray:3 3}.sk-load,.sk-support{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}.sk-load,.sk-foot{stroke:var(--orange)}.sk-foot{fill:color-mix(in srgb,var(--orange) 25%,var(--bg))}.sk-support{stroke:var(--ink)}
+.map-source{font-size:10px;color:var(--muted)}
+.force-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;font-variant-numeric:tabular-nums}.force-table caption{text-align:left;font:800 13px Gabarito,system-ui,sans-serif;padding:9px 0 5px}.force-table th,.force-table td{border-block-end:1px solid var(--line);padding:6px 3px;text-align:right}.force-table th:first-child{text-align:left;width:43%}.force-table thead th{color:var(--muted);font-size:9px}.force-table tbody th{font-weight:300}
+/* (11 Dec) engineering issues in place: a viewer over the page for sources and documents; the opened issue body */
+.srcview{width:min(1100px,94vw);height:min(820px,88vh);padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}.srcview-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}.srcview iframe{display:block;width:100%;height:calc(100% - 42px);border:0;background:var(--bg)}.need-body{padding:4px 0 8px}.need-body p{margin:4px 0}.need-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.need-field{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:11px;color:var(--muted)}.need-field input{font:inherit;color:var(--ink)}.need-quote{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.needs-head{margin:8px 0 2px;font-weight:500}.need-compare{margin:6px 0}
+.map-source{padding:9px 0;display:flex;justify-content:space-between}.map-source span{color:var(--ink)}
+
+.chat-reference{display:flex;align-items:center;gap:8px;color:var(--ink);background:var(--soft);border:1px solid var(--line);margin:5px 0;padding:4px;text-decoration:none}.chat-reference img,.chat-reference video{width:44px;height:36px;object-fit:cover}.chat-reference span{min-width:0;overflow-wrap:anywhere}
+.sk-support{stroke:var(--link)}.chsn .sn{width:auto;min-width:52px;max-width:166px;height:40px}.chsn .sn img,.chsn .sn video{flex:none}
+@media(max-width:820px){#as-mobile{max-width:min(170px,52vw);padding:4px 8px 4px 30px;color:var(--ink);background-repeat:no-repeat;background-position:9px 50%;background-size:15px 15px}.in-analysis #ws-analysis{overflow:auto;min-height:0;padding:12px 14px}.in-analysis #force-sketch svg{max-height:92px}.in-analysis #as-mobile{max-width:min(36vw,132px)}.in-analysis #legend{left:auto;right:8px;top:auto;bottom:12px;transform:none;max-width:calc(100% - min(36vw,132px) - 24px);gap:5px;padding:4px 6px;font-size:9px}.in-analysis #legend .ramp{width:clamp(34px,10vw,62px);flex:none}}
+@media(max-width:699px){.chf textarea{padding-right:52px;min-height:72px}}
+.geometry-changes{border-top:1px solid var(--line);margin-top:7px}.geometry-changes .act-icon{color:var(--link)}.geometry-changes .acts2{margin-top:8px}.changed-scroll{max-height:210px;overflow:auto;overscroll-behavior:contain}.changed-parts{border-collapse:separate;border-spacing:0;width:100%;font-size:11px;font-variant-numeric:tabular-nums}.changed-parts td,.changed-parts th{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right}.changed-parts th:first-child,.changed-parts td[colspan]{text-align:left}.changed-parts th[scope="row"]{font-weight:400}.changed-parts thead th{position:sticky;top:0;background:var(--bg);color:var(--muted);font-weight:500;white-space:nowrap}.change-part{font:inherit;text-align:left;color:var(--ink);border:0;background:transparent;padding:2px 0;cursor:pointer}.change-part:hover{text-decoration:underline}
+#feature-launch{position:absolute;z-index:5;bottom:9px;left:9px;font-size:11px;color:var(--ink)}#feature-dock{position:absolute;inset:auto 0 0;z-index:6}.view:has(#feature-dock:not([hidden])) .legend{bottom:calc(var(--features-h,90px) + 8px)}
+@media(max-width:820px){#feature-launch{left:auto;right:9px}.view:has(#feature-dock:not([hidden])) #as-mobile{bottom:calc(var(--features-h,90px) + 8px)}}
+@media(max-width:820px){.view:has(#as-mobile:not([hidden]))>.kin{bottom:56px}.view:has(#feature-dock:not([hidden]))>.kin{bottom:calc(var(--features-h,90px) + 8px)}.view:has(#feature-dock:not([hidden])):has(#as-mobile:not([hidden]))>.kin{bottom:calc(var(--features-h,90px) + 56px)}}          /* (11 Dec) MECHANISMS sits right above the workspace select (it covered the select's label and the triad) */
+#feature-launch[hidden],body:is(.in-analysis,.in-assembly) #feature-launch{display:none}
+/* Viewer overlays use the available canvas area, including after a panel resize. */
+#view{container:cad-view / size}
+.camera-head #tools{position:relative;inset:auto;max-width:none;display:block}
+#display-toggle{display:none}.camera-head #display-options{flex-wrap:nowrap;gap:5px}
+
+
+
+
+#triad{position:absolute;left:10px;bottom:46px;width:42px;height:42px;pointer-events:none;z-index:2;overflow:visible}#triad text{font:500 8px 'JetBrains Mono',monospace}#triad circle{fill:var(--muted)}
+.view:has(#feature-dock:not([hidden])) #triad{bottom:calc(var(--features-h,90px) + 10px)}
+@media(max-width:820px){#triad{bottom:7px;left:calc(min(170px,52vw) + 18px)}.in-analysis #triad{left:calc(min(36vw,132px) + 18px)}.view:has(#feature-dock:not([hidden])) #triad{bottom:calc(var(--features-h,90px) + 7px)}}          /* (the workspace select sits at the bottom left there, the tool column above it: the triad beside the select) */
+.ph{align-items:flex-start;gap:6px}.ph h2{line-height:1.28;padding-top:0;min-width:0;overflow-wrap:anywhere}.ph #pclose{flex:none;width:24px;height:24px;border:0;color:var(--muted)}
+#panel.empty .ph h2{font:300 11px/1.5 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:none;color:var(--muted)}#panel.empty #pclose{display:none}
+/* (11 Dec) the right-click menu: its title with the chat icon at the top right; each mode with its icon, lit when it is on */
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:6px}.component-pop .menu-head button.menu-chat{display:inline-flex;grid-template-columns:none;flex:none;width:24px;height:24px;padding:0;margin:3px 0 0}.menu-head .menu-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.menu-chat{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}.menu-chat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4}.menu-chat:hover,.menu-chat:focus-visible{background:var(--soft);border-color:var(--ink)}[role=menuitemcheckbox][aria-checked=true] .mi-lead svg{stroke:var(--orange);color:var(--orange)}
+
+/* (11 Dec) the left panel shows no 'No selection' dock (the Inspector appears with a selection) and no 'Review view' box */
+#review-tools{display:none !important}
+
+.part-family{margin:2px 0 0;color:var(--muted);font-size:10.5px;overflow-wrap:anywhere}
+.part-meta{margin:4px 0 8px;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.part-files{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0}.part-files a{display:inline-flex;align-items:center;gap:4px;font-size:11px;text-underline-offset:2px}.part-files svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#pb>.part-section{margin:0;border-top:1px solid var(--line)}.part-section>summary{display:flex;align-items:center;justify-content:space-between;min-height:28px;list-style:none;color:var(--ink);font:500 12px 'Gabarito',sans-serif;letter-spacing:0}.part-section>summary::-webkit-details-marker{display:none}.part-section>summary::after{content:'';width:5px;height:5px;border-right:1px solid;border-bottom:1px solid;transform:rotate(-45deg);margin-right:5px}.part-section[open]>summary::after{transform:rotate(45deg)}.part-section>div{padding:3px 0 10px}
+.part-stress{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}.part-stress th,.part-stress td{text-align:right;border-bottom:1px solid var(--line);padding:3px 1px}.part-stress :is(th,td):first-child{text-align:left}.part-stress .lo{color:var(--bad)}
+@container cad-view (max-width:640px){
+ .camera-head{max-width:calc(100% - 153px)}.camera-head #tools #display-toggle{display:grid;place-items:center;width:30px;height:28px}
+ .camera-head #display-options{display:none;position:absolute;top:calc(100% + 4px);right:0;padding:4px;background:var(--bg);border:1px solid var(--line);width:max-content}.camera-head #tools:has([aria-expanded=true]) #display-options{display:flex}
+}
+@container cad-view (max-height:470px){
+
+
+
+}
+@media(max-width:820px){.camera-head{top:7px}.camera-head .tools .trow .seg button{min-width:30px;min-height:32px}.camera-head .tools .trow .ib{width:32px;height:32px}}
+@media(pointer:coarse){.part-section>summary{min-height:35px}}
+@media(max-width:699px){
+ body[data-pm="3d"].psheet:not(.in-analysis,.in-assembly,.in-manufacturing) .stage>.view{bottom:min(44%,var(--part-sheet-height,200px))}
+ body[data-pm="3d"].psheet:not(.in-analysis,.in-assembly,.in-manufacturing) .stage>.side{inset:auto 0 0;height:min(44%,var(--part-sheet-height,200px))}
+}
+#activity-needs{font-size:12px;border-bottom:1px solid #cbd1d7;padding:8px 0;margin:6px 0}#activity-needs:empty{display:none}#activity-needs>a{font-weight:700;color:inherit}#activity-needs details{padding:6px 0;border-bottom:1px solid #e3e5e7}#activity-needs summary{cursor:pointer;line-height:1.35}#activity-needs details p{margin:5px 0;color:#505a63}
+
+.shop-table th{text-align:left}
+#print-parts{margin:0;padding:0}          /* (12 Dec) the components in the BOM's table: mfg-table.js; (13 Dec) Manufacturing's left panel and the COMPONENTS dock: mfg-table.css */
+#print-parts:empty{display:none}
+@media(min-width:821px){.in-manufacturing .stage>.side:not(.folded){min-width:280px}}          /* (12 Dec) Activity and Chat never under their 280 px (the drag stops before them: review8.js) */
+@media(min-width:1280px){.in-manufacturing .stage>.view{min-width:min(40vw,420px)}}          /* (the 3D view and its COMPONENTS dock keep 420 px or more) */
+.in-manufacturing :is(#legend,#kin,#tools,#feature-launch,#vt [data-tool=move],#vt [data-tool=rotate]){display:none}
+.project-guide #as-project-status{padding:10px 12px}#ws-assembly.project-guide.waiting>:not(#as-project-status){display:none}
+
+.tg.is-selected .tn{font-weight:800}
+.tr .count{min-width:1.5em;margin:0 3px;text-align:right;font-variant-numeric:tabular-nums}
+.tr .role-tag{margin:0 2px 0 4px;padding:0 4px;border:1px dashed currentColor;border-radius:2px;font-size:9px;letter-spacing:.06em;opacity:.7}
+.tr .row-tool{display:grid;place-items:center;flex:none;width:24px;height:25px;border-radius:2px;color:var(--muted)}
+.row-tool svg,.component-pop svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.tr .row-tool:hover,.component-pop button:hover,.component-pop button:focus-visible{background:var(--soft)}
+.tr .row-tool:is([aria-pressed=true],[aria-pressed=mixed]){color:var(--ink)}
+.component-pop{position:fixed;z-index:90;max-width:min(360px,calc(100vw - 12px));max-height:min(420px,70vh);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 4px 16px #0002;padding:3px}
+.component-pop button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;background:transparent;color:inherit;border:0;text-align:left;font:inherit;cursor:pointer}
+/* the one menu: a muted target label, a check on active states, the keys on the right, Remove apart in --bad */
+.component-pop .menu-label{padding:5px 10px 4px;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.component-pop button[data-cmd]{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;padding:6px 10px}
+.component-pop .mi-lead{display:grid;place-items:center;width:16px;height:16px}.component-pop .mi-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.component-pop [aria-checked=true]{font-weight:500}
+.component-pop kbd{font:inherit;font-size:10.5px;color:var(--muted);margin-left:18px;text-align:right}
+.component-pop [role=separator]{height:1px;background:var(--line);margin:3px 0}.component-pop .remove-project-components{color:var(--bad)}
+.depth-title{padding:5px 9px;color:var(--muted);font-size:11px}
+.depth-item{display:flex;align-items:stretch}
+.depth-item button[data-depth=select]{flex:1;min-width:0;display:grid;gap:1px}
+.depth-item:is(:hover,:focus-within){background:var(--soft)}
+.depth-item small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.depth-item button[data-depth=hide]{width:32px;flex:none;justify-content:center;padding:0}
+.component-pop button:disabled{opacity:.5;cursor:default}
+.component-swatch{display:block;width:13px;height:13px;border-radius:50%;border:1px solid var(--mut);margin:0 1px;box-sizing:border-box}
+.component-color-picker{position:fixed;opacity:0;width:1px;height:1px;pointer-events:none}
+.component-pop[hidden],#mobile-tree{display:none}
+.th #tfold,.th #texp{margin-left:auto}.th #texp:not([hidden])+#tfold{margin-left:0}          /* (10 Dec, layout) the fold chevron at the right end of the header in EVERY workspace: a hidden expand-all no longer pulls it next to the title */
+#texp svg{transition:transform .15s}#texp[aria-pressed=true] svg{transform:rotate(180deg)}
+.keys-sheet{width:min(640px,calc(100vw - 24px));padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.keys-sheet header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}.keys-sheet h2{font-size:16px}
+.keys-sheet h3{font-size:11px;margin:12px 0 6px;color:var(--muted)}.keys-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 24px;padding:2px 14px 14px}
+.keys-sheet table{border-collapse:collapse;width:100%}.keys-sheet td{padding:3px 0;border-bottom:1px solid var(--line);font-size:11.5px}.keys-sheet td:first-child{width:46%}
+.keys-sheet kbd{font:inherit;font-weight:500;font-size:11px;border:1px solid var(--line);border-radius:2px;padding:0 5px}.keys-sheet .ib svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media(max-width:820px){
+ body:not(.in-analysis,.in-assembly,.in-manufacturing) #mobile-tree:not([hidden]){display:block;position:absolute;z-index:5;left:8px;top:8px;min-height:34px;background:var(--bg)}
+ body.components-open .stage{position:relative}
+ body.components-open .stage>#tree{display:flex;position:absolute;z-index:6;left:8px;top:47px;width:min(350px,calc(100% - 16px));max-height:58%;border:1px solid var(--line);overflow:auto}
+ body.components-open #tree>.th,body.components-open #ws-design>.kin{display:none}
+ body.components-open #tl{max-height:48vh}
+ .tr .row-tool{height:32px;width:32px}
+}
+.assembly-snapshot :is(#rail,#side,#ptabs,#as-mobile,#feature-launch,#feature-dock,#psetb,#tcount,.find,.pgear,.wktoggle,#as-working){display:none!important}
+.assembly-snapshot .stage{display:flex!important}
+.assembly-snapshot #view{display:block;flex:1}
+.assembly-snapshot .bar h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:820px){.assembly-snapshot #tree{display:flex;max-height:46dvh;flex:none;width:100%;position:relative}
+ .assembly-snapshot .stage{flex-direction:column}.assembly-snapshot #view{min-height:0}.assembly-snapshot #tree.folded{max-height:2.5rem}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-l"><span class="logo" role="img" aria-label="Own Everything"></span><a href="/projects" class="projects-menu" aria-label="Projects"><svg data-icon="back"></svg><span>Projects</span></a></div>
+  <div class="bar-c" id="ptitle"><h1><span class="t1">Folding Board </span>V9</h1>
+  <button type="button" id="brief-open" aria-label="Project brief" title="Project brief" aria-haspopup="dialog" hidden><svg data-icon="brief"></svg><span id="brief-line">Brief</span></button></div>
+  <div class="bar-r"><div class="find"><input id="q" type="search" placeholder="FIND A PART" aria-label="Find a part" autocomplete="off" spellcheck="false"><div class="drop" id="qres" hidden></div></div>
+  <button class="ib pgear" id="psetb" type="button" title="Settings" aria-label="Settings" aria-pressed="false"><svg data-icon="settings"></svg></button></div>
+  <div class="drop" id="open" hidden></div>
+</header>
+<main class="stage">
+  <nav class="rail" id="rail" aria-label="Workspaces">
+    <button type="button" data-ws="design" title="Design" aria-label="Design" aria-pressed="false"><svg data-icon="design"></svg></button>
+    <button type="button" data-ws="analysis" title="Analysis" aria-label="Analysis" aria-pressed="false"><svg data-icon="analysis"></svg></button>
+    <button type="button" id="print-workspace" data-ws="manufacturing" aria-pressed="false" title="Manufacturing" aria-label="Manufacturing"><svg data-icon="manufacturing"></svg></button>
+    <button type="button" data-ws="assembly" title="Assembly" aria-label="Assembly" aria-pressed="false"><svg data-icon="assembly"></svg></button>
+  </nav>
+  <aside class="tree" id="tree" aria-label="Workspace">
+    <div class="th"><h3 id="wst">Design</h3><small id="tcount"></small><button class="ib" id="tfold" type="button" title="Fold the list" aria-label="Fold the list" aria-expanded="true"><svg data-icon="prev"></svg></button></div>
+    <div class="ws" id="ws-design">
+    <div class="tl" id="tl"></div><div class="psplit" id="psplit" role="separator" tabindex="0" aria-orientation="horizontal" aria-controls="panel" aria-label="Inspector height" aria-valuemin="0" aria-valuemax="65" title="Drag: the Inspector's height (all the way down: its title only) · double-click: reset" hidden></div><details id="review-tools"><summary>Review view</summary><p>Shift-click to select together. Copy and paste to duplicate in this view.</p><div><button type="button" id="review-save">Save PNG</button><button type="button" id="review-open">Open PNG</button><button type="button" id="review-clear">Clear preview</button></div><input hidden type="file" id="review-file" accept="image/png"><small id="review-status" role="status"></small></details><div id="design-actions" hidden></div>
+    <div class="kin" id="kin">
+      <section class="ks"><button class="kh" type="button" data-ks="m" aria-expanded="true">Mechanisms</button><div class="kb" id="kmb"></div></section>
+      <section class="ks"><button class="kh" type="button" data-ks="c" aria-expanded="false">Configurations</button><div class="kb cfgs" id="kcb" hidden><div class="cfg"><span>KIT</span><span class="seg" id="kit"><button type="button" data-v="mine" aria-pressed="true">YOURS</button><button type="button" data-v="public" aria-pressed="false">PUBLIC</button></span></div><div class="cfg"><span>REAR PLATES</span><span class="seg" id="rear"><button type="button" data-v="frame" aria-pressed="true">KICKSTAND</button><button type="button" data-v="plain" aria-pressed="false">PLAIN</button></span></div></div></section>
+    </div>
+    </div>
+    <div class="ws pane" id="ws-analysis" hidden><div id="ws-loads"></div></div>
+    <section class="ws pane" id="ws-manufacturing" aria-label="Manufacturing" hidden><!-- (13 Dec) two parts: the methods, always in view; the chosen method's overview (workshop.js, review8.js, mfg-table.css) -->
+      <nav class="mfg-methods" data-shop="methods" aria-label="Manufacturing methods"></nav>
+      <section class="mfg-overview" id="manufacturing-panel" aria-labelledby="mfg-ov-title"><h3 id="mfg-ov-title">Overview</h3>
+      <dl class="mfg-ov" data-mfg="overview"></dl>
+      <div data-shop="workspace"></div>
+      <p data-shop="error" role="alert" hidden></p>
+      <p data-shop="notice" role="status" hidden></p></section>
+    </section>
+    <div class="ws pane aw" id="ws-assembly" hidden>
+      <div id="as-project-status" role="status" hidden></div>
+      <div class="aw-work"><a class="aw-fit" id="as-working" hidden></a>
+        <div class="aw-chapter"><label class="aw-field" for="as-step">Section</label><button class="btn" type="button" id="as-fit-count" aria-controls="as-fit-list" hidden></button></div><select id="as-step"></select>
+        <label class="aw-field" for="as-sub">Step</label><div class="aw-nav">
+          <button type="button" class="ib" id="as-prev" aria-label="Previous step">‹</button>
+          <select id="as-sub"></select><button type="button" class="ib" id="as-next" aria-label="Next step">›</button>
+        </div>
+        <div id="as-content" aria-live="polite"></div>
+      </div>
+      <div class="aw-tools"><button type="button" class="btn prim" id="as-once">Play this move</button><button type="button" class="btn" id="as-play">Play section</button><small class="aw-why" id="as-why" hidden></small></div>
+        <div id="as-context"></div>
+      <div class="aw-more"><details id="as-options"><summary>View</summary>
+        <div class="aw-view"><button type="button" class="btn" id="as-explode" aria-pressed="false">Start position</button><button type="button" class="btn" id="as-full" aria-pressed="false">Frame whole assembly</button></div></details>
+        <div id="as-extra"></div><a class="aw-pdf" id="as-pdf" data-pdf-download download>Download assembly PDF</a>
+      </div>
+    </div>
+  </aside>
+  <div class="view" id="view"><select id="as-mobile" class="btn" aria-label="3D workspace"><option value="design">Design</option><option value="analysis">Analysis</option><option value="manufacturing">Manufacturing</option><option value="assembly">Assembly</option></select>
+    <button type="button" class="btn" id="mobile-tree" aria-expanded="false" aria-controls="tree">Components</button>
+    <canvas id="cv" tabindex="0" aria-description="Hover and press Control to choose a component through the model." aria-label="3D CAD model of the folding board"></canvas>
+    <figure id="as-detail" hidden><canvas aria-label="Live 3D joint close-up"></canvas><figcaption></figcaption></figure>
+    <figure id="as-part" hidden><img alt=""><figcaption></figcaption></figure>
+    <canvas id="mk" class="mk" aria-hidden="true"></canvas>
+    <svg id="gz" class="gz" aria-hidden="true"></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rampg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2c5cbf"/><stop offset=".25" stop-color="#29a89e"/><stop offset=".5" stop-color="#9ecc3d"/><stop offset=".75" stop-color="#fab91f"/><stop offset="1" stop-color="#db3324"/></linearGradient></defs></svg>
+    <div class="vt" id="vt" role="toolbar" aria-label="Tools" data-kit="tools"></div>          <!-- (15 Dec) its buttons: ui-kit.js, the one source of every 3D view's tools -->
+    <div class="fly hud" id="fly" hidden></div>
+    <div class="fly hud" id="flys" hidden></div>
+    <div class="fly hud col" id="flyp" hidden><span class="seg ic col" id="pcol" role="group" aria-label="Colour"><button type="button" data-c="red" title="Red"><i class="sw" style="background:#e0322b"></i></button><button type="button" data-c="orange" title="Orange"><i class="sw" style="background:#f08a1c"></i></button><button type="button" data-c="blue" title="Blue"><i class="sw" style="background:#2f6fe0"></i></button><button type="button" data-c="ink" title="Black (white in dark mode)"><i class="sw ink"></i></button></span><span class="seg ic col" id="pw" role="group" aria-label="Thickness"><button type="button" data-w="2" title="Thin"><i class="dot" style="width:3px;height:3px"></i></button><button type="button" data-w="4" title="Medium"><i class="dot" style="width:6px;height:6px"></i></button><button type="button" data-w="8" title="Thick"><i class="dot" style="width:10px;height:10px"></i></button></span><span class="seg ic col" id="pmode" role="group" aria-label="Draw on"><button type="button" data-m="view" title="On the view (2D)"><svg data-icon="screen"></svg></button><button type="button" data-m="model" title="On the model (3D)"><svg data-icon="model"></svg></button></span><button class="ib" id="perase" type="button" title="Eraser" aria-label="Eraser" aria-pressed="false"><svg data-icon="eraser"></svg></button><button class="ib" id="pundo" type="button" title="Undo" aria-label="Undo"><svg data-icon="undo"></svg></button><button class="ib" id="predo" type="button" title="Redo" aria-label="Redo"><svg data-icon="redo"></svg></button><button class="ib" id="pclear" type="button" title="Clear all" aria-label="Clear all"><svg data-icon="clearAll"></svg></button></div>
+    <div class="camera-head">
+    <div class="tools" id="tools"><button id="display-toggle" type="button" class="ib" aria-expanded="false" aria-controls="display-options" aria-label="Display options" title="Display options"><svg data-icon="display"></svg></button>
+      <div class="trow" id="display-options"><span class="seg ic" id="disp" role="group" aria-label="Display">
+        <button type="button" data-v="shaded" title="Shaded" aria-label="Shaded" aria-pressed="true"><svg data-icon="shaded"></svg></button><button type="button" data-v="lines" title="Lines" aria-label="Lines" aria-pressed="false"><svg data-icon="lines"></svg></button><button type="button" data-v="xray" title="X-ray" aria-label="X-ray" aria-pressed="false"><svg data-icon="xray"></svg></button><button type="button" data-v="see" title="Transparent" aria-label="Transparent" aria-pressed="false"><svg data-icon="transparent"></svg></button><button type="button" data-v="stress" title="Stress" aria-label="Stress" aria-pressed="false"><svg data-icon="stress"></svg></button></span>
+        <button class="ib" id="mkb" type="button" title="Work markers: show or hide" aria-label="Work markers" aria-pressed="true"><svg data-icon="markers"></svg></button></div>
+    </div>
+    </div><div class="vc" id="vc"></div>
+    <div id="tip" class="tip" hidden></div>
+    <div class="hud hidn" id="hidn" hidden><span id="hidnt"></span><button class="btn" id="showall" type="button">SHOW ALL</button></div>
+    <div class="hud legend" id="legend" hidden><small>0</small><i class="ramp"></i><small>1.0</small><span id="legt"></span></div>
+    <button class="tl-launch" type="button" id="feature-launch" aria-label="Open feature timeline"><svg data-icon="timeline" fill="none" stroke="currentColor" stroke-width="1.5"></svg>Timeline</button>
+    <section id="feature-dock" hidden aria-label="Parametric feature timeline"></section>
+    <section class="mfg-dock mfg-has-print" id="mfg-dock" aria-labelledby="print-title"><!-- (13 Dec) Manufacturing's COMPONENTS under the 3D view: the electronics dock's edge and title row (wiring.css); a block after the overview on a phone (review8.js) -->
+      <div class="ew-sash" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Components panel height" title="Drag: the panel's height · double-click: reset"></div>
+      <header class="ew-dh mfg-dh" id="print-summary"><h3 id="print-title">Components</h3>
+        <button type="button" class="ib" id="mfg-view" aria-haspopup="true" aria-expanded="false" aria-controls="mfg-viewmenu" title="Group by and status" aria-label="Group by and status"><svg data-icon="filter"></svg></button>
+        <a class="ib" id="mfg-xlsx" aria-disabled="true" aria-label="Download the bill of materials as an Excel workbook" title="Preparing the bill of materials…"><svg data-icon="download"></svg></a></header>
+      <div class="mfg-viewmenu" id="mfg-viewmenu" role="group" aria-label="Group by and status" hidden>
+        <label><span>Group by</span><select id="mfg-group"><option value="section">Section</option><option value="method">Method</option><option value="region">Region</option></select></label>
+        <label id="mfg-status-field"><span>Status</span><select id="mfg-status"><option value="">All</option><option value="needed">Needed</option><option value="stock">In stock</option></select></label></div>
+      <div class="mfg-scroll"><div id="print-parts"></div><div class="mfg-bomend" data-mfg="end" hidden></div></div>
+      <aside class="mfg-printside" id="mfg-printside" aria-label="Print or buy the selected components"></aside><!-- (14 Dec: its Print and Buy, filled by workshop.js; here from the start, the table is laid out once at its width) -->
+    </section>
+    <div id="loading" class="center">LOADING</div>
+    <div id="nogl" class="center" hidden>WEBGL IS OFF IN THIS BROWSER: THE 3D VIEW CANNOT DRAW</div>
+  </div>
+  <aside class="side folded" id="side" aria-label="Chat and work">
+    <div class="sh"><span class="tabs" id="stabs" role="tablist"><button type="button" data-t="part" id="tabpart" hidden>PART</button><button type="button" data-t="activity" title="What needs you, what runs, what is done">ACTIVITY</button></span><span class="sneeds" id="sneeds" role="group" aria-label="What matters now" hidden></span><i class="livedot" id="livedot" title="Live"></i><button class="ib sfold" id="sfold" type="button" title="Open the panel" aria-label="Open the panel" aria-expanded="false"><svg data-icon="next"></svg></button></div>
+  <div class="pane panel" id="panel" hidden aria-live="polite">
+    <div class="ph"><h2 id="pt"></h2>      <button class="ib" id="pclose" type="button" title="Close (Esc)" aria-label="Clear selection"><svg data-icon="close"></svg></button>
+    </div>
+    <div id="pb"></div>
+  </div>
+  <div class="pane" id="pane-activity" hidden><div id="act-now"></div><section id="activity-needs" aria-label="Engineering issues" hidden></section><div id="act-feed"></div></div>
+    <div class="hdiv" id="hdiv" title="Drag: the chat's height (Activity keeps its group rows) · double-click: fit Activity to what it shows"></div>
+    <div class="chat" id="chat"><div class="chtitle" id="chtitle"><span>CHAT</span><button class="ib" id="chopen" type="button" hidden title="Open the chat" aria-label="Open the chat"><svg data-icon="up"></svg></button></div><div class="chh"><select id="chat-provider" aria-label="CAD generator" title="CAD generator" disabled><option value="claude">Claude</option><option value="codex">Codex</option><option value="vscode">VS Code</option></select><small id="chs"></small><button class="ib" id="chnew" type="button" title="New session" aria-label="New session"><svg data-icon="add"></svg></button></div><div class="chl" id="chl" aria-live="polite"></div>
+      <div class="chsn" id="chsn" hidden></div><form class="chf" id="chf"><div class="compose-field"><textarea id="cht" rows="2" maxlength="20000" placeholder="Message the console" aria-label="Message"></textarea><button class="ib" id="chmic" type="button" hidden title="Dictate (click again to stop). Chrome sends the audio to Google to transcribe it" aria-label="Dictate" aria-pressed="false"><svg data-icon="dictate"></svg></button></div><div class="compose-tools"><button class="ib" id="chsnap" type="button" title="Snapshot of the 3D view with its markup (up to 4)" aria-label="Snapshot"><svg data-icon="camera"></svg></button><button class="ib" type="button" id="chattach" aria-label="Attach photos or videos" title="Attach photos or videos"><svg data-icon="attach"></svg></button><input id="chat-files" type="file" accept="image/*,video/*,.heic,.heif,.mov,.webm" multiple hidden><small id="compose-status" role="status"></small><button class="ib" type="submit" title="Send" aria-label="Send"><svg data-icon="send"></svg></button></div></form></div>
+  <button class="schat" id="schat" type="button" title="Chat" aria-label="Chat"><svg data-icon="chat"></svg><b hidden></b></button></aside>
+</main>
+<button type="button" class="pagent" id="pagent" hidden><i aria-hidden="true"></i><span></span></button>
+<nav class="ptabs" id="ptabs" aria-label="Views">
+  <button type="button" data-pm="chat" aria-pressed="true"><svg data-icon="chat"></svg><span>CHAT</span><i></i></button>
+  <button type="button" data-pm="activity" aria-pressed="false"><svg data-icon="work"></svg><span>ACTIVITY</span><i></i></button>
+  <button type="button" data-pm="3d" aria-pressed="false"><svg data-icon="model"></svg><span>3D</span><i></i></button>
+</nav>
+<script>/* (15 Dec) ui-kit.js, the builder's one design file: it draws every <svg data-icon> above and fills the tool column (#vt), here, before the page's data loads */
+{{UIKIT}}</script>
+<script>/* (10 Dec, round 2) the tab bar takes a tap from the moment it shows, while the page below still loads: the screen is kept for work8.js, which takes over at its start */
+(function(){var n=document.getElementById('ptabs');function t(e){var b=e.target.closest('[data-pm]');if(!b)return;var m=b.getAttribute('data-pm');n.__tapped=m;try{localStorage.setItem('folding-board-pm',m)}catch(x){}
+document.body.setAttribute('data-pm',m);[].forEach.call(n.querySelectorAll('[data-pm]'),function(x){x.setAttribute('aria-pressed',String(x===b))});}n.addEventListener('click',t);n.__early=t;})();</script>
+<script>window.BOARD={{DATA}};</script>
+<script id="meshdata" type="application/octet-stream">{{MESH}}</script>
+<script id="stressdata" type="application/octet-stream">{{STRESS}}</script>
+<script>{{VIEWER}}</script>
+<script>{{WORK}}</script>
+</body>
+</html>

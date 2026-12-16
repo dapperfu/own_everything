@@ -1,0 +1,123 @@
+{
+ "id": "jlccnc",
+ "name": "JLCCNC",
+ "kind": "service",
+ "url": "https://jlccnc.com/",
+ "domains": [
+  "jlcpcb.com"
+ ],
+ "sells": "CNC machining and sheet metal fabrication (laser cutting, punching, bending) from uploaded files",
+ "items": [
+  "cnc-machining",
+  "laser-cutting",
+  "bending"
+ ],
+ "shipsFrom": [
+  "CN"
+ ],
+ "shipsTo": [
+  "WORLD"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "importCharges": "depends",
+ "importNote": "A DDP service can be chosen at checkout (JLCCNC then collects import VAT; the recipient still pays the EU temporary customs duty); otherwise delivery is FCA and the buyer pays import charges.",
+ "leadTime": "sheet metal parts as fast as 2 days; CNC expedited production as fast as 3 business days for prototypes or simple parts",
+ "madeToOrder": "always",
+ "returns": "JLC group terms (the Terms link on jlccnc.com): products are custom design, so no return on any item; quality problems caused by JLC are refunded after JLC checks photos sent by email",
+ "returnsCustom": "excluded",
+ "prices": "quote",
+ "priceCheck": {
+  "url": "https://jlccnc.com/cnc-machining-quote",
+  "webfetch": "not tried: prices need an uploaded file",
+  "pageReader": "upload form ('Upload 3D models', STEP/STP/DWG/DXF/PDF); sign-in offered only 'to access your file history'; no prices without a file (no upload made)"
+ },
+ "lookup": "Use the CNC machining quote or sheet metal quote page: upload a STEP file (plus drawing for threads/tolerances), choose material, finish and quantity; the price appears after upload.",
+ "notes": "Terms are the JLC group terms on jlcpcb.com (Terms link in the jlccnc.com footer). EU deliveries (EU customs reform FAQ, July 2026): VAT can be collected via IOSS for eligible orders but the recipient still pays the 'temporary customs duty' (EUR 3 per line item for B2C consignments up to EUR 150) on import; choosing the DDP service at checkout prepays VAT, duty and the carrier's duty & tax disbursement fee; temporary duties on low-value B2C orders are not refunded on returns. US: individual customers must use DDP (tariffs pre-collected), companies may choose CPT. The 'Shipping Guide' page is a calculator without a country list.",
+ "unverified": {
+  "minimumOrder": "no minimum order value stated on the pages read (listings say 'From $5.00')",
+  "smallOrderFee": "none stated on the pages read"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://jlccnc.com/sheet-metal-fabrication",
+   "quote": "Sheet Metal Cutting Laser cutting and punching of various sheet metal materials. Sheet Metal Forming Right-angle bending, U-shape, V-shape",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://jlccnc.com/help/article/how-to-place-cnc-orders",
+   "quote": "How to place CNC orders",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://jlcpcb.com/terms-and-conditions",
+   "quote": "The customer acknowledges that any product provided by JLCPCB is of custom design and therefore, there is no return on any item.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://jlccnc.com/help/article/us-tariff-policy-faq",
+   "quote": "1. Overview of U.S. Tariff Policies on Imports from China",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://jlccnc.com/",
+   "quote": "We serve customers in every corner of the world.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://jlccnc.com/help/article/us-tariff-policy-faq",
+   "quote": "5. Why Are Individual Customers Required to Use DDP Terms? 6. How Should Company customers Cooperate to Reduce Parcel Delays When Choosing CPT Terms?",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "quote": "B2B orders are not subject to the €3 temporary customs duty rule applied to B2C orders",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "quote": "JLCCNC can only collect and remit import VAT, but cannot manage the \"Temporary Customs Duty.\" Therefore, recipients will still need to pay the \"Temporary Customs Duty\" upon importation.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "quote": "When you select the DDP service, JLCCNC will automatically calculate, collect, and pay the relevant fees on your behalf when you place the order",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://jlcpcb.com/terms-and-conditions",
+   "quote": "In terms of delivery FCA, you are responsible for any VAT, tariff, duty, taxes, handling fees, brokerage charges, customs clearance charges, etc. required by your country for importing consumer goods.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://jlccnc.com/sheet-metal-fabrication",
+   "quote": "Parts as fast as 2 days",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://jlccnc.com/",
+   "quote": "expedited production available in as fast as 3 business days for prototypes or simple parts",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://jlcpcb.com/terms-and-conditions",
+   "quote": "The customer acknowledges that any product provided by JLCPCB is of custom design and therefore, there is no return on any item. If there is any problem in our goods, just send an email to support@jlcpcb.com and provide pictures of the product problem, then we will check it.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

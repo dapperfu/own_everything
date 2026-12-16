@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Surface finish (fixture)</title>
+<!-- FIXTURE: PCBWay's surface-finish window (/quote/CNCSurfaceFinish?cnctype=&material=) as used on 5 Dec 2026: categories [data-id] (101: plating)
+     and finishes [data-val]; 'Zinc plating' is offered for mild steel (material 328-330), as on the live page on 9 Dec. Its Submit is the parent's
+     .layui-layer-btn0. Behaviour: a mock. -->
+<style>body{font:13px sans-serif}[data-id],[data-val]{display:inline-block;border:1px solid #ccc;padding:3px 8px;margin:3px;cursor:pointer}.cur{border-color:#2a2;color:#2a2}</style></head>
+<body><div class="finish-cats"><div data-id="100">Standard</div> <div data-id="101">Plating</div> <div data-id="102">Painting</div></div><div class="finish-items" id="items"></div>
+<script>
+(function(){
+const m=new URLSearchParams(location.search).get('material')||'';
+const steel=/^(328|329|330)$/.test(m);
+document.getElementById('items').innerHTML=(steel?['Zinc plating','Nickel plating','Black oxide']:['Anodizing','Bead blasting']).map(v=>'<div data-val="'+v+'">'+v+'</div>').join(' ');
+document.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c){document.querySelectorAll('[data-id]').forEach(x=>x.classList.remove('active'));c.classList.add('active')}
+ const v=e.target.closest('[data-val]');if(v){document.querySelectorAll('[data-val]').forEach(x=>x.classList.remove('cur'));v.classList.add('cur')}});
+})();
+</script></body></html>

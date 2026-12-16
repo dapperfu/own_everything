@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="workshop-board-token" content="{{BOARD_TOKEN}}" />
+    <meta name="project-token" content="{{TOKEN}}" />
+    <meta name="example-kits" content="{{KITS}}" />
+    <meta name="example-rear" content="{{REAR}}" />
+    <title>Workshop · Own Everything</title>
+    <link rel="stylesheet" href="/project-assets/workbench8.css" />
+    <link rel="stylesheet" href="/project-assets/projects.css" />
+    <link rel="stylesheet" href="/project-assets/workshop.css" />
+    <link rel="stylesheet" href="/project-assets/dialogs.css" />
+    <script src="/project-assets/ui-kit.js"></script>
+    <script src="/project-assets/dialogs.js"></script>
+    <script defer src="/project-assets/measurements.js"></script>
+    <script type="module" src="/project-assets/workshop.js"></script>
+  </head>
+  <body data-view="{{VIEW}}" data-project="{{PROJECT}}">
+    <header class="bar">
+      <span class="logo" role="img" aria-label="Own Everything"></span><span class="divider"></span
+      ><a id="back" href="/projects">Projects</a
+      ><a href="/workshop" id="settings-link">Workshop settings</a>
+    </header>
+    <main id="shop">
+      <div class="shop-head">
+        <div>
+          <p id="crumb"></p>
+          <h1 id="title"></h1>
+        </div>
+        <div id="head-actions"></div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <p id="notice" role="status" hidden></p>
+      <div id="shop-layout"><nav id="methods" aria-label="Manufacturing processes" hidden></nav><div id="workspace"></div></div>
+    </main>
+  </body>
+</html>

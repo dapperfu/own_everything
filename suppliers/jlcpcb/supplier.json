@@ -1,0 +1,66 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "jlcpcb",
+ "name": "JLCPCB",
+ "site": "https://jlcpcb.com/capabilities/pcb-capabilities",
+ "kind": "service",
+ "based": [],
+ "processes": [
+  "pcb"
+ ],
+ "items": [],
+ "materials": [
+  {
+   "process": "pcb",
+   "material": "FR-4"
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "DE"
+  ],
+  "note": "JLCPCB ships PCB and PCBA orders to most countries; its checkout shows the shipping options for the address. Its EU customs notice lists the carriers' duty and tax fees for Germany: every EU shipment is declared and pays duty. Confirm the landed total at checkout."
+ },
+ "buyers": [],
+ "quote": {
+  "how": "page",
+  "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+  "steps": "",
+  "driver": null
+ },
+ "fileFormats": [
+  "Gerber"
+ ],
+ "designRules": 0,
+ "addons": {
+  "provider": "provider.json"
+ },
+ "sources": [
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "reviewed": "2026-12-11",
+   "what": "pcb"
+  },
+  {
+   "url": "https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9",
+   "reviewed": "2026-12-11",
+   "what": "pcb-files"
+  },
+  {
+   "url": "https://jlcpcb.com/help/article/pcb-assembly-faqs",
+   "reviewed": "2026-12-11",
+   "what": "pcb-assembly"
+  },
+  {
+   "url": "https://jlcpcb.com/help/article/eu-customs-reform-faq",
+   "reviewed": "2026-12-11",
+   "what": "delivery"
+  },
+  {
+   "url": "https://jlcpcb.com/help/article/do-you-ship-boards-to-my-country",
+   "reviewed": "2026-12-11",
+   "what": "shipping"
+  }
+ ],
+ "reviewed": "2026-12-11"
+}

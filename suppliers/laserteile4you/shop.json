@@ -1,0 +1,117 @@
+{
+ "id": "laserteile4you",
+ "name": "Laserteile4you",
+ "kind": "service",
+ "url": "https://www.laserteile4you.de/",
+ "market": "DE",
+ "sells": "Laser-cut and bent sheet metal parts from DXF/STEP (laser, punch-laser, plasma and flame cutting, tube laser, bending, drilling, countersinking, tapping, press-fitting, welding, coatings) in steel, stainless, aluminium, copper, brass",
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "shipsFrom": [
+  "DE"
+ ],
+ "shipsTo": [
+  "DE"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "minimumOrder": {
+  "amount": 95,
+  "currency": "EUR",
+  "basis": "net order value; smaller orders are rounded up to EUR 95 net"
+ },
+ "leadTime": "ship date chosen at the end of the calculation; production within 3 working days possible from the 2nd order on; with prepayment the production time starts when payment arrives",
+ "madeToOrder": "always",
+ "returns": "Laser parts made to customer specifications are excluded from the right of withdrawal (§ 312g Abs. 2 Nr. 1 BGB); complaints are filed online through the order",
+ "returnsCustom": "excluded",
+ "prices": "login",
+ "priceCheck": {
+  "url": "https://www.laserteile4you.de/user/login/",
+  "webfetch": "not tried: quote tool behind login",
+  "pageReader": "registration page is a script app without readable content; FAQ says the request (quote) is reached after registering and logging in"
+ },
+ "lookup": "Register and log in, open 'Übersicht' > 'Platinen & Kantteile', upload DXF or STEP files, add processing steps (bending, threads, countersinks, coating), pick the ship date; the quote is valid 4 weeks.",
+ "notes": "Operated by H.P. Kaysser GmbH + Co. KG, Leutenbach (Germany); pickup possible at the Leutenbach works. Germany-only portal, so import charges do not apply. Austria has its own portal laserteile4you.at (FAQ: delivery to Luxembourg and South Tyrol, one FAQ entry also lists Switzerland); Romania via laserparts4you.ro; other countries via sales. Registration with a foreign address is not possible on the .de portal (only business customers with a German delivery address). Separate AGB for consumers and businesses. No VAT refunds; no supplier declarations for portal orders; payment usually prepayment (bank transfer, PayPal).",
+ "unverified": {
+  "smallOrderFee": "none; the FAQ sets a hard EUR 95 net minimum instead",
+  "importCharges": "not applicable: the .de portal delivers within Germany only (EXW Leutenbach)"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.laserteile4you.de/",
+   "quote": "Fertigungsverfahren Laserschneiden Stanzlaserbearbeitung Dickblechbearbeitung Brennschneiden Plasmaschneiden Schleifen Glühen Strahlen Rohrlaserbearbeitung Biegen/Abkanten",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Bei Laserteile4you haben Sie die Möglichkeit, rund um die Uhr individuelle Laserteile online zu bestellen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Unsere Lieferbedingungen sind: EXW Leutenbach (Incoterms 2010).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Lieferungen an Kunden im Ausland sind im Online-Portal www.laserteile4you.de nicht möglich.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.laserteile4you.de/agb/",
+   "quote": "AGB für Verbraucher",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.laserteile4you.de/fileadmin/user_upload/AGB/Kaysser_KG_AGB_Verbraucher.pdf",
+   "quote": "Diese AGB gelten ausschließlich für Verbraucher.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Der Mindestbestellwert beträgt netto 95,00 €. Bei einer Bestellung unter dem Mindestbestellwert wird der Netto-Betrag auf 95,00 € aufgerundet.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Laserteile4you fertigt Ihren Auftrag auf Wunsch auch bereits innerhalb von 3 Werktagen*.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "* Eine Fertigung in 3 Tagen ist erst ab der 2. Bestellung möglich.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Nach Kundenspezifikationen angefertigte Laserteile sind nach § 312g Abs. 2 Nr. 1 BGB vom Widerrufsrecht ausgeschlossen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "prices",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "Registriert und eingeloggt gelangen Sie zur Anfrage unter dem Menüpunkt",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "prices",
+   "url": "https://www.laserteile4you.de/faq/",
+   "quote": "ist eine Registrierung notwendig",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

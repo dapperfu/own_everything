@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="910" viewBox="0 0 1210 910">
+<title>V9 - public kit (4pack, Ubox button only)</title>
+<rect x="0" y="0" width="1210" height="910" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="20.0" font-weight="800" text-anchor="start" fill="#222222">V9 - PUBLIC KIT (4PACK, UBOX BUTTON ONLY)</text>
+<text x="40.0" y="68.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.0" font-weight="300" text-anchor="start" fill="#222222">the Ubox&#x27;s real lead exits, the XT90-S and the recessed button: every board wire routed (the packs&#x27; own leads are drawn by hand)</text>
+<rect x="40.0" y="110.0" width="210.0" height="54.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="40.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="48.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">PACK 1</text>
+<text x="244.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<text x="44.0" y="175.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Pack 1: iFlight Fullsend 6S 4000 …</text>
+<rect x="40.0" y="190.0" width="210.0" height="102.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="40.0" y="190.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="48.0" y="206.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">GROMMET</text>
+<text x="244.0" y="206.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="40.0,234.5 250.0,234.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="48.0" y="230.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">motor phase B</text>
+<text x="242.0" y="230.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">B</text>
+<polyline points="40.0,250.5 250.0,250.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="48.0" y="246.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">motor phase A</text>
+<text x="242.0" y="246.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">A</text>
+<polyline points="40.0,266.5 250.0,266.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="48.0" y="262.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">motor sensor</text>
+<text x="242.0" y="262.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">S</text>
+<polyline points="40.0,282.5 250.0,282.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="48.0" y="278.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">motor phase C</text>
+<text x="242.0" y="278.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">C</text>
+<text x="44.0" y="303.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Bulkhead grommet (motor leads)</text>
+<rect x="40.0" y="318.0" width="210.0" height="54.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="40.0" y="318.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="48.0" y="334.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">PACK 2</text>
+<text x="244.0" y="334.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<text x="44.0" y="383.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Pack 2: iFlight Fullsend 6S 4000 …</text>
+<rect x="40.0" y="398.0" width="210.0" height="54.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="40.0" y="398.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="48.0" y="414.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">PACK 3</text>
+<text x="244.0" y="414.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<text x="44.0" y="463.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Pack 3: iFlight Fullsend 6S 4000 …</text>
+<rect x="40.0" y="478.0" width="210.0" height="54.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="40.0" y="478.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="48.0" y="494.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">PACK 4</text>
+<text x="244.0" y="494.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<text x="44.0" y="543.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Pack 4: iFlight Fullsend 6S 4000 …</text>
+<rect x="440.0" y="110.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="440.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="448.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">BULLET A</text>
+<text x="644.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="440.0,154.5 650.0,154.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">male, the motor lead</text>
+<text x="642.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">m</text>
+<polyline points="440.0,170.5 650.0,170.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">female, the Ubox lead</text>
+<text x="642.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">f</text>
+<text x="444.0" y="191.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Bullet pair 4 mm, phase A (male +…</text>
+<rect x="440.0" y="206.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="440.0" y="206.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="448.0" y="222.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">BULLET B</text>
+<text x="644.0" y="222.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="440.0,250.5 650.0,250.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="246.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">male, the motor lead</text>
+<text x="642.0" y="246.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">m</text>
+<polyline points="440.0,266.5 650.0,266.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="262.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">female, the Ubox lead</text>
+<text x="642.0" y="262.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">f</text>
+<text x="444.0" y="287.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Bullet pair 4 mm, phase B (male +…</text>
+<rect x="440.0" y="302.0" width="210.0" height="166.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="440.0" y="302.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="448.0" y="318.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">UBOX</text>
+<text x="644.0" y="318.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="440.0,346.5 650.0,346.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="342.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">HALL (JST, on top)</text>
+<text x="642.0" y="342.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">HALL</text>
+<polyline points="440.0,362.5 650.0,362.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="358.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">phase A (12 cm lead, 4 mm bullet)</text>
+<text x="642.0" y="358.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">A</text>
+<polyline points="440.0,378.5 650.0,378.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="374.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">phase B (12 cm lead, 4 mm bullet)</text>
+<text x="642.0" y="374.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">B</text>
+<polyline points="440.0,394.5 650.0,394.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="390.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">phase C (12 cm lead, 4 mm bullet)</text>
+<text x="642.0" y="390.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">C</text>
+<polyline points="440.0,410.5 650.0,410.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="406.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">PWR.BTN (JST, on top)</text>
+<text x="642.0" y="406.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">PWR</text>
+<polyline points="440.0,426.5 650.0,426.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="422.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">COMM (JST, on top)</text>
+<text x="642.0" y="422.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">COMM</text>
+<polyline points="440.0,442.5 650.0,442.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="438.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">battery + (12 cm lead, XT90)</text>
+<text x="642.0" y="438.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">B+</text>
+<polyline points="440.0,458.5 650.0,458.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="454.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">battery - (12 cm lead, XT90)</text>
+<text x="642.0" y="454.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">B-</text>
+<text x="444.0" y="479.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Controller Spintend Ubox ALU 85V …</text>
+<rect x="440.0" y="494.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="440.0" y="494.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="448.0" y="510.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">BULLET C</text>
+<text x="644.0" y="510.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="440.0,538.5 650.0,538.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="534.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">male, the motor lead</text>
+<text x="642.0" y="534.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">m</text>
+<polyline points="440.0,554.5 650.0,554.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="550.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">female, the Ubox lead</text>
+<text x="642.0" y="550.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">f</text>
+<text x="444.0" y="575.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Bullet pair 4 mm, phase C (male +…</text>
+<rect x="840.0" y="110.0" width="210.0" height="54.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="840.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="848.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">BUTTON</text>
+<text x="1044.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="840.0,154.5 1050.0,154.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">button lead</text>
+<text x="1042.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">p</text>
+<text x="844.0" y="175.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Power button: the Ubox&#x27;s latching…</text>
+<rect x="840.0" y="190.0" width="210.0" height="54.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="840.0" y="190.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="848.0" y="206.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">RX</text>
+<text x="1044.0" y="206.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="840.0,234.5 1050.0,234.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="230.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">receiver lead (out of its top edge, along it to the left: the button is 6 mm above)</text>
+<text x="1042.0" y="230.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">comm</text>
+<text x="844.0" y="255.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">Remote receiver (VX3)</text>
+<rect x="840.0" y="270.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="840.0" y="270.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="848.0" y="286.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">XT90-S</text>
+<text x="1044.0" y="286.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="840.0,314.5 1050.0,314.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="310.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">harness +</text>
+<text x="1042.0" y="310.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">h+</text>
+<polyline points="840.0,330.5 1050.0,330.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="326.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">harness -</text>
+<text x="1042.0" y="326.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">h-</text>
+<text x="844.0" y="351.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">XT90-S pair (battery half + harne…</text>
+<circle cx="650.0" cy="162.0" r="2.2" fill="#222222"/>
+<path d="M650.0,162.0 C728.4,162.0 728.4,354.0 650.0,354.0" fill="none" stroke="#ffffff" stroke-width="4.68"/>
+<path d="M650.0,162.0 C728.4,162.0 728.4,354.0 650.0,354.0" fill="none" stroke="#222222" stroke-width="2.48"/>
+<circle cx="650.0" cy="354.0" r="2.2" fill="#222222"/>
+<text x="708.8" y="255.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">PA  10 AWG  95 mm</text>
+<circle cx="250.0" cy="226.0" r="2.2" fill="#222222"/>
+<path d="M250.0,226.0 C335.5,226.0 354.5,146.0 440.0,146.0" fill="none" stroke="#ffffff" stroke-width="4.09"/>
+<path d="M250.0,226.0 C335.5,226.0 354.5,146.0 440.0,146.0" fill="none" stroke="#222222" stroke-width="1.89"/>
+<circle cx="440.0" cy="146.0" r="2.2" fill="#222222"/>
+<text x="345.0" y="183.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">MA  12 AWG  50 mm</text>
+<circle cx="650.0" cy="258.0" r="2.2" fill="#222222"/>
+<path d="M650.0,258.0 C712.4,258.0 712.4,370.0 650.0,370.0" fill="none" stroke="#ffffff" stroke-width="4.68"/>
+<path d="M650.0,258.0 C712.4,258.0 712.4,370.0 650.0,370.0" fill="none" stroke="#222222" stroke-width="2.48"/>
+<circle cx="650.0" cy="370.0" r="2.2" fill="#222222"/>
+<text x="696.8" y="311.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">PB  10 AWG  70 mm</text>
+<circle cx="250.0" cy="242.0" r="2.2" fill="#222222"/>
+<path d="M250.0,242.0 C335.5,242.0 354.5,242.0 440.0,242.0" fill="none" stroke="#ffffff" stroke-width="4.09"/>
+<path d="M250.0,242.0 C335.5,242.0 354.5,242.0 440.0,242.0" fill="none" stroke="#222222" stroke-width="1.89"/>
+<circle cx="440.0" cy="242.0" r="2.2" fill="#222222"/>
+<text x="345.0" y="239.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">MB  12 AWG  45 mm</text>
+<circle cx="650.0" cy="386.0" r="2.2" fill="#222222"/>
+<path d="M650.0,386.0 C722.0,386.0 722.0,546.0 650.0,546.0" fill="none" stroke="#ffffff" stroke-width="4.68"/>
+<path d="M650.0,386.0 C722.0,386.0 722.0,546.0 650.0,546.0" fill="none" stroke="#222222" stroke-width="2.48"/>
+<circle cx="650.0" cy="546.0" r="2.2" fill="#222222"/>
+<text x="704.0" y="463.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">PC  10 AWG  50 mm</text>
+<circle cx="250.0" cy="274.0" r="2.2" fill="#222222"/>
+<path d="M250.0,274.0 C335.5,274.0 354.5,530.0 440.0,530.0" fill="none" stroke="#ffffff" stroke-width="4.09"/>
+<path d="M250.0,274.0 C335.5,274.0 354.5,530.0 440.0,530.0" fill="none" stroke="#222222" stroke-width="1.89"/>
+<circle cx="440.0" cy="530.0" r="2.2" fill="#222222"/>
+<text x="345.0" y="399.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">MC  12 AWG  40 mm</text>
+<circle cx="250.0" cy="258.0" r="2.2" fill="#9a9a9a"/>
+<path d="M250.0,258.0 C335.5,258.0 354.5,338.0 440.0,338.0" fill="none" stroke="#ffffff" stroke-width="4.00"/>
+<path d="M250.0,258.0 C335.5,258.0 354.5,338.0 440.0,338.0" fill="none" stroke="#9a9a9a" stroke-width="1.80"/>
+<circle cx="440.0" cy="338.0" r="2.2" fill="#9a9a9a"/>
+<text x="345.0" y="295.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#555555">SEN  6 x 28 AWG  130 mm</text>
+<circle cx="650.0" cy="418.0" r="2.2" fill="#9a9a9a"/>
+<path d="M650.0,418.0 C735.5,418.0 754.5,226.0 840.0,226.0" fill="none" stroke="#ffffff" stroke-width="3.28"/>
+<path d="M650.0,418.0 C735.5,418.0 754.5,226.0 840.0,226.0" fill="none" stroke="#9a9a9a" stroke-width="1.08"/>
+<circle cx="840.0" cy="226.0" r="2.2" fill="#9a9a9a"/>
+<text x="745.0" y="328.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#555555">COM  4 x 26 AWG  155 mm</text>
+<circle cx="650.0" cy="434.0" r="2.2" fill="#d62828"/>
+<path d="M650.0,434.0 C735.5,434.0 754.5,306.0 840.0,306.0" fill="none" stroke="#ffffff" stroke-width="4.68"/>
+<path d="M650.0,434.0 C735.5,434.0 754.5,306.0 840.0,306.0" fill="none" stroke="#d62828" stroke-width="2.48"/>
+<circle cx="840.0" cy="306.0" r="2.2" fill="#d62828"/>
+<text x="745.0" y="367.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#d62828">UB+  10 AWG  55 mm</text>
+<circle cx="650.0" cy="450.0" r="2.2" fill="#222222"/>
+<path d="M650.0,450.0 C735.5,450.0 754.5,322.0 840.0,322.0" fill="none" stroke="#ffffff" stroke-width="4.68"/>
+<path d="M650.0,450.0 C735.5,450.0 754.5,322.0 840.0,322.0" fill="none" stroke="#222222" stroke-width="2.48"/>
+<circle cx="840.0" cy="322.0" r="2.2" fill="#222222"/>
+<text x="745.0" y="383.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">UB-  10 AWG  85 mm</text>
+<circle cx="650.0" cy="402.0" r="2.2" fill="#222222"/>
+<path d="M650.0,402.0 C735.5,402.0 754.5,146.0 840.0,146.0" fill="none" stroke="#ffffff" stroke-width="3.55"/>
+<path d="M650.0,402.0 C735.5,402.0 754.5,146.0 840.0,146.0" fill="none" stroke="#222222" stroke-width="1.35"/>
+<circle cx="840.0" cy="146.0" r="2.2" fill="#222222"/>
+<text x="745.0" y="271.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">BTN  4 x 26 AWG  115 mm</text>
+<text x="40.0" y="620.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800" text-anchor="start" fill="#222222">CUT LIST</text>
+<text x="40.0" y="638.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="500" text-anchor="start" fill="#222222">WIRE   FROM                               TO                                 GAUGE     COLOUR     ROUTE      CUT</text>
+<text x="40.0" y="651.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">PA     UBOX phase A (12 cm lead, 4 mm bul BULLET A female, the Ubox lead     10 AWG    black         75       95</text>
+<text x="40.0" y="664.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">MA     BULLET A male, the motor lead      GROMMET motor phase B              12 AWG    black         30       50</text>
+<text x="40.0" y="677.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">PB     UBOX phase B (12 cm lead, 4 mm bul BULLET B female, the Ubox lead     10 AWG    black         48       70</text>
+<text x="40.0" y="690.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">MB     BULLET B male, the motor lead      GROMMET motor phase A              12 AWG    black         27       45</text>
+<text x="40.0" y="703.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">PC     UBOX phase C (12 cm lead, 4 mm bul BULLET C female, the Ubox lead     10 AWG    black         31       50</text>
+<text x="40.0" y="716.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">MC     BULLET C male, the motor lead      GROMMET motor phase C              12 AWG    black         22       40</text>
+<text x="40.0" y="729.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">SEN    GROMMET motor sensor               UBOX HALL (JST, on top)            6 x 28 AW white        107      130</text>
+<text x="40.0" y="742.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">COM    UBOX COMM (JST, on top)            RX receiver lead (out of its top e 4 x 26 AW white        130      155</text>
+<text x="40.0" y="755.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">UB+    XT90-S harness +                   UBOX battery + (12 cm lead, XT90)  10 AWG    red           35       55</text>
+<text x="40.0" y="768.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">UB-    XT90-S harness -                   UBOX battery - (12 cm lead, XT90)  10 AWG    black         63       85</text>
+<text x="40.0" y="781.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">BTN    UBOX PWR.BTN (JST, on top)         BUTTON button lead                 4 x 26 AW black         91      115</text>
+<text x="1170.0" y="894.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">Created by Own Everything</text>
+</svg>

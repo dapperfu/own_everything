@@ -1,0 +1,51 @@
+# made by the scripts (they rebuild them): never commit. Kept: the example's page (v10/FOLDING_BOARD_V9_FINAL.html), its CAD history
+# (v10/cad/cache/board-history.zip) and its order list (v10/ORDER/reviews/<design>/order_list.csv), which the release makes in the public
+# tree: a fresh install opens the example with them (its shop files and guide PDF are made on your computer: README, The example)
+__pycache__/
+*.pyc
+.DS_Store
+v10/cad/*
+!v10/cad/cache/
+v10/cad/cache/*
+!v10/cad/cache/board-history.zip
+v10/out/report_full.html
+v10/ORDER/*
+!v10/ORDER/reviews/
+v10/ORDER/reviews/*/*
+!v10/ORDER/reviews/*/order_list.csv
+v10/out/*.npz
+v10/out/*.bin
+v10/out/*.log
+v10/out/*.pkl
+v10/out/*_sofar.json*
+v10/out/contact_*.npz
+v10/out/cases/
+v10/out/wiring/_cache/
+*_before_*
+
+# the dashboard's own data and its Python environment stay on your computer
+v10/work/data/
+v10/work/events.jsonl
+v10/work/.venv/
+v10/work/quote_registers/**/*.mock.csv
+# (16 Dec) the quote registers of your own projects (real prices from your suppliers) stay on your computer; the example's ships
+v10/work/quote_registers/*/
+!v10/work/quote_registers/folding-board/
+
+# vendor files fetched from their makers (v10/parts/fetch_vendor_parts.py): not ours to pass on
+v10/parts/Motedis_ALUBR20.step
+
+# keys, credentials and local settings: never in a repository
+*.pem
+*.key
+.env
+config.env
+.claude/settings.local.json
+.claude/worktrees/
+
+# picture sidecars written by the dashboard (v10/work/common.pic_note)
+*.png.json
+*.jpg.json
+*.jpeg.json
+*.webp.json
+*.svg.json

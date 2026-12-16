@@ -1,0 +1,924 @@
+{
+ "HEAD": {
+  "crown": [
+   205.0,
+   213.0
+  ],
+  "sp1": [
+   213.0,
+   214.5
+  ],
+  "brg": [
+   214.5,
+   229.5
+  ],
+  "sp2": [
+   229.5,
+   231.0
+  ],
+  "P0": [
+   231.0,
+   241.0
+  ],
+  "S": 86.0
+ },
+ "REQ": {
+  "rider_kg": 130.0,
+  "board_kg": 22.5,
+  "g_bump": 3.0,
+  "g_offcentre": 2.0,
+  "g_side": 1.0,
+  "lean_deg": 40.0,
+  "lean_margin": 3.0,
+  "tyre_clear": 12.0,
+  "motor_clear": 3.0,
+  "fold_gap": 4.0,
+  "flat": 530.0,
+  "M_hog": 300.0
+ },
+ "PARTS": {
+  "wheel_OD": 200.0,
+  "wheel_R_grow": 103.0,
+  "wheel_R_worn": 96.0,
+  "wheel_TW": 50.0,
+  "wheel_TW_knobs": 53.0,
+  "crown_r": 25.0,
+  "hubF_W": 48.0,
+  "hubR_W": 45.0,
+  "hubR_core_W": 52.0,
+  "hubR_recess_r": 9.0,
+  "axle_d": 10.0,
+  "brg_d": 10.0,
+  "brg_D": 30.0,
+  "brg_B": 9.0,
+  "wpul_z0": 31.5,
+  "wpul_w": 17.0,
+  "wpul_tip_r": 56.7,
+  "wpul_flange_r": 60.0,
+  "wpul_pcd": 64.0,
+  "bat_L": 165.0,
+  "bat_W": 135.0,
+  "bat_H": 55.0,
+  "bat_kg": 2.1,
+  "motor_D": 64.0,
+  "motor_mesh_D": 70.0,
+  "motor_Lc": 83.0,
+  "motor_boss_L": 6.0,
+  "motor_boss_D": 24.0,
+  "motor_shaft_L": 38.0,
+  "motor_shaft_d": 8.0,
+  "mpul_collar": 12.0,
+  "mpul_teeth": [
+   18.5,
+   34.0
+  ],
+  "motor_lead_L": 480.0,
+  "n_wheel": 72,
+  "n_motor": 16,
+  "belt_L": 750.0,
+  "belt_W": 15.0,
+  "vesc_L": 45.75,
+  "vesc_W": 57.5,
+  "vesc_H": 19.0,
+  "as_L": 85.0,
+  "as_W": 45.0,
+  "as_H": 17.5,
+  "rx_L": 43.0,
+  "rx_W": 20.0,
+  "rx_H": 5.0,
+  "cn_L": 27.5,
+  "cn_W": 21.0,
+  "cn_H": 6.0,
+  "disp_hole": 30.73,
+  "disp_key": [
+   2.54,
+   1.58
+  ],
+  "disp_body_L": 24.9,
+  "disp_body_D": 29.8,
+  "disp_bezel_D": 38.1,
+  "disp_bezel_t": 2.54,
+  "disp_gasket_t": 1.9,
+  "btn_hole": 16.0,
+  "btn_L": 36.0,
+  "jack_hole": 12.5,
+  "jack_flats": 11.0,
+  "jack_thread": 11.9,
+  "jack_L": 12.6,
+  "jack_head": [
+   15.0,
+   2.0
+  ],
+  "jack_gasket": 1.5,
+  "jack_nose": [
+   9.4,
+   1.0
+  ],
+  "jack_nut": [
+   17.3,
+   2.5
+  ],
+  "jack_washer": [
+   14.0,
+   1.0
+  ],
+  "jcap_ring": [
+   10.8,
+   15.75,
+   1.0
+  ],
+  "jcap_disc": [
+   15.75,
+   2.1
+  ],
+  "jcap_skirt": [
+   11.9,
+   1.85
+  ],
+  "jcap_loop": [
+   3.0,
+   7.5
+  ]
+ },
+ "MAT": {
+  "al6061": {
+   "E": 68900.0,
+   "nu": 0.33,
+   "sy": 240.0,
+   "su": 290.0,
+   "fat": 97.0,
+   "rho": 2.7,
+   "name": "6061-T6 sheet and plate, laser cut (ASTM B209M: yield at least 240, tensile at least 290; typical 276 and 310)"
+  },
+  "al5052": {
+   "E": 70300.0,
+   "nu": 0.33,
+   "sy": 160.0,
+   "su": 215.0,
+   "fat": 117.0,
+   "rho": 2.68,
+   "name": "5052-H32 sheet, laser cut + bent (ASTM B209 minimum yield 160; ask for H32 in the order note)"
+  },
+  "st235": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "sy": 235.0,
+   "su": 360.0,
+   "fat": 160.0,
+   "rho": 7.85,
+   "name": "mild steel sheet (S235 / Q235 / A36 class: minimum yield 235)"
+  },
+  "steel": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "sy": 900.0,
+   "su": 1000.0,
+   "fat": 330.0,
+   "rho": 7.85,
+   "name": "steel catalogue parts (10.9 / 12.9 screws, hardened shafts)"
+  }
+ },
+ "W": 1118.9146342403374,
+ "XH": 559.4573171201687,
+ "Y0": 100.0,
+ "R": 100.0,
+ "RG": 103.0,
+ "RC": 25.0,
+ "y_top": 155.0,
+ "Y_DU": 150.0,
+ "Y_KB": 86.0,
+ "T_DECK": 5.0,
+ "T_RAIL": 10.0,
+ "T_KEEL": 2.0,
+ "T_HATCH": 2.0,
+ "LAM": 62.0,
+ "TRAIL": 70.0,
+ "C_EFF": 22.981838366341705,
+ "U": [
+  -0.8829475928589269,
+  0.46947156278589086,
+  0.0
+ ],
+ "N": [
+  0.46947156278589086,
+  0.8829475928589269,
+  0.0
+ ],
+ "T_EXIT": 197.04171975103156,
+ "DELTA_MAX": 65.0,
+ "BELT_C": 261.1890529071926,
+ "BELT_ZC": -40.0,
+ "MOTOR_FACE_Z": -15.0,
+ "MOT": [
+  260.9573171201686,
+  111.0
+ ],
+ "GUARD": {
+  "gap": 2.0,
+  "t": 2.0
+ },
+ "GUARD_BOTTOM": 72.0,
+ "BAY": [
+  300.9573171201686,
+  521.9573171201687
+ ],
+ "GRIP": [
+  31.0,
+  130.0
+ ],
+ "X_R": 264.5,
+ "X_F": 869.4146342403374,
+ "FRONT_KICK_S": 249.5,
+ "KR_PTS": [
+  [
+   304.5,
+   155.0
+  ],
+  [
+   264.5,
+   155.0
+  ],
+  [
+   240.04630998165487,
+   160.19779227044398
+  ],
+  [
+   151.06698240726553,
+   199.81394130602692
+  ],
+  [
+   126.61329238892039,
+   205.0117335764709
+  ],
+  [
+   61.8,
+   205.0117335764709
+  ]
+ ],
+ "KF_PTS": [
+  [
+   829.4146342403374,
+   155.0
+  ],
+  [
+   869.4146342403374,
+   155.0
+  ],
+  [
+   888.902035536042,
+   159.4990210868773
+  ],
+  [
+   972.6696406511244,
+   200.3552119676193
+  ],
+  [
+   992.1570419468292,
+   204.8542330544966
+  ],
+  [
+   1057.1146342403374,
+   204.8542330544966
+  ]
+ ],
+ "KICK": {
+  "front": {
+   "b": 13.0,
+   "seg": 20.0,
+   "ls": 93.2,
+   "s_flat": 249.5
+  },
+  "rear": {
+   "b": 12.0,
+   "seg": 25.0,
+   "ls": 97.4,
+   "s_flat": 264.5
+  },
+  "n": 4,
+  "tip_s": 61.8,
+  "top": 205.0117335764709,
+  "top_r": 205.0117335764709,
+  "top_f": 204.8542330544966
+ },
+ "KS": 10.77,
+ "KS_RED": 8.09,
+ "SPRINGS": {
+  "red": {
+   "name": "ISO 10243 die spring 20 x 10 x 44, strong (red)",
+   "k": 112.0,
+   "k_range": [
+    110.0,
+    118.0
+   ],
+   "max_defl": 13.0,
+   "colour": "red"
+  },
+  "yellow": {
+   "name": "ISO 10243 die spring 20 x 10 x 44, extra strong (yellow)",
+   "k": 149.0,
+   "k_range": [
+    143.0,
+    155.0
+   ],
+   "max_defl": 11.0,
+   "colour": "yellow"
+  }
+ },
+ "SPLIT_KG": 90.0,
+ "T0": 1.27,
+ "SPR": {
+  "name": "ISO 10243 die spring 20 x 10 x 44, extra strong (yellow)",
+  "k": 149.0,
+  "L0": 44.0,
+  "max_defl": 11.0,
+  "pre": 1.0,
+  "r_p": 8.5,
+  "D": 20.0
+ },
+ "PIN_D": 16.0,
+ "KN_RR": 22.0,
+ "HOOK": {
+  "r_P": 28.5,
+  "M": 300.0
+ },
+ "F_hook": 5263.1578947368425,
+ "M_ult": 1033.2155868833402,
+ "F_h": 28700.43296898167,
+ "abut_y": 136.0,
+ "FEET": {
+  "lean": 7.5,
+  "top": 198.0,
+  "facet": 14.0,
+  "flat": 4.5,
+  "up": 111.0,
+  "out": 155.0,
+  "w": 26.0,
+  "ease": 2.0,
+  "inner": 8.0
+ },
+ "MOUNT": {
+  "top": 206.0,
+  "h": 34.0,
+  "facet": 20.0,
+  "deck_gap": 4.0,
+  "slots": [
+   -60.0,
+   30.0
+  ],
+  "holes": [
+   -30.0,
+   0.0
+  ],
+  "d": 6,
+  "reach": 17.4
+ },
+ "LOADS": {
+  "payload": 130.0,
+  "board": 22.5,
+  "F_wheel_3g": 2244.0375000000004,
+  "worst_rear": {
+   "xc": 364.5,
+   "s": 300.0,
+   "a": 0.65,
+   "G": 3.0,
+   "Rr": 3097.6312731432936,
+   "Rf": 1390.443726856706,
+   "Mh": 777893.9170338212,
+   "Mmax": 840635.7408707225
+  },
+  "worst_front": {
+   "xc": 764.5,
+   "s": 300.0,
+   "a": 0.35,
+   "G": 3.0,
+   "Rr": 1422.1763790594564,
+   "Rf": 3065.8986209405434,
+   "Mh": 758601.1166038747,
+   "Mmax": 797248.7815845059
+  },
+  "worst_hinge": {
+   "xc": 704.5,
+   "s": 300.0,
+   "a": 0.65,
+   "G": 3.0,
+   "Rr": 1935.0707343912436,
+   "Rf": 2553.004265608756,
+   "Mh": 1033215.5868833401,
+   "Mmax": 1033505.437982827
+  },
+  "worst_moment": {
+   "xc": 644.5,
+   "s": 300.0,
+   "a": 0.65,
+   "G": 3.0,
+   "Rr": 2140.2284765239583,
+   "Rf": 2347.8465234760415,
+   "Mh": 998782.4868833402,
+   "Mmax": 1056436.645761979
+  }
+ },
+ "log": [
+  {
+   "group": "parts",
+   "name": "Front hub",
+   "eq": "48 across the bearings (flush with the hub faces) \u2212 2 \u00d7 9 (6200)",
+   "val": 30.0,
+   "unit": "mm",
+   "note": "spacer tube between the bearings (in the wheel)",
+   "check": null
+  },
+  {
+   "group": "parts",
+   "name": "Rear hub",
+   "eq": "45 across the bearings (3.5 mm recessed) \u2212 2 \u00d7 9",
+   "val": 27.0,
+   "unit": "mm",
+   "note": "hub core faces 52 apart beyond r 9: anything on the inner race is < \u00d818 and sticks out > 3.5 mm",
+   "check": null
+  },
+  {
+   "group": "parts",
+   "name": "Wheel pulley 72T (HTD 5M)",
+   "eq": "pitch \u00d8 = 72 \u00d7 5 / \u03c0; tip = pitch \u2212 1.14",
+   "val": [
+    114.59,
+    113.45
+   ],
+   "unit": "mm",
+   "note": "the measured radii (root 55, tip 57, flange 60) match the catalogue pulley; teeth start 6.5 mm outside the 50 mm tyre",
+   "check": null
+  },
+  {
+   "group": "steer",
+   "name": "Why V6 had to change",
+   "eq": "effective trail = c \u2212 r_c\u00b7tan \u03bb: V6 (\u03bb 60\u00b0, c 0, r_c 25) gives \u221243 mm",
+   "val": -43.3,
+   "unit": "mm",
+   "note": "negative trail: leaning steers the wheel OUT of the lean (steer/lean \u2248 \u22121 at standstill) and a wobble grows at +12..+51 /s (knife-edge Whipple model with the crown added; the V6 check used knife-edge wheels and missed it)",
+   "check": {
+    "ok": false
+   }
+  },
+  {
+   "group": "steer",
+   "name": "Steering axis",
+   "eq": "\u03bb = 62\u00b0 from vertical, through the ground 70 mm ahead of the contact patch",
+   "val": [
+    62.0,
+    70.0
+   ],
+   "unit": "\u00b0, mm",
+   "note": "effective trail with the 25 mm crown: 23.0 mm \u2192 the wheel steers INTO the lean",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "steer",
+   "name": "Axis leaves the tyre at",
+   "eq": "max t of tyre points within 3 mm of the axis",
+   "val": 197.0,
+   "unit": "mm along the axis",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "steer",
+   "name": "Steering head along the axis (t from the ground point)",
+   "eq": "crown 205\u2013213 \u00b7 spacer \u00b7 RU85 ring 214.5\u2013229.5 \u00b7 spacer \u00b7 front plate 231\u2013241",
+   "val": {
+    "crown": [
+     205.0,
+     213.0
+    ],
+    "sp1": [
+     213.0,
+     214.5
+    ],
+    "brg": [
+     214.5,
+     229.5
+    ],
+    "sp2": [
+     229.5,
+     231.0
+    ],
+    "P0": [
+     231.0,
+     241.0
+    ],
+    "S": 86.0
+   },
+   "unit": "mm",
+   "note": "flat plates bolted to one bought bearing: no spindle, no machined seats",
+   "check": null
+  },
+  {
+   "group": "steer",
+   "name": "Steering range",
+   "eq": "axis turn \u00b165\u00b0 \u2192 wheel heading atan(sin \u03b5 sin \u03b4 / (cos\u00b2\u03b5 + sin\u00b2\u03b5 cos \u03b4)), \u03b5 = 90\u00b0 \u2212 \u03bb",
+   "val": 26.0,
+   "unit": "\u00b0",
+   "note": "stops = the ends of the curved slot in the carriage's front plate, against the steering pin",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Belt plane",
+   "eq": "the wheel pulley teeth start 31.5 mm outside the tyre centre, 17 wide",
+   "val": -40.0,
+   "unit": "mm (z)",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Motor face",
+   "eq": "left plate \u221258 + 35 mm stock spacers + 8 mm motor plate; the 16T teeth sit 25.0 from the face (26.25 as bought: the pulley moves 1.25 mm on its shaft)",
+   "val": -15.0,
+   "unit": "mm (z)",
+   "note": "body z -15.0 .. 68.0: inside the rails, nothing outboard",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Centre distance with a 535-5M belt",
+   "eq": "solve L = 2\u221a(C\u00b2 \u2212 (r\u2081\u2212r\u2082)\u00b2) + r\u2081(2\u03c0 \u2212 2\u03b1) + r\u2082\u00b72\u03b1",
+   "val": 150.9,
+   "unit": "mm",
+   "note": "motor would hit the tyre",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Centre distance with a 645-5M belt",
+   "eq": "solve L = 2\u221a(C\u00b2 \u2212 (r\u2081\u2212r\u2082)\u00b2) + r\u2081(2\u03c0 \u2212 2\u03b1) + r\u2082\u00b72\u03b1",
+   "val": 207.7,
+   "unit": "mm",
+   "note": "the folded steering head (spindle top, frame plates) would land on the motor",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Centre distance with a 700-5M belt",
+   "eq": "solve L = 2\u221a(C\u00b2 \u2212 (r\u2081\u2212r\u2082)\u00b2) + r\u2081(2\u03c0 \u2212 2\u03b1) + r\u2082\u00b72\u03b1",
+   "val": 235.8,
+   "unit": "mm",
+   "note": "the folded steering head (spindle top, frame plates) would land on the motor",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Centre distance with a 750-5M belt",
+   "eq": "solve L = 2\u221a(C\u00b2 \u2212 (r\u2081\u2212r\u2082)\u00b2) + r\u2081(2\u03c0 \u2212 2\u03b1) + r\u2082\u00b72\u03b1",
+   "val": 261.2,
+   "unit": "mm",
+   "note": "chosen",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Belt pull at full motor torque",
+   "eq": "T = Kt\u00b7I = 60/(2\u03c0\u00b7160 KV) \u00d7 80 A = 4.8 N\u00b7m; F = T / r(16T)",
+   "val": 375,
+   "unit": "N",
+   "note": "the same 15 mm HTD 5M belt, 16T and 72T already proven with this motor: only the length changes. 750-5M-15 is a stock size (Gates PowerGrip, Optibelt Omega, Contitech; McMaster-Carr lists it)",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "drive",
+   "name": "Teeth in mesh on the 16T",
+   "eq": "16 \u00d7 wrap / 360\u00b0, wrap = 180\u00b0 \u2212 2\u00b7asin((r\u2081 \u2212 r\u2082)/C) = 160.4\u00b0",
+   "val": 7.1,
+   "unit": "teeth",
+   "note": "Gates minimum 6",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "drive",
+   "name": "Motor position",
+   "eq": "on the belt circle, as high as the deck allows (\u2265 3 mm under it, checked below)",
+   "val": [
+    261.0,
+    111.0
+   ],
+   "unit": "mm",
+   "note": "rear edge (filter mesh) at x 226.0, front edge 296.0",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Why the motor cannot come closer to the wheel",
+   "eq": "study/motor_place.py: folded, the front steering head (crowns, spindle, frame plates) lands 103..213 mm in front of the rear axle at the motor's height",
+   "val": 260,
+   "unit": "mm centre distance",
+   "note": "every in-line position closer than \u2248 255 mm hits the folded steering head; above it the deck is in the way. The belt is enclosed instead (side cover + floor)",
+   "check": null
+  },
+  {
+   "group": "drive",
+   "name": "Motor guard bottom",
+   "eq": "motor centre \u2212 35 \u2212 2 gap \u2212 2 sheet",
+   "val": 72.0,
+   "unit": "mm",
+   "note": "ground clearance 72 new / 68 worn tyre",
+   "check": null
+  },
+  {
+   "group": "deck",
+   "name": "Wheelbase",
+   "eq": "rear axle \u2192 motor 261 (\u2265 255: folded, the steering head lands 103\u2013213 in front of the rear axle) \u2192 bay 301\u2013522 (bulkhead, a 165 mm battery space, wiring passage, the 33 zone for the 36-deep LED button, panel) \u2192 grip + thumb 37.5 \u2192 hinge; \u00d7 2",
+   "val": 1118.9,
+   "unit": "mm",
+   "note": "the front half mirrors the rear so that, folded, the wheels sit side by side; a shorter front half folds its steering head into the motor. Moving the wheels in (28 Nov: 3 cm a side) needs the motor outboard or a shorter battery",
+   "check": null
+  },
+  {
+   "group": "layout",
+   "name": "Battery bay",
+   "eq": "bulkhead 3 + battery 165 + 13.5 wiring passage + front zone 33 (its corners are the hinge-lock struts' swing room)",
+   "val": [
+    301.0,
+    522.0
+   ],
+   "unit": "mm (x)",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "layout",
+   "name": "Hinge (fold pole)",
+   "eq": "bay front + grip radius + thumb room (NIOSH); the grip turns on the hinge pin",
+   "val": 559.5,
+   "unit": "mm (x)",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "layout",
+   "name": "Wheelbase W",
+   "eq": "2 \u00d7 hinge: a 180\u00b0 fold maps the front axle onto the rear axle only if the pole is at (W/2, R)",
+   "val": 1118.9,
+   "unit": "mm",
+   "note": "V6: 920. Longer because the in-line motor and the battery bay sit one after the other in the rear half (see deck \u00b7 Wheelbase)",
+   "check": null
+  },
+  {
+   "group": "deck",
+   "name": "Flat deck",
+   "eq": "from the rear kick's first bend to the front one's (V7: 530)",
+   "val": [
+    264.5,
+    869.4
+   ],
+   "unit": "mm (x)",
+   "note": "long 605; the kicks start 264 (rear) / 250 (front) mm from their axles",
+   "check": null
+  },
+  {
+   "group": "deck",
+   "name": "Rear kick",
+   "eq": "2 bends of 12\u00b0 per curve: up to a 24\u00b0 ramp (97 straight), back down to a flat top to the tip",
+   "val": {
+    "start_from_axle": 264.5,
+    "tip_x": 61.8,
+    "top": 205.0,
+    "ramp_deg": 24.0,
+    "flat_top": 64.8
+   },
+   "unit": "mm",
+   "note": "tip 62 mm from the axle = 1/5 of the wheel covered; bends 25 mm apart within each curve",
+   "check": null
+  },
+  {
+   "group": "deck",
+   "name": "Front kick",
+   "eq": "2 bends of 13\u00b0 per curve: up to a 26\u00b0 ramp (93 straight), back down to a flat top to the tip",
+   "val": {
+    "start_from_axle": 249.5,
+    "tip_x": 1057.1,
+    "top": 204.9,
+    "ramp_deg": 26.0,
+    "flat_top": 65.0
+   },
+   "unit": "mm",
+   "note": "tip 62 mm from the axle = 1/5 of the wheel covered; bends 20 mm apart within each curve",
+   "check": null
+  },
+  {
+   "group": "deck",
+   "name": "Folded thickness",
+   "eq": "rear kick top + front kick top \u2212 2R (the fold is a point reflection about the hinge pin at axle height)",
+   "val": 209.9,
+   "unit": "mm",
+   "note": "the wheel is 200; first V7 try: 322",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "height",
+   "name": "Fold rule at the motor (governing)",
+   "eq": "guard bottom \u2212 (2R \u2212 front deck underside) over the motor's length",
+   "val": 22.0,
+   "unit": "mm",
+   "note": "needs \u2265 4 (fold gap); standing height 155.0 (V6: 138.5) set by the \u00d870 motor + guard",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "height",
+   "name": "Motor under the deck",
+   "eq": "min over the motor of (deck underside \u2212 top of the \u00d870 mesh)",
+   "val": 4.1,
+   "unit": "mm",
+   "note": "needs \u2265 3",
+   "check": {
+    "ok": 1.0
+   }
+  },
+  {
+   "group": "height",
+   "name": "Battery bay bottom",
+   "eq": "deck underside \u2212 64: the pan's 3 mm and 61 inside (the battery, its 2 mm thermal pad to the deck, 4 mm foam springs)",
+   "val": 86.0,
+   "unit": "mm",
+   "note": "ground clearance under the bay",
+   "check": null
+  },
+  {
+   "group": "loads",
+   "name": "Belly pan under the battery at 3 g (3 mm 5052, simply supported over 165 mm)",
+   "eq": "\u03c3 = 6\u00b7(q\u00b7L\u00b2/8)/t\u00b2, \u03b4 = 5qL\u2074/384D",
+   "val": 6.3,
+   "unit": "MPa",
+   "note": "deflection 0.2 mm; 5052-H32 yield 160 \u2192 FS 25",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "lean",
+   "name": "Lean target",
+   "eq": "grip limit atan(0.8) = 38.7\u00b0 \u2192 design to 40\u00b0 + 3 mm; beyond that a plain rail edge must touch first",
+   "val": 40.0,
+   "unit": "\u00b0",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "centring",
+   "name": "Centring stiffness",
+   "eq": "k\u00b7r\u00b2: red 112 N/mm or yellow 149 N/mm \u00d7 8.5\u00b2 mm\u00b2 (the spring is chosen by the rider's weight: study/springs10.py)",
+   "val": [
+    8.09,
+    10.77
+   ],
+   "unit": "N\u00b7m/rad",
+   "note": "red up to 90 kg, yellow above; torque with the yellow one 3.1 / 5.3 / 4.7 N\u00b7m at 10\u00b0 / 25\u00b0 / 65\u00b0",
+   "check": null
+  },
+  {
+   "group": "centring",
+   "name": "Torque before it turns",
+   "eq": "squeeze at rest 1.0 mm \u00d7 rate \u00d7 r",
+   "val": 1.27,
+   "unit": "N\u00b7m",
+   "note": "holds the wheel straight against bearing drag",
+   "check": null
+  },
+  {
+   "group": "centring",
+   "name": "Spring travel at full lock",
+   "eq": "1.0 + r\u00b7sin 65\u00b0",
+   "val": 8.7,
+   "unit": "mm",
+   "note": "the springs allow 11.0 (yellow, 25 % of its length) and 13.0 (red)",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "loads",
+   "name": "Design rider",
+   "eq": "the SYL-08 / mountainboard rating; board 22 kg on top",
+   "val": 130.0,
+   "unit": "kg",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "loads",
+   "name": "Worst wheel load over every stance (rear / front)",
+   "eq": "feet anywhere on the flat \u00b160 mm, stance 300\u2013520; 3 g up to 65/35, 2 g up to 100/0",
+   "val": {
+    "rear": 3098,
+    "front": 3066
+   },
+   "unit": "N",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "loads",
+   "name": "Worst bending moment at the hinge (sagging)",
+   "eq": "same sweep, M at x = W/2",
+   "val": 1033,
+   "unit": "N\u00b7m",
+   "note": "",
+   "check": null
+  },
+  {
+   "group": "hinge",
+   "name": "Pin tension = abutment compression",
+   "eq": "F = M / (y_abut \u2212 y_pin), rail end faces only",
+   "val": 28700,
+   "unit": "N",
+   "note": "split over the 2 sides",
+   "check": null
+  },
+  {
+   "group": "hinge",
+   "name": "Hinge pin \u00d816 (Cf53 h6, induction hardened), a leaf on each side of the rear rail",
+   "eq": "\u03c3 = 0.6\u00b7(F/2)\u00b7(t_leaf/2 + t_rail/4 + 0.5) / (\u03c0\u00b716\u00b3/32)",
+   "val": 171,
+   "unit": "MPa",
+   "note": "core \u03c3y assumed 340 (the hardened skin is far stronger) \u2192 FS 2.0",
+   "check": {
+    "ok": 1.0
+   }
+  },
+  {
+   "group": "hinge",
+   "name": "Twist-grip lock: hook load (hogging 300 N\u00b7m)",
+   "eq": "F = M / (2 \u00d7 28 mm)",
+   "val": 5263,
+   "unit": "N per side",
+   "note": "the hook's contact normal passes through its own pivot: the load cannot turn the grip",
+   "check": null
+  },
+  {
+   "group": "hinge",
+   "name": "Lock strut arm (8 mm 6061, 16 wide) in compression",
+   "eq": "\u03c3 = F / (16 \u00d7 8)",
+   "val": 41,
+   "unit": "MPa",
+   "note": "yield 240 \u2192 FS 5.8",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "hinge",
+   "name": "Tip pin (M6 head, \u00d810, 5.6 deep) on the 10 mm 6061 leaf",
+   "eq": "p = F / (10 \u00d7 5.6)",
+   "val": 94,
+   "unit": "MPa",
+   "note": "bearing allowable 1.5 \u00d7 yield = 360 \u2192 FS 3.8",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "hinge",
+   "name": "Tip pin: does the load tip it?",
+   "eq": "lowest preload \u00d7 edge radius vs F \u00d7 offset: head on washer (5 / 3.2 mm), washer on strut (6 / 4.8 mm)",
+   "val": [
+    2.35,
+    1.88
+   ],
+   "unit": "\u00d7 the load",
+   "note": "tighten it to 13.5 N\u00b7m",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "hinge",
+   "name": "Tip screw M6 12.9 in shear (thread root)",
+   "eq": "0.577 \u00d7 1100 \u00d7 17.9 mm\u00b2 = 11.4 kN",
+   "val": 2.16,
+   "unit": "\u00d7 the load",
+   "note": "",
+   "check": {
+    "ok": true
+   }
+  },
+  {
+   "group": "hinge",
+   "name": "Tip screw: its washers on the 6061 strut at the highest preload",
+   "eq": "16.4 kN / (\u03c0/4\u00b7(12\u00b2 \u2212 6.6\u00b2))",
+   "val": 208,
+   "unit": "MPa",
+   "note": "yield 240",
+   "check": {
+    "ok": true
+   }
+  }
+ ]
+}

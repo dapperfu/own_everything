@@ -1,0 +1,53 @@
+Own Everything
+Copyright 2026 The Own Everything Authors
+
+The code is licensed under the Apache License, Version 2.0 (LICENSE).
+
+The example project's hardware design, Universal Commuter (its CAD in v10/model, its parts' data in v10/parts, its results in v10/out,
+and the files made from them: STEP, DXF, STL, drawings, the assembly guide and its page), is licensed under the CERN Open Hardware
+Licence Version 2 - Permissive (CERN-OHL-P-2.0, LICENSE-HARDWARE). You may redistribute and modify it and make products using it under
+the terms of the CERN-OHL-P v2 (https://cern.ch/cern-ohl). It is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF
+MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-P v2 for applicable conditions.
+Why two licences: both are permissive (use, change and sell, keeping the notices); Apache 2.0 also grants the contributors' patent rights
+in software, and CERN-OHL-P says the same for hardware, including the physical products made from the design.
+
+
+Included in this repository, under their own licences
+-----------------------------------------------------
+
+Gabarito (v7/study/fonts/Gabarito-800.ttf)
+  Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)
+  SIL Open Font License 1.1: v7/study/fonts/OFL.txt
+
+JetBrains Mono (v7/study/fonts/JetBrainsMono-300.ttf, v7/study/fonts/JetBrainsMono-500.ttf)
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+  SIL Open Font License 1.1: v7/study/fonts/OFL.txt
+
+The pages the builder writes embed these fonts; the same licence applies to them there.
+
+Facts about shops and parts (suppliers/, v10/parts/*/listings.json, v10/model/sourcing_exact.json) are short quotes and figures read
+from the shops' and makers' own pages, each with its address and the date it was read. They are not part of the licensed design: the
+CERN-OHL-P covers the example's own design, not the shops' listings, words or pictures.
+
+Bought parts drawn in the example (screws, bearings, the controller, the packs and the like) are drawn from their makers' published
+sizes. One is not: the Motedis ALUBR20 bracket's shape is the maker's own CAD, fetched from Motedis when the example is checked
+(v10/parts/fetch_vendor_parts.py; the STEP file itself is not in this repository). The example's page (v10/FOLDING_BOARD_V9_FINAL.html)
+and its CAD history (v10/cad/cache/board-history.zip) carry a triangle mesh made from it, to show the bracket where it sits. That mesh is
+the maker's design under the maker's terms, not under the CERN-OHL-P.
+
+The reference pictures in v10/study/generator_trials (*.png) are AI-generated: synthetic inputs for the trial briefs, not photographs.
+
+
+Not included: installed separately, under their own licences
+------------------------------------------------------------
+
+Python packages (requirements.txt, requirements-server.txt):
+  CadQuery, OCP (Apache-2.0; OCP contains Open CASCADE Technology, LGPL-2.1 with an exception)
+  gmsh (GPL-2.0-or-later), PyMeshLab (GPL-3.0), tetgen (MIT, wrapping TetGen, AGPL-3.0), CasADi (LGPL-3.0)
+  scikit-fem, VTK, Numba, NumPy, SciPy, Shapely (BSD); Matplotlib (its own PSF-based licence)
+  trame, manifold3d (Apache-2.0); trimesh, ezdxf, meshio, PyAMG, NLopt (MIT); on a stress server pypardiso and Intel MKL (their own licences)
+claude-agent-sdk (MIT): it bundles the Claude Code command line, which is under Anthropic's terms.
+The optional slicer (Settings > Workshop, v10/work/workshop_cura.py) downloads and builds github.com/makermate/curaengine-slicer-api (MIT), which contains
+  CuraEngine from UltiMaker Cura 5.6.0 (AGPL-3.0). An image you publish carries the AGPL's duties.
+Vendor CAD fetched by v10/parts/fetch_vendor_parts.py (Motedis ALUBR20): the maker's terms; the STEP file is not redistributed here (the
+  example's page and CAD history carry a mesh made from it: see above).

@@ -1,0 +1,140 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "laserboost",
+ "name": "LaserBoost",
+ "site": "https://www.laserboost.com/",
+ "kind": "service",
+ "based": [
+  "ES"
+ ],
+ "processes": [
+  "laser",
+  "bend"
+ ],
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "EN AW-5754-H111",
+   "thicknessMm": [
+    0.5,
+    0.8,
+    1.0,
+    1.2,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0
+   ]
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "WORLD",
+   "DE"
+  ],
+  "note": "The FAQ lists worldwide shipping. This entry verifies Germany. Confirm the delivery address, carrier, freight and lead time for each order."
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://www.laserboost.com/en/create",
+  "steps": "Open the online configurator ('Get your instant quote'), upload DXF/STEP files, choose material, thickness, bending, countersinks/taps, finish and quantity; delivery dates and price appear before ordering. No account needed.",
+  "driver": null
+ },
+ "fileFormats": [
+  "DXF",
+  "STEP"
+ ],
+ "designRules": 6,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.laserboost.com/de/aluminium/",
+   "reviewed": "2026-12-08",
+   "what": "stock"
+  },
+  {
+   "url": "https://www.laserboost.com/de/2d-designhandbuch/",
+   "reviewed": "2026-12-08",
+   "what": "guide"
+  },
+  {
+   "url": "https://www.laserboost.com/de/faq/",
+   "reviewed": "2026-12-08",
+   "what": "delivery"
+  },
+  {
+   "url": "https://www.laserboost.com/de/allgemeine-geschaeftsbedingungen/",
+   "reviewed": "2026-12-08",
+   "what": "terms"
+  },
+  {
+   "url": "https://www.laserboost.com/de/toleranzen/",
+   "reviewed": "2026-12-08",
+   "what": "tolerances"
+  },
+  {
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://www.laserboost.com/faq/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.laserboost.com/faq/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.laserboost.com/faq/",
+   "reviewed": "2026-12-09",
+   "what": "prices"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

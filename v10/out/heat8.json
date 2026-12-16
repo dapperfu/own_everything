@@ -1,0 +1,78 @@
+{
+ "ambient": 35.0,
+ "h_out": 15.0,
+ "ride": [
+  [
+   1200,
+   12.0
+  ],
+  [
+   300,
+   25.0
+  ],
+  [
+   180,
+   40.0
+  ],
+  [
+   120,
+   8.0
+  ]
+ ],
+ "kits": {
+  "public": {
+   "peak": {
+    "cells": 51.1,
+    "ctrl": 46.3,
+    "air": 52.9,
+    "rail": 42.4,
+    "deck": 47.2
+   },
+   "paths": {
+    "R_ctrl_rail": 0.258,
+    "R_cells_deck": 0.09
+   },
+   "minutes_to_60C": {
+    "20.0": null,
+    "30.0": 25,
+    "40.0": 11
+   },
+   "ok": true,
+   "ctrl_margin": {
+    "accel_start_C": 76.0,
+    "start_C": 85.0,
+    "to_accel_start_C": 29.7,
+    "to_start_C": 38.7
+   }
+  }
+ },
+ "box": {
+  "wall_area": 0.11401058779850516,
+  "air_c": 60.0,
+  "inside_mm": {
+   "main": [
+    179.5,
+    169.8,
+    61.0
+   ],
+   "front_zone": [
+    32.0,
+    102.0,
+    61.0
+   ]
+  },
+  "pads_mm": {
+   "public": [
+    "4 x 75.0 x 48.0 x 2.00"
+   ]
+  }
+ },
+ "pads": {
+  "public": [
+   0.0144,
+   0.002,
+   1.5
+  ]
+ },
+ "note": "lumped model, est inputs: see the top of study/heat8.py"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "kugellager-express",
+ "name": "Kugellager-Express",
+ "kind": "distributor",
+ "url": "https://www.kugellager-express.de/",
+ "market": "DE",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://www.kugellager-express.de/",
+  "webfetch": "HTTP 403",
+  "pageReader": "captcha/blocked (Cloudflare 'Just a moment…' / 'Nur einen Moment…')"
+ },
+ "notes": "The site is online but refuses both automated readers, so nothing could be verified. The name comes from the domain and the research brief, not from the site. Agents should not rely on this shop without a manual check.",
+ "category": "machine-elements",
+ "unverified": {
+  "kind": "Site unreadable: WebFetch HTTP 403 on www and non-www home and /agb; the headless reader got a Cloudflare challenge page on the home page and /agb (9 Dec 2026).",
+  "items": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "sells": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "shipsFrom": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "shipsTo": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "buyers": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "minimumOrder": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "smallOrderFee": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "leadTime": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "madeToOrder": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "returns": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader).",
+  "lookup": "Site unreadable (HTTP 403 to WebFetch, Cloudflare challenge in the headless reader)."
+ },
+ "items": [],
+ "shipsFrom": [],
+ "shipsTo": [],
+ "buyers": []
+}

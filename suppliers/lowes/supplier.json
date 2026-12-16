@@ -1,0 +1,29 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "lowes",
+ "name": "Lowe's",
+ "site": "https://www.lowes.com/",
+ "kind": "diy-store",
+ "based": [],
+ "processes": [],
+ "items": [],
+ "materials": [],
+ "delivery": {
+  "countries": [],
+  "note": ""
+ },
+ "buyers": [],
+ "quote": {
+  "how": "page",
+  "url": "https://www.lowes.com/",
+  "steps": "",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [],
+ "reviewed": "2026-12-09"
+}

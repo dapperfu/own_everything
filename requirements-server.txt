@@ -1,0 +1,3 @@
+# the FEA server (Linux x86-64, Intel MKL): everything in requirements.txt plus the direct solver
+-r requirements.txt
+pypardiso>=0.4.6

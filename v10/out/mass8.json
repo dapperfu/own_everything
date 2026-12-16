@@ -1,0 +1,42 @@
+{
+ "total_kg": 20.989,
+ "cg": [
+  540.8,
+  130.6,
+  -2.4
+ ],
+ "groups": {
+  "decks": 2.883,
+  "other bought parts": 1.025,
+  "screws, nuts, washers": 1.871,
+  "steering bearing and bars": 2.2,
+  "printed parts": 0.162,
+  "bought whole (motor, wheels, receiver)": 2.8,
+  "other cut or bent parts": 5.013,
+  "wiring": 0.012,
+  "rails": 2.436,
+  "the public kit (packs, controller, tray, its wires and parts)": 2.587
+ },
+ "rear_kg": 11.83,
+ "front_kg": 9.16,
+ "assumed_kg": 22.5,
+ "unknown": [],
+ "bodies": {
+  "car": 1.555,
+  "espr_l": 0.018,
+  "espr_r": 0.018,
+  "front": 4.585,
+  "fwheel": 0.807,
+  "grip": 0.178,
+  "hookl": 0.051,
+  "hookr": 0.051,
+  "latch": 0.092,
+  "lspr_l": 0.002,
+  "lspr_r": 0.002,
+  "rear": 11.004,
+  "ribbon": 0.0,
+  "rwheel": 0.976,
+  "steer": 1.511,
+  "yoke": 0.139
+ }
+}

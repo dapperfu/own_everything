@@ -1,0 +1,106 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "misumi",
+ "name": "MISUMI",
+ "site": "https://de.misumi-ec.com/",
+ "kind": "distributor",
+ "based": [
+  "DE"
+ ],
+ "processes": [],
+ "items": [
+  "linear-motion",
+  "shafts",
+  "clamps",
+  "operating-parts"
+ ],
+ "materials": [],
+ "delivery": {
+  "countries": [
+   "DE"
+  ],
+  "note": ""
+ },
+ "buyers": [
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://de.misumi-ec.com/vona2/mech/M0300000000/M0310000000/",
+  "steps": "Browse the category tree (Mechanische Komponenten > Linearbewegung, ...) or search by part type, then set the dimensions in the product configurator; the configured part number determines price and production days.",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://de.misumi-ec.com/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://de.misumi-ec.com/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://uk.misumi-ec.com/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/service/informationen-service-und-zahlung/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/service/informationen-service-und-zahlung/",
+   "reviewed": "2026-12-09",
+   "what": "minimumOrder"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/service/informationen-service-und-zahlung/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://de.misumi-ec.com/de/rechtliche-hinweise/agb/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

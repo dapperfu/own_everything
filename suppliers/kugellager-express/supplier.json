@@ -1,0 +1,29 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "kugellager-express",
+ "name": "Kugellager-Express",
+ "site": "https://www.kugellager-express.de/",
+ "kind": "distributor",
+ "based": [],
+ "processes": [],
+ "items": [],
+ "materials": [],
+ "delivery": {
+  "countries": [],
+  "note": ""
+ },
+ "buyers": [],
+ "quote": {
+  "how": "page",
+  "url": "https://www.kugellager-express.de/",
+  "steps": "",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [],
+ "reviewed": "2026-12-09"
+}

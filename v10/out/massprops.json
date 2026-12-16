@@ -1,0 +1,6307 @@
+{
+ "total_g": 18533.3,
+ "cg_riding": [
+  560.1,
+  131.6,
+  -3.3
+ ],
+ "bodies": {
+  "rear": {
+   "mass_g": 8548.8,
+   "cg": [
+    262.4,
+    137.5,
+    -2.1
+   ]
+  },
+  "front": {
+   "mass_g": 4584.5,
+   "cg": [
+    823.0,
+    149.8,
+    1.0
+   ]
+  },
+  "grip": {
+   "mass_g": 177.6,
+   "cg": [
+    555.3,
+    102.0,
+    0.0
+   ]
+  },
+  "hookl": {
+   "mass_g": 51.3,
+   "cg": [
+    524.8,
+    103.4,
+    -71.9
+   ]
+  },
+  "hookr": {
+   "mass_g": 51.3,
+   "cg": [
+    524.8,
+    103.4,
+    71.9
+   ]
+  },
+  "rwheel": {
+   "mass_g": 975.6,
+   "cg": [
+    -0.1,
+    100.0,
+    -5.6
+   ]
+  },
+  "fwheel": {
+   "mass_g": 807.4,
+   "cg": [
+    1118.8,
+    100.0,
+    0.0
+   ]
+  },
+  "steer": {
+   "mass_g": 1510.6,
+   "cg": [
+    1018.0,
+    98.1,
+    0.8
+   ]
+  },
+  "car": {
+   "mass_g": 1554.5,
+   "cg": [
+    972.6,
+    119.9,
+    -24.4
+   ]
+  },
+  "latch": {
+   "mass_g": 92.0,
+   "cg": [
+    945.7,
+    163.0,
+    0.9
+   ]
+  },
+  "lspr_l": {
+   "mass_g": 2.0,
+   "cg": [
+    945.0,
+    161.4,
+    -54.2
+   ]
+  },
+  "lspr_r": {
+   "mass_g": 2.0,
+   "cg": [
+    945.0,
+    161.4,
+    54.2
+   ]
+  },
+  "ribbon": {
+   "mass_g": 0.0,
+   "cg": null
+  },
+  "yoke": {
+   "mass_g": 138.6,
+   "cg": [
+    961.7,
+    109.5,
+    -22.6
+   ]
+  },
+  "espr_l": {
+   "mass_g": 18.5,
+   "cg": [
+    962.0,
+    110.1,
+    -62.9
+   ]
+  },
+  "espr_r": {
+   "mass_g": 18.5,
+   "cg": [
+    962.0,
+    110.1,
+    -15.9
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "deck_r",
+   "body": "rear",
+   "bom": "deck_r",
+   "mass_g": 1457.24,
+   "vol_mm3": 543747.9,
+   "cg": [
+    300.96,
+    166.25,
+    0.05
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "deck_f",
+   "body": "front",
+   "bom": "deck_f",
+   "mass_g": 1425.45,
+   "vol_mm3": 531884.2,
+   "cg": [
+    815.23,
+    165.1,
+    0.05
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "clip_1",
+   "body": "rear",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    157.72,
+    179.57,
+    -104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    156.1,
+    175.93,
+    -93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_1",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    156.1,
+    175.93,
+    -87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_1",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    156.1,
+    175.93,
+    -84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    159.81,
+    184.26,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_1",
+   "body": "rear",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    158.34,
+    180.95,
+    -108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_2",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    157.57,
+    179.22,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_2",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    156.45,
+    176.72,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_2",
+   "body": "rear",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    157.72,
+    179.57,
+    104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    156.1,
+    175.93,
+    93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_3",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    156.1,
+    175.93,
+    87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_3",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    156.1,
+    175.93,
+    84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    159.81,
+    184.26,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_2",
+   "body": "rear",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    158.34,
+    180.95,
+    108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_4",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    157.57,
+    179.22,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_4",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    156.45,
+    176.72,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_3",
+   "body": "rear",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    245.81,
+    142.81,
+    -104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    244.99,
+    138.91,
+    -93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_5",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    244.99,
+    138.91,
+    -87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_5",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    244.99,
+    138.91,
+    -84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    246.88,
+    147.84,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_3",
+   "body": "rear",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    246.13,
+    144.29,
+    -108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_6",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    245.73,
+    142.43,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_6",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    245.16,
+    139.76,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_4",
+   "body": "rear",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    245.81,
+    142.81,
+    104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_4",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    244.99,
+    138.91,
+    93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_7",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    244.99,
+    138.91,
+    87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_7",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    244.99,
+    138.91,
+    84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_4",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    246.88,
+    147.84,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_4",
+   "body": "rear",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    246.13,
+    144.29,
+    108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_8",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    245.73,
+    142.43,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_8",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    245.16,
+    139.76,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_5",
+   "body": "rear",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    530.0,
+    139.18,
+    -104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_5",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    530.0,
+    135.2,
+    -93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_9",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    530.0,
+    135.2,
+    -87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_9",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    530.0,
+    135.2,
+    -84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_5",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    530.0,
+    144.32,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_5",
+   "body": "rear",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    530.0,
+    140.7,
+    -108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_10",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    530.0,
+    138.8,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_10",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    530.0,
+    136.06,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_6",
+   "body": "rear",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    530.0,
+    139.18,
+    104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_6",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    530.0,
+    135.2,
+    93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_11",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    530.0,
+    135.2,
+    87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_11",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    530.0,
+    135.2,
+    84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_6",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    530.0,
+    144.32,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_6",
+   "body": "rear",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    530.0,
+    140.7,
+    108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_12",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    530.0,
+    138.8,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_12",
+   "body": "rear",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    530.0,
+    136.06,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_7",
+   "body": "front",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    800.0,
+    139.18,
+    -104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_7",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    800.0,
+    135.2,
+    -93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_13",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    800.0,
+    135.2,
+    -87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_13",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    800.0,
+    135.2,
+    -84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_7",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    800.0,
+    144.32,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_7",
+   "body": "front",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    800.0,
+    140.7,
+    -108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_14",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    800.0,
+    138.8,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_14",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    800.0,
+    136.06,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_8",
+   "body": "front",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    800.0,
+    139.18,
+    104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_8",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    800.0,
+    135.2,
+    93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_15",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    800.0,
+    135.2,
+    87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_15",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    800.0,
+    135.2,
+    84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x25_8",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.55,
+   "vol_mm3": 324.8,
+   "cg": [
+    800.0,
+    144.32,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_8",
+   "body": "front",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    800.0,
+    140.7,
+    108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_16",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    800.0,
+    138.8,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_16",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    800.0,
+    136.06,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_9",
+   "body": "front",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    937.43,
+    168.61,
+    -104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_9",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    939.17,
+    165.03,
+    -93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_17",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    939.17,
+    165.03,
+    -87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_17",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    939.17,
+    165.03,
+    -84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x20_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.11,
+   "vol_mm3": 269.3,
+   "cg": [
+    935.3,
+    172.96,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_9",
+   "body": "front",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    936.76,
+    169.97,
+    -108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_18",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    937.59,
+    168.26,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_18",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    938.79,
+    165.8,
+    -108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clip_10",
+   "body": "front",
+   "bom": "deckbracket",
+   "mass_g": 4.95,
+   "vol_mm3": 1835.2,
+   "cg": [
+    937.43,
+    168.61,
+    104.02
+   ],
+   "how": "B-rep x al6063 2.70 g/cm3"
+  },
+  {
+   "id": "bhcsf_M4x20_10",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.38,
+   "vol_mm3": 303.5,
+   "cg": [
+    939.17,
+    165.03,
+    93.98
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_19",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    939.17,
+    165.03,
+    87.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_19",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    939.17,
+    165.03,
+    84.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M4x20_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.11,
+   "vol_mm3": 269.3,
+   "cg": [
+    935.3,
+    172.96,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "clipr_10",
+   "body": "front",
+   "bom": "rubberM5s",
+   "mass_g": 0.4,
+   "cg": [
+    936.76,
+    169.97,
+    108.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M4_20",
+   "body": "front",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    937.59,
+    168.26,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_20",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    938.79,
+    165.8,
+    108.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M8x40_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 17.38,
+   "vol_mm3": 2214.0,
+   "cg": [
+    578.96,
+    135.0,
+    93.68
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_1",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    578.96,
+    135.0,
+    107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_1",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    578.96,
+    135.0,
+    112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x40_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 15.73,
+   "vol_mm3": 2004.1,
+   "cg": [
+    589.96,
+    114.5,
+    95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_2",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    589.96,
+    114.5,
+    107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_2",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    589.96,
+    114.5,
+    112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M8x40_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 17.38,
+   "vol_mm3": 2214.0,
+   "cg": [
+    598.96,
+    130.0,
+    93.68
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_3",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    598.96,
+    130.0,
+    107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_3",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    598.96,
+    130.0,
+    112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x40_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 15.73,
+   "vol_mm3": 2004.1,
+   "cg": [
+    607.46,
+    112.8,
+    95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_4",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    607.46,
+    112.8,
+    107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_4",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    607.46,
+    112.8,
+    112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M8x40_3",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 17.38,
+   "vol_mm3": 2214.0,
+   "cg": [
+    578.96,
+    135.0,
+    -93.68
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_5",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    578.96,
+    135.0,
+    -107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_5",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    578.96,
+    135.0,
+    -112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x40_3",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 15.73,
+   "vol_mm3": 2004.1,
+   "cg": [
+    589.96,
+    114.5,
+    -95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_6",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    589.96,
+    114.5,
+    -107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_6",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    589.96,
+    114.5,
+    -112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M8x40_4",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 17.38,
+   "vol_mm3": 2214.0,
+   "cg": [
+    598.96,
+    130.0,
+    -93.68
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_7",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    598.96,
+    130.0,
+    -107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_7",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    598.96,
+    130.0,
+    -112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x40_4",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 15.73,
+   "vol_mm3": 2004.1,
+   "cg": [
+    607.46,
+    112.8,
+    -95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_8",
+   "body": "front",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    607.46,
+    112.8,
+    -107.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_8",
+   "body": "front",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    607.46,
+    112.8,
+    -112.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pin",
+   "body": "rear",
+   "bom": "pin16",
+   "mass_g": 327.8,
+   "cg": [
+    559.46,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M10_1",
+   "body": "rear",
+   "bom": "washerM10",
+   "mass_g": 3.57,
+   "vol_mm3": 455.1,
+   "cg": [
+    559.46,
+    100.0,
+    108.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M8x16_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 9.01,
+   "vol_mm3": 1147.5,
+   "cg": [
+    559.46,
+    100.0,
+    105.19
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M10_2",
+   "body": "rear",
+   "bom": "washerM10",
+   "mass_g": 3.57,
+   "vol_mm3": 455.1,
+   "cg": [
+    559.46,
+    100.0,
+    -108.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M8x16_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 9.01,
+   "vol_mm3": 1147.5,
+   "cg": [
+    559.46,
+    100.0,
+    -105.19
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "grip",
+   "body": "grip",
+   "bom": "grip",
+   "mass_g": 100.0,
+   "cg": [
+    559.46,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "pemg_l",
+   "body": "grip",
+   "bom": "pem6",
+   "mass_g": 3.0,
+   "cg": [
+    528.61,
+    111.73,
+    -60.14
+   ],
+   "how": "given"
+  },
+  {
+   "id": "drv_s_l",
+   "body": "grip",
+   "bom": "sleeve10x2",
+   "mass_g": 0.8,
+   "cg": [
+    528.61,
+    111.73,
+    -68.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "shcs_M6x12_1",
+   "body": "grip",
+   "bom": "screws",
+   "mass_g": 5.39,
+   "vol_mm3": 686.8,
+   "cg": [
+    528.61,
+    111.73,
+    -68.47
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_1",
+   "body": "hookl",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    537.31,
+    82.06,
+    -76.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x18_1",
+   "body": "hookl",
+   "bom": "screws",
+   "mass_g": 6.57,
+   "vol_mm3": 836.7,
+   "cg": [
+    537.31,
+    82.06,
+    -74.09
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_1",
+   "body": "hookl",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    537.31,
+    82.06,
+    -65.41
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "piv_wo_l",
+   "body": "rear",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    506.47,
+    120.14,
+    -99.25
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M12x45_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 53.67,
+   "vol_mm3": 6836.6,
+   "cg": [
+    506.47,
+    120.14,
+    -87.02
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "piv_w_l0",
+   "body": "rear",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    506.47,
+    120.14,
+    -86.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_w_l1",
+   "body": "rear",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    506.47,
+    120.14,
+    -84.25
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_s_l",
+   "body": "rear",
+   "bom": "ir12x18x16",
+   "mass_g": 17.7,
+   "cg": [
+    506.47,
+    120.14,
+    -75.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l0",
+   "body": "rear",
+   "bom": "shim988_18x2.0",
+   "mass_g": 3.7,
+   "cg": [
+    506.47,
+    120.14,
+    -82.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l1",
+   "body": "rear",
+   "bom": "shim988_18x2.0",
+   "mass_g": 3.7,
+   "cg": [
+    506.47,
+    120.14,
+    -80.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l2",
+   "body": "rear",
+   "bom": "shim988_18x0.5",
+   "mass_g": 0.9,
+   "cg": [
+    506.47,
+    120.14,
+    -78.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l3",
+   "body": "rear",
+   "bom": "shim988_18x0.3",
+   "mass_g": 0.6,
+   "cg": [
+    506.47,
+    120.14,
+    -78.35
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l4",
+   "body": "rear",
+   "bom": "oring18",
+   "mass_g": 2.7,
+   "cg": [
+    506.47,
+    120.14,
+    -76.95
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l5",
+   "body": "rear",
+   "bom": "shim988_18x0.5",
+   "mass_g": 0.9,
+   "cg": [
+    506.47,
+    120.14,
+    -67.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l6",
+   "body": "rear",
+   "bom": "shim988_18x0.5",
+   "mass_g": 0.9,
+   "cg": [
+    506.47,
+    120.14,
+    -67.25
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_l7",
+   "body": "rear",
+   "bom": "shim988_18x0.3",
+   "mass_g": 0.6,
+   "cg": [
+    506.47,
+    120.14,
+    -78.05
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hnut_M12_1",
+   "body": "rear",
+   "bom": "hnutM12",
+   "mass_g": 17.98,
+   "vol_mm3": 2289.9,
+   "cg": [
+    506.47,
+    120.14,
+    -62.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemg_r",
+   "body": "grip",
+   "bom": "pem6",
+   "mass_g": 3.0,
+   "cg": [
+    528.61,
+    111.73,
+    60.14
+   ],
+   "how": "given"
+  },
+  {
+   "id": "drv_s_r",
+   "body": "grip",
+   "bom": "sleeve10x2",
+   "mass_g": 0.8,
+   "cg": [
+    528.61,
+    111.73,
+    68.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "shcs_M6x12_2",
+   "body": "grip",
+   "bom": "screws",
+   "mass_g": 5.39,
+   "vol_mm3": 686.8,
+   "cg": [
+    528.61,
+    111.73,
+    68.47
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_2",
+   "body": "hookr",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    537.31,
+    82.06,
+    76.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x18_2",
+   "body": "hookr",
+   "bom": "screws",
+   "mass_g": 6.57,
+   "vol_mm3": 836.7,
+   "cg": [
+    537.31,
+    82.06,
+    74.09
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_2",
+   "body": "hookr",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    537.31,
+    82.06,
+    65.41
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "piv_wo_r",
+   "body": "rear",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    506.47,
+    120.14,
+    99.25
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M12x45_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 53.67,
+   "vol_mm3": 6836.6,
+   "cg": [
+    506.47,
+    120.14,
+    87.02
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "piv_w_r0",
+   "body": "rear",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    506.47,
+    120.14,
+    86.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_w_r1",
+   "body": "rear",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    506.47,
+    120.14,
+    84.25
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_s_r",
+   "body": "rear",
+   "bom": "ir12x18x16",
+   "mass_g": 17.7,
+   "cg": [
+    506.47,
+    120.14,
+    75.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r0",
+   "body": "rear",
+   "bom": "shim988_18x2.0",
+   "mass_g": 3.7,
+   "cg": [
+    506.47,
+    120.14,
+    82.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r1",
+   "body": "rear",
+   "bom": "shim988_18x2.0",
+   "mass_g": 3.7,
+   "cg": [
+    506.47,
+    120.14,
+    80.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r2",
+   "body": "rear",
+   "bom": "shim988_18x0.5",
+   "mass_g": 0.9,
+   "cg": [
+    506.47,
+    120.14,
+    78.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r3",
+   "body": "rear",
+   "bom": "shim988_18x0.3",
+   "mass_g": 0.6,
+   "cg": [
+    506.47,
+    120.14,
+    78.35
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r4",
+   "body": "rear",
+   "bom": "oring18",
+   "mass_g": 2.7,
+   "cg": [
+    506.47,
+    120.14,
+    76.95
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r5",
+   "body": "rear",
+   "bom": "shim988_18x0.5",
+   "mass_g": 0.9,
+   "cg": [
+    506.47,
+    120.14,
+    67.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r6",
+   "body": "rear",
+   "bom": "shim988_18x0.5",
+   "mass_g": 0.9,
+   "cg": [
+    506.47,
+    120.14,
+    67.25
+   ],
+   "how": "given"
+  },
+  {
+   "id": "piv_c_r7",
+   "body": "rear",
+   "bom": "shim988_18x0.3",
+   "mass_g": 0.6,
+   "cg": [
+    506.47,
+    120.14,
+    78.05
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hnut_M12_2",
+   "body": "rear",
+   "bom": "hnutM12",
+   "mass_g": 17.98,
+   "vol_mm3": 2289.9,
+   "cg": [
+    506.47,
+    120.14,
+    62.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "rtyre",
+   "body": "rwheel",
+   "bom": "wheel",
+   "mass_g": 450.0,
+   "cg": [
+    -0.13,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rrim",
+   "body": "rwheel",
+   "bom": "wheel",
+   "mass_g": 300.0,
+   "cg": [
+    -0.0,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rbearings",
+   "body": "rwheel",
+   "bom": "wheel",
+   "mass_g": 40.0,
+   "cg": [
+    -0.0,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "wpulley",
+   "body": "rwheel",
+   "bom": "wpulley",
+   "mass_g": 140.0,
+   "cg": [
+    -0.0,
+    100.0,
+    -38.7
+   ],
+   "how": "given"
+  },
+  {
+   "id": "pbolt",
+   "body": "rwheel",
+   "bom": "pbolt",
+   "mass_g": 30.0,
+   "cg": [
+    0.0,
+    100.0,
+    -0.19
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axr_spacer",
+   "body": "rwheel",
+   "bom": "hubspacer",
+   "mass_g": 15.6,
+   "cg": [
+    -0.0,
+    100.0,
+    0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axr",
+   "body": "rear",
+   "bom": "axbolt130",
+   "mass_g": 95.0,
+   "cg": [
+    0.0,
+    100.0,
+    -18.76
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axr_s_r",
+   "body": "rear",
+   "bom": "sleeve15x10",
+   "mass_g": 7.5,
+   "cg": [
+    -0.0,
+    100.0,
+    27.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axr_shim",
+   "body": "rear",
+   "bom": "washer15x1",
+   "mass_g": 0.7,
+   "cg": [
+    0.0,
+    100.0,
+    -23.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axr_s_l",
+   "body": "rear",
+   "bom": "sleeve16x34.5",
+   "mass_g": 32.3,
+   "cg": [
+    0.0,
+    100.0,
+    -40.75
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M10_3",
+   "body": "rear",
+   "bom": "washerM10",
+   "mass_g": 3.57,
+   "vol_mm3": 455.1,
+   "cg": [
+    -0.0,
+    100.0,
+    -69.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M10_1",
+   "body": "rear",
+   "bom": "nylocM10",
+   "mass_g": 13.81,
+   "vol_mm3": 1759.1,
+   "cg": [
+    0.0,
+    100.0,
+    -74.67
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_1",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    125.0,
+    180.0,
+    -99.25
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_2",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    125.0,
+    180.0,
+    -101.75
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_3",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    125.0,
+    180.0,
+    -104.25
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hbolt_M12x220_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 190.95,
+   "vol_mm3": 24324.8,
+   "cg": [
+    125.0,
+    180.0,
+    -6.49
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_4",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    125.0,
+    180.0,
+    99.25
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M12_3",
+   "body": "rear",
+   "bom": "hnutM12",
+   "mass_g": 17.98,
+   "vol_mm3": 2289.9,
+   "cg": [
+    125.0,
+    180.0,
+    105.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_5",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    191.0,
+    155.7,
+    -99.25
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_6",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    191.0,
+    155.7,
+    -101.75
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_7",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    191.0,
+    155.7,
+    -104.25
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hbolt_M12x220_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 190.95,
+   "vol_mm3": 24324.8,
+   "cg": [
+    191.0,
+    155.7,
+    -6.49
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M12_8",
+   "body": "rear",
+   "bom": "washerM12",
+   "mass_g": 6.27,
+   "vol_mm3": 799.1,
+   "cg": [
+    191.0,
+    155.7,
+    99.25
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M12_4",
+   "body": "rear",
+   "bom": "hnutM12",
+   "mass_g": 17.98,
+   "vol_mm3": 2289.9,
+   "cg": [
+    191.0,
+    155.7,
+    105.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "motor",
+   "body": "rear",
+   "bom": "motor",
+   "mass_g": 1000.0,
+   "cg": [
+    261.02,
+    110.95,
+    27.53
+   ],
+   "how": "given"
+  },
+  {
+   "id": "mpulley",
+   "body": "rear",
+   "bom": "mpulley",
+   "mass_g": 40.0,
+   "cg": [
+    260.96,
+    111.0,
+    -38.47
+   ],
+   "how": "given"
+  },
+  {
+   "id": "belt",
+   "body": "rear",
+   "bom": "belt",
+   "mass_g": 80.0,
+   "cg": [
+    93.39,
+    106.08,
+    -40.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washerL_M4_1",
+   "body": "rear",
+   "bom": "washerL4",
+   "mass_g": 0.77,
+   "vol_mm3": 98.6,
+   "cg": [
+    281.36,
+    119.24,
+    -23.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_21",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    281.36,
+    119.24,
+    -24.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M4x16_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.42,
+   "vol_mm3": 308.9,
+   "cg": [
+    281.36,
+    119.24,
+    -21.08
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washerL_M4_2",
+   "body": "rear",
+   "bom": "washerL4",
+   "mass_g": 0.77,
+   "vol_mm3": 98.6,
+   "cg": [
+    252.72,
+    131.4,
+    -23.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_22",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    252.72,
+    131.4,
+    -24.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M4x16_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.42,
+   "vol_mm3": 308.9,
+   "cg": [
+    252.72,
+    131.4,
+    -21.08
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washerL_M4_3",
+   "body": "rear",
+   "bom": "washerL4",
+   "mass_g": 0.77,
+   "vol_mm3": 98.6,
+   "cg": [
+    240.56,
+    102.76,
+    -23.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_23",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    240.56,
+    102.76,
+    -24.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M4x16_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.42,
+   "vol_mm3": 308.9,
+   "cg": [
+    240.56,
+    102.76,
+    -21.08
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washerL_M4_4",
+   "body": "rear",
+   "bom": "washerL4",
+   "mass_g": 0.77,
+   "vol_mm3": 98.6,
+   "cg": [
+    269.2,
+    90.6,
+    -23.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M4_24",
+   "body": "rear",
+   "bom": "washerM4",
+   "mass_g": 0.31,
+   "vol_mm3": 39.3,
+   "cg": [
+    269.2,
+    90.6,
+    -24.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M4x16_4",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 2.42,
+   "vol_mm3": 308.9,
+   "cg": [
+    269.2,
+    90.6,
+    -21.08
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "mpost_1",
+   "body": "rear",
+   "bom": "sleeve10x35",
+   "mass_g": 13.3,
+   "cg": [
+    230.96,
+    139.5,
+    -40.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M6_3",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    230.96,
+    139.5,
+    -14.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x55_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 13.82,
+   "vol_mm3": 1761.1,
+   "cg": [
+    230.96,
+    139.5,
+    -34.17
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "mpost_2",
+   "body": "rear",
+   "bom": "sleeve10x35",
+   "mass_g": 13.3,
+   "cg": [
+    290.46,
+    139.5,
+    -40.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M6_4",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    290.46,
+    139.5,
+    -14.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x55_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 13.82,
+   "vol_mm3": 1761.1,
+   "cg": [
+    290.46,
+    139.5,
+    -34.17
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "mpost_3",
+   "body": "rear",
+   "bom": "sleeve10x35",
+   "mass_g": 13.3,
+   "cg": [
+    230.96,
+    82.5,
+    -40.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M6_5",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    230.96,
+    82.5,
+    -14.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x55_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 13.82,
+   "vol_mm3": 1761.1,
+   "cg": [
+    230.96,
+    82.5,
+    -34.17
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bulk_r",
+   "body": "rear",
+   "bom": "bulkhead",
+   "mass_g": 88.73,
+   "vol_mm3": 33108.7,
+   "cg": [
+    299.95,
+    122.48,
+    1.72
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "pemb_l0",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    285.0,
+    120.0,
+    -84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_1",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    285.0,
+    120.0,
+    -98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    285.0,
+    120.0,
+    -95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemb_l1",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    285.0,
+    140.0,
+    -84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_2",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    285.0,
+    140.0,
+    -98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    285.0,
+    140.0,
+    -95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemb_r0",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    285.0,
+    120.0,
+    84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_3",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    285.0,
+    120.0,
+    98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    285.0,
+    120.0,
+    95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemb_r1",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    285.0,
+    140.0,
+    84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_4",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    285.0,
+    140.0,
+    98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_4",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    285.0,
+    140.0,
+    95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "lug_l",
+   "body": "rear",
+   "bom": "hatchlug",
+   "mass_g": 7.17,
+   "vol_mm3": 2674.5,
+   "cg": [
+    295.18,
+    111.53,
+    -76.67
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "bhcs_M3x12_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 0.8,
+   "vol_mm3": 101.4,
+   "cg": [
+    299.82,
+    132.0,
+    -73.7
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M3_1",
+   "body": "rear",
+   "bom": "washerM3",
+   "mass_g": 0.12,
+   "vol_mm3": 15.2,
+   "cg": [
+    297.71,
+    132.0,
+    -73.7
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M3_1",
+   "body": "rear",
+   "bom": "nylocM3",
+   "mass_g": 0.6,
+   "vol_mm3": 77.1,
+   "cg": [
+    295.58,
+    132.0,
+    -73.7
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M3x12_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 0.8,
+   "vol_mm3": 101.4,
+   "cg": [
+    299.82,
+    142.0,
+    -73.7
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M3_2",
+   "body": "rear",
+   "bom": "washerM3",
+   "mass_g": 0.12,
+   "vol_mm3": 15.2,
+   "cg": [
+    297.71,
+    142.0,
+    -73.7
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M3_2",
+   "body": "rear",
+   "bom": "nylocM3",
+   "mass_g": 0.6,
+   "vol_mm3": 77.1,
+   "cg": [
+    295.58,
+    142.0,
+    -73.7
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "lug_r",
+   "body": "rear",
+   "bom": "hatchlug",
+   "mass_g": 9.04,
+   "vol_mm3": 3373.5,
+   "cg": [
+    296.06,
+    113.13,
+    75.15
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "fhcs_M3x12_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 0.67,
+   "vol_mm3": 85.5,
+   "cg": [
+    298.79,
+    132.0,
+    72.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M3_3",
+   "body": "rear",
+   "bom": "washerM3",
+   "mass_g": 0.12,
+   "vol_mm3": 15.2,
+   "cg": [
+    297.71,
+    132.0,
+    72.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M3_3",
+   "body": "rear",
+   "bom": "nylocM3",
+   "mass_g": 0.6,
+   "vol_mm3": 77.1,
+   "cg": [
+    295.58,
+    132.0,
+    72.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M3x12_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 0.67,
+   "vol_mm3": 85.5,
+   "cg": [
+    298.79,
+    142.0,
+    72.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M3_4",
+   "body": "rear",
+   "bom": "washerM3",
+   "mass_g": 0.12,
+   "vol_mm3": 15.2,
+   "cg": [
+    297.71,
+    142.0,
+    72.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M3_4",
+   "body": "rear",
+   "bom": "nylocM3",
+   "mass_g": 0.6,
+   "vol_mm3": 77.1,
+   "cg": [
+    295.58,
+    142.0,
+    72.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bayf",
+   "body": "rear",
+   "bom": "bayfront",
+   "mass_g": 127.72,
+   "vol_mm3": 47656.5,
+   "cg": [
+    495.73,
+    116.7,
+    -0.06
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "peme_l0",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    471.0,
+    114.0,
+    -84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_5",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    471.0,
+    114.0,
+    -98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_5",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    471.0,
+    114.0,
+    -95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "peme_l1",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    471.0,
+    136.0,
+    -84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_6",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    471.0,
+    136.0,
+    -98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_6",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    471.0,
+    136.0,
+    -95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "peme_r0",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    471.0,
+    114.0,
+    84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_7",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    471.0,
+    114.0,
+    98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_7",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    471.0,
+    114.0,
+    95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "peme_r1",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    471.0,
+    136.0,
+    84.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M5_8",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    471.0,
+    136.0,
+    98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x16_8",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.04,
+   "vol_mm3": 514.5,
+   "cg": [
+    471.0,
+    136.0,
+    95.81
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemh_1",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    284.8,
+    95.64,
+    -77.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rubb_1",
+   "body": "rear",
+   "bom": "rubberM5",
+   "mass_g": 0.6,
+   "cg": [
+    284.8,
+    90.5,
+    -77.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "thumb_1",
+   "body": "rear",
+   "bom": "thumbM5",
+   "mass_g": 14.0,
+   "cg": [
+    284.8,
+    85.14,
+    -77.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "pemh_2",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    284.8,
+    95.64,
+    77.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rubb_2",
+   "body": "rear",
+   "bom": "rubberM5",
+   "mass_g": 0.6,
+   "cg": [
+    284.8,
+    90.5,
+    77.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "thumb_2",
+   "body": "rear",
+   "bom": "thumbM5",
+   "mass_g": 14.0,
+   "cg": [
+    284.8,
+    85.14,
+    77.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "pemh_3",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    500.0,
+    95.64,
+    -34.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rubb_3",
+   "body": "rear",
+   "bom": "rubberM5",
+   "mass_g": 0.6,
+   "cg": [
+    500.0,
+    90.5,
+    -34.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "thumb_3",
+   "body": "rear",
+   "bom": "thumbM5",
+   "mass_g": 14.0,
+   "cg": [
+    500.0,
+    85.14,
+    -34.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "pemh_4",
+   "body": "rear",
+   "bom": "pem5",
+   "mass_g": 2.0,
+   "cg": [
+    500.0,
+    95.64,
+    30.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rubb_4",
+   "body": "rear",
+   "bom": "rubberM5",
+   "mass_g": 0.6,
+   "cg": [
+    500.0,
+    90.5,
+    30.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "thumb_4",
+   "body": "rear",
+   "bom": "thumbM5",
+   "mass_g": 14.0,
+   "cg": [
+    500.0,
+    85.14,
+    30.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "win",
+   "body": "rear",
+   "bom": "window",
+   "mass_g": 3.0,
+   "cg": [
+    514.46,
+    113.02,
+    -16.95
+   ],
+   "how": "given"
+  },
+  {
+   "id": "rx",
+   "body": "rear",
+   "bom": "rx",
+   "mass_g": 10.0,
+   "cg": [
+    510.96,
+    113.0,
+    -17.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "tape_l",
+   "body": "rear",
+   "bom": "vhb",
+   "mass_g": 3.0,
+   "cg": [
+    380.23,
+    109.9,
+    -87.45
+   ],
+   "how": "given"
+  },
+  {
+   "id": "tape_r",
+   "body": "rear",
+   "bom": "vhb",
+   "mass_g": 3.0,
+   "cg": [
+    380.23,
+    109.9,
+    87.45
+   ],
+   "how": "given"
+  },
+  {
+   "id": "tape_r2",
+   "body": "rear",
+   "bom": "vhb",
+   "mass_g": 2.0,
+   "cg": [
+    347.07,
+    136.75,
+    87.45
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bhcs_M5x25_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.42,
+   "vol_mm3": 562.4,
+   "cg": [
+    331.46,
+    136.75,
+    -94.22
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_9",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    331.46,
+    136.75,
+    -87.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_10",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    331.46,
+    136.75,
+    -98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_1",
+   "body": "rear",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    331.46,
+    136.75,
+    -101.33
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M5x25_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.42,
+   "vol_mm3": 562.4,
+   "cg": [
+    331.46,
+    136.75,
+    94.22
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_11",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    331.46,
+    136.75,
+    87.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_12",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    331.46,
+    136.75,
+    98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_2",
+   "body": "rear",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    331.46,
+    136.75,
+    101.33
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M5x25_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.42,
+   "vol_mm3": 562.4,
+   "cg": [
+    359.46,
+    136.75,
+    -94.22
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_13",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    359.46,
+    136.75,
+    -87.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_14",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    359.46,
+    136.75,
+    -98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_3",
+   "body": "rear",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    359.46,
+    136.75,
+    -101.33
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M5x25_4",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 4.42,
+   "vol_mm3": 562.4,
+   "cg": [
+    359.46,
+    136.75,
+    94.22
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_15",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    359.46,
+    136.75,
+    87.4
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_16",
+   "body": "rear",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    359.46,
+    136.75,
+    98.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_4",
+   "body": "rear",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    359.46,
+    136.75,
+    101.33
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "w_mot",
+   "body": "rear",
+   "bom": "wiring",
+   "mass_g": 16.13,
+   "vol_mm3": 5375.3,
+   "cg": [
+    290.08,
+    97.89,
+    -37.11
+   ],
+   "how": "B-rep x wire 3.00 g/cm3"
+  },
+  {
+   "id": "grommet",
+   "body": "rear",
+   "bom": "blindgrommet",
+   "mass_g": 4.0,
+   "cg": [
+    302.46,
+    114.3,
+    -60.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_top",
+   "body": "rear",
+   "bom": "foamstrip",
+   "mass_g": 4.0,
+   "cg": [
+    412.51,
+    149.4,
+    -0.06
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_t1",
+   "body": "rear",
+   "bom": "sealtape",
+   "mass_g": 2.5,
+   "cg": [
+    306.94,
+    120.94,
+    -80.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_t2",
+   "body": "rear",
+   "bom": "sealtape",
+   "mass_g": 3.2,
+   "cg": [
+    462.64,
+    113.29,
+    -82.74
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_t3",
+   "body": "rear",
+   "bom": "sealtape",
+   "mass_g": 1.3,
+   "cg": [
+    503.91,
+    98.46,
+    -47.2
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_t4",
+   "body": "rear",
+   "bom": "sealtape",
+   "mass_g": 2.6,
+   "cg": [
+    306.89,
+    121.24,
+    80.15
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_t5",
+   "body": "rear",
+   "bom": "sealtape",
+   "mass_g": 3.2,
+   "cg": [
+    462.64,
+    113.29,
+    82.74
+   ],
+   "how": "given"
+  },
+  {
+   "id": "seal_t6",
+   "body": "rear",
+   "bom": "sealtape",
+   "mass_g": 1.4,
+   "cg": [
+    503.39,
+    99.09,
+    46.41
+   ],
+   "how": "given"
+  },
+  {
+   "id": "pan",
+   "body": "rear",
+   "bom": "bellypan",
+   "mass_g": 415.29,
+   "vol_mm3": 154958.1,
+   "cg": [
+    360.2,
+    84.71,
+    5.01
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "seal_pan",
+   "body": "rear",
+   "bom": "sealP",
+   "mass_g": 12.0,
+   "cg": [
+    393.88,
+    90.5,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "foam_m",
+   "body": "rear",
+   "bom": "foamstrip",
+   "mass_g": 1.0,
+   "cg": [
+    249.96,
+    74.5,
+    -19.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bguard",
+   "body": "rear",
+   "bom": "beltguard",
+   "mass_g": 94.66,
+   "vol_mm3": 35322.0,
+   "cg": [
+    165.86,
+    94.5,
+    -54.09
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "washer_M6_6",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    85.0,
+    108.09,
+    -55.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x12_1",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 3.77,
+   "vol_mm3": 480.1,
+   "cg": [
+    85.0,
+    108.08,
+    -57.65
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_7",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    112.0,
+    115.14,
+    -55.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x12_2",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 3.77,
+   "vol_mm3": 480.1,
+   "cg": [
+    112.0,
+    115.13,
+    -57.65
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_8",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    155.0,
+    126.36,
+    -55.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x12_3",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 3.77,
+   "vol_mm3": 480.1,
+   "cg": [
+    155.0,
+    126.35,
+    -57.65
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_9",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    230.96,
+    108.0,
+    -55.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x12_4",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 3.77,
+   "vol_mm3": 480.1,
+   "cg": [
+    230.96,
+    108.0,
+    -57.65
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_10",
+   "body": "rear",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    266.0,
+    138.0,
+    -55.2
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x12_5",
+   "body": "rear",
+   "bom": "screws",
+   "mass_g": 3.77,
+   "vol_mm3": 480.1,
+   "cg": [
+    266.0,
+    138.0,
+    -57.65
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "ftyre",
+   "body": "fwheel",
+   "bom": "wheel",
+   "mass_g": 450.0,
+   "cg": [
+    1118.78,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "frim",
+   "body": "fwheel",
+   "bom": "wheel",
+   "mass_g": 300.0,
+   "cg": [
+    1118.91,
+    100.0,
+    0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "fbearings",
+   "body": "fwheel",
+   "bom": "wheel",
+   "mass_g": 40.0,
+   "cg": [
+    1118.91,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axf_spacer",
+   "body": "fwheel",
+   "bom": "hubspacer",
+   "mass_g": 17.4,
+   "cg": [
+    1118.91,
+    100.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axf_s_l",
+   "body": "steer",
+   "bom": "sleeve15x8",
+   "mass_g": 6.0,
+   "cg": [
+    1118.91,
+    100.0,
+    -28.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axf_s_r",
+   "body": "steer",
+   "bom": "sleeve15x8",
+   "mass_g": 6.0,
+   "cg": [
+    1118.91,
+    100.0,
+    28.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "axf",
+   "body": "steer",
+   "bom": "axbolt100",
+   "mass_g": 75.0,
+   "cg": [
+    1118.91,
+    100.0,
+    4.43
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M10_4",
+   "body": "steer",
+   "bom": "washerM10",
+   "mass_g": 3.57,
+   "vol_mm3": 455.1,
+   "cg": [
+    1118.91,
+    100.0,
+    43.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M10_2",
+   "body": "steer",
+   "bom": "nylocM10",
+   "mass_g": 13.81,
+   "vol_mm3": 1759.1,
+   "cg": [
+    1118.91,
+    100.0,
+    48.67
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_1",
+   "body": "steer",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    1009.22,
+    63.83,
+    -37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_1",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    999.13,
+    69.2,
+    -37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_2",
+   "body": "steer",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    1035.98,
+    114.16,
+    -37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_2",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    1025.89,
+    119.53,
+    -37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_3",
+   "body": "steer",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    1009.22,
+    63.83,
+    37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_3",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    999.13,
+    69.2,
+    37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_4",
+   "body": "steer",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    1035.98,
+    114.16,
+    37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_4",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    1025.89,
+    119.53,
+    37.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "brg_o",
+   "body": "steer",
+   "bom": "RU85",
+   "mass_g": 570.0,
+   "cg": [
+    993.03,
+    104.15,
+    0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "brg_i",
+   "body": "car",
+   "bom": "RU85",
+   "mass_g": 450.0,
+   "cg": [
+    992.9,
+    104.22,
+    0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "shcs_M5x20_1",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    1004.83,
+    120.63,
+    48.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_2",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    985.97,
+    85.15,
+    48.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_3",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    972.63,
+    60.07,
+    20.09
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_4",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    972.63,
+    60.07,
+    -20.09
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_5",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    985.97,
+    85.15,
+    -48.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_6",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    1004.83,
+    120.63,
+    -48.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x25_1",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 10.5,
+   "vol_mm3": 1337.8,
+   "cg": [
+    999.92,
+    103.66,
+    -16.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_9",
+   "body": "steer",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    994.39,
+    106.6,
+    -16.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_9",
+   "body": "steer",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    990.68,
+    108.57,
+    -16.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x25_2",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 10.5,
+   "vol_mm3": 1337.8,
+   "cg": [
+    999.92,
+    103.66,
+    16.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M8_10",
+   "body": "steer",
+   "bom": "washerM8",
+   "mass_g": 1.83,
+   "vol_mm3": 233.0,
+   "cg": [
+    994.39,
+    106.6,
+    16.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M8_10",
+   "body": "steer",
+   "bom": "hnutM8",
+   "mass_g": 5.83,
+   "vol_mm3": 742.4,
+   "cg": [
+    990.68,
+    108.57,
+    16.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "st_pw",
+   "body": "steer",
+   "bom": "washerM12h",
+   "mass_g": 6.3,
+   "cg": [
+    997.96,
+    91.91,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M12x30_1",
+   "body": "steer",
+   "bom": "screws",
+   "mass_g": 41.9,
+   "vol_mm3": 5337.6,
+   "cg": [
+    993.1,
+    94.49,
+    0.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "st_pin",
+   "body": "steer",
+   "bom": "pin20",
+   "mass_g": 68.3,
+   "cg": [
+    973.78,
+    104.76,
+    0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "fnut_M8_5",
+   "body": "car",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    942.36,
+    80.24,
+    -69.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_5",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    952.45,
+    74.88,
+    -69.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_6",
+   "body": "car",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    981.04,
+    153.0,
+    -69.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_6",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    991.14,
+    147.63,
+    -69.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_7",
+   "body": "car",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    942.36,
+    80.24,
+    -8.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_7",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    952.45,
+    74.88,
+    -8.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M8_8",
+   "body": "car",
+   "bom": "fnutM8",
+   "mass_g": 7.85,
+   "vol_mm3": 999.8,
+   "cg": [
+    981.04,
+    153.0,
+    -8.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M8x30_8",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 12.25,
+   "vol_mm3": 1559.9,
+   "cg": [
+    991.14,
+    147.63,
+    -8.9
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_17",
+   "body": "car",
+   "bom": "washerM5h",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    989.78,
+    139.89,
+    12.44
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_7",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    993.69,
+    137.81,
+    12.44
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_18",
+   "body": "car",
+   "bom": "washerM5h",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    981.52,
+    124.36,
+    30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_8",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    985.44,
+    122.28,
+    30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_19",
+   "body": "car",
+   "bom": "washerM5h",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    969.84,
+    102.4,
+    30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_9",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    973.76,
+    100.31,
+    30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_20",
+   "body": "car",
+   "bom": "washerM5h",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    961.59,
+    86.87,
+    12.44
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_10",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    965.5,
+    84.78,
+    12.44
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M5x20_1",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 3.16,
+   "vol_mm3": 402.5,
+   "cg": [
+    977.91,
+    98.11,
+    -30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_21",
+   "body": "car",
+   "bom": "washerM5h",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    981.52,
+    124.36,
+    -30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M5x20_11",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 4.58,
+   "vol_mm3": 583.9,
+   "cg": [
+    985.44,
+    122.28,
+    -30.03
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_3",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    929.66,
+    83.26,
+    -54.31
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x25_1",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 6.32,
+   "vol_mm3": 805.1,
+   "cg": [
+    929.66,
+    83.26,
+    -65.54
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_4",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    974.35,
+    167.32,
+    -54.31
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x25_2",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 6.32,
+   "vol_mm3": 805.1,
+   "cg": [
+    974.35,
+    167.32,
+    -65.54
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_5",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    929.66,
+    83.26,
+    -24.49
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x25_3",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 6.32,
+   "vol_mm3": 805.1,
+   "cg": [
+    929.66,
+    83.26,
+    -13.26
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_6",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    974.35,
+    167.32,
+    -24.49
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x25_4",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 6.32,
+   "vol_mm3": 805.1,
+   "cg": [
+    974.35,
+    167.31,
+    -13.26
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bar_1",
+   "body": "front",
+   "bom": "bar20",
+   "mass_g": 391.8,
+   "cg": [
+    1006.2,
+    179.0,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bsh_1l",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    1006.2,
+    179.0,
+    -86.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bar_w_1l",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    1006.2,
+    179.0,
+    -100.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M10x35_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 31.61,
+   "vol_mm3": 4026.5,
+   "cg": [
+    1006.2,
+    179.0,
+    -92.75
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bsh_1r",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    1006.2,
+    179.0,
+    86.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bar_w_1r",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    1006.2,
+    179.0,
+    100.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M10x35_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 31.61,
+   "vol_mm3": 4026.5,
+   "cg": [
+    1006.2,
+    179.0,
+    92.75
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bush_1l",
+   "body": "car",
+   "bom": "bush20",
+   "mass_g": 26.0,
+   "cg": [
+    1006.2,
+    179.0,
+    -67.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bush_ring_1",
+   "body": "car",
+   "bom": "shim988_26x2.0",
+   "mass_g": 9.7,
+   "cg": [
+    1006.2,
+    179.0,
+    -14.9
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bush_1r",
+   "body": "car",
+   "bom": "bush20",
+   "mass_g": 26.0,
+   "cg": [
+    1006.2,
+    179.0,
+    -13.44
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bar_tube_1",
+   "body": "car",
+   "bom": "bartube",
+   "mass_g": 13.0,
+   "cg": [
+    1006.2,
+    179.0,
+    -40.4
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bar_2",
+   "body": "front",
+   "bom": "bar20",
+   "mass_g": 391.8,
+   "cg": [
+    915.8,
+    138.7,
+    -0.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bsh_2l",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    915.8,
+    138.7,
+    -86.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bar_w_2l",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    915.8,
+    138.7,
+    -100.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M10x35_3",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 31.61,
+   "vol_mm3": 4026.5,
+   "cg": [
+    915.8,
+    138.7,
+    -92.75
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bsh_2r",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    915.8,
+    138.7,
+    86.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bar_w_2r",
+   "body": "front",
+   "bom": "washer6340",
+   "mass_g": 16.6,
+   "cg": [
+    915.8,
+    138.7,
+    100.0
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hbolt_M10x35_4",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 31.61,
+   "vol_mm3": 4026.5,
+   "cg": [
+    915.8,
+    138.7,
+    92.75
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bush_2l",
+   "body": "car",
+   "bom": "bush20",
+   "mass_g": 26.0,
+   "cg": [
+    915.8,
+    138.7,
+    -67.36
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bush_ring_2",
+   "body": "car",
+   "bom": "shim988_26x2.0",
+   "mass_g": 9.7,
+   "cg": [
+    915.8,
+    138.7,
+    -14.9
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bush_2r",
+   "body": "car",
+   "bom": "bush20",
+   "mass_g": 26.0,
+   "cg": [
+    915.8,
+    138.7,
+    -13.44
+   ],
+   "how": "given"
+  },
+  {
+   "id": "fnut_M6_7",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    981.07,
+    182.09,
+    -77.49
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_8",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    981.07,
+    182.09,
+    -84.31
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x20_1",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 5.34,
+   "vol_mm3": 680.1,
+   "cg": [
+    981.07,
+    182.09,
+    -71.86
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_9",
+   "body": "car",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    981.07,
+    182.09,
+    -1.31
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M6x16_1",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 4.55,
+   "vol_mm3": 580.1,
+   "cg": [
+    981.07,
+    182.09,
+    -8.82
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "dspring",
+   "body": "car",
+   "bom": "diespring",
+   "mass_g": 60.0,
+   "cg": [
+    962.05,
+    110.1,
+    -39.4
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washer_M6_11",
+   "body": "front",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    948.0,
+    151.31,
+    -98.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_10",
+   "body": "front",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    948.0,
+    151.31,
+    -74.21
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x30_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 8.92,
+   "vol_mm3": 1136.5,
+   "cg": [
+    948.0,
+    151.31,
+    -90.71
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M6_12",
+   "body": "front",
+   "bom": "washerM6",
+   "mass_g": 1.02,
+   "vol_mm3": 129.5,
+   "cg": [
+    948.0,
+    151.31,
+    98.8
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fnut_M6_11",
+   "body": "front",
+   "bom": "fnutM6",
+   "mass_g": 3.71,
+   "vol_mm3": 473.1,
+   "cg": [
+    948.0,
+    151.31,
+    74.21
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M6x30_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 8.92,
+   "vol_mm3": 1136.5,
+   "cg": [
+    948.0,
+    151.31,
+    90.71
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "latch",
+   "body": "latch",
+   "bom": "latch",
+   "mass_g": 70.41,
+   "vol_mm3": 8969.3,
+   "cg": [
+    945.62,
+    165.94,
+    -0.1
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_22",
+   "body": "latch",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    942.93,
+    152.31,
+    4.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemk_1",
+   "body": "latch",
+   "bom": "pem5s",
+   "mass_g": 2.0,
+   "cg": [
+    939.27,
+    154.26,
+    4.6
+   ],
+   "how": "given"
+  },
+  {
+   "id": "fhcs_M5x14_1",
+   "body": "latch",
+   "bom": "screws",
+   "mass_g": 2.34,
+   "vol_mm3": 298.4,
+   "cg": [
+    945.35,
+    151.03,
+    4.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_23",
+   "body": "latch",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    948.33,
+    162.47,
+    4.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "pemk_2",
+   "body": "latch",
+   "bom": "pem5s",
+   "mass_g": 2.0,
+   "cg": [
+    944.67,
+    164.41,
+    4.6
+   ],
+   "how": "given"
+  },
+  {
+   "id": "fhcs_M5x14_2",
+   "body": "latch",
+   "bom": "screws",
+   "mass_g": 2.34,
+   "vol_mm3": 298.4,
+   "cg": [
+    950.75,
+    161.18,
+    4.6
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washerL_M5_1",
+   "body": "front",
+   "bom": "washerL5",
+   "mass_g": 1.46,
+   "vol_mm3": 185.6,
+   "cg": [
+    946.99,
+    159.21,
+    -33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "lt_sl1",
+   "body": "front",
+   "bom": "sleeve10x3.5",
+   "mass_g": 1.6,
+   "cg": [
+    944.92,
+    160.31,
+    -33.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washerL_M5_2",
+   "body": "front",
+   "bom": "washerL5",
+   "mass_g": 1.46,
+   "vol_mm3": 185.6,
+   "cg": [
+    942.84,
+    161.42,
+    -33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M5x20_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 3.16,
+   "vol_mm3": 402.5,
+   "cg": [
+    946.96,
+    159.23,
+    -33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_5",
+   "body": "front",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    940.26,
+    162.79,
+    -33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washerL_M5_3",
+   "body": "front",
+   "bom": "washerL5",
+   "mass_g": 1.46,
+   "vol_mm3": 185.6,
+   "cg": [
+    946.99,
+    159.21,
+    33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "lt_sl2",
+   "body": "front",
+   "bom": "sleeve10x3.5",
+   "mass_g": 1.6,
+   "cg": [
+    944.92,
+    160.31,
+    33.5
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washerL_M5_4",
+   "body": "front",
+   "bom": "washerL5",
+   "mass_g": 1.46,
+   "vol_mm3": 185.6,
+   "cg": [
+    942.84,
+    161.42,
+    33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M5x20_3",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 3.16,
+   "vol_mm3": 402.5,
+   "cg": [
+    946.96,
+    159.23,
+    33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_6",
+   "body": "front",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    940.26,
+    162.79,
+    33.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M4_1",
+   "body": "front",
+   "bom": "hnutM4",
+   "mass_g": 0.83,
+   "vol_mm3": 106.1,
+   "cg": [
+    941.88,
+    151.73,
+    -63.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hbolt_M4x20_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.66,
+   "vol_mm3": 339.3,
+   "cg": [
+    945.1,
+    150.03,
+    -63.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_21",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    937.35,
+    154.15,
+    -63.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "lt_sp_l",
+   "body": "lspr_l",
+   "bom": "latchspring",
+   "mass_g": 2.0,
+   "cg": [
+    944.99,
+    161.35,
+    -54.15
+   ],
+   "how": "given"
+  },
+  {
+   "id": "hnut_M4_2",
+   "body": "front",
+   "bom": "hnutM4",
+   "mass_g": 0.83,
+   "vol_mm3": 106.1,
+   "cg": [
+    941.88,
+    151.73,
+    63.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hbolt_M4x20_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.66,
+   "vol_mm3": 339.3,
+   "cg": [
+    945.1,
+    150.03,
+    63.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M4_22",
+   "body": "front",
+   "bom": "nylocM4",
+   "mass_g": 1.19,
+   "vol_mm3": 151.9,
+   "cg": [
+    937.35,
+    154.15,
+    63.0
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "lt_sp_r",
+   "body": "lspr_r",
+   "bom": "latchspring",
+   "mass_g": 2.0,
+   "cg": [
+    944.99,
+    161.35,
+    54.15
+   ],
+   "how": "given"
+  },
+  {
+   "id": "lt_fill",
+   "body": "car",
+   "bom": "ltfill",
+   "mass_g": 21.0,
+   "cg": [
+    918.16,
+    130.79,
+    -43.69
+   ],
+   "how": "given"
+  },
+  {
+   "id": "washerL_M4_5",
+   "body": "car",
+   "bom": "washerL4",
+   "mass_g": 0.77,
+   "vol_mm3": 98.6,
+   "cg": [
+    879.25,
+    139.4,
+    -53.3
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "hnut_M4_3",
+   "body": "car",
+   "bom": "hnutM4",
+   "mass_g": 0.83,
+   "vol_mm3": 106.1,
+   "cg": [
+    886.7,
+    139.4,
+    -53.3
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "shcs_M4x12_1",
+   "body": "car",
+   "bom": "screws",
+   "mass_g": 2.08,
+   "vol_mm3": 264.4,
+   "cg": [
+    880.77,
+    139.4,
+    -53.3
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "cfs_coil",
+   "body": "front",
+   "bom": "cfs",
+   "mass_g": 26.0,
+   "cg": [
+    866.22,
+    139.53,
+    70.8
+   ],
+   "how": "given"
+  },
+  {
+   "id": "cfs_band",
+   "body": "ribbon",
+   "bom": "cfs",
+   "mass_g": 0.0,
+   "cg": [
+    879.88,
+    139.54,
+    5.3
+   ],
+   "how": "given"
+  },
+  {
+   "id": "cfs_drum",
+   "body": "front",
+   "bom": "cfsdrum",
+   "mass_g": 7.0,
+   "cg": [
+    866.22,
+    139.53,
+    70.8
+   ],
+   "how": "given"
+  },
+  {
+   "id": "cfs_hold",
+   "body": "front",
+   "bom": "cfshold",
+   "mass_g": 11.0,
+   "cg": [
+    865.69,
+    137.8,
+    77.89
+   ],
+   "how": "given"
+  },
+  {
+   "id": "bhcs_M5x25_5",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 4.42,
+   "vol_mm3": 562.4,
+   "cg": [
+    842.5,
+    140.0,
+    88.68
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_24",
+   "body": "front",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    842.5,
+    140.0,
+    80.45
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_7",
+   "body": "front",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    842.5,
+    140.0,
+    77.62
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "bhcs_M5x25_6",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 4.42,
+   "vol_mm3": 562.4,
+   "cg": [
+    890.0,
+    140.0,
+    88.68
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_25",
+   "body": "front",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    890.0,
+    140.0,
+    80.45
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_8",
+   "body": "front",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    890.0,
+    140.0,
+    77.62
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "cup",
+   "body": "front",
+   "bom": "fingercup",
+   "mass_g": 7.0,
+   "cg": [
+    921.75,
+    161.79,
+    -0.04
+   ],
+   "how": "given"
+  },
+  {
+   "id": "fhcs_M5x16_1",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.61,
+   "vol_mm3": 333.1,
+   "cg": [
+    920.44,
+    167.42,
+    -34.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_26",
+   "body": "front",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    921.29,
+    165.67,
+    -34.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_9",
+   "body": "front",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    922.53,
+    163.13,
+    -34.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "fhcs_M5x16_2",
+   "body": "front",
+   "bom": "screws",
+   "mass_g": 2.61,
+   "vol_mm3": 333.1,
+   "cg": [
+    920.44,
+    167.42,
+    34.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "washer_M5_27",
+   "body": "front",
+   "bom": "washerM5",
+   "mass_g": 0.44,
+   "vol_mm3": 56.5,
+   "cg": [
+    921.29,
+    165.67,
+    34.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "nyloc_M5_10",
+   "body": "front",
+   "bom": "nylocM5",
+   "mass_g": 1.46,
+   "vol_mm3": 186.5,
+   "cg": [
+    922.53,
+    163.13,
+    34.5
+   ],
+   "how": "B-rep x steel 7.85 g/cm3"
+  },
+  {
+   "id": "rail_rl",
+   "body": "rear",
+   "bom": "rail_rear",
+   "mass_g": 626.47,
+   "vol_mm3": 232027.4,
+   "cg": [
+    340.77,
+    133.71,
+    -93.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "rail_rr",
+   "body": "rear",
+   "bom": "rail_rear",
+   "mass_g": 626.47,
+   "vol_mm3": 232027.4,
+   "cg": [
+    340.77,
+    133.71,
+    93.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "rail_fl",
+   "body": "front",
+   "bom": "rail_front",
+   "mass_g": 591.59,
+   "vol_mm3": 219108.7,
+   "cg": [
+    792.29,
+    135.08,
+    -93.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "rail_fr",
+   "body": "front",
+   "bom": "rail_front",
+   "mass_g": 591.59,
+   "vol_mm3": 219108.7,
+   "cg": [
+    792.29,
+    135.08,
+    93.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "leaf_r",
+   "body": "front",
+   "bom": "leaf",
+   "mass_g": 88.73,
+   "vol_mm3": 32861.7,
+   "cg": [
+    575.27,
+    112.28,
+    83.06
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "leafo_r",
+   "body": "front",
+   "bom": "leafo",
+   "mass_g": 73.71,
+   "vol_mm3": 27298.6,
+   "cg": [
+    580.37,
+    115.24,
+    103.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "lshim_r",
+   "body": "front",
+   "bom": "lshim",
+   "mass_g": 4.89,
+   "vol_mm3": 1824.7,
+   "cg": [
+    590.45,
+    125.51,
+    98.5
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "leaf_l",
+   "body": "front",
+   "bom": "leaf",
+   "mass_g": 88.73,
+   "vol_mm3": 32861.7,
+   "cg": [
+    575.27,
+    112.28,
+    -83.06
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "leafo_l",
+   "body": "front",
+   "bom": "leafo",
+   "mass_g": 73.71,
+   "vol_mm3": 27298.6,
+   "cg": [
+    580.37,
+    115.24,
+    -103.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "lshim_l",
+   "body": "front",
+   "bom": "lshim",
+   "mass_g": 4.89,
+   "vol_mm3": 1824.7,
+   "cg": [
+    590.45,
+    125.51,
+    -98.5
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "endp_l",
+   "body": "grip",
+   "bom": "endplate",
+   "mass_g": 29.63,
+   "vol_mm3": 10975.7,
+   "cg": [
+    556.52,
+    102.29,
+    -64.5
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "strut_l",
+   "body": "hookl",
+   "bom": "strut",
+   "mass_g": 40.02,
+   "vol_mm3": 14822.7,
+   "cg": [
+    521.25,
+    109.46,
+    -72.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "endp_r",
+   "body": "grip",
+   "bom": "endplate",
+   "mass_g": 29.63,
+   "vol_mm3": 10975.7,
+   "cg": [
+    556.52,
+    102.29,
+    64.5
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "strut_r",
+   "body": "hookr",
+   "bom": "strut",
+   "mass_g": 40.02,
+   "vol_mm3": 14822.7,
+   "cg": [
+    521.25,
+    109.46,
+    72.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "drv",
+   "body": "rear",
+   "bom": "drv",
+   "mass_g": 713.43,
+   "vol_mm3": 264234.7,
+   "cg": [
+    81.18,
+    145.35,
+    -63.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "dsp_1",
+   "body": "rear",
+   "bom": "dsp",
+   "mass_g": 103.93,
+   "vol_mm3": 38492.2,
+   "cg": [
+    159.86,
+    166.7,
+    -83.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "dsp_2",
+   "body": "rear",
+   "bom": "dsp",
+   "mass_g": 103.93,
+   "vol_mm3": 38492.2,
+   "cg": [
+    159.86,
+    166.7,
+    -73.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "dsp_3",
+   "body": "rear",
+   "bom": "dsp",
+   "mass_g": 103.93,
+   "vol_mm3": 38492.2,
+   "cg": [
+    159.86,
+    166.7,
+    73.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "dsp_4",
+   "body": "rear",
+   "bom": "dsp",
+   "mass_g": 103.93,
+   "vol_mm3": 38492.2,
+   "cg": [
+    159.86,
+    166.7,
+    83.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "rplt",
+   "body": "rear",
+   "bom": "rplt",
+   "mass_g": 484.34,
+   "vol_mm3": 179384.4,
+   "cg": [
+    48.86,
+    156.54,
+    37.49
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xa_1",
+   "body": "rear",
+   "bom": "xa",
+   "mass_g": 85.37,
+   "vol_mm3": 31617.5,
+   "cg": [
+    109.12,
+    181.95,
+    -13.1
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xb_1",
+   "body": "rear",
+   "bom": "xb",
+   "mass_g": 25.7,
+   "vol_mm3": 9517.5,
+   "cg": [
+    109.12,
+    181.95,
+    55.72
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xa_2",
+   "body": "rear",
+   "bom": "xa",
+   "mass_g": 85.37,
+   "vol_mm3": 31617.5,
+   "cg": [
+    140.88,
+    178.05,
+    -13.1
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xb_2",
+   "body": "rear",
+   "bom": "xb",
+   "mass_g": 25.7,
+   "vol_mm3": 9517.5,
+   "cg": [
+    140.88,
+    178.05,
+    55.72
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xa_3",
+   "body": "rear",
+   "bom": "xa",
+   "mass_g": 85.37,
+   "vol_mm3": 31617.5,
+   "cg": [
+    176.38,
+    162.21,
+    -13.1
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xb_3",
+   "body": "rear",
+   "bom": "xb",
+   "mass_g": 25.7,
+   "vol_mm3": 9517.5,
+   "cg": [
+    176.38,
+    162.21,
+    55.72
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xa_4",
+   "body": "rear",
+   "bom": "xa",
+   "mass_g": 81.87,
+   "vol_mm3": 30321.3,
+   "cg": [
+    205.62,
+    149.19,
+    -11.95
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "xb_4",
+   "body": "rear",
+   "bom": "xb",
+   "mass_g": 25.7,
+   "vol_mm3": 9517.5,
+   "cg": [
+    205.62,
+    149.19,
+    55.72
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "mplate",
+   "body": "rear",
+   "bom": "motor_plate",
+   "mass_g": 91.2,
+   "vol_mm3": 33776.8,
+   "cg": [
+    256.6,
+    114.9,
+    -19.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "side_l",
+   "body": "rear",
+   "bom": "bayside",
+   "mass_g": 48.36,
+   "vol_mm3": 18045.3,
+   "cg": [
+    380.18,
+    119.07,
+    -85.9
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "side_r",
+   "body": "rear",
+   "bom": "bayside",
+   "mass_g": 48.36,
+   "vol_mm3": 18045.3,
+   "cg": [
+    380.18,
+    119.07,
+    85.9
+   ],
+   "how": "B-rep x al5052 2.68 g/cm3"
+  },
+  {
+   "id": "leg_l",
+   "body": "steer",
+   "bom": "fork_leg_left",
+   "mass_g": 168.85,
+   "vol_mm3": 62537.9,
+   "cg": [
+    1059.81,
+    92.55,
+    -36.97
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "leg_r",
+   "body": "steer",
+   "bom": "fork_leg_right",
+   "mass_g": 170.2,
+   "vol_mm3": 63037.9,
+   "cg": [
+    1060.28,
+    92.61,
+    37.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "crown",
+   "body": "steer",
+   "bom": "fork_crown",
+   "mass_g": 158.33,
+   "vol_mm3": 58639.9,
+   "cg": [
+    999.54,
+    88.97,
+    -0.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "sp_out",
+   "body": "steer",
+   "bom": "spacer_ring_outer",
+   "mass_g": 36.1,
+   "vol_mm3": 4598.4,
+   "cg": [
+    995.39,
+    91.34,
+    -0.0
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "sp_in",
+   "body": "car",
+   "bom": "spacer_ring_inner",
+   "mass_g": 22.18,
+   "vol_mm3": 2825.1,
+   "cg": [
+    985.62,
+    108.1,
+    0.0
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "st_base",
+   "body": "steer",
+   "bom": "steering_pin_base",
+   "mass_g": 42.04,
+   "vol_mm3": 15569.7,
+   "cg": [
+    997.5,
+    102.23,
+    0.0
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "web_l",
+   "body": "car",
+   "bom": "web",
+   "mass_g": 145.61,
+   "vol_mm3": 53930.6,
+   "cg": [
+    954.76,
+    132.09,
+    -69.9
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "web_r",
+   "body": "car",
+   "bom": "web",
+   "mass_g": 145.61,
+   "vol_mm3": 53930.6,
+   "cg": [
+    954.76,
+    132.09,
+    -8.9
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "P0",
+   "body": "car",
+   "bom": "carriage_front_plate",
+   "mass_g": 284.3,
+   "vol_mm3": 105294.8,
+   "cg": [
+    980.12,
+    110.07,
+    -27.15
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "rib",
+   "body": "car",
+   "bom": "carriage_rib",
+   "mass_g": 115.94,
+   "vol_mm3": 42942.6,
+   "cg": [
+    951.54,
+    124.42,
+    -39.57
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "yoke",
+   "body": "yoke",
+   "bom": "steering_yoke",
+   "mass_g": 69.32,
+   "vol_mm3": 8830.9,
+   "cg": [
+    963.5,
+    108.57,
+    -22.6
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "yoke_2",
+   "body": "yoke",
+   "bom": "steering_yoke",
+   "mass_g": 69.32,
+   "vol_mm3": 8830.9,
+   "cg": [
+    959.97,
+    110.45,
+    -22.6
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "espr_l",
+   "body": "espr_l",
+   "bom": "espr",
+   "mass_g": 18.49,
+   "vol_mm3": 2355.5,
+   "cg": [
+    962.05,
+    110.1,
+    -62.9
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "espr_r",
+   "body": "espr_r",
+   "bom": "espr",
+   "mass_g": 18.49,
+   "vol_mm3": 2355.5,
+   "cg": [
+    962.05,
+    110.1,
+    -15.9
+   ],
+   "how": "B-rep x st235 7.85 g/cm3"
+  },
+  {
+   "id": "cbar",
+   "body": "front",
+   "bom": "lock_bar",
+   "mass_g": 134.77,
+   "vol_mm3": 49914.9,
+   "cg": [
+    953.66,
+    161.97,
+    0.23
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "latch_key",
+   "body": "latch",
+   "bom": "latch_key",
+   "mass_g": 12.05,
+   "vol_mm3": 4464.6,
+   "cg": [
+    946.67,
+    149.97,
+    4.08
+   ],
+   "how": "B-rep x al6061 2.70 g/cm3"
+  },
+  {
+   "id": "grip_r",
+   "body": "rear",
+   "bom": "griptape",
+   "mass_g": 90.0,
+   "cg": [
+    301.39,
+    169.07,
+    0.08
+   ],
+   "how": "given"
+  },
+  {
+   "id": "grip_f",
+   "body": "front",
+   "bom": "griptape",
+   "mass_g": 90.0,
+   "cg": [
+    814.3,
+    167.9,
+    0.08
+   ],
+   "how": "given"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "pcbway",
+ "name": "PCBWay",
+ "kind": "service",
+ "url": "https://www.pcbway.com/",
+ "sells": "PCBs and assembly plus CNC machining, 3D printing (FDM, SLA, SLS, MJF, SLM metal, DLP) and sheet metal (laser cutting, bending) from uploaded files",
+ "items": [
+  "fdm",
+  "sla",
+  "sls",
+  "mjf",
+  "metal-print",
+  "laser-cutting",
+  "bending",
+  "cnc-machining"
+ ],
+ "shipsFrom": [
+  "HK"
+ ],
+ "shipsTo": [
+  "WORLD"
+ ],
+ "importCharges": "depends",
+ "importNote": "Duties and VAT are not included unless a duty-paid service (IOSS, DTP, DDP) is chosen at checkout.",
+ "leadTime": "sheet metal: completed parts in as fast as 5 business days; transit e.g. DHL/UPS 3-7 business days",
+ "madeToOrder": "always",
+ "returns": "Custom parts can be cancelled only before review/production; returns or refunds only when parts were not made to the customer's design file or remarks or fall below IPC/agreed quality, applied for within 14 days of receipt; quality claims within one month",
+ "returnsCustom": "excluded",
+ "prices": "quote",
+ "priceCheck": {
+  "url": "https://www.pcbway.com/rapid-prototyping/manufacture/?type=2",
+  "webfetch": "not tried: prices need an uploaded file",
+  "pageReader": "quote request form, 'Sign in|Join' in the header; no prices without a file (no upload made)"
+ },
+ "lookup": "Choose 'CNC | 3D Printing' in the main menu, open the online quote for the process (CNC, 3D printing, sheet metal), upload the CAD file and set material, finish and quantity; unusual materials go to a manual engineering review.",
+ "notes": "shipsFrom is the contracting company's seat (Hong Kong Yanghui Information Technology Limited, Kowloon, Hong Kong); the factory location is not stated on the pages read. Shipping: DHL Express 'in over 220 countries', Global Standard/Direct 'in more than 50 countries'; terms name restricted destinations (e.g. Cuba, Iran, Syria, Sudan). Import charges are the buyer's unless an IOSS/DTP/DDP service is chosen and paid at checkout. The 3D printing capability table shows 'Our lead times From 2' with no unit, so no 3D lead time is recorded.",
+ "unverified": {
+  "buyers": "terms, return policy and help centre do not say whether private individuals or only businesses may order; the about page only names 'creators, engineers, and businesses'",
+  "minimumOrder": "no minimum order value stated on the 3D printing, sheet metal, terms or shipping pages",
+  "smallOrderFee": "none stated on the pages read"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.pcbway.com/rapid-prototyping/3d-printing/",
+   "quote": "Selective Laser Melting (SLM)",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://www.pcbway.com/rapid-prototyping/sheet-metal/",
+   "quote": "This manufacturing process uses a high-power laser beam to cut a material sheet.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://www.pcbway.com/rapid-prototyping/cnc-machining/",
+   "quote": "Home PCB Instant Quote CNC | 3D Printing PCB Assembly",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://www.pcbway.com/return_policy.html",
+   "quote": "Because the PCB,PCB assembly,custom parts are custom-made products, each product is produced according to the customer's design gerber file or 3D CAD",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.pcbway.com/terms_service.html",
+   "quote": "Hong Kong Yanghui Information Technology Limited",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.pcbway.com/shipping_method_guide.aspx",
+   "quote": "It normally takes 3-7 business days for the package to be delivered around the world.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.pcbway.com/terms_service.html",
+   "quote": "Unless otherwise stated at checkout or confirmed by PCBWay in writing, customs duties, VAT, import taxes, brokerage fees, and other customs-related charges are not included in the product price or shipping cost and remain your responsibility.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.pcbway.com/terms_service.html",
+   "quote": "If you select and pay for an available tax-inclusive or duty-paid service, such as IOSS, DTP, DDP, or another customs duty/VAT service shown at checkout, the covered taxes or duties will be handled according to the terms of that selected service.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.pcbway.com/rapid-prototyping/sheet-metal/",
+   "quote": "PCBWay provides quick quotes and completed parts in as fast as 5 business days.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.pcbway.com/shipping_method_guide.aspx",
+   "quote": "It normally takes 3-7 business days for the package to be delivered around the world.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.pcbway.com/return_policy.html",
+   "quote": "We accept order cancellation before the product is reviewing or produced. If the order is cancelled you will get full refund. We cannot cancel the order if the product is already produced or shipped out.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.pcbway.com/return_policy.html",
+   "quote": "or the production quality does not meet the IPC standards or the customer's requirements for advance remarks, We accept returns or refunds,and then customers have the right to apply for a return within 14 days after the receipt of the product.",
+   "reviewed": "2026-12-09"
+  }
+ ],
+ "buyers": []
+}

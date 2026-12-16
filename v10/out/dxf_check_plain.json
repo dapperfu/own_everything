@@ -1,0 +1,22 @@
+{
+ "design": "2e298439c36faffe",
+ "parts": {
+  "left_plate_PLAIN": {
+   "differs_mm2": 1.09,
+   "allowed": 14.21,
+   "holes": 16,
+   "countersinks": 0,
+   "ok": true,
+   "why": ""
+  },
+  "right_plate_PLAIN": {
+   "differs_mm2": 0.66,
+   "allowed": 9.18,
+   "holes": 7,
+   "countersinks": 1,
+   "ok": true,
+   "why": ""
+  }
+ },
+ "bad": 0
+}

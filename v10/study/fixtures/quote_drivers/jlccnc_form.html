@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Instant Sheet Metal Fabrication Quote Online | Fast Pricing from JLCCNC (fixture)</title>
+<!-- FIXTURE for check_quote_drivers.py: the structure of https://jlccnc.com/sheet-metal-quote as rendered on 9 Dec 2026 (the row, the Edit
+     Specifications window, the Ship to panel, Charge Details and the Shipping Estimate window, with the class names and labels the live page has:
+     see quote_driver_jlccnc.FORM; the live page passed the same selector check in a dry run that day, its demo part priced at $2.70). Its
+     behaviour is a MOCK: uploads, prices and shipping come from the check's own server on 127.0.0.1 (deterministic, not prices). A row shows
+     'Manual Quote' until its price arrives, as the live one does. ?variant=login|changed makes the failure cases. -->
+<style>
+body{font:14px sans-serif;margin:0;background:#f1f3f6}header{background:#fff;padding:10px 20px;display:flex;justify-content:space-between}main{display:flex;gap:20px;padding:20px}
+.left{width:1000px;background:#fff;padding:20px}.quote-price-sheet{width:360px;background:#fff;padding:20px}.place-border{border:1px solid #ddd;margin:10px 0;padding:10px}
+.el-dialog__wrapper{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:20}.el-dialog{background:#fff;margin:5vh auto;width:900px;padding:20px}
+.btn{border:1px solid #ccc;background:#fff;margin:3px;padding:4px 10px}.btn.cur{border-color:#2b8ced;color:#2b8ced}.form-label{width:180px;display:inline-block}
+.el-select-dropdown,.el-cascader__dropdown{position:absolute;background:#fff;border:1px solid #999;z-index:30}.el-select-dropdown__item,.el-cascader-node{padding:4px 10px;cursor:pointer;list-style:none}
+.el-cascader-menu{display:inline-block;vertical-align:top}.el-notification{position:fixed;right:20px;top:20px;background:#fee;padding:10px;z-index:40}
+.cookie-bar{position:fixed;left:20px;bottom:20px;background:#fff;border:1px solid #999;padding:20px;z-index:15}.jlc-wm-country{background:#fff;border:1px solid #999;padding:10px;position:absolute;right:20px;top:50px;width:300px;z-index:25}
+</style></head><body>
+<header><b>JLCCNC</b><span class="el-popover__reference-wrapper"><span class="el-popover__reference" id="shipto">Ship to ⌄</span></span> <span>Sign In</span>
+<div class="el-popover el-popper country-popover" id="countrypop" style="display:none"><div class="jlc-wm-country"><div class="mb-10">Country / Region</div>
+ <div class="el-collapse"><div class="el-collapse-item"><div role="tab"><div role="button" class="el-collapse-item__header"><div class="flex items-center"><span class="ml-10" id="ccur">United States Of America</span></div></div></div>
+  <div class="el-collapse-item__wrap"><div class="el-collapse-item__content"><div class="p-10"><div class="h-126 overflow-y-auto" id="clist"></div></div></div></div></div></div>
+ <div class="my-10">Language</div><div class="el-collapse"><div class="el-collapse-item"><div class="el-collapse-item__header">English</div><div class="el-collapse-item__wrap"><div class="el-collapse-item__content"><div class="p-10"><span class="lang">English</span> <span class="lang">Deutsch</span></div></div></div></div></div>
+ <div class="my-10">Currency</div><div class="el-collapse"><div class="el-collapse-item"><div class="el-collapse-item__header">USD $</div><div class="el-collapse-item__wrap"><div class="el-collapse-item__content"><div class="flex flex-wrap p-8"><span class="cur">USD $</span> <span class="cur">EUR €</span></div></div></div></div></div>
+ <div class="text-center mt-16"><button type="button" class="el-button" id="csave"><span> Save </span></button></div></div></div>
+</header>
+<main><div class="left"><section class="pt-20 rounded-[4px] bg-[#ffffff]"><h1 class="text-[14px] font-semibold">Online Sheet Metal Quote</h1>
+ <div class="sheet-quote-upload-module text-14 px-20"><section class="upload-container"><div class="upload-area"><div class="el-upload el-upload--text"><button type="button">Upload 3D models</button>
+  <input type="file" name="file" multiple accept=".step,.stp,.dwg,.dxf,.pdf,.zip,.rar,.STEP,.STP,.DWG,.DXF,.PDF,.ZIP,.RAR" class="el-upload__input" id="up"></div></div></section>
+  <p>File types: STEP,STP,DWG,DXF,PDF,Zip,Rar. File size:＜100MB.</p><div class="upload-status" id="ustat"></div></div>
+ <div id="goods"><p id="demohead">Explore the Demo</p></div></section></div>
+ <aside class="quote-price-sheet text-14"><section id="charges"><p>Charge Details</p><div>Total Price <span class="text-[#ff8c22]" id="total">Submit order to get quotes</span></div>
+  <p>Quotation will be completed in 2-4 hours during Mon-Sat: 9am-6pm, GMT+8.</p><div id="build" style="display:none">Build time <span>Standard: 2 days</span></div>
+  <label><input type="checkbox" checked> I agree to JLCCNC's terms of use</label><br><button type="button" id="submitorder">Submit Order</button> <button type="button" id="savecart">Save To Cart</button>
+  <section id="shipest"><div><span>Shipping Estimate</span> <span id="shipcost"></span></div><div id="shipline"></div><div id="weight"></div></section><div>Coupons View your coupons</div></section></aside></main>
+<div class="cookie-bar" id="cookiebar">Help us improve your experience <button type="button">Reject All</button> <button type="button">Accept All</button></div>
+<script>
+(function(){
+const VARIANT=new URLSearchParams(location.search).get('variant')||'';
+const ck=n=>(document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'))||[])[1]||'';
+const COUNTRY=ck('iconCountryFlag')||'US', CUR=ck('iconCountryExchangeRateFlag')||'USD', SYM=CUR==='EUR'?'€':'$';
+const NAMES={US:'United States Of America',DE:'Germany',FR:'France',GB:'United Kingdom',IT:'Italy'};
+document.getElementById('ccur').textContent=NAMES[COUNTRY];
+document.getElementById('clist').innerHTML=Object.keys(NAMES).map(k=>'<div class="flex items-center cursor-pointer" data-code="'+k+'"><span class="ml-10"> '+NAMES[k]+' </span></div>').join('');
+const pend={country:COUNTRY,cur:CUR};
+document.getElementById('shipto').addEventListener('mouseenter',()=>document.getElementById('countrypop').style.display='block');
+document.getElementById('clist').addEventListener('click',e=>{const d=e.target.closest('[data-code]');if(d)pend.country=d.dataset.code});
+document.querySelectorAll('.cur').forEach(x=>x.addEventListener('click',()=>pend.cur=x.textContent.slice(0,3)));
+document.getElementById('csave').addEventListener('click',()=>{document.cookie='iconCountryFlag='+pend.country+';path=/';document.cookie='iconCountryExchangeRateFlag='+pend.cur+';path=/';location.reload()});
+document.getElementById('cookiebar').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')document.getElementById('cookiebar').remove()});
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const goods=document.getElementById('goods');let G=[];
+const TYPES={'Aluminum':['Aluminum 5052'],'Stainless Steel':['Stainless Steel 304','Stainless Steel 201'],'Steel Alloy':['Cold Rolled Steel','Galvanized Steel Sheet']};
+const DESC={'Aluminum 5052':'Aluminium 5052 is a non-heat-treatable Al-Mg alloy. Mechanical Properties: Tensile Strength (MPa): 170 - 305 Yield Strength (MPa): > 90',
+            'Cold Rolled Steel':'Yield Strength (MPa): ≥ 195','Galvanized Steel Sheet':'Yield Strength (MPa): ≥ 205','Stainless Steel 304':'Yield Strength (MPa): ≥ 205','Stainless Steel 201':'Yield Strength (MPa): ≥ 275'};
+function rowHTML(g){return '<div class="relative place-border" data-uuid="'+g.id+'"><div class="dims">'+g.dims+'</div><div class="flex items-center"><label class="el-checkbox'+(g.off?'':' is-checked')+'"><span class="el-checkbox__input"></span></label>'+
+ '<div class="ml-12 flex-1 flex items-center justify-between h-full"><div class="flex-1 cursor-pointer"><div class="w-[200px] text-[#111111] min-h-[100px] flex flex-col gap-5 flex-shrink-0 whitespace-nowrap">'+
+ (g.demo?'<span class="demo-tag">Demo</span>':'')+'<div class="break-words font-bold"> '+g.name+' </div> <p class="truncate"><span>'+g.type+'</span></p> <span><span class="el-popover__reference-wrapper"><p class="truncate el-popover__reference"><span>'+(g.finish||'No surface finish')+'</span></p></span></span>'+
+ ' <button type="button" class="el-button h-[24px] py-0 px-10 custom-btn el-button--default is-round edit"><span><i class="iconfont icon-edit text-12"></i> <span class="text-12">Edit Specifications</span></span></button></div></div>'+
+ '<div class="flex items-center justify-between min-w-[350px]"><div><div class="relative"><div class="el-input-number is-controls-right"><span role="button" class="el-input-number__decrease"></span><span role="button" class="el-input-number__increase"></span>'+
+ '<div class="el-input"><input type="text" autocomplete="off" max="99999" min="1" class="el-input__inner" role="spinbutton" value="'+g.qty+'"></div></div></div></div>'+
+ '<div class="flex flex-col gap-4 items-start"><div class="text-[#ff8c22] font-bold leading-[1] cursor-default text-16"> '+(g.price>0?SYM+g.price.toFixed(2):'Manual Quote')+' </div></div></div></div></div></div>'}
+function render(){goods.querySelectorAll('.place-border').forEach(x=>x.remove());G.forEach(g=>goods.insertAdjacentHTML('beforeend',rowHTML(g)))}
+function quote(g){g.price=0;render();const my=(g.req=(g.req||0)+1);
+ return post('/api/overseas3dpOrderPlatform/plateMetal/fileOffer/quote',{goodsList:[{name:g.name,type:g.type,finish:g.finish,quantity:g.qty,currency:CUR}]}).then(d=>{if(my!==g.req)return;g.price=d.data.totalPrice;render();charges()})}
+function charges(){const on=G.filter(g=>!g.off);const t=on.reduce((s,g)=>s+(g.price>0?g.price:0),0);
+ document.getElementById('total').textContent=t>0?SYM+t.toFixed(2):'Submit order to get quotes';document.getElementById('build').style.display=t>0?'block':'none';
+ if(!(t>0)){document.getElementById('shipcost').textContent='';document.getElementById('shipline').innerHTML='';return}
+ post('/api/overseas3dpOrderPlatform/cncCart/calculateShippingCost',{countryCode:COUNTRY,orderTotalFee:t,pieces:on.filter(g=>!g.demo).reduce((s,g)=>s+g.qty,0)||1,currency:CUR}).then(d=>{ship=d.data;const c=d.data[0];
+  document.getElementById('shipcost').textContent=SYM+c.cost.toFixed(2);document.getElementById('shipline').innerHTML='<span><i class="iconfont icon-down"></i> <span title="'+c.name+'">'+c.name+'</span></span> <span title="'+c.days+'">'+c.days+'</span>';
+  document.getElementById('weight').innerHTML='<span>Weight</span> <div>'+d.weight+' kg</div>'})}
+let ship=[];
+G=[{id:'demo',demo:true,name:'sheet_metal_sample.step',type:'Aluminum 5052',finish:'',qty:1,price:0,dims:'21 × 11 × 10 mm, Volume: 305.71 mm³'}];render();quote(G[0]);
+// the upload: each file to the shop's server, then its analysis, then its row (its price arrives after it)
+document.getElementById('up').addEventListener('change',e=>{const fs=[...e.target.files];if(VARIANT==='login'){document.body.insertAdjacentHTML('beforeend','<div class="el-dialog__wrapper"><div class="el-dialog" aria-label="Sign In"><h3>Sign in to continue</h3><input type="text" name="account"><input type="password" name="password"></div></div>');return}
+ const st=document.getElementById('ustat');st.textContent=fs.map(f=>f.name+' | Processing | 55%').join(' ');
+ Promise.all(fs.map(f=>{const fd=new FormData();fd.append('file',f,f.name);return fetch('/api/overseas3dpOrderPlatform/file/uploadFile',{method:'POST',body:fd}).then(r=>r.json())})).then(res=>setTimeout(()=>{
+  st.textContent='';G=G.filter(g=>!g.demo);document.getElementById('demohead').textContent='Select All ('+fs.length+')';
+  res.forEach((r,k)=>G.push({id:'u'+k,name:fs[k].name,type:'Aluminum 5052',finish:'',qty:1,price:0,dims:r.data.dims}));render();G.forEach(g=>quote(g))},600))});
+goods.addEventListener('change',e=>{const t=e.target;if(!t.matches('.el-input__inner'))return;const id=t.closest('.place-border').dataset.uuid;const g=G.find(x=>x.id===id);g.qty=Math.max(1,parseInt(t.value,10)||1);quote(g)});
+// the Edit Specifications window
+let D=null;
+goods.addEventListener('click',e=>{const c=e.target.closest('.el-checkbox');if(c){const g=G.find(x=>x.id===c.closest('.place-border').dataset.uuid);g.off=!g.off;render();charges();return}});
+goods.addEventListener('click',e=>{const b=e.target.closest('button.edit');if(!b)return;const g=G.find(x=>x.id===b.closest('.place-border').dataset.uuid);openDialog(g)});
+function famOf(t){return Object.keys(TYPES).find(k=>TYPES[k].includes(t))||'Aluminum'}
+function openDialog(g){D={g:g,fam:famOf(g.type),type:g.type,finish:g.finish,qty:g.qty,desc:'',remark:''};
+ document.body.insertAdjacentHTML('beforeend','<div class="el-dialog__wrapper" id="dlgw"><div role="dialog" aria-label="dialog" class="el-dialog sheet-quote-goods_edit-dialog"><div class="el-dialog__header"><button type="button" class="el-dialog__headerbtn">×</button></div><div class="el-dialog__body" id="dlgb"></div></div></div>');
+ drawDialog()}
+function drawDialog(){const g=D.g;document.getElementById('dlgb').innerHTML='<div class="text-16 font-semibold">Edit Specifications</div><span class="break-words ml-12">'+g.name.slice(0,4)+'...'+g.name.slice(-9)+'</span>'+
+ '<p class="desc">'+(DESC[D.type]||'')+'</p>'+
+ '<div class="mt-20"><div class="flex"><div class="form-label">Material</div> <div class="formgroup tech-grid">'+Object.keys(TYPES).map(k=>'<button type="button" class="btn btnlg tech-grid--item fam'+(k===D.fam?' cur':'')+'"> '+k+' </button>').join('')+'</div></div>'+
+ '<div class="mt-20 flex"><div class="form-label">Type of '+D.fam+'</div> <div class="formgroup flex items-center"><div class="el-select w-[214px]"><div class="el-input el-input--suffix"><input type="text" readonly="readonly" placeholder="Select" class="el-input__inner tsel" value="'+D.type+'"></div>'+
+ '<div class="el-select-dropdown el-popper tdrop" style="display:none"><ul class="el-select-dropdown__list">'+TYPES[D.fam].map(t=>'<li class="el-select-dropdown__item'+(t===D.type?' selected':'')+'"><span>'+t+'</span></li>').join('')+'</ul></div></div></div></div>'+
+ '<div class="mt-20 flex"><div class="form-label">Surface Finish</div> <div><section class="formgroup tech-grid mb-5"><button type="button" class="btn btnlg fin'+(D.finish?'':' cur')+'"> No </button> <button type="button" class="btn btnlg fin'+(D.finish?' cur':'')+'"> Yes </button></section>'+
+ '<div class="el-select fsel" style="'+(D.finishOpen||D.finish?'':'display:none')+'"><div class="el-input"><input type="text" readonly class="el-input__inner fin-in" placeholder="Select" value="'+(D.finish||'')+'"></div><div class="el-select-dropdown el-popper fdrop" style="display:none"><ul>'+
+ ['Powder Coating','Silkscreen','Laser marking'].map(t=>'<li class="el-select-dropdown__item"><span>'+t+'</span></li>').join('')+'</ul></div></div></div></div>'+
+ '<div class="mt-20 flex"><div class="form-label"><span>Threads and Tapped Holes</span></div> <div><div class="formgroup tech-grid"><button type="button" class="btn btnlg tech-grid--item cur"> No </button><button type="button" class="btn btnlg tech-grid--item"> Yes </button></div></div></div>'+
+ '<div class="flex items-center mt-20"><div class="form-label">Qty</div> <div class="formgroup relative"><div class="el-input-number"><div class="el-input"><input type="text" class="el-input__inner qin" role="spinbutton" value="'+D.qty+'"></div></div></div></div>'+
+ '<div class="mt-20 flex"><div class="form-label"><span>Product Desc</span></div> <div class="formgroup flex"><div class="el-cascader"><div class="el-input"><input type="text" autocomplete="off" placeholder="Select" class="el-input__inner pdin" value="'+D.desc+'"></div>'+
+ '<div class="el-popper el-cascader__dropdown" style="display:none"><div class="el-cascader-panel"><div class="el-cascader-menu cm0"><ul>'+['Sheet Metal Flat Category','Sheet Metal Bending/Welding Category'].map(c=>'<li class="el-cascader-node cat"><span class="el-cascader-node__label">'+c+'</span></li>').join('')+'</ul></div></div></div></div></div></div>'+
+ '<div class="mt-20"><span class="rk">Remark</span> <textarea maxlength="500" placeholder="Leave a remark if you have any request" style="'+(D.remarkOpen?'':'display:none')+'">'+D.remark+'</textarea></div>'+
+ '<div class="flex items-center"><div class="w-140 form-label">Price</div> <div class="text-[#ff8c22] font-bold text-24 dprice"> '+(D.price>0?SYM+D.price.toFixed(2):'Manual Quote')+' </div> <span>Details ></span></div>'+
+ '<button type="button" class="el-button el-button--primary save"><span>Save</span></button>';
+ const my=(D.req=(D.req||0)+1);post('/api/overseas3dpOrderPlatform/plateMetal/fileOffer/quote',{goodsList:[{name:g.name,type:D.type,finish:D.finish,quantity:D.qty,currency:CUR}]}).then(d=>{if(!D||my!==D.req)return;D.price=d.data.totalPrice;const p=document.querySelector('.dprice');if(p)p.textContent=' '+(D.price>0?SYM+D.price.toFixed(2):'Manual Quote')+' '})}
+document.addEventListener('click',e=>{if(!D)return;const t=e.target;const btn=t.closest('button');
+ if(t.closest('.el-dialog__headerbtn')){document.getElementById('dlgw').remove();D=null;return}
+ if(btn&&btn.classList.contains('fam')){D.fam=btn.textContent.trim();D.type=TYPES[D.fam][0];drawDialog();return}
+ if(t.matches('.tsel')){document.querySelector('.tdrop').style.display='block';return}
+ const it=t.closest('.el-select-dropdown__item');
+ if(it&&it.closest('.tdrop')){D.type=it.textContent.trim();drawDialog();return}
+ if(btn&&btn.classList.contains('fin')){if(btn.textContent.trim()==='Yes'){D.finishOpen=true}else{D.finish='';D.finishOpen=false}drawDialog();return}
+ if(t.matches('.fin-in')){document.querySelector('.fdrop').style.display='block';return}
+ if(it&&it.closest('.fdrop')){D.finish=it.textContent.trim();drawDialog();return}
+ if(t.matches('.pdin')){document.querySelector('.el-cascader__dropdown').style.display='block';return}
+ const node=t.closest('.el-cascader-node');
+ if(node&&node.classList.contains('cat')){const panel=node.closest('.el-cascader-panel');panel.querySelectorAll('.cm1').forEach(x=>x.remove());const bent=/Bending/.test(node.textContent);
+  panel.insertAdjacentHTML('beforeend','<div class="el-cascader-menu cm1"><ul>'+(bent?['Aluminum Alloy Corner Code - HS Code 761699','Aluminum Alloy Bracket - HS Code 761699']:['Aluminum Alloy Rectangular Plate - HS Code 761699','Aluminum Alloy Irregular Board - HS Code 761699']).map(x=>'<li class="el-cascader-node item"><span class="el-cascader-node__label">'+x+'</span></li>').join('')+'</ul></div>');return}
+ if(node&&node.classList.contains('item')){D.desc=node.textContent.trim();drawDialog();return}
+ if(t.matches('.rk')){D.remarkOpen=true;document.querySelector('#dlgb textarea').style.display='block';return}
+ if(btn&&btn.classList.contains('save')){if(!D.desc){document.body.insertAdjacentHTML('beforeend','<div class="el-notification">Please select the product info.</div>');return}
+  const g=D.g;g.type=D.type;g.finish=D.finish;g.desc=D.desc;g.remark=D.remark;document.getElementById('dlgw').remove();D=null;quote(g);return}});
+document.addEventListener('input',e=>{if(!D)return;if(e.target.matches('#dlgb textarea'))D.remark=e.target.value;if(e.target.matches('.qin')){D.qty=Math.max(1,parseInt(e.target.value,10)||1)}});
+// the Shipping Estimate window
+document.getElementById('shipline').addEventListener('click',e=>{const s=e.target.closest('span');if(!s)return;
+ document.body.insertAdjacentHTML('beforeend','<div class="el-dialog__wrapper" id="shipw"><div role="dialog" aria-modal="true" aria-label="Shipping" class="el-dialog"><div class="el-dialog__header"><div class="clear-both"><span class="align-middle">Shipping to:</span> <span class="align-middle ml-3">'+NAMES[COUNTRY]+'</span></div><button type="button" aria-label="Close" class="el-dialog__headerbtn">×</button></div>'+
+ '<div class="el-dialog__body"><table class="shipping-estimate-modal table"><thead><tr><td></td> <td>Shipping Method</td> <td>Costs</td> <td>Delivery Time</td> <td>Rating</td> <td>Restriction</td></tr></thead><tbody>'+
+ ship.map((c,k)=>'<tr><td><label role="radio" class="el-radio'+(k===0?' is-checked':'')+'"></label></td> <td><div>'+c.name+'</div></td> <td>'+(c.cost!=null?SYM+c.cost.toFixed(2):'—')+'</td> <td>'+c.days+'</td> <td>--</td> <td>'+c.restriction+'</td></tr>').join('')+'</tbody></table></div></div></div>');
+ document.querySelector('#shipw .el-dialog__headerbtn').addEventListener('click',()=>document.getElementById('shipw').remove())});
+document.getElementById('submitorder').addEventListener('click',()=>{location.href='/login?redirect=sheet-metal-quote'});
+document.getElementById('savecart').addEventListener('click',()=>post('/api/overseas3dpOrderPlatform/plateMetal/fileOffer/addShopCart',{}));
+if(VARIANT==='changed'){const u=document.getElementById('up');u.className='file-input'}
+})();
+</script>
+</body></html>

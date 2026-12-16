@@ -1,0 +1,9 @@
+{
+  "8c301bbeeef8e56a": {
+    "hinge_leaf": "Superseded inner hinge. This revision uses one shared leaf. The left and right replacements require stress verification and shop acceptance."
+  },
+  "130b5672f9f4bd02": {
+    "hinge_leaf": "Fabrication hold. This model still uses a shared inner leaf. Reconcile the handed replacements, countersink sizes, load checks and fabricator acceptance before manufacture.",
+    "bay_front_panel_public": "Fabrication hold. Confirm the four M5 insert centres at 12.5 mm and the fuse-shelf hole edge at 6.1 mm from the adjacent inside bends."
+  }
+}

@@ -1,0 +1,178 @@
+{
+ "id": "digikey",
+ "name": "DigiKey",
+ "kind": "distributor",
+ "url": "https://www.digikey.de/",
+ "market": "DE",
+ "sites": {
+  "GB": "https://www.digikey.co.uk/",
+  "US": "https://www.digikey.com/"
+ },
+ "sells": "Electronic components: semiconductors, ICs, passives, connectors, cables and wires, electromechanical, power supplies, sensors, RF, LEDs, fans and thermal, enclosures and hardware, test equipment, tools",
+ "items": [
+  "components",
+  "connectors",
+  "wire-cable",
+  "power-supplies",
+  "tools"
+ ],
+ "shipsFrom": [
+  "US"
+ ],
+ "shipsTo": [
+  "DE",
+  "GB",
+  "US"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "minimumOrder": {
+  "amount": 0,
+  "currency": "EUR",
+  "basis": "terms section 9: no minimum order and no handling fees"
+ },
+ "smallOrderFee": {
+  "amount": 0,
+  "currency": "EUR",
+  "below": null
+ },
+ "importCharges": "included",
+ "importNote": "Duties and VAT are paid by DigiKey (DDP) for non-business EUR orders and UPS shipments; prepaid DHL freight (DE) and FedEx/DHL (UK) shipments are CPT, with duties and VAT due on delivery. The Incoterm is shown at checkout.",
+ "leadTime": "Most parcels to Germany (and to the UK) arrive within 48 hours from the US distribution centre",
+ "madeToOrder": "never",
+ "returns": "Non-warranty returns within 60 days of invoice date; restocking fee possible for customer errors; no returns of items bought from third parties (marketplace), items sourced specially for the customer, or parts marked non-cancellable/non-returnable",
+ "returnsCustom": "excluded",
+ "prices": "html",
+ "priceCheck": {
+  "url": "https://www.digikey.de/de/products/filter/chip-widerst%C3%A4nde-oberfl%C3%A4chenmontage/52",
+  "webfetch": "prices visible",
+  "pageReader": "not needed"
+ },
+ "marketplaceSellers": true,
+ "lookup": "Search by manufacturer part number or keyword; category product tables with parametric filter columns (value, tolerance, power, packaging, status) and stock/price sorting",
+ "notes": "importCharges depends on carrier and seller: non-business buyers and EUR orders without a validated VAT ID get DDP to the door; UPS shipments from DigiKey stock have duties paid and VAT invoiced by DigiKey; prepaid DHL (DE) and FedEx/DHL (UK) shipments are CPT, so duties and VAT are due on delivery; the Incoterm is shown at checkout. DigiKey Marketplace: third-party suppliers list products on the site and ship them DDP or CPT themselves; direct-from-supplier items have taxes and duties due on delivery and cannot be returned to DigiKey. Shipping: DE free from 75 EUR, 25 EUR below; UK free from 65 GBP, 22 GBP below; US charged per carrier. shipsTo lists only the three storefronts read; other countries have their own DigiKey country sites (not checked). The headless page reader gets a Cloudflare challenge on digikey.de, so all quotes come from WebFetch (it quotes at most 125 characters at a time).",
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.digikey.de/",
+   "quote": "Halbleiter | Integrierte Schaltungen (ICs) | Kabel, Drähte | Passive Bauelemente | Steckverbinder, Verbindungen | Stromversorgung | Werkzeuge",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "quote": "Dies entspricht der Dauer des Versands aus unserem Distributionszentrum in den USA.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "quote": "Kostenlose Lieferung nach Deutschland für Bestellungen im Wert von 75 EUR oder mehr.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.digikey.co.uk/en/help-support/delivery-information/delivery-time-and-cost",
+   "quote": "Free delivery on orders to United Kingdom of £65 or more.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.digikey.com/en/help-support/delivery-information/delivery-time-and-cost",
+   "quote": "USPS Ground Advantage | $4.99",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Für alle anderen Sendungen in Euro (EUR) ohne validierte Umsatzsteuernummer und für nicht geschäftliche Einheiten wird Ihr Paket per DDP (wie von INCOTERMS 2020 definiert) an Ihren Standort gesendet.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Für DigiKey Business-to-Business-Sendungen, für die DigiKey eine validierte Umsatzsteuer-Identifikationsnummer erhalten hat, importiert DigiKey die Sendungen nach Paris, Frankreich (DDP);",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Es ist weder eine Mindestbestellung erforderlich, noch entstehen Bearbeitungsgebühren.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "smallOrderFee",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Es ist weder eine Mindestbestellung erforderlich, noch entstehen Bearbeitungsgebühren.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "DigiKey bezahlt die Zollgebühren für alle Sendungen und ist dafür verantwortlich, die Mehrwertsteuer auf diese Sendungen zu erheben und abzuführen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.digikey.de/de/help-support/delivery-information/incoterms",
+   "quote": "Vorausbezahlte DHL-Frachtsendungen sind CPT (Zoll, Einfuhrgebühren und Umsatzsteuer werden bei der Lieferung fällig).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.digikey.co.uk/en/help-support/delivery-information/incoterms",
+   "quote": "UPS freight pre-paid shipments are DDP (Duty and customs paid by DigiKey).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.digikey.co.uk/en/help-support/delivery-information/incoterms",
+   "quote": "FedEx or DHL freight pre-paid shipments are CPT (Duty, customs, and VAT due at time of delivery).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Alle anfallenden Umsatzsteuern, Zölle, Steuern und Maklergebühren sind zum Zeitpunkt der Lieferung fällig.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "quote": "Die meisten Pakete nach Deutschland kommen innerhalb von 48 Stunden an.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Alle Rücksendungen, die sich nicht auf Herstellergarantien beziehen, müssen innerhalb von sechzig (60) Tagen nach Rechnungsdatum erfolgen",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "quote": "Bei Waren und Produkten, die von Dritten und nicht direkt von DigiKey gekauft wurden, sind Rückgabe, Rückerstattung oder Umtausch nicht möglich.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "quote": "Für Bestellungen im Wert von unter 75 EUR werden Versandkosten in Höhe von 25 EUR berechnet.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.digikey.de/de/resources/sell-on-dk",
+   "quote": "DigiKey handles the website transaction and collects any relevant taxes, fees and shipping.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.digikey.de/de/resources/sell-on-dk",
+   "quote": "Supplier will ship either DDP or CPT Incoterms to end customers.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

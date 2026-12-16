@@ -1,0 +1,93 @@
+{
+ "id": "laserboost",
+ "name": "LaserBoost",
+ "kind": "service",
+ "url": "https://www.laserboost.com/",
+ "sells": "Laser cutting and metal sheet bending (carbon, galvanised and stainless steel, aluminium, copper, brass) with countersinking and tapping, from uploaded files",
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "shipsFrom": [
+  "ES"
+ ],
+ "shipsTo": [
+  "WORLD"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "leadTime": "available delivery dates are shown in the configurator per order (the latest date you will receive it)",
+ "madeToOrder": "always",
+ "returns": "All services are custom-made; non-conformities must be reported within 30 calendar days of receipt (photos, measurements); customer cancellation refunds the order amount except materials and processes already completed; no consumer withdrawal clause in the terms",
+ "prices": "quote",
+ "priceCheck": {
+  "url": "https://www.laserboost.com/en/create",
+  "webfetch": "not tried: prices need an uploaded file",
+  "pageReader": "configurator 'Upload DXF or STEP files. Configure your parts and get your price in seconds.'; no prices without a file (no upload made)"
+ },
+ "lookup": "Open the online configurator ('Get your instant quote'), upload DXF/STEP files, choose material, thickness, bending, countersinks/taps, finish and quantity; delivery dates and price appear before ordering. No account needed.",
+ "notes": "LaserBoost S.L., Spain (footer addresses in Manresa and Madrid); shipsFrom is inferred from the Manresa facilities named for pickup, the dispatch site is not stated. Deferred payment only for businesses and orders over EUR 500 manufacturing amount. No laser engraving, machining or welding offered.",
+ "unverified": {
+  "minimumOrder": "the FAQ 'No minimum order, exactly the quantity you need.' answers the parts-per-order question; no order-value minimum stated",
+  "smallOrderFee": "none stated (the terms' 'minimum charge of €15' applies to adding an unspecified finish or process)",
+  "importCharges": "terms, shipping/payment page and FAQ say nothing about duties or taxes for deliveries outside the EU"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "quote": "Services Laser Cutting Metal Sheet Bending View All Services",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "quote": "The service offered by LB is personalized and made to order. All services are custom-made.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "quote": "at LaserBoost’s facilities in Manresa, Barcelona",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.laserboost.com/faq/",
+   "quote": "Do you ship to my country? Yes, we ship worldwide.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "quote": "whether a person by individual capacity or as representation of third parties, companies or other legal entities.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.laserboost.com/faq/",
+   "quote": "Once you have configured yur parts, we show tou available deadlines for the delivery of your order, that is the maximum date on which you will receive it.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "quote": "after receiving your order, the customer has a period of thirty (30) calendar days to conduct a thorough review of the provided items.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.laserboost.com/terms-conditions/",
+   "quote": "Cancellation of an order by the customer will result in a full, partial, or no refund of the order amount. The refund amount will be equivalent to the total order amount except for materials and processes already completed.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "prices",
+   "url": "https://www.laserboost.com/faq/",
+   "quote": "Yes, you can place an order without any limitation with no user account, even if you are a company and you need an invoice.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

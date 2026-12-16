@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "id": "jlccnc",
+  "name": "JLCCNC",
+  "delivery": {
+    "regions": [
+      {
+        "country": "DE",
+        "verification": "quote"
+      }
+    ],
+    "source": "delivery",
+    "note": "German delivery was offered for the archived V9 basket. Requote the destination, customs and exact basket."
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "5052 (temper unspecified)",
+        "Stainless steel 201",
+        "Stainless steel 304",
+        "Cold rolled steel (grade unspecified)",
+        "Galvanized steel (grade unspecified)"
+      ],
+      "source": "cutting",
+      "thicknessRangeMm": [
+        0.5,
+        6
+      ]
+    },
+    {
+      "process": "bend",
+      "stock": [
+        "5052 (temper unspecified)",
+        "Stainless steel 201",
+        "Stainless steel 304",
+        "Cold rolled steel (grade unspecified)",
+        "Galvanized steel (grade unspecified)"
+      ],
+      "source": "cutting",
+      "thicknessRangeMm": [
+        0.5,
+        6
+      ]
+    },
+    {
+      "process": "cnc",
+      "stock": [],
+      "source": "milling"
+    }
+  ],
+  "rules": [
+    {
+      "id": "cut-hole",
+      "process": "laser",
+      "source": "sheet",
+      "section": "2.5",
+      "description": "Cut holes must be at least half the sheet thickness and at least 1 mm.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "floorMm": 1,
+      "thicknessFactor": 0.5
+    },
+    {
+      "id": "hole-web",
+      "process": "laser",
+      "source": "sheet",
+      "section": "2.3",
+      "description": "Allow 1 mm between cut holes.",
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "floorMm": 1
+    },
+    {
+      "id": "bend-radius",
+      "process": "bend",
+      "source": "sheet",
+      "section": "2.4",
+      "description": "Standard outside bend radius by sheet thickness.",
+      "metric": "outsideBendRadiusMm",
+      "predicate": "nominal",
+      "byThicknessMm": {
+        "0.5": 1.2,
+        "1": 1.8,
+        "1.2": 2,
+        "1.5": 2.75,
+        "2": 3.7,
+        "2.5": 5,
+        "3": 6,
+        "4": 8,
+        "5": 10,
+        "6": 12
+      }
+    },
+    {
+      "id": "u-opening",
+      "process": "bend",
+      "source": "sheet",
+      "section": "2.6",
+      "description": "Minimum centre width for a U-bend.",
+      "metric": "uOpeningMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 12,
+        "2": 12,
+        "3": 18,
+        "4": 20,
+        "5": 23,
+        "6": 25
+      }
+    },
+    {
+      "id": "tol-cut",
+      "process": "laser",
+      "source": "sheet",
+      "section": "3.1",
+      "description": "Standard cutting tolerance is ±0.1 mm. Verify tighter callouts."
+    },
+    {
+      "id": "tol-bend",
+      "process": "bend",
+      "source": "sheet",
+      "section": "3.1",
+      "description": "Published linear bend tolerance is ±0.3 mm. The bend angle entry reads +1.0°."
+    },
+    {
+      "id": "drawing",
+      "process": "bend",
+      "source": "sheet",
+      "section": "1.3–1.5",
+      "description": "Supply the 3D file and drawings for threads and rivets. Specify pressed hardware and finish in the quote."
+    },
+    {
+      "id": "cnc-metal-wall",
+      "process": "cnc",
+      "source": "milling",
+      "section": "Thin walls",
+      "description": "Metal walls have a 0.5 mm minimum. Aim for 0.8 mm or more.",
+      "condition": "metal",
+      "metric": "wallMm",
+      "predicate": "min",
+      "floorMm": 0.5
+    },
+    {
+      "id": "cnc-polymer-wall",
+      "process": "cnc",
+      "source": "milling",
+      "section": "Thin walls",
+      "description": "Plastic walls have a 1 mm minimum. Aim for 1.5 mm or more.",
+      "condition": "plastic",
+      "metric": "wallMm",
+      "predicate": "min",
+      "floorMm": 1
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "url": "https://jlccnc.com/help/article/sheet-metal-fabrication-guidelines",
+      "reviewed": "2026-12-08",
+      "sha256": "e61ac7c2434fcbb6450c131adec49e712aff5d171e00196c08a5d4b0c81a410e"
+    },
+    "cutting": {
+      "url": "https://jlccnc.com/capabilities/sheet-metal-fabrication",
+      "reviewed": "2026-12-08",
+      "sha256": "43cc8c84673966c8473418df21ee9ced8a9d8c07d5b4900249b52cd1108e0000"
+    },
+    "milling": {
+      "url": "https://jlccnc.com/help/article/cnc-machining-design-guideline",
+      "reviewed": "2026-12-08",
+      "sha256": "2b7552daaccf808286a73de73825ba368172a05b6bf019b6a97908b66d3b52a4"
+    },
+    "delivery": {
+      "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+      "reviewed": "2026-12-08",
+      "sha256": "6c00b630a88b4994e15ee28fe56242403f2b6ac0ee44ac8ffd326cfed1c058b4"
+    }
+  },
+  "quote": {
+    "how": "calculator",
+    "login": "unknown",
+    "driver": "jlccnc",
+    "evidence": [
+      {
+        "url": "https://jlccnc.com/",
+        "says": "Yes! JLCCNC provides an online instant quoting system:",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://jlccnc.com/help/article/how-to-place-cnc-orders",
+        "says": "Before you start placing CNC orders with JLCCNC, it is a good idea to create an account first",
+        "read": "2026-12-12"
+      }
+    ],
+    "note": "The site does not say whether the instant price shows without an account."
+  }
+}

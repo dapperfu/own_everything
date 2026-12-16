@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1610" height="609" viewBox="0 0 1610 609">
+<title>Bench box A</title>
+<rect x="0" y="0" width="1610" height="609" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="20.0" font-weight="800" text-anchor="start" fill="#222222">BENCH BOX A</text>
+<text x="40.0" y="68.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.0" font-weight="300" text-anchor="start" fill="#222222">regression example: AC-DC supply 12 V 15 W (compact, illustrative)</text>
+<rect x="40.0" y="110.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="40.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="48.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">INLET</text>
+<text x="244.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="40.0,154.5 250.0,154.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="48.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">N</text>
+<text x="242.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">N</text>
+<polyline points="40.0,170.5 250.0,170.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="48.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">L</text>
+<text x="242.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">L</text>
+<text x="44.0" y="191.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">IEC inlet with fuse drawer (illus…</text>
+<rect x="440.0" y="110.0" width="210.0" height="102.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="440.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="448.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">PSU</text>
+<text x="644.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="440.0,154.5 650.0,154.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">AC N</text>
+<text x="642.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">N</text>
+<polyline points="440.0,170.5 650.0,170.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">+12 V</text>
+<text x="642.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">V+</text>
+<polyline points="440.0,186.5 650.0,186.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="182.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">0 V</text>
+<text x="642.0" y="182.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">V-</text>
+<polyline points="440.0,202.5 650.0,202.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="198.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">AC L</text>
+<text x="642.0" y="198.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">L</text>
+<text x="444.0" y="223.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">AC-DC supply 12 V 15 W (compact, …</text>
+<rect x="440.0" y="238.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="440.0" y="238.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="448.0" y="254.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">F1</text>
+<text x="644.0" y="254.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="440.0,282.5 650.0,282.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="278.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">line</text>
+<text x="642.0" y="278.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">a</text>
+<polyline points="440.0,298.5 650.0,298.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="448.0" y="294.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">load</text>
+<text x="642.0" y="294.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">b</text>
+<text x="444.0" y="319.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">in-line fuse holder 5x20 (illustr…</text>
+<rect x="840.0" y="110.0" width="210.0" height="102.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="840.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="848.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">DC-DC</text>
+<text x="1044.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="840.0,154.5 1050.0,154.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">IN+</text>
+<text x="1042.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">IN+</text>
+<polyline points="840.0,170.5 1050.0,170.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">IN-</text>
+<text x="1042.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">IN-</text>
+<polyline points="840.0,186.5 1050.0,186.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="182.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">OUT+</text>
+<text x="1042.0" y="182.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">OUT+</text>
+<polyline points="840.0,202.5 1050.0,202.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="198.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">OUT-</text>
+<text x="1042.0" y="198.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">OUT-</text>
+<text x="844.0" y="223.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">12 V to 5 V converter 3 A (illust…</text>
+<rect x="840.0" y="238.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="840.0" y="238.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="848.0" y="254.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">SW</text>
+<text x="1044.0" y="254.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="840.0,282.5 1050.0,282.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="278.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">out</text>
+<text x="1042.0" y="278.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">B</text>
+<polyline points="840.0,298.5 1050.0,298.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="848.0" y="294.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">in</text>
+<text x="1042.0" y="294.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">A</text>
+<text x="844.0" y="319.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">rocker switch, 2-pole (illustrati…</text>
+<rect x="1240.0" y="110.0" width="210.0" height="70.0" rx="2" fill="#ffffff" stroke="#222222" stroke-width="1.20"/>
+<rect x="1240.0" y="110.0" width="210.0" height="24.0" rx="2" fill="#f2f2f2" stroke="#222222" stroke-width="1.20"/>
+<text x="1248.0" y="126.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#222222">USB</text>
+<text x="1444.0" y="126.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222"></text>
+<polyline points="1240.0,154.5 1450.0,154.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="1248.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">5 V</text>
+<text x="1442.0" y="150.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">+</text>
+<polyline points="1240.0,170.5 1450.0,170.5" fill="none" stroke="#e2e2e2" stroke-width="0.60"/>
+<text x="1248.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" text-anchor="start" fill="#222222">GND</text>
+<text x="1442.0" y="166.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">-</text>
+<text x="1244.0" y="191.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="300" text-anchor="start" fill="#777777">panel USB outlet (illustrative)</text>
+<circle cx="250.0" cy="162.0" r="2.2" fill="#7a4a22"/>
+<path d="M250.0,162.0 C335.5,162.0 354.5,274.0 440.0,274.0" fill="none" stroke="#ffffff" stroke-width="3.28"/>
+<path d="M250.0,162.0 C335.5,162.0 354.5,274.0 440.0,274.0" fill="none" stroke="#7a4a22" stroke-width="1.08"/>
+<circle cx="440.0" cy="274.0" r="2.2" fill="#7a4a22"/>
+<text x="345.0" y="215.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#7a4a22">A1  18 AWG  70 mm</text>
+<circle cx="650.0" cy="290.0" r="2.2" fill="#7a4a22"/>
+<path d="M650.0,290.0 C735.5,290.0 754.5,290.0 840.0,290.0" fill="none" stroke="#ffffff" stroke-width="3.28"/>
+<path d="M650.0,290.0 C735.5,290.0 754.5,290.0 840.0,290.0" fill="none" stroke="#7a4a22" stroke-width="1.08"/>
+<circle cx="840.0" cy="290.0" r="2.2" fill="#7a4a22"/>
+<text x="745.0" y="287.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#7a4a22">A2  18 AWG  75 mm</text>
+<circle cx="650.0" cy="194.0" r="2.2" fill="#7a4a22"/>
+<path d="M650.0,194.0 C735.5,194.0 754.5,274.0 840.0,274.0" fill="none" stroke="#ffffff" stroke-width="3.28"/>
+<path d="M650.0,194.0 C735.5,194.0 754.5,274.0 840.0,274.0" fill="none" stroke="#7a4a22" stroke-width="1.08"/>
+<circle cx="840.0" cy="274.0" r="2.2" fill="#7a4a22"/>
+<text x="745.0" y="231.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#7a4a22">A3  18 AWG  55 mm</text>
+<circle cx="250.0" cy="146.0" r="2.2" fill="#1f5fbf"/>
+<path d="M250.0,146.0 C335.5,146.0 354.5,146.0 440.0,146.0" fill="none" stroke="#ffffff" stroke-width="3.28"/>
+<path d="M250.0,146.0 C335.5,146.0 354.5,146.0 440.0,146.0" fill="none" stroke="#1f5fbf" stroke-width="1.08"/>
+<circle cx="440.0" cy="146.0" r="2.2" fill="#1f5fbf"/>
+<text x="345.0" y="143.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#1f5fbf">A4  18 AWG  95 mm</text>
+<circle cx="650.0" cy="162.0" r="2.2" fill="#d62828"/>
+<path d="M650.0,162.0 C735.5,162.0 754.5,146.0 840.0,146.0" fill="none" stroke="#ffffff" stroke-width="3.20"/>
+<path d="M650.0,162.0 C735.5,162.0 754.5,146.0 840.0,146.0" fill="none" stroke="#d62828" stroke-width="1.00"/>
+<circle cx="840.0" cy="146.0" r="2.2" fill="#d62828"/>
+<text x="745.0" y="151.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#d62828">D1  18 AWG  55 mm</text>
+<circle cx="650.0" cy="178.0" r="2.2" fill="#222222"/>
+<path d="M650.0,178.0 C735.5,178.0 754.5,162.0 840.0,162.0" fill="none" stroke="#ffffff" stroke-width="3.20"/>
+<path d="M650.0,178.0 C735.5,178.0 754.5,162.0 840.0,162.0" fill="none" stroke="#222222" stroke-width="1.00"/>
+<circle cx="840.0" cy="162.0" r="2.2" fill="#222222"/>
+<text x="745.0" y="167.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">D2  18 AWG  55 mm</text>
+<circle cx="1050.0" cy="178.0" r="2.2" fill="#d62828"/>
+<path d="M1050.0,178.0 C1135.5,178.0 1154.5,146.0 1240.0,146.0" fill="none" stroke="#ffffff" stroke-width="3.20"/>
+<path d="M1050.0,178.0 C1135.5,178.0 1154.5,146.0 1240.0,146.0" fill="none" stroke="#d62828" stroke-width="1.00"/>
+<circle cx="1240.0" cy="146.0" r="2.2" fill="#d62828"/>
+<text x="1145.0" y="159.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#d62828">D3  18 AWG  85 mm</text>
+<circle cx="1050.0" cy="194.0" r="2.2" fill="#222222"/>
+<path d="M1050.0,194.0 C1135.5,194.0 1154.5,162.0 1240.0,162.0" fill="none" stroke="#ffffff" stroke-width="3.20"/>
+<path d="M1050.0,194.0 C1135.5,194.0 1154.5,162.0 1240.0,162.0" fill="none" stroke="#222222" stroke-width="1.00"/>
+<circle cx="1240.0" cy="162.0" r="2.2" fill="#222222"/>
+<text x="1145.0" y="175.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#222222">D4  18 AWG  85 mm</text>
+<text x="40.0" y="364.0" font-family="Gabarito, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800" text-anchor="start" fill="#222222">CUT LIST</text>
+<text x="40.0" y="382.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="500" text-anchor="start" fill="#222222">WIRE   FROM                               TO                                 GAUGE     COLOUR     ROUTE      CUT</text>
+<text x="40.0" y="395.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">A1     INLET L                            F1 line                            18 AWG    brown         48       70</text>
+<text x="40.0" y="408.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">A2     F1 load                            SW in                              18 AWG    brown         56       75</text>
+<text x="40.0" y="421.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">A3     SW out                             PSU AC L                           18 AWG    brown         36       55</text>
+<text x="40.0" y="434.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">A4     INLET N                            PSU AC N                           18 AWG    blue          74       95</text>
+<text x="40.0" y="447.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">D1     PSU +12 V                          DC-DC IN+                          18 AWG    red           36       55</text>
+<text x="40.0" y="460.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">D2     PSU 0 V                            DC-DC IN-                          18 AWG    black         37       55</text>
+<text x="40.0" y="473.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">D3     DC-DC OUT+                         USB 5 V                            18 AWG    red           64       85</text>
+<text x="40.0" y="486.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="start" fill="#222222">D4     DC-DC OUT-                         USB GND                            18 AWG    black         64       85</text>
+<text x="1570.0" y="593.0" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.0" font-weight="300" text-anchor="end" fill="#777777">Created by Own Everything</text>
+</svg>

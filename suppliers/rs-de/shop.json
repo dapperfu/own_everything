@@ -1,0 +1,106 @@
+{
+ "id": "rs-de",
+ "name": "RS (RS Components GmbH, Germany)",
+ "kind": "distributor",
+ "url": "https://de.rs-online.com/web/",
+ "market": "DE",
+ "sells": "Industrial and electronics supplies: semiconductors, passives, connectors, cables, batteries, power supplies, Raspberry Pi / Arduino, fasteners, bearings and seals, power transmission, pneumatics, tools, adhesives, test and safety equipment",
+ "items": [
+  "components",
+  "connectors",
+  "wire-cable",
+  "batteries",
+  "power-supplies",
+  "dev-boards",
+  "tools",
+  "adhesives"
+ ],
+ "shipsTo": [
+  "DE"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "madeToOrder": "never",
+ "returns": "Private customers: 14-day withdrawal under the consumer terms, excluding goods made to individual specification. Accidentally ordered products: return within 30 days of delivery; excluded are software, calibrated, production-packaged, non-catalogue, extended-range, specially made and NC/NR-marked products",
+ "returnsCustom": "excluded",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://de.rs-online.com/web/c/steckverbinder/",
+  "webfetch": "HTTP 403",
+  "pageReader": "captcha/blocked (near-empty page; the UK category page returned Akamai 'Access Denied')"
+ },
+ "caution": "Individuals order only through guest checkout and pay by credit card.",
+ "lookup": "Site search by RS stock number, manufacturer part number or keyword, or the category tree; category and product pages could not be read automatically",
+ "notes": "Mixed signals that matter for private buyers: AGB 2.4 says RS is B2B and the site is meant for business customers, but the Privatkunden page says private customers can now order, only via guest checkout and only by credit card, under separate consumer terms. No delivery to Packstationen. Product and category pages are blocked to automated readers, so prices and stock could not be read. Other mechanical categories on the site (Befestigungsmaterial, Lager und Dichtungen, Mechanische Kraftübertragung, Konstruktionsmaterialien) were not tagged because their subcategories were not visible. RS runs separate country storefronts (see rs-uk, rs-us). importCharges n/a (domestic).",
+ "unverified": {
+  "shipsFrom": "No dispatch location or company address found on the delivery, terms or private-customer pages read",
+  "minimumOrder": "Not stated on the delivery options page or in the AGB",
+  "smallOrderFee": "No separate small-order surcharge; shipping is tiered (14.95 EUR below 50 EUR net, 8.95 EUR below 100 EUR net, free from 100 EUR net). AGB 5.6 adds a shipping and handling fee for extended-range products below 100 EUR, amount not given in the AGB",
+  "leadTime": "Delivery options page gives no standard delivery time; only 'Wunschtermin' (3 or more working days), express next working day by 12:00 for 25 EUR after phone arrangement, and same-day courier on request"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://de.rs-online.com/web/",
+   "quote": "Batterien und Ladegeräte | Halbleiter | Kabel und Drähte | Klebstoffe, Dichtmittel & Klebebänder | Passive Bauelemente | Raspberry Pi, Arduino, ROCK und Entwicklungstools | Steckverbinder | Stromversorgungen & Transformatoren | Handwerkzeuge",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://de.rs-online.com/web/content/hilfe/hilfe-inhalte/privatkunden",
+   "quote": "Ab sofort ist es auch für Privatkunden möglich auf RS Online zu bestellen. | Bestellungen sind ausschließlich über den Gast-Bestellprozess möglich | Bezahlung nur mit Kreditkarte | Bitte beachten Sie unsere AGB für Verbraucher.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb",
+   "quote": "2.4 RS ist ein Business-to-Business-Anbieter. Die RS Webseite ist für die Nutzung durch Geschäftskunden und nicht durch Privatpersonen bestimmt, die als Verbraucher handeln („Verbraucher“).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.rs-online.com/",
+   "quote": "Germany",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://de.rs-online.com/web/content/services/rs-lieferloesungen-lieferoptionen/rs-lieferoptionen",
+   "quote": "Bis 14 Uhr bestellt, am selben Tag bundesweit ausgeliefert",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://de.rs-online.com/web/content/services/rs-lieferloesungen-lieferoptionen",
+   "quote": "Versehentlich bestellte Produkte können Sie innerhalb von 30 Tagen ab Datum der Lieferung zurückgeben.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb",
+   "quote": "14.7 Von diesem Rückgaberecht ausgeschlossen sind Software, kalibrierte Produkte, Produkte in Produktionsverpackung, Produkte, die nicht im Katalog enthalten sind, Produkte mit erweitertem Sortiment, speziell angefertigte Produkte",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb-verbraucher",
+   "quote": "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://de.rs-online.com/web/content/services/rs-lieferloesungen-lieferoptionen/rs-lieferoptionen",
+   "quote": "Versandkostenfrei ab 100,00 € Nettobestellwert für alle Bestellwege | Bis 100,00 € Nettobestellwert Versandkostenpauschale von 8,95 € | Unter 50,00 € Nettobestellwert Versandkostenpauschale von 14,95€",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb",
+   "quote": "5.6 Für Bestellungen, die Produkte des erweiterten Sortiments enthalten und bei denen der Gesamtwert der Produkte des erweiterten Sortiments weniger als 100 EUR beträgt, wird eine zusätzliche Versand- und Bearbeitungsgebühr erhoben",
+   "reviewed": "2026-12-09"
+  }
+ ],
+ "shipsFrom": []
+}

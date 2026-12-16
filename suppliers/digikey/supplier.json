@@ -1,0 +1,145 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "digikey",
+ "name": "DigiKey",
+ "site": "https://www.digikey.de/",
+ "kind": "distributor",
+ "based": [
+  "US"
+ ],
+ "processes": [],
+ "items": [
+  "components",
+  "connectors",
+  "wire-cable",
+  "power-supplies",
+  "tools"
+ ],
+ "materials": [],
+ "delivery": {
+  "countries": [
+   "DE",
+   "GB",
+   "US"
+  ],
+  "note": ""
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://www.digikey.de/de/products/filter/chip-widerst%C3%A4nde-oberfl%C3%A4chenmontage/52",
+  "steps": "Search by manufacturer part number or keyword; category product tables with parametric filter columns (value, tolerance, power, packaging, status) and stock/price sorting",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.digikey.de/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.digikey.co.uk/en/help-support/delivery-information/delivery-time-and-cost",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.digikey.com/en/help-support/delivery-information/delivery-time-and-cost",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "minimumOrder"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "smallOrderFee"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.digikey.de/de/help-support/delivery-information/incoterms",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.digikey.co.uk/en/help-support/delivery-information/incoterms",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.digikey.co.uk/en/help-support/delivery-information/incoterms",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.digikey.de/de/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.digikey.de/de/help-support/delivery-information/delivery-time-and-cost",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  },
+  {
+   "url": "https://www.digikey.de/de/resources/sell-on-dk",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  },
+  {
+   "url": "https://www.digikey.de/de/resources/sell-on-dk",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

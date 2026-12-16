@@ -1,0 +1,94 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "rs-de",
+ "name": "RS (RS Components GmbH, Germany)",
+ "site": "https://de.rs-online.com/web/",
+ "kind": "distributor",
+ "based": [],
+ "processes": [],
+ "items": [
+  "components",
+  "connectors",
+  "wire-cable",
+  "batteries",
+  "power-supplies",
+  "dev-boards",
+  "tools",
+  "adhesives"
+ ],
+ "materials": [],
+ "delivery": {
+  "countries": [
+   "DE"
+  ],
+  "note": ""
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://de.rs-online.com/web/c/steckverbinder/",
+  "steps": "Site search by RS stock number, manufacturer part number or keyword, or the category tree; category and product pages could not be read automatically",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://de.rs-online.com/web/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/hilfe/hilfe-inhalte/privatkunden",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.rs-online.com/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/services/rs-lieferloesungen-lieferoptionen/rs-lieferoptionen",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/services/rs-lieferloesungen-lieferoptionen",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb-verbraucher",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/services/rs-lieferloesungen-lieferoptionen/rs-lieferoptionen",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  },
+  {
+   "url": "https://de.rs-online.com/web/content/ueber-uns/ueber-uns-inhalte/agb",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

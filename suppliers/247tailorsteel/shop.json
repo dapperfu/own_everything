@@ -1,0 +1,114 @@
+{
+ "id": "247tailorsteel",
+ "name": "247TailorSteel",
+ "kind": "service",
+ "url": "https://247tailorsteel.com/en",
+ "sells": "Custom-made laser-cut sheet and tube parts, bending and edge finishing in steel, stainless steel, aluminium and brass, ordered through the Sophia® software",
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "shipsFrom": [
+  "NL",
+  "BE",
+  "DE"
+ ],
+ "shipsTo": [
+  "NL",
+  "BE",
+  "DE",
+  "AT",
+  "LU",
+  "FR"
+ ],
+ "buyers": [
+  "business"
+ ],
+ "refuses": [
+  "individual"
+ ],
+ "leadTime": "from 48 hours if necessary; small orders normally from two working days via UPS; delivered on the date chosen at ordering",
+ "madeToOrder": "always",
+ "returns": "Business terms only: complaints in writing within 14 working days of delivery; cancellation requests possible only until the order has been programmed",
+ "prices": "login",
+ "priceCheck": {
+  "url": "https://247tailorsteel.com/en",
+  "webfetch": "not tried: quotes come from the Sophia® software",
+  "pageReader": "'Request quote' leads to Sophia® registration (sophia.247tailorsteel.com/profile/register)"
+ },
+ "lookup": "Register a business account in Sophia®, upload DXF/STEP files or use the Parts Builder, set material, thickness, quantity and delivery date, then request the quote in checkout.",
+ "notes": "BUSINESS ONLY (FAQ). Contact page: six production facilities in the Netherlands, Belgium and Germany, factories within 250 km of customers, also delivering to Austria, Luxembourg and Northern France (FR = northern France only); the delivery page more loosely says 'throughout Europe', so other countries are not confirmed. Head office 247TailorSteel Nederland B.V., Markenweg 11, Varsseveld (NL). Large orders by own trucks, small orders by UPS, pickup possible; delivery date selectable up to eight weeks ahead. Registration asks for a Chamber of Commerce number (FAQ titles). The GTC sentence on complaints literally says 'submitted to the customer'.",
+ "unverified": {
+  "minimumOrder": "no minimum order value stated on the delivery page, GTC or FAQ pages read",
+  "smallOrderFee": "none stated; packaging is billed as a separate quotation item",
+  "importCharges": "GTC: prices ex works (EXW), excluding VAT and other government taxes; nothing stated on duties for non-EU European destinations"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://247tailorsteel.com/en",
+   "quote": "Metalworking Laser cutting Tube laser cutting Bending Edge finishing",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://247tailorsteel.com/en",
+   "quote": "Custom-made steel Custom-made stainless steel Custom-made aluminum",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://247tailorsteel.com/en/about-us/contact",
+   "quote": "With six production facilities spread across the Netherlands, Belgium and Germany, we are always close to you. Our factories are strategically placed to operate within 250 km of our customers.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://247tailorsteel.com/en/about-us/contact",
+   "quote": "And we also deliver in Austria, Luxembourg and Northern France.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "quote": "Thanks to our efficient machinery and planning, we are able to deliver throughout Europe.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://247tailorsteel.com/en/support/question/can-i-place-an-order-with-247tailorsteel-as-a-consumer",
+   "quote": "Can I place an order with 247TailorSteel as a consumer? No, unfortunately 247TailorSteel supplies products only for the business market.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "quote": "We can deliver your products from 48 hours if necessary.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "quote": "You will normally receive small orders from two working days via UPS.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://247tailorsteel.com/en/general-terms-and-conditions",
+   "quote": "Any complaints must be submitted to the customer in writing within 14 working days of the delivery date.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://247tailorsteel.com/en/support/question/can-i-cancel-my-order",
+   "quote": "As long as your order has not yet been programmed by us, you can submit a request to cancel your order via the support form in Sophia®.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "prices",
+   "url": "https://247tailorsteel.com/en",
+   "quote": "Log in Sophia® Request quote Register for Sophia®",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

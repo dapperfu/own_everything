@@ -1,0 +1,165 @@
+{
+ "wheels R96": {
+  "towards_front_deck": null,
+  "towards_rear_deck": [
+   5.14,
+   "rplt"
+  ]
+ },
+ "wheels R100": {
+  "towards_front_deck": null,
+  "towards_rear_deck": [
+   7.58,
+   "rplt"
+  ]
+ },
+ "feet new tyres": {
+  "lean_deg": 7.58,
+  "first": "rplt",
+  "next": [
+   [
+    0.0,
+    "rplt"
+   ],
+   [
+    0.0,
+    "drv"
+   ],
+   [
+    -38.0,
+    "wpulley"
+   ],
+   [
+    -39.6,
+    "belt"
+   ],
+   [
+    -68.3,
+    "pbolt"
+   ]
+  ],
+  "cg": [
+   245.0,
+   105.3,
+   14.2
+  ],
+  "mass_kg": 20.99,
+  "cg_h": 37.6,
+  "feet_h": 92.0,
+  "feet_z": [
+   -68.0,
+   -58.0,
+   32.5,
+   42.5
+  ],
+  "margin_mm": 33.8,
+  "tip_deg": 5.7,
+  "roll_deg": 3.0,
+  "roll_deg_rubber": 4.1,
+  "feet_N": 84.1,
+  "top_mm": 683,
+  "push_N": 10.2,
+  "opens_at_Nm": 6.6
+ },
+ "feet worn tyres": {
+  "lean_deg": 5.14,
+  "first": "rplt",
+  "next": [
+   [
+    0.0,
+    "rplt"
+   ],
+   [
+    0.0,
+    "drv"
+   ],
+   [
+    -34.1,
+    "wpulley"
+   ],
+   [
+    -35.6,
+    "belt"
+   ],
+   [
+    -65.2,
+    "pbolt"
+   ]
+  ],
+  "cg": [
+   245.0,
+   105.3,
+   14.2
+  ],
+  "mass_kg": 20.99,
+  "cg_h": 27.2,
+  "feet_h": 96.1,
+  "feet_z": [
+   -68.0,
+   -58.0,
+   32.5,
+   42.5
+  ],
+  "margin_mm": 27.2,
+  "tip_deg": 4.6,
+  "roll_deg": 2.2,
+  "roll_deg_rubber": 2.9,
+  "feet_N": 58.4,
+  "top_mm": 683,
+  "push_N": 8.2,
+  "opens_at_Nm": 5.3
+ },
+ "feet front tyre 2 mm softer": {
+  "lean_deg": 7.58,
+  "first": "rplt",
+  "next": [
+   [
+    0.0,
+    "rplt"
+   ],
+   [
+    0.0,
+    "drv"
+   ],
+   [
+    -38.0,
+    "wpulley"
+   ],
+   [
+    -39.6,
+    "belt"
+   ],
+   [
+    -68.3,
+    "pbolt"
+   ]
+  ],
+  "cg": [
+   245.0,
+   105.3,
+   14.2
+  ],
+  "mass_kg": 20.99,
+  "cg_h": 37.6,
+  "feet_h": 92.0,
+  "feet_z": [
+   -68.0,
+   -58.0,
+   32.5,
+   42.5
+  ],
+  "margin_mm": 25.8,
+  "tip_deg": 4.3,
+  "roll_deg": 3.0,
+  "roll_deg_rubber": 4.1,
+  "feet_N": 84.1,
+  "top_mm": 683,
+  "push_N": 7.8,
+  "opens_at_Nm": 6.6
+ },
+ "hanging": {
+  "closing_Nm": 3.1,
+  "halves_balance": 0.0
+ },
+ "ok": true
+}

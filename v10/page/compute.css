@@ -1,0 +1,22 @@
+/* compute.css (11 Dec) — Settings > Compute's rows, the server pop-up and the stress run's pop-up (compute.js); the pop-ups themselves are the dialog standard's */
+.cp-acts{display:inline-flex;gap:4px;justify-self:end}.cp-acts .ib{width:26px;height:26px}.cp-acts .ib:disabled{opacity:.45;cursor:default}
+.cp-acts svg,.cp-run svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cp-tag{justify-self:end;font-weight:500;font-size:9px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:0 5px}
+.cp-bad{color:var(--bad)}.cp-warn{color:var(--warn)}.setp .sg>small.cp-bad{color:var(--bad)}
+/* the server pop-up: one row a field, a label and its control */
+.cp-form{display:flex;flex-direction:column;gap:6px}.cp-g{display:flex;flex-direction:column;gap:6px}
+.cp-f{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:10px;margin:0}.cp-f>span{color:var(--muted)}
+.cp-f :is(input,select){width:100%;min-height:30px;box-sizing:border-box;padding:4px 6px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.cp-f :is(input,select):focus{outline:none;border-color:var(--ink)}.cp-more>summary{cursor:pointer;padding:4px 0;color:var(--muted)}.cp-more[open]>summary{margin-bottom:6px}
+.cp-status{min-height:1.4em;margin:4px 0 0;color:var(--bad)}.cp-status:empty{min-height:0}
+/* the stress run's pop-up: where it runs, the estimate, the spending */
+dialog.cp-run{width:min(560px,calc(100vw - 24px))}
+.cp-run .sg{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:2px 10px;min-height:32px;padding:3px 0;border-top:1px solid var(--line)}
+.cp-run .sg:first-child{border-top:0}.cp-run .sg>label{color:var(--muted)}.cp-run .sg.cp-basis{min-height:0;border-top:0;padding-top:0}.cp-run .sg small{color:var(--muted)}.cp-run .sg small.cp-warn{color:var(--warn)}
+.cp-run :is(select,#cp-name){width:100%;min-height:30px;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:4px}
+.cp-run #cp-name{font-weight:500}.cp-run #cp-name:focus{outline:none;border-color:var(--ink)}.cp-run #cp-case b{font-weight:500;color:var(--orange)}          /* (12 Dec: a named run asks for its name first) */
+.cp-run .cp-where{align-items:start}.cp-run .sg.cp-where{grid-template-columns:96px minmax(0,1fr) auto}          /* (its settings icon: Settings > Compute) */.cp-targets{display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.cp-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:baseline;padding:6px 8px;border:1px solid var(--line);border-radius:2px;cursor:pointer}
+.cp-t:has(input:checked){border-color:var(--ink)}.cp-t input{margin:0;accent-color:var(--ink)}.cp-t small{grid-column:2;color:var(--muted)}.cp-t.off{cursor:default}.cp-t.off>:not(small){opacity:.55}          /* (a place that cannot take the run: dimmed, its reason readable) */
+@media (max-width:700px){.setp .sg:is(.cp-server,.cp-service){grid-template-columns:minmax(0,96px) minmax(0,1fr)}.setp :is(.cp-server,.cp-service) .cp-acts{grid-column:2;justify-self:start}.setp .sg:is(.cp-server,.cp-service)>span{white-space:normal}
+  .cp-f{grid-template-columns:1fr;gap:3px}.cp-f :is(input,select),.cp-run :is(select,#cp-name){min-height:40px}.cp-acts .ib{width:40px;height:40px}.cp-t{padding:10px}}

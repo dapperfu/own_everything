@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "id": "dynamic-parts",
+  "name": "Dynamic Parts",
+  "delivery": {
+    "regions": [
+      {
+        "country": "DE"
+      },
+      {
+        "country": "NL"
+      },
+      {
+        "country": "IT"
+      },
+      {
+        "country": "CH"
+      }
+    ],
+    "source": "terms-of-service",
+    "note": "Delivery to DE, NL, IT and CH. Confirm freight, tax and delivery terms for the order."
+  },
+  "buyerEligibility": {
+    "accepted": ["individual", "business"],
+    "sourceId": "terms-of-service"
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "EN AW-5754",
+        "DC01",
+        "S355MC",
+        "1.4301",
+        "C75S +QT"
+      ],
+      "stockThicknessMm": {
+        "EN AW-5754": [
+          1.0,
+          1.5,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "DC01": [
+          1.0,
+          1.5,
+          2.0,
+          2.5
+        ],
+        "S355MC": [
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "1.4301": [
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          8.0
+        ],
+        "C75S +QT": [
+          0.2,
+          0.3,
+          0.5,
+          0.8,
+          1.0
+        ]
+      },
+      "source": "facts"
+    },
+    {
+      "process": "bend",
+      "stock": [
+        "DC01",
+        "S355MC",
+        "1.4301",
+        "EN AW-5754"
+      ],
+      "stockThicknessMm": {
+        "DC01": [
+          1.0,
+          1.5,
+          2.0,
+          2.5
+        ],
+        "S355MC": [
+          3.0
+        ],
+        "1.4301": [
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "EN AW-5754": [
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ]
+      },
+      "source": "sheet-metal-bending"
+    }
+  ],
+  "rules": [
+    {
+      "id": "aluminium-almg3-hole",
+      "process": "laser",
+      "materials": [
+        "EN AW-5754"
+      ],
+      "source": "aluminium-almg3",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole diameter for EN AW-5754.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 0.5,
+        "1.5": 0.75,
+        "2": 1.0,
+        "3": 1.5,
+        "4": 2.0
+      }
+    },
+    {
+      "id": "aluminium-almg3-bridge",
+      "process": "laser",
+      "materials": [
+        "EN AW-5754"
+      ],
+      "source": "aluminium-almg3",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum bridge width for EN AW-5754.",
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 0.2,
+        "1.5": 0.3,
+        "2": 0.4,
+        "3": 0.6,
+        "4": 0.8
+      }
+    },
+    {
+      "id": "aluminium-almg3-edge",
+      "process": "laser",
+      "materials": [
+        "EN AW-5754"
+      ],
+      "source": "aluminium-almg3",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole-to-edge web for EN AW-5754.",
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 0.2,
+        "1.5": 0.3,
+        "2": 0.4,
+        "3": 0.6,
+        "4": 0.8
+      }
+    },
+    {
+      "id": "steel-dc01-hole",
+      "process": "laser",
+      "materials": [
+        "DC01"
+      ],
+      "source": "steel-dc01",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole diameter for DC01.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 0.5,
+        "1.5": 0.75,
+        "2": 1.0,
+        "2.5": 1.25
+      }
+    },
+    {
+      "id": "steel-dc01-bridge",
+      "process": "laser",
+      "materials": [
+        "DC01"
+      ],
+      "source": "steel-dc01",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum bridge width for DC01.",
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 0.2,
+        "1.5": 0.3,
+        "2": 0.4,
+        "2.5": 0.5
+      }
+    },
+    {
+      "id": "steel-dc01-edge",
+      "process": "laser",
+      "materials": [
+        "DC01"
+      ],
+      "source": "steel-dc01",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole-to-edge web for DC01.",
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "1": 0.2,
+        "1.5": 0.3,
+        "2": 0.4,
+        "2.5": 0.5
+      }
+    },
+    {
+      "id": "steel-s355mc-hole",
+      "process": "laser",
+      "materials": [
+        "S355MC"
+      ],
+      "source": "steel-s355mc",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole diameter for S355MC.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "3": 1.5,
+        "4": 2.0,
+        "5": 2.5,
+        "6": 3.0
+      }
+    },
+    {
+      "id": "steel-s355mc-bridge",
+      "process": "laser",
+      "materials": [
+        "S355MC"
+      ],
+      "source": "steel-s355mc",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum bridge width for S355MC.",
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "3": 0.6,
+        "4": 0.8,
+        "5": 1.0,
+        "6": 1.2
+      }
+    },
+    {
+      "id": "steel-s355mc-edge",
+      "process": "laser",
+      "materials": [
+        "S355MC"
+      ],
+      "source": "steel-s355mc",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole-to-edge web for S355MC.",
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "3": 0.6,
+        "4": 0.8,
+        "5": 1.0,
+        "6": 1.2
+      }
+    },
+    {
+      "id": "stainless-steel-304-hole",
+      "process": "laser",
+      "materials": [
+        "1.4301"
+      ],
+      "source": "stainless-steel-304",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole diameter for 1.4301.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.5": 0.25,
+        "1": 0.5,
+        "1.5": 0.75,
+        "2": 1.0,
+        "3": 1.5,
+        "4": 2.0,
+        "5": 2.5,
+        "6": 3.0,
+        "8": 4.0
+      }
+    },
+    {
+      "id": "stainless-steel-304-bridge",
+      "process": "laser",
+      "materials": [
+        "1.4301"
+      ],
+      "source": "stainless-steel-304",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum bridge width for 1.4301.",
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.5": 0.15,
+        "1": 0.2,
+        "1.5": 0.3,
+        "2": 0.4,
+        "3": 0.6,
+        "4": 0.8,
+        "5": 1.0,
+        "6": 1.2,
+        "8": 1.6
+      }
+    },
+    {
+      "id": "stainless-steel-304-edge",
+      "process": "laser",
+      "materials": [
+        "1.4301"
+      ],
+      "source": "stainless-steel-304",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole-to-edge web for 1.4301.",
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.5": 0.15,
+        "1": 0.2,
+        "1.5": 0.3,
+        "2": 0.4,
+        "3": 0.6,
+        "4": 0.8,
+        "5": 1.0,
+        "6": 1.2,
+        "8": 1.6
+      }
+    },
+    {
+      "id": "spring-steel-c75s-hole",
+      "process": "laser",
+      "materials": [
+        "C75S +QT"
+      ],
+      "source": "spring-steel-c75s",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole diameter for C75S +QT.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.2": 0.2,
+        "0.3": 0.2,
+        "0.5": 0.25,
+        "0.8": 0.4,
+        "1": 0.5
+      }
+    },
+    {
+      "id": "spring-steel-c75s-bridge",
+      "process": "laser",
+      "materials": [
+        "C75S +QT"
+      ],
+      "source": "spring-steel-c75s",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum bridge width for C75S +QT.",
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.2": 0.15,
+        "0.3": 0.15,
+        "0.5": 0.15,
+        "0.8": 0.16,
+        "1": 0.2
+      }
+    },
+    {
+      "id": "spring-steel-c75s-edge",
+      "process": "laser",
+      "materials": [
+        "C75S +QT"
+      ],
+      "source": "spring-steel-c75s",
+      "section": "Available thicknesses and design limits",
+      "description": "Minimum hole-to-edge web for C75S +QT.",
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.2": 0.15,
+        "0.3": 0.15,
+        "0.5": 0.15,
+        "0.8": 0.16,
+        "1": 0.2
+      }
+    },
+    {
+      "id": "aluminium-almg3-flange",
+      "process": "bend",
+      "materials": [
+        "EN AW-5754"
+      ],
+      "source": "sheet-metal-bending",
+      "section": "What we bend · shortest flange at 90°",
+      "description": "Shortest outside flange with a 90° bend in EN AW-5754.",
+      "metric": "flangeMm",
+      "predicate": "min",
+      "condition": "bend90",
+      "byThicknessMm": {
+        "1": 7.0,
+        "1.5": 7.5,
+        "2": 10.5,
+        "3": 14.5
+      }
+    },
+    {
+      "id": "steel-dc01-flange",
+      "process": "bend",
+      "materials": [
+        "DC01"
+      ],
+      "source": "sheet-metal-bending",
+      "section": "What we bend · shortest flange at 90°",
+      "description": "Shortest outside flange with a 90° bend in DC01.",
+      "metric": "flangeMm",
+      "predicate": "min",
+      "condition": "bend90",
+      "byThicknessMm": {
+        "1": 7.0,
+        "1.5": 7.5,
+        "2": 9.5,
+        "2.5": 14.0
+      }
+    },
+    {
+      "id": "steel-s355mc-flange",
+      "process": "bend",
+      "materials": [
+        "S355MC"
+      ],
+      "source": "sheet-metal-bending",
+      "section": "What we bend · shortest flange at 90°",
+      "description": "Shortest outside flange with a 90° bend in S355MC.",
+      "metric": "flangeMm",
+      "predicate": "min",
+      "condition": "bend90",
+      "byThicknessMm": {
+        "3": 14.5
+      }
+    },
+    {
+      "id": "stainless-steel-304-flange",
+      "process": "bend",
+      "materials": [
+        "1.4301"
+      ],
+      "source": "sheet-metal-bending",
+      "section": "What we bend · shortest flange at 90°",
+      "description": "Shortest outside flange with a 90° bend in 1.4301.",
+      "metric": "flangeMm",
+      "predicate": "min",
+      "condition": "bend90",
+      "byThicknessMm": {
+        "1": 7.0,
+        "1.5": 9.0,
+        "2": 10.5,
+        "3": 20.0
+      }
+    },
+    {
+      "id": "tool-radius",
+      "process": "bend",
+      "source": "design-guidelines",
+      "section": "Bent parts",
+      "description": "Inside radius follows the die. Confirm the radius and hole-to-bend distance in the configurator. Standard flange length tolerance is ±1 mm and angle tolerance is ±1°."
+    }
+  ],
+  "sources": {
+    "aluminium-almg3": {
+      "url": "https://dynamicparts.eu/en/materials/aluminium-almg3",
+      "reviewed": "2026-12-08",
+      "sha256": "dfabaa3b1503e036b10a45909d0136a75427617ab43bb2b4ab07250726b86587"
+    },
+    "design-guidelines": {
+      "url": "https://dynamicparts.eu/en/design-guidelines",
+      "reviewed": "2026-12-08",
+      "sha256": "4f70fad01be83783968f13fb102bcad5c02b14f00413e76ab3564196184ab5a1"
+    },
+    "facts": {
+      "url": "https://dynamicparts.eu/en/facts",
+      "reviewed": "2026-12-08",
+      "sha256": "8a4b3f214894a20de4fa5cf091d85a5a93bb946211950030c6aca8df77dcdd0b"
+    },
+    "sheet-metal-bending": {
+      "url": "https://dynamicparts.eu/en/sheet-metal-bending",
+      "reviewed": "2026-12-08",
+      "sha256": "fd752b7bba961b4ac15f26363647250483a1f9f7c718e337a37e2c4fe8351cc7"
+    },
+    "spring-steel-c75s": {
+      "url": "https://dynamicparts.eu/en/materials/spring-steel-c75s",
+      "reviewed": "2026-12-08",
+      "sha256": "2b811dd34746e98c0eff2905e2cbede7d111fa3467ad2d0d76b11716b17416ad"
+    },
+    "stainless-steel-304": {
+      "url": "https://dynamicparts.eu/en/materials/stainless-steel-304",
+      "reviewed": "2026-12-08",
+      "sha256": "3d1cfb415fde37a4d00290dc39576ec2d08e9e9171dad8e676a9deefbff2f809"
+    },
+    "steel-dc01": {
+      "url": "https://dynamicparts.eu/en/materials/steel-dc01",
+      "reviewed": "2026-12-08",
+      "sha256": "d812b26c9843764a4fff882a29c8970c0a6e4525c0ecdc1ec8211278fa90b8df"
+    },
+    "steel-s355mc": {
+      "url": "https://dynamicparts.eu/en/materials/steel-s355mc",
+      "reviewed": "2026-12-08",
+      "sha256": "022881b744c7fff40d879c3b85c5bed9f8d8cd5a3685c0ec09760bf4e34ae696"
+    },
+    "terms-of-service": {
+      "url": "https://dynamicparts.eu/en/terms-of-service",
+      "reviewed": "2026-12-08",
+      "sha256": "b2e46b5db635d73d4c3a10f409329b4410569aa4b098406be22d516b26a639de"
+    }
+  },
+  "quote": {
+    "how": "calculator",
+    "login": "none",
+    "driver": null,
+    "evidence": [
+      {
+        "url": "https://dynamicparts.eu/en/facts",
+        "says": "You see the price in the browser while you upload or draw the part, without an enquiry.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://dynamicparts.eu/en/facts",
+        "says": "Private customers and businesses, without a VAT ID and without a customer account.",
+        "read": "2026-12-12"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+[
+ {
+  "battery": "4pack",
+  "switch": "alu",
+  "fits": false,
+  "failed": [
+   "switch: its 1114 legal poses all clash with parts already placed (ctrl 1474, pack_1 660, pack_3 660, pack_2 400, pack_4 400, grommet 120); alone it was limited by: no room for its keep-clear volumes or pin exits: 5062, outside the space: 1560, too close to a fixed part: 37384"
+  ],
+  "poses": {}
+ },
+ {
+  "battery": "4pack",
+  "switch": "heatsink",
+  "fits": false,
+  "failed": [
+   "switch: its 2664 legal poses all clash with parts already placed (ctrl 2664, xt90_hrn 2041, rx 919, fuseblk 789, pack_4 765, button 735, pack_2 364, grommet 130, pack_1 30); alone it was limited by: no room for its keep-clear volumes or pin exits: 9732, too close to a fixed part: 62740"
+  ],
+  "poses": {}
+ },
+ {
+  "battery": "4pack",
+  "switch": "none",
+  "fits": true,
+  "failed": [],
+  "poses": {}
+ },
+ {
+  "battery": "s1",
+  "switch": "alu",
+  "fits": false,
+  "failed": [
+   "s1: its 264 legal poses all clash with parts already placed (ctrl 968, grommet 928); alone it was limited by: its removal path is blocked: 325, no room for its keep-clear volumes or pin exits: 607, too close to a fixed part: 1872"
+  ],
+  "poses": {}
+ },
+ {
+  "battery": "s1",
+  "switch": "heatsink",
+  "fits": false,
+  "failed": [
+   "s1: its 264 legal poses all clash with parts already placed (ctrl 968, grommet 928); alone it was limited by: its removal path is blocked: 325, no room for its keep-clear volumes or pin exits: 607, too close to a fixed part: 1872"
+  ],
+  "poses": {}
+ },
+ {
+  "battery": "s1",
+  "switch": "none",
+  "fits": false,
+  "failed": [
+   "s1: its 264 legal poses all clash with parts already placed (ctrl 1232, grommet 928); alone it was limited by: its removal path is blocked: 325, no room for its keep-clear volumes or pin exits: 607, too close to a fixed part: 1872"
+  ],
+  "poses": {}
+ }
+]

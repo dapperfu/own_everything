@@ -1,0 +1,1056 @@
+[
+  {
+    "kits": [
+      "public"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-controller-exit",
+      "Public four-pack controller",
+      "Complete the enclosure around the selected Spintend UBox",
+      "Selected Spintend single aluminum 85 V / 150 A. On controller candidate 111d3e75bbc6cb39 the original four-pack layout blocks all three phase exits. A repackaging study retains that controller and all four packs and routes the three full 120 mm leads with separate connector pull paths. Whole-harness, enclosure and extraction qualification remain open."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-assembly-deck-access",
+      "Deck fastener access · updated assembly review",
+      "Resolve 2 flagged assembly steps",
+      "CAD 9171b6fb7d007ed3. The outboard washer and three 8 mm ring counterholds now pass in both rear-plate options. Both front deck locknuts remain obstructed by the M6 lock-bar screws. Deck preload, lift/slip and fatigue qualification remain open."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-assembly-integrated",
+      "Integrated V9 assembly trial",
+      "Earlier guide · 6 flagged assembly steps",
+      "CAD 9171b6fb7d007ed3. This guide predates the checked washer insertion and three ring-spanner counterholds. Open Deck fastener access for the updated assembly sequence."
+    ]
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-assembly-deck-access",
+      "Deck fastener access · updated assembly review",
+      "Resolve 4 flagged assembly steps",
+      "CAD 9171b6fb7d007ed3. The outboard washer and three 8 mm ring counterholds now pass in both rear-plate options. Both front deck locknuts remain obstructed by the M6 lock-bar screws. Deck preload, lift/slip and fatigue qualification remain open. This geometry also counts two historical HD75 case screws. The removable-controller adapter on 111d3e75bbc6cb39 supersedes those steps and needs a physical retention and cooling test."
+    ]
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-assembly-integrated",
+      "Integrated V9 assembly trial",
+      "Earlier guide · 8 flagged assembly steps",
+      "CAD 9171b6fb7d007ed3. This guide predates the checked washer insertion and three ring-spanner counterholds. Open Deck fastener access for the updated assembly sequence."
+    ]
+  },
+  {
+    "kits": [
+      "mine",
+      "public"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-integrated-drawings",
+      "Fabrication drawings",
+      "Review carriage bores and enclosure fasteners",
+      "CAD 9171b6fb7d007ed3. Each carriage plate needs two Ø23 H7 finished bores. V9 prohibits that machining. The recessed public front panel puts four M5 insert centres 12.5 mm from the inside bend against a 13 mm shop guideline. Inspect the two fuse-shelf seats and both handed hinge leaves on their own drawings."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-flat-price-scope",
+      "V9 supplier prices",
+      "Review supplier estimates and drawing exceptions",
+      "8 Dec · CAD 9171b6fb7d007ed3. Sheet metal $1,018.98 with frame plates or $994.25 with plain plates. SLS PA12 $87.28. Optional turned spacers $538.17. USD before freight, duty and VAT. Four alternate cut layouts require engineer pricing. H7 machining, inspection, inserts and nonstandard seats await confirmation.",
+      "/p/folding-board/manufacturing/quote-register.csv?design=9171b6fb7d007ed3"
+    ],
+    "comparison": {
+      "columns": [
+        "Part",
+        "Process / rear",
+        "Qty",
+        "Line USD"
+      ],
+      "rows": [
+        [
+          "carriage rib",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "fork leg left",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "grip end plate",
+          "Sheet metal",
+          "2",
+          "$19.22"
+        ],
+        [
+          "hinge leaf right",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "rail front",
+          "Sheet metal",
+          "2",
+          "$62.16"
+        ],
+        [
+          "spacer plate",
+          "Sheet metal",
+          "4",
+          "$36.97"
+        ],
+        [
+          "bay bulkhead rear",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "bay front panel public",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "belly pan",
+          "Sheet metal",
+          "1",
+          "$22.00"
+        ],
+        [
+          "carriage front plate",
+          "Sheet metal",
+          "1",
+          "$16.38"
+        ],
+        [
+          "cross plate long full",
+          "Sheet metal",
+          "3",
+          "$28.86"
+        ],
+        [
+          "deck angle clip",
+          "Sheet metal",
+          "10",
+          "$102.08"
+        ],
+        [
+          "deck rear",
+          "Sheet metal",
+          "1",
+          "$74.93"
+        ],
+        [
+          "fuse shelf",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hatch lug right",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hinge lock strut",
+          "Sheet metal",
+          "2",
+          "$19.47"
+        ],
+        [
+          "latch key",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "left plate",
+          "Sheet metal · Frame",
+          "1",
+          "$41.37"
+        ],
+        [
+          "right plate",
+          "Sheet metal · Frame",
+          "1",
+          "$28.09"
+        ],
+        [
+          "spacer ring outer",
+          "Sheet metal",
+          "1",
+          "$15.07"
+        ],
+        [
+          "steering pin base",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "right plate PLAIN",
+          "Sheet metal · Plain",
+          "1",
+          "$15.24"
+        ],
+        [
+          "carriage web",
+          "Sheet metal",
+          "2",
+          "$21.97"
+        ],
+        [
+          "fork leg right",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hinge leaf left",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "lock bar",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "rail rear",
+          "Sheet metal",
+          "2",
+          "$65.76"
+        ],
+        [
+          "steering yoke",
+          "Sheet metal",
+          "2",
+          "$29.00"
+        ],
+        [
+          "bay side plate",
+          "Sheet metal",
+          "2",
+          "$19.57"
+        ],
+        [
+          "belt guard",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "cross plate long",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "cross plate short",
+          "Sheet metal",
+          "4",
+          "$33.34"
+        ],
+        [
+          "deck front",
+          "Sheet metal",
+          "1",
+          "$73.35"
+        ],
+        [
+          "fork crown",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hatch lug left",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hinge leaf outer",
+          "Sheet metal",
+          "2",
+          "$20.25"
+        ],
+        [
+          "hinge shim",
+          "Sheet metal",
+          "2",
+          "$18.65"
+        ],
+        [
+          "latch lip plate",
+          "Sheet metal",
+          "1",
+          "$15.19"
+        ],
+        [
+          "motor plate",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "spacer ring inner",
+          "Sheet metal",
+          "1",
+          "$15.02"
+        ],
+        [
+          "spring end plate",
+          "Sheet metal",
+          "2",
+          "$28.63"
+        ],
+        [
+          "left plate PLAIN",
+          "Sheet metal · Plain",
+          "1",
+          "$29.49"
+        ],
+        [
+          "bush spacer tube",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "charge port carrier",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "finger cup",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "grip",
+          "SLS PA12",
+          "1",
+          "$25.69"
+        ],
+        [
+          "latch filler",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "public pack tray",
+          "SLS PA12",
+          "1",
+          "$9.30"
+        ],
+        [
+          "radio window",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "spring drum",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "spring holder",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "sleeve10x35",
+          "CNC turning option",
+          "3",
+          "$137.81"
+        ],
+        [
+          "sleeve16x10",
+          "CNC turning option",
+          "1",
+          "$53.72"
+        ],
+        [
+          "sleeve10x3.5",
+          "CNC turning option",
+          "2",
+          "$97.56"
+        ],
+        [
+          "sleeve16x8",
+          "CNC turning option",
+          "2",
+          "$97.64"
+        ],
+        [
+          "sleeve10x2",
+          "CNC turning option",
+          "2",
+          "$97.55"
+        ],
+        [
+          "sleeve16x35",
+          "CNC turning option",
+          "1",
+          "$53.89"
+        ],
+        [
+          "PANEL 6061 10mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ],
+        [
+          "PANEL 6061 8mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ],
+        [
+          "PANEL steel 4mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ],
+        [
+          "PANEL steel 1.5mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ]
+      ]
+    }
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-flat-price-scope",
+      "V9 supplier prices",
+      "Review supplier estimates and drawing exceptions",
+      "8 Dec · CAD 9171b6fb7d007ed3. Sheet metal $1,018.98 with frame plates or $994.25 with plain plates. SLS PA12 $70.51. Optional turned spacers $538.17. USD before freight, duty and VAT. Four alternate cut layouts require engineer pricing. H7 machining, inspection, inserts and nonstandard seats await confirmation.",
+      "/p/folding-board/manufacturing/quote-register.csv?design=9171b6fb7d007ed3"
+    ],
+    "comparison": {
+      "columns": [
+        "Part",
+        "Process / rear",
+        "Qty",
+        "Line USD"
+      ],
+      "rows": [
+        [
+          "carriage rib",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "fork leg left",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "grip end plate",
+          "Sheet metal",
+          "2",
+          "$19.22"
+        ],
+        [
+          "hinge leaf right",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "rail front",
+          "Sheet metal",
+          "2",
+          "$62.16"
+        ],
+        [
+          "spacer plate",
+          "Sheet metal",
+          "4",
+          "$36.97"
+        ],
+        [
+          "bay bulkhead rear",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "belly pan",
+          "Sheet metal",
+          "1",
+          "$22.00"
+        ],
+        [
+          "carriage front plate",
+          "Sheet metal",
+          "1",
+          "$16.38"
+        ],
+        [
+          "cross plate long full",
+          "Sheet metal",
+          "3",
+          "$28.86"
+        ],
+        [
+          "deck angle clip",
+          "Sheet metal",
+          "10",
+          "$102.08"
+        ],
+        [
+          "deck rear",
+          "Sheet metal",
+          "1",
+          "$74.93"
+        ],
+        [
+          "fuse shelf",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hatch lug right",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hinge lock strut",
+          "Sheet metal",
+          "2",
+          "$19.47"
+        ],
+        [
+          "latch key",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "left plate",
+          "Sheet metal · Frame",
+          "1",
+          "$41.37"
+        ],
+        [
+          "right plate",
+          "Sheet metal · Frame",
+          "1",
+          "$28.09"
+        ],
+        [
+          "spacer ring outer",
+          "Sheet metal",
+          "1",
+          "$15.07"
+        ],
+        [
+          "steering pin base",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "right plate PLAIN",
+          "Sheet metal · Plain",
+          "1",
+          "$15.24"
+        ],
+        [
+          "carriage web",
+          "Sheet metal",
+          "2",
+          "$21.97"
+        ],
+        [
+          "fork leg right",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hinge leaf left",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "lock bar",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "rail rear",
+          "Sheet metal",
+          "2",
+          "$65.76"
+        ],
+        [
+          "steering yoke",
+          "Sheet metal",
+          "2",
+          "$29.00"
+        ],
+        [
+          "bay front panel",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "bay side plate",
+          "Sheet metal",
+          "2",
+          "$19.57"
+        ],
+        [
+          "belt guard",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "cross plate long",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "cross plate short",
+          "Sheet metal",
+          "4",
+          "$33.34"
+        ],
+        [
+          "deck front",
+          "Sheet metal",
+          "1",
+          "$73.35"
+        ],
+        [
+          "fork crown",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hatch lug left",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "hinge leaf outer",
+          "Sheet metal",
+          "2",
+          "$20.25"
+        ],
+        [
+          "hinge shim",
+          "Sheet metal",
+          "2",
+          "$18.65"
+        ],
+        [
+          "latch lip plate",
+          "Sheet metal",
+          "1",
+          "$15.19"
+        ],
+        [
+          "motor plate",
+          "Sheet metal",
+          "1",
+          "$12.45"
+        ],
+        [
+          "spacer ring inner",
+          "Sheet metal",
+          "1",
+          "$15.02"
+        ],
+        [
+          "spring end plate",
+          "Sheet metal",
+          "2",
+          "$28.63"
+        ],
+        [
+          "left plate PLAIN",
+          "Sheet metal · Plain",
+          "1",
+          "$29.49"
+        ],
+        [
+          "bush spacer tube",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "finger cup",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "grip",
+          "SLS PA12",
+          "1",
+          "$25.69"
+        ],
+        [
+          "latch filler",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "radio window",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "spring drum",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "spring holder",
+          "SLS PA12",
+          "1",
+          "$7.47"
+        ],
+        [
+          "sleeve10x35",
+          "CNC turning option",
+          "3",
+          "$137.81"
+        ],
+        [
+          "sleeve16x10",
+          "CNC turning option",
+          "1",
+          "$53.72"
+        ],
+        [
+          "sleeve10x3.5",
+          "CNC turning option",
+          "2",
+          "$97.56"
+        ],
+        [
+          "sleeve16x8",
+          "CNC turning option",
+          "2",
+          "$97.64"
+        ],
+        [
+          "sleeve10x2",
+          "CNC turning option",
+          "2",
+          "$97.55"
+        ],
+        [
+          "sleeve16x35",
+          "CNC turning option",
+          "1",
+          "$53.89"
+        ],
+        [
+          "PANEL 6061 10mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ],
+        [
+          "PANEL 6061 8mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ],
+        [
+          "PANEL steel 4mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ],
+        [
+          "PANEL steel 1.5mm",
+          "Nested sheet option",
+          "1",
+          "RFQ"
+        ]
+      ]
+    }
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "releases": [
+      "8c301bbeeef8e56a",
+      "130b5672f9f4bd02"
+    ],
+    "row": [
+      "hold-public-controller-gap",
+      "Public controller clearance",
+      "Measure the gap to the left enclosure screw",
+      "Reviewed CAD 9171b6fb7d007ed3 leaves 0.035 mm between the controller and the M5 screw head. The hole position allows ±0.2 mm. Check the actual screw, controller and compressed pads. Moving the four panel inserts to a 13.5 mm bend clearance and shifting the controller produced a 3.56 mm³ screw collision."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "row": [
+      "hold-assembly-fuse",
+      "Earlier fuse-shelf assembly trial",
+      "Resolve 6 open assembly operations",
+      "CAD aa43424c24b4f8ba. The previous trial had 15 open operations. The issued kit has 65. Review the revised shelf, bench-built latch, pivot tools and enclosure sequence in 3D or download either guide."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "row": [
+      "fuse-shelf-inspection",
+      "Fuse shelf and front panel",
+      "Confirm insert installation and inspect the flush screws",
+      "Two CLS-M3-1 nuts in the formed shelf receive M3 × 8 countersunk screws. Both hex keys and the continuous panel insertion path clear the model. Confirm clinching, cable loads and sealing before ordering. The separate recessed-cartridge drawing uses its own public revision."
+    ]
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "row": [
+      "hold-assembly-fuse",
+      "Earlier fuse-shelf assembly trial",
+      "Resolve 8 open assembly operations",
+      "CAD aa43424c24b4f8ba. The previous trial had 17 open operations. The issued kit has 67. Review the revised shelf, bench-built latch, pivot tools and enclosure sequence in 3D or download either guide."
+    ]
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "row": [
+      "fuse-shelf-inspection",
+      "Fuse shelf and front panel",
+      "Confirm insert installation and inspect the flush screws",
+      "Two CLS-M3-1 nuts in the formed shelf receive M3 × 8 countersunk screws. Both hex keys and the continuous panel insertion path clear the model. Confirm clinching, cable loads and sealing before ordering."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "row": [
+      "hold-assembly-holder",
+      "Earlier spring-holder trial",
+      "Open the earlier revision",
+      "CAD 0d6a43c7ab11d2b8. Moving the spring-holder screw 3 mm clears its nut and socket. 15 operations still need a fix for either rear plate. The issued kit has 65. These guides show the review geometry."
+    ]
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "row": [
+      "hold-assembly-holder",
+      "Earlier spring-holder trial",
+      "Open the earlier revision",
+      "CAD 0d6a43c7ab11d2b8. Moving the spring-holder screw 3 mm clears its nut and socket. 17 operations still need a fix for either rear plate. The issued kit has 67. These guides show the review geometry."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "row": [
+      "hold-assembly-trial",
+      "Earlier deck-clip trial",
+      "Inspect the previous trial guides",
+      "The issued kit has 65 flagged operations. The 163e72c42e161fea engineering trial has 16 for either rear plate. These manuals show the trial geometry. Each flagged step identifies its interference or missing tool access. They are for engineering review."
+    ]
+  },
+  {
+    "kits": [
+      "mine"
+    ],
+    "row": [
+      "hold-assembly-trial",
+      "Earlier deck-clip trial",
+      "Inspect the previous trial guides",
+      "The issued kit has 67 flagged operations. The 163e72c42e161fea engineering trial has 18 for either rear plate. These manuals show the trial geometry. Each flagged step identifies its interference or missing tool access. They are for engineering review."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "row": [
+      "wheel-hubs",
+      "Maytech wheel set",
+      "Verify the bearing seats in the supplied hubs",
+      "MTMSKW08FBK and its 72-tooth drive are identified. The recorded quote is US$83.60 + US$103.50 UPS. The seat tolerances and spacing needed for the revised bearings remain open.",
+      "https://maytech.cn/products/maytech-mtmskw08fbk-8-inch-front-and-rear-wheels-for-electric-mountainboard-with-72t-wheel-pulley"
+    ]
+  },
+  {
+    "kits": [
+      "mine",
+      "public"
+    ],
+    "row": [
+      "hinge-stack",
+      "Handed hinge leaves",
+      "Confirm the matched stack and inspection cost",
+      "The revised leaves passed all 22 front cases. The stack inspection calls for 0.08 mm radial alignment. The earlier order files contain the superseded leaves."
+    ]
+  },
+  {
+    "kits": [
+      "public"
+    ],
+    "row": [
+      "fuse-holder",
+      "Battery fuse holders",
+      "Confirm the delivered 58 V part and price for five",
+      "The Littelfuse FHM rating table and distributor descriptions differ. The exact lot, current derating and sealed fit remain open. A documented 125 V OptiFuse alternative measures 22 mm thick against the current 12 mm shelf.",
+      "https://www.littelfuse.com/assetdocs/littelfuse-fuse-holder-mini-fhm-datasheet.pdf?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf"
+    ]
+  },
+  {
+    "kits": [
+      "mine",
+      "public"
+    ],
+    "row": [
+      "spring",
+      "Lee constant-force spring",
+      "Confirm delivered cost for the five springs",
+      "UK store lists one LCF04010063S at €12.58 and four LE031C01M at €3.19 each. Basket €25.34 before freight, taxes and any order surcharge to Germany.",
+      "https://www.leespring.co.uk/product/constant-force-lcf04010063s-stainless-steel"
+    ]
+  },
+  {
+    "kits": [
+      "mine",
+      "public"
+    ],
+    "row": [
+      "spring-assist",
+      "Automatic wheel deployment",
+      "Qualify the assist at its minimum specified force",
+      "Maker specifies 18.33 ±3.665 N. After the assumed 1.50 N drum drag, 13.165 N is available against 14.20 N sliding resistance at the design pose. Verify a revised mechanism at the least available force. The Ø4.85 ±0.08 mm end hole accepts M4. Trial Febrotec 0CF033-0413: 16.56 N minimum. Estimated 1.5 N drag leaves 15.06 N against 14.20 N. Measure cold breakaway on the assembled carriage before release. Trial 0d6a43c7 moves one holder hole 3 mm. The tested socket clears the spring by 3.40 mm. See the matching holder and rail drawings.",
+      "https://www.leespring.co.uk/product/constant-force-lcf04010063s-stainless-steel"
+    ]
+  },
+  {
+    "kits": [
+      "mine",
+      "public"
+    ],
+    "row": [
+      "carriage-bush",
+      "Carriage guide bushings",
+      "Qualify the purchasable bushing and its housing",
+      "The 15 mm SKF PSMF 202615 A51 is rated at 20 MPa static. The original check used 50 MPa and a 16 mm length. The nominal Ø26.3 plate bore also exceeds the 26 H7 housing limit. A trial with four igus GFM-2023-11 in machined Ø23 H7 seats gives 36.23 MPa over 10 mm of supported length at the worst stance. V9 prohibits the required reamed bores. The existing guide space is 80.9 mm. A pair of bolt-on FJUM-01-20 housings requires 90 mm. Thinner stock washers give the 80 mm tandem 1.95 mm per end, but its flange still intersects the front deck on both bars. The MISUMI 77 mm threaded housing clears axially, but its flange cuts into the deck on the first bar. The compact SHTNZ20-30 barrel overlaps the latch filler on the second. Redesign the carriage mount and recheck the full stroke. At the same station the required factored radial capacity is 7.97 kN. The igubal ECLM-20-08-HD is rated at 6 kN short-term and the MCM-20-03 at 1.2 kN on 3 mm sheet.",
+      "https://www.skf.com/group/products/plain-bearings/bushings-thrust-washers-strips/bushings/productid-PSMF%20202615%20A51"
+    ]
+  },
+  {
+    "kits": [
+      "mine",
+      "public"
+    ],
+    "row": [
+      "deck-clip",
+      "Deck-to-rail clips",
+      "Qualify the deck-clip joint under lifting load",
+      "The issued angle overlaps the deck washer and nut. On the 235 mm-wide trial 163e72c42e161fea all ten stacks clear by 2.64 mm and 323 hole checks pass. At a hypothetical net 4.5 N·m the M5 side screw can reach 6.49 kN. The local elastic model predicts 409 MPa during tightening against 235 MPa yield. The Würth 006000520 flanged screw clears all ten stacks by at least 1.66 mm. Its 5 N·m trial reaches 298 MPa during tightening at the high end of the clamp range. Qualify positive load transfer and a reproducible clamp range before ordering. On the 3 mm S355MC candidate the hole edge is 5.12 mm from the developed bend centreline. Dynamic Parts recommends about 10.5 mm at this thickness. Moving the bend or the holes requires a new joint and load check.",
+      "https://dynamicparts.eu/en/design-guidelines"
+    ]
+  }
+]

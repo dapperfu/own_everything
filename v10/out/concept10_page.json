@@ -1,0 +1,667 @@
+{
+ "base_kg": 20.924439999999997,
+ "concept_kg": 20.07504,
+ "poses": 35,
+ "clashes": 0,
+ "new": [
+  [
+   "c_ptube",
+   "Swingarm pivot tube: steel \u00d826 \u00d7 3, 43 long, clamped in the left plate's boss; a PTFE-lined bush \u00d816 \u00d7 20 \u00d7 12 in each end"
+  ],
+  [
+   "c_bush_1",
+   "PTFE-lined bush (DU type) 16 \u00d7 20 \u00d7 12"
+  ],
+  [
+   "c_bush_2",
+   "PTFE-lined bush (DU type) 16 \u00d7 20 \u00d7 12"
+  ],
+  [
+   "c_xbolt",
+   "Cross bolt M12 \u00d7 115, 10.9, nyloc (the front cross station, inside the swingarm)"
+  ],
+  [
+   "c_pivot",
+   "Swingarm shaft \u00d816 h6 \u00d7 95 (hardened, ends threaded M10 by the seller): from the left rail to the motor plate; nyloc each end"
+  ],
+  [
+   "c_mpost_1",
+   "Motor plate post: steel spacer \u00d810 / \u00d86.2 \u00d7 65 (left rail to motor plate)"
+  ],
+  [
+   "c_mscrew_1",
+   "Screw M6 \u00d7 95 + nyloc (motor plate post)"
+  ],
+  [
+   "c_mpost_2",
+   "Motor plate post: steel spacer \u00d810 / \u00d86.2 \u00d7 65 (left rail to motor plate)"
+  ],
+  [
+   "c_mscrew_2",
+   "Screw M6 \u00d7 95 + nyloc (motor plate post)"
+  ],
+  [
+   "c_rbrk",
+   "Spring bracket: 5 mm steel, bent, bolted between the swingarm plates (replaces the rear cross station)"
+  ],
+  [
+   "c_rspring",
+   "Rear spring: microcellular polyurethane (Cellasto type) \u00d840 \u00d7 30, bought"
+  ],
+  [
+   "c_rseat",
+   "Spring seat: 5 mm steel, bent, bolted between the rear rails under the deck"
+  ],
+  [
+   "c_crank",
+   "Crank (6 mm steel, laser cut): clamped on the hinge pin, which is keyed (D-flat) in the right rear rail: it turns with the rear half"
+  ],
+  [
+   "c_cpin",
+   "Crank pin: shoulder screw \u00d88 \u00d7 10, M6 (ISO 7379)"
+  ],
+  [
+   "c_link",
+   "Drive link (6 mm steel, laser cut, 80 mm between its pins)"
+  ],
+  [
+   "c_rpin",
+   "Rod pin: shoulder screw \u00d88 \u00d7 16, M6"
+  ],
+  [
+   "c_ear",
+   "Rod ear (6 mm steel, bolted under the rod): carries the link pin"
+  ],
+  [
+   "c_cam",
+   "Rod and cam plate (6 mm steel, laser cut, one part): its slot moves the steering head 86 mm; its straight ends hold it at home and out"
+  ],
+  [
+   "c_guide_1",
+   "Rod guide (printed PA12 on a 3 mm steel bracket), bolted to the right front rail"
+  ],
+  [
+   "c_guide_2",
+   "Rod guide (printed PA12 on a 3 mm steel bracket), bolted to the right front rail"
+  ],
+  [
+   "c_tab",
+   "Cam-pin arm (5 mm steel, bent): bolted to the carriage's right side plate"
+  ],
+  [
+   "c_fpin",
+   "Cam pin \u00d810 (shoulder screw) on the carriage's arm"
+  ],
+  [
+   "c_link_l",
+   "Front link, left (6 mm steel, laser cut): carries the axle, turns on a shoulder bolt at K"
+  ],
+  [
+   "c_ledge_l",
+   "Spring ledge: the link's bent tab, under the leg's hood"
+  ],
+  [
+   "c_fspring_l",
+   "Front spring: microcellular polyurethane \u00d820 \u00d7 22, bought"
+  ],
+  [
+   "c_kbolt_l",
+   "Link pivot: shoulder bolt \u00d810 \u00d7 16, M8, flush head, nyloc inside"
+  ],
+  [
+   "c_link_r",
+   "Front link, right (6 mm steel, laser cut): carries the axle, turns on a shoulder bolt at K"
+  ],
+  [
+   "c_ledge_r",
+   "Spring ledge: the link's bent tab, under the leg's hood"
+  ],
+  [
+   "c_fspring_r",
+   "Front spring: microcellular polyurethane \u00d820 \u00d7 22, bought"
+  ],
+  [
+   "c_kbolt_r",
+   "Link pivot: shoulder bolt \u00d810 \u00d7 16, M8, flush head, nyloc inside"
+  ],
+  [
+   "c_axle",
+   "Front axle: countersunk M10 \u00d7 100 10.9 (head flush in the left link), washer and nyloc outside the right link"
+  ],
+  [
+   "c_fsp_l",
+   "Hub spacer \u00d816 / \u00d810.2 \u00d7 4.5 (between the hub and the link)"
+  ],
+  [
+   "c_fsp_r",
+   "Hub spacer \u00d816 / \u00d810.2 \u00d7 4.5 (between the hub and the link)"
+  ]
+ ],
+ "removed": [
+  [
+   "pemg_r",
+   "Self-clinching nut PEM CLS-M6-2 (pressed in by the shop): the grip end plate's drive screw",
+   3
+  ],
+  [
+   "drv_s_r",
+   "Steel spacer \u00d810 / \u00d86.2 \u00d7 2 under the drive screw's head: its tip ends flush with the end plate, nothing sticks out towards the hand",
+   1
+  ],
+  [
+   "shcs_M6x12_2",
+   "shcs M6x12",
+   5
+  ],
+  [
+   "washer_M6_2",
+   "washer M6",
+   1
+  ],
+  [
+   "shcs_M6x16_2",
+   "shcs M6x16",
+   6
+  ],
+  [
+   "fnut_M6_2",
+   "fnut M6",
+   4
+  ],
+  [
+   "piv_wo_r",
+   "Hardened washer M12 (ISO 7089, 13 \u00d7 24 \u00d7 2.5, 300 HV)",
+   6
+  ],
+  [
+   "hbolt_M12x45_2",
+   "hbolt M12x45",
+   52
+  ],
+  [
+   "piv_w_r0",
+   "Hardened washer M12 (ISO 7089, 13 \u00d7 24 \u00d7 2.5, 300 HV)",
+   6
+  ],
+  [
+   "piv_w_r1",
+   "Hardened washer M12 (ISO 7089, 13 \u00d7 24 \u00d7 2.5, 300 HV)",
+   6
+  ],
+  [
+   "piv_s_r",
+   "Needle bearing inner ring IR 12 \u00d7 18 \u00d7 16 (hardened and ground): the strut turns on it",
+   18
+  ],
+  [
+   "piv_c_r0",
+   "Shim washer DIN 988 18 \u00d7 25 \u00d7 2.0",
+   4
+  ],
+  [
+   "piv_c_r1",
+   "Shim washer DIN 988 18 \u00d7 25 \u00d7 2.0",
+   4
+  ],
+  [
+   "piv_c_r2",
+   "Shim washer DIN 988 18 \u00d7 25 \u00d7 0.5",
+   1
+  ],
+  [
+   "piv_c_r3",
+   "Shim washer DIN 988 18 \u00d7 25 \u00d7 0.5",
+   1
+  ],
+  [
+   "piv_c_r4",
+   "O-ring 18 \u00d7 2.5, NBR 70, squeezed to 2.0 mm (about 100 N): its friction holds the strut locked or open (V9, instead of a plunger)",
+   3
+  ],
+  [
+   "piv_c_r5",
+   "Shim washer DIN 988 18 \u00d7 25 \u00d7 0.5",
+   1
+  ],
+  [
+   "piv_c_r6",
+   "Shim washer DIN 988 18 \u00d7 25 \u00d7 0.3",
+   1
+  ],
+  [
+   "hnut_M12_2",
+   "hnut M12",
+   17
+  ],
+  [
+   "hbolt_M12x220_1",
+   "hbolt M12x220",
+   189
+  ],
+  [
+   "washer_M12_4",
+   "washer M12",
+   6
+  ],
+  [
+   "nyloc_M12_1",
+   "nyloc M12",
+   17
+  ],
+  [
+   "hbolt_M12x220_2",
+   "hbolt M12x220",
+   189
+  ],
+  [
+   "washer_M12_8",
+   "washer M12",
+   6
+  ],
+  [
+   "nyloc_M12_2",
+   "nyloc M12",
+   17
+  ],
+  [
+   "mpost_1",
+   "Spacer sleeve M6: \u00d810 / \u00d86.2 \u00d7 35 (steel)",
+   13
+  ],
+  [
+   "washer_M6_3",
+   "washer M6",
+   1
+  ],
+  [
+   "shcs_M6x65_1",
+   "shcs M6x65",
+   16
+  ],
+  [
+   "washer_M6_4",
+   "washer M6",
+   1
+  ],
+  [
+   "nyloc_M6_1",
+   "nyloc M6",
+   3
+  ],
+  [
+   "mpost_2",
+   "Spacer sleeve M6: \u00d810 / \u00d86.2 \u00d7 35 (steel)",
+   13
+  ],
+  [
+   "washer_M6_5",
+   "washer M6",
+   1
+  ],
+  [
+   "shcs_M6x65_2",
+   "shcs M6x65",
+   16
+  ],
+  [
+   "washer_M6_6",
+   "washer M6",
+   1
+  ],
+  [
+   "nyloc_M6_2",
+   "nyloc M6",
+   3
+  ],
+  [
+   "mpost_3",
+   "Spacer sleeve M6: \u00d810 / \u00d86.2 \u00d7 35 (steel)",
+   13
+  ],
+  [
+   "washer_M6_7",
+   "washer M6",
+   1
+  ],
+  [
+   "shcs_M6x65_3",
+   "shcs M6x65",
+   16
+  ],
+  [
+   "washer_M6_8",
+   "washer M6",
+   1
+  ],
+  [
+   "nyloc_M6_3",
+   "nyloc M6",
+   3
+  ],
+  [
+   "axf_s_l",
+   "Spacer sleeve M10: \u00d816 / \u00d810.2 \u00d7 8",
+   8
+  ],
+  [
+   "axf_s_r",
+   "Spacer sleeve M10: \u00d816 / \u00d810.2 \u00d7 8",
+   8
+  ],
+  [
+   "axf",
+   "Front axle: countersunk bolt ISO 10642 M10 \u00d7 100, 10.9, partly threaded (its smooth shank carries the bearings); washer and lock nut outside the right leg",
+   75
+  ],
+  [
+   "washer_M10_4",
+   "washer M10",
+   4
+  ],
+  [
+   "nyloc_M10_2",
+   "nyloc M10",
+   12
+  ],
+  [
+   "fnut_M6_10",
+   "fnut M6",
+   4
+  ],
+  [
+   "shcs_M6x30_1",
+   "shcs M6x30",
+   9
+  ],
+  [
+   "fnut_M6_11",
+   "fnut M6",
+   4
+  ],
+  [
+   "shcs_M6x30_2",
+   "shcs M6x30",
+   9
+  ],
+  [
+   "latch",
+   "Lip plate (3 mm mild steel, zinc plated, laser + 1 bend, 2 M5 nuts pressed in by the shop): pull its lip up through the deck with two fingers",
+   77
+  ],
+  [
+   "washer_M5_40",
+   "washer M5",
+   0
+  ],
+  [
+   "pemk_1",
+   "Self-clinching nut PEM S-M5-2 (pressed in by the shop): the latch key's screw",
+   2
+  ],
+  [
+   "fhcs_M5x14_1",
+   "fhcs M5x14",
+   3
+  ],
+  [
+   "washer_M5_41",
+   "washer M5",
+   0
+  ],
+  [
+   "pemk_2",
+   "Self-clinching nut PEM S-M5-2 (pressed in by the shop): the latch key's screw",
+   2
+  ],
+  [
+   "fhcs_M5x14_2",
+   "fhcs M5x14",
+   3
+  ],
+  [
+   "washerL_M5_1",
+   "washerL M5",
+   1
+  ],
+  [
+   "lt_sl1",
+   "Spacer sleeve M5: \u00d810 / \u00d85.3 \u00d7 3.5: the lip plate slides on it",
+   2
+  ],
+  [
+   "washerL_M5_2",
+   "washerL M5",
+   1
+  ],
+  [
+   "fhcs_M5x20_2",
+   "fhcs M5x20",
+   3
+  ],
+  [
+   "nyloc_M5_27",
+   "nyloc M5",
+   1
+  ],
+  [
+   "washerL_M5_3",
+   "washerL M5",
+   1
+  ],
+  [
+   "lt_sl2",
+   "Spacer sleeve M5: \u00d810 / \u00d85.3 \u00d7 3.5: the lip plate slides on it",
+   2
+  ],
+  [
+   "washerL_M5_4",
+   "washerL M5",
+   1
+  ],
+  [
+   "fhcs_M5x20_3",
+   "fhcs M5x20",
+   3
+  ],
+  [
+   "nyloc_M5_28",
+   "nyloc M5",
+   1
+  ],
+  [
+   "hnut_M4_1",
+   "hnut M4",
+   1
+  ],
+  [
+   "hbolt_M4x20_1",
+   "hbolt M4x20",
+   3
+  ],
+  [
+   "nyloc_M4_1",
+   "nyloc M4",
+   1
+  ],
+  [
+   "lt_sp_l",
+   "Extension spring LE031C01 (Lee Spring): \u00d86.35, wire 0.79, 25.4 long inside its loops; pulls the latch down (drawn locked)",
+   2
+  ],
+  [
+   "hnut_M4_2",
+   "hnut M4",
+   1
+  ],
+  [
+   "hbolt_M4x20_2",
+   "hbolt M4x20",
+   3
+  ],
+  [
+   "nyloc_M4_2",
+   "nyloc M4",
+   1
+  ],
+  [
+   "lt_sp_r",
+   "Extension spring LE031C01 (Lee Spring): \u00d86.35, wire 0.79, 25.4 long inside its loops; pulls the latch down (drawn locked)",
+   2
+  ],
+  [
+   "lt_fill",
+   "Filler (3D-printed PA12): on bar 2 between the side plates; keeps the bushes in their plates, carries the latch's tooth across the gap and holds the push-out spring's end; a tab in the rib keeps it from turning. Carries no riding load",
+   21
+  ],
+  [
+   "washerL_M4_1",
+   "washerL M4",
+   1
+  ],
+  [
+   "hnut_M4_3",
+   "hnut M4",
+   1
+  ],
+  [
+   "shcs_M4x12_5",
+   "shcs M4x12",
+   2
+  ],
+  [
+   "cfs_coil",
+   "Constant-force spring LCF 040 10 063S (Lee Spring): 15.9 wide, 18 N; pushes the wheel out (its coil)",
+   26
+  ],
+  [
+   "cfs_band",
+   "Its band (drawn with the wheel in the middle)",
+   0
+  ],
+  [
+   "cfs_drum",
+   "Drum for the constant-force spring (3D-printed PA12, \u00d825.1 \u00d7 15.9). Carries no riding load",
+   7
+  ],
+  [
+   "cfs_hold",
+   "Holder for the constant-force spring (3D-printed PA12): on the right rail behind bar 2. Carries no riding load",
+   10
+  ],
+  [
+   "bhcs_M5x25_3",
+   "bhcs M5x25",
+   4
+  ],
+  [
+   "nyloc_M5_29",
+   "nyloc M5",
+   1
+  ],
+  [
+   "bhcs_M5x25_4",
+   "bhcs M5x25",
+   4
+  ],
+  [
+   "nyloc_M5_30",
+   "nyloc M5",
+   1
+  ],
+  [
+   "cup",
+   "Finger cup (3D-printed PA12): under the finger hole; keeps fingers away from the parts that slide. Carries no riding load",
+   8
+  ],
+  [
+   "fhcs_M5x16_1",
+   "fhcs M5x16",
+   3
+  ],
+  [
+   "nyloc_M5_31",
+   "nyloc M5",
+   1
+  ],
+  [
+   "fhcs_M5x16_2",
+   "fhcs M5x16",
+   3
+  ],
+  [
+   "nyloc_M5_32",
+   "nyloc M5",
+   1
+  ],
+  [
+   "endp_r",
+   "Grip end plate (6 mm 6061-T6, cut flat, one M6 nut pressed in by the shop; left and right the same): its bore's 3 slots take the grip's keys; the head of its M6 screw turns the lock strut",
+   30
+  ],
+  [
+   "strut_r",
+   "Hinge-lock strut (8 mm 6061-T6, cut flat; left and right the same): turns on a \u00d816 sleeve; the head of its M6 screw props the leaf; the load line passes through its pivot",
+   40
+  ],
+  [
+   "dsp_1",
+   "Spacer plate (10 mm 6061-T6, cut flat; 4 the same): two between the left rail and the left plate, two inside the right rail; the inner one there holds the short cross plates' tabs",
+   104
+  ],
+  [
+   "dsp_2",
+   "Spacer plate (10 mm 6061-T6, cut flat; 4 the same): two between the left rail and the left plate, two inside the right rail; the inner one there holds the short cross plates' tabs",
+   104
+  ],
+  [
+   "dsp_3",
+   "Spacer plate (10 mm 6061-T6, cut flat; 4 the same): two between the left rail and the left plate, two inside the right rail; the inner one there holds the short cross plates' tabs",
+   104
+  ],
+  [
+   "dsp_4",
+   "Spacer plate (10 mm 6061-T6, cut flat; 4 the same): two between the left rail and the left plate, two inside the right rail; the inner one there holds the short cross plates' tabs",
+   104
+  ],
+  [
+   "xa_1",
+   "Cross plate, long (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+   82
+  ],
+  [
+   "xb_1",
+   "Cross plate, short (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+   26
+  ],
+  [
+   "xa_2",
+   "Cross plate, long (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+   82
+  ],
+  [
+   "xb_2",
+   "Cross plate, short (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+   26
+  ],
+  [
+   "xb_3",
+   "Cross plate, short (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+   26
+  ],
+  [
+   "xb_4",
+   "Cross plate, short (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+   26
+  ],
+  [
+   "cbar",
+   "Lock bar (8 mm 6061-T6, cut flat, 2 countersinks M5 and 2 M4 on its front): fixed between the front rails; the latch's key slides in its slot",
+   135
+  ],
+  [
+   "latch_key",
+   "Latch key (8 mm 6061-T6, cut flat, 2 countersinks M5 on its front): slides in the lock bar's slot; its tooth locks the wheel against the right side plate",
+   12
+  ]
+ ]
+}

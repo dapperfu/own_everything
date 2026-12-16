@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "id": "247tailorsteel",
+  "name": "247TailorSteel",
+  "delivery": {
+    "regions": [
+      {
+        "country": "NL"
+      },
+      {
+        "country": "BE"
+      },
+      {
+        "country": "DE"
+      },
+      {
+        "country": "AT"
+      },
+      {
+        "country": "LU"
+      },
+      {
+        "country": "FR",
+        "verification": "postcode"
+      }
+    ],
+    "source": "delivery",
+    "note": "Northern France only. Confirm the delivery postcode and service window."
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "EN AW-5754-H111"
+      ],
+      "source": "stock"
+    },
+    {
+      "process": "bend",
+      "stock": [
+        "EN AW-5754-H111"
+      ],
+      "source": "stock"
+    }
+  ],
+  "rules": [
+    {
+      "id": "flange-90",
+      "process": "bend",
+      "source": "bending",
+      "section": "90 Degrees • Steel and aluminium",
+      "description": "Minimum flange for ordinary 90° steel and aluminium bends. If any bend is sharp use the sharp-bend table throughout.",
+      "metric": "flangeMm",
+      "predicate": "min",
+      "condition": "ordinary90SteelAl",
+      "byThicknessMm": {
+        "0.63": 5.6,
+        "0.8": 5.7,
+        "0.88": 5.8,
+        "0.9": 5.8,
+        "1": 5.9,
+        "1.25": 6.1,
+        "1.5": 7.5,
+        "2": 9.1,
+        "2.5": 12,
+        "3": 12.4,
+        "4": 17.7,
+        "5": 22.6,
+        "6": 29.6,
+        "8": 43
+      }
+    },
+    {
+      "id": "short-flange",
+      "process": "bend",
+      "source": "bending",
+      "section": "Sharp bends",
+      "description": "Use the separate sharp-angle and stainless tables when applicable."
+    },
+    {
+      "id": "cut-file",
+      "process": "laser",
+      "source": "sheet",
+      "section": "Submission guidelines",
+      "description": "Submit clean single-part cutting geometry and check the material-specific contour limits."
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "url": "https://247tailorsteel.com/en/submission-guidelines/guidelines-for-laser-cutting",
+      "reviewed": "2026-12-08",
+      "sha256": "f71452c730eaa607c03e22e5ef77b0f71982ac1cb1dfde5a03e8c3a6042c7035"
+    },
+    "bending": {
+      "url": "https://247tailorsteel.com/en/submission-guidelines/guidelines-for-bending",
+      "reviewed": "2026-12-08",
+      "sha256": "07914c82931f0ec9c013020844154e26ec1a0474c37708665ed0d1d64d71f916"
+    },
+    "stock": {
+      "url": "https://247tailorsteel.com/en/metalworking/bending/almg3-en-aw-5754-h111",
+      "reviewed": "2026-12-08",
+      "sha256": "8ba48f3ae0962227b12dfffdd0251154f66be201ba1afb1dbf0e5c6545e8d072"
+    },
+    "quote": {
+      "url": "https://247tailorsteel.com/en/delivery-options",
+      "reviewed": "2026-12-08",
+      "sha256": "cbc200e2ca7c6134ce41754cd7e14ee28e4557c76ca8d1f40e8932f07f2c7493"
+    },
+    "delivery": {
+      "url": "https://247tailorsteel.com/en/about-us/contact",
+      "reviewed": "2026-12-08",
+      "sha256": "3a1212588694c4491ce716d57973f6218ae7574a89929ca2060358e47edfde4c"
+    },
+    "buyer-registration": {
+      "url": "https://247tailorsteel.com/de/sophia",
+      "reviewed": "2026-12-08",
+      "sha256": "8cd173a0ef142d1b532f56dd4396214323a91f23ce190c0b3ab7e26fa1f30069"
+    }
+  },
+  "buyerEligibility": {
+    "accepted": [
+      "business"
+    ],
+    "sourceId": "buyer-registration"
+  },
+  "quote": {
+    "how": "login-flow",
+    "login": "required",
+    "loginFor": "every quote: Sophia® prices after login; a free business account with a VAT number",
+    "driver": null,
+    "evidence": [
+      {
+        "url": "https://247tailorsteel.com/en/sophia",
+        "says": "Go to sophia.247tailorsteel.com; you will arrive at the login page.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://247tailorsteel.com/en/sophia",
+        "says": "An account is free and intended for business customers.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://247tailorsteel.com/en/sophia",
+        "says": "You need a valid VAT number to create a Sophia® account.",
+        "read": "2026-12-12"
+      }
+    ]
+  }
+}

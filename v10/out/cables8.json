@@ -1,0 +1,1477 @@
+{
+ "design": "2e298439c36faffe",
+ "rules": {
+  "hard": 1.0,
+  "moving": 2.0,
+  "seal": 2.0,
+  "bend": "1.0 x one wire"
+ },
+ "kits": {
+  "board": [
+   {
+    "id": "w_mot",
+    "name": "Motor leads (3 phases twisted + the sensor cable beside them), cut to length: gland \u2192 bulkhead grommet",
+    "od": 9.0,
+    "cond": 4.2,
+    "bend": 5.0,
+    "closest": [
+     [
+      1.07,
+      "pan",
+      "hard"
+     ],
+     [
+      1.22,
+      "mplate",
+      "hard"
+     ],
+     [
+      4.53,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   }
+  ],
+  "public": [
+   {
+    "id": "pk1a",
+    "name": "Pack 1's main wire by the deck (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": [
+     [
+      2.34,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      3.8,
+      "seal_top",
+      "seal"
+     ],
+     [
+      4.9,
+      "deck_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pk1b",
+    "name": "Pack 1's main wire by the tray (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": [
+     [
+      1.25,
+      "bal_k2",
+      "hard"
+     ],
+     [
+      4.34,
+      "bulk_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "bal1",
+    "name": "Pack 1's balance lead (JST-XH 7 pin) from the same edge at mid-height, up the gap, over the plugs and into its socket",
+    "od": 4.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": [
+     [
+      1.1,
+      "bal_k2",
+      "hard"
+     ],
+     [
+      4.19,
+      "bulk_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pk2a",
+    "name": "Pack 2's main wire by the deck (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": [
+     [
+      2.34,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      3.8,
+      "seal_top",
+      "seal"
+     ],
+     [
+      4.9,
+      "deck_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pk2b",
+    "name": "Pack 2's main wire by the tray (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": [
+     [
+      4.34,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      5.15,
+      "bal_k1",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "bal2",
+    "name": "Pack 2's balance lead (JST-XH 7 pin) from the same edge at mid-height, up the gap, over the plugs and into its socket",
+    "od": 4.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": [
+     [
+      4.19,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      5.0,
+      "bal_k1",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pk3a",
+    "name": "Pack 3's main wire by the deck (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": [
+     [
+      4.9,
+      "deck_r",
+      "hard"
+     ],
+     [
+      5.08,
+      "pub_tpad_3",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pk3b",
+    "name": "Pack 3's main wire by the tray (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": []
+   },
+   {
+    "id": "bal3",
+    "name": "Pack 3's balance lead (JST-XH 7 pin) from the same edge at mid-height, up the gap, over the plugs and into its socket",
+    "od": 4.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": []
+   },
+   {
+    "id": "pk4a",
+    "name": "Pack 4's main wire by the deck (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": [
+     [
+      4.9,
+      "deck_r",
+      "hard"
+     ],
+     [
+      5.08,
+      "pub_tpad_4",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pk4b",
+    "name": "Pack 4's main wire by the tray (to its XT60H female), as it comes: out of its end at the side edge, along the gap over the plugs and down into its XT60 pair",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 4.4,
+    "closest": []
+   },
+   {
+    "id": "bal4",
+    "name": "Pack 4's balance lead (JST-XH 7 pin) from the same edge at mid-height, up the gap, over the plugs and into its socket",
+    "od": 4.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": []
+   },
+   {
+    "id": "he1a",
+    "name": "W1 \u00b7 slot 1 \u2212 \u2192 F1 (30 A) (12 AWG, along the rear gap's floor and into the channel, one layer up)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      2.43,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      2.86,
+      "seal_pan",
+      "seal"
+     ],
+     [
+      4.57,
+      "foam_1a",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "he1",
+    "name": "W1 \u00b7 F1 \u2192 the \u2212 splice (12 AWG, along the tray's strip)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.06,
+      "pan",
+      "hard"
+     ],
+     [
+      3.16,
+      "ctrl",
+      "hard"
+     ],
+     [
+      5.75,
+      "spl_lv",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hs1",
+    "name": "W2 \u00b7 slot 1 + \u2192 M1, the mid bus (12 AWG)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.07,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      3.02,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "hs1b",
+    "name": "W2 \u00b7 slot 2 \u2212 \u2192 M1 (12 AWG)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.07,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      3.02,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "he2a",
+    "name": "W3 \u00b7 slot 2 + \u2192 F2 (30 A) (12 AWG)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      2.43,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      2.86,
+      "seal_pan",
+      "seal"
+     ],
+     [
+      5.25,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "he2",
+    "name": "W3 \u00b7 F2 \u2192 the + splice (12 AWG: over W8 into the channel's left lane, along it on the tray, left in front of F5 and up to the splice)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.05,
+      "pan",
+      "hard"
+     ],
+     [
+      1.65,
+      "spl_lv",
+      "hard"
+     ],
+     [
+      5.39,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "spl_m1",
+    "name": "M1, the mid bus: W2's two wires and the bridge W8 soldered together (heat shrink \u00d87 \u00d7 10), on the floor of the gap behind the packs",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.04,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      2.01,
+      "seal_pan",
+      "seal"
+     ],
+     [
+      5.01,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hm",
+    "name": "W8 \u00b7 the mid-bus bridge M1 \u2192 M2 (12 AWG, along the channel's right lane on the tray, right in front of F3)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.05,
+      "pan",
+      "hard"
+     ],
+     [
+      1.25,
+      "bms",
+      "hard"
+     ],
+     [
+      3.13,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "hs2",
+    "name": "W4 \u00b7 slot 3 + \u2192 F3 (30 A) (12 AWG, along the front gap and the channel one layer up, over W7 and W8, then right to F3)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      4.3,
+      "bayf",
+      "hard"
+     ],
+     [
+      5.06,
+      "foam_3b",
+      "hard"
+     ],
+     [
+      5.26,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hs2c",
+    "name": "W4 \u00b7 F3 \u2192 M2 (12 AWG)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      3.95,
+      "pan",
+      "hard"
+     ],
+     [
+      4.97,
+      "foam_4a",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hs2d",
+    "name": "W5 \u00b7 M2 \u2192 F4 (12 AWG)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      3.81,
+      "pan",
+      "hard"
+     ],
+     [
+      4.97,
+      "foam_4b",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hs2b",
+    "name": "W5 \u00b7 F4 (30 A) \u2192 slot 4 \u2212 (12 AWG, along the front gap one layer up, over W7)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      3.23,
+      "foam_4b",
+      "hard"
+     ],
+     [
+      4.95,
+      "bayf",
+      "hard"
+     ],
+     [
+      5.25,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "spl_m2",
+    "name": "M2: F3's and F4's leads and the bridge W8 soldered together (heat shrink \u00d87 \u00d7 10), on the tray under pack 4",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      2.51,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "he3",
+    "name": "W6 \u00b7 slot 3 \u2212 \u2192 the \u2212 splice (12 AWG; F3 is in its loop), on the tray under pack 3 and left in front of the alley",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.05,
+      "pan",
+      "hard"
+     ],
+     [
+      4.27,
+      "bayf",
+      "hard"
+     ],
+     [
+      5.17,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "he4",
+    "name": "W7 \u00b7 slot 4 + \u2192 the + splice (12 AWG; F4 is in its loop): along the front gap's floor under W5, the channel's left lane on the tray, left down the alley and up to the splice",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.05,
+      "pan",
+      "hard"
+     ],
+     [
+      2.01,
+      "bayf",
+      "hard"
+     ],
+     [
+      2.09,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "f1",
+    "name": "F1: fuse 30 A / 58 V MINI (Littelfuse 0997030.WXN) in an in-line holder Optifuse LPM-01B-12Y (125 V DC, IP65), in pack 1's \u2212 lead",
+    "od": 12.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.2,
+      "spl_lv",
+      "hard"
+     ],
+     [
+      2.0,
+      "pan",
+      "hard"
+     ],
+     [
+      2.33,
+      "xt60_1",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "f2",
+    "name": "F2: fuse 30 A / 58 V MINI (Littelfuse 0997030.WXN) in an in-line holder Optifuse LPM-01B-12Y (125 V DC, IP65), in pack 2's + lead",
+    "od": 12.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.0,
+      "bms",
+      "hard"
+     ],
+     [
+      2.0,
+      "pan",
+      "hard"
+     ],
+     [
+      2.33,
+      "xt60_2",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "f3",
+    "name": "F3: fuse 30 A / 58 V MINI (Littelfuse 0997030.WXN) in an in-line holder Optifuse LPM-01B-12Y (125 V DC, IP65), in pack 3's + lead",
+    "od": 12.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      2.0,
+      "pan",
+      "hard"
+     ],
+     [
+      2.39,
+      "foam_n",
+      "hard"
+     ],
+     [
+      5.57,
+      "ntc",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "f4",
+    "name": "F4: fuse 30 A / 58 V MINI (Littelfuse 0997030.WXN) in an in-line holder Optifuse LPM-01B-12Y (125 V DC, IP65), in pack 4's \u2212 lead",
+    "od": 12.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      2.0,
+      "pan",
+      "hard"
+     ],
+     [
+      2.72,
+      "xt60_4",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "f5",
+    "name": "F5: fuse 5 A / 58 V MINI (Littelfuse 0997005.WXN) in the in-line holder Optifuse LPM-01B-18R: the charge port's, its lead from the + splice",
+    "od": 12.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.0,
+      "spl_lv",
+      "hard"
+     ],
+     [
+      2.0,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "spl_p",
+    "name": "Splice + (solder, heat shrink \u00d87 \u00d7 10): the blocks' ends, the XT90-S's battery half, the charge and sense leads",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.7,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "spl_n",
+    "name": "Splice \u2212 (solder, heat shrink \u00d87 \u00d7 10): the blocks' ends, the XT90-S's battery half, the charge and sense leads",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.01,
+      "pan",
+      "hard"
+     ],
+     [
+      1.7,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hp",
+    "name": "W9 \u00b7 the XT90-S female's + cup \u2192 the + splice (10 AWG, 20 mm of slack laid on the strip: it lets the pair out of the box)",
+    "od": 5.0,
+    "cond": 5.0,
+    "bend": 5.0,
+    "closest": [
+     [
+      2.74,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "hn",
+    "name": "W10 \u00b7 the XT90-S female's \u2212 cup \u2192 the \u2212 splice (10 AWG, 20 mm of slack laid on the strip: it lets the pair out of the box)",
+    "od": 5.0,
+    "cond": 5.0,
+    "bend": 5.0,
+    "closest": [
+     [
+      2.23,
+      "pan",
+      "hard"
+     ],
+     [
+      2.75,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pw_btn",
+    "name": "BTN \u00b7 Ubox PWR.BTN to its latching button (panel)",
+    "od": 3.0,
+    "cond": 1.2,
+    "bend": 3.25,
+    "closest": [
+     [
+      1.77,
+      "xt60_3",
+      "hard"
+     ],
+     [
+      2.4,
+      "pack_3",
+      "moving"
+     ],
+     [
+      5.0,
+      "deck_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pw_com",
+    "name": "COM \u00b7 Ubox COMM to the receiver",
+    "od": 2.4,
+    "cond": 1.2,
+    "bend": 4.893,
+    "closest": [
+     [
+      1.41,
+      "win",
+      "hard"
+     ],
+     [
+      1.41,
+      "bayf",
+      "hard"
+     ],
+     [
+      2.2,
+      "pack_3",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "pw_ma",
+    "name": "MA \u00b7 motor lead (grommet position B) to bullet pair A",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 6.0,
+    "closest": [
+     [
+      4.67,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      5.55,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "pw_mb",
+    "name": "MB \u00b7 motor lead (grommet position A) to bullet pair B",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 6.0,
+    "closest": [
+     [
+      4.02,
+      "tray",
+      "moving"
+     ],
+     [
+      4.67,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      5.55,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "pw_mc",
+    "name": "MC \u00b7 motor lead (grommet position C) to bullet pair C",
+    "od": 4.2,
+    "cond": 4.2,
+    "bend": 6.0,
+    "closest": [
+     [
+      2.93,
+      "tray",
+      "moving"
+     ],
+     [
+      4.05,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      5.46,
+      "seal_t1",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pw_pa",
+    "name": "PA \u00b7 Ubox phase A (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+    "od": 5.5,
+    "cond": 5.5,
+    "bend": 6.092,
+    "closest": [
+     [
+      3.51,
+      "pack_3",
+      "moving"
+     ],
+     [
+      4.93,
+      "pack_1",
+      "moving"
+     ],
+     [
+      5.25,
+      "xt90_bat",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pw_pb",
+    "name": "PB \u00b7 Ubox phase B (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+    "od": 5.5,
+    "cond": 5.5,
+    "bend": 6.549,
+    "closest": [
+     [
+      2.66,
+      "pack_3",
+      "moving"
+     ],
+     [
+      2.82,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "pw_pc",
+    "name": "PC \u00b7 Ubox phase C (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+    "od": 5.5,
+    "cond": 5.5,
+    "bend": 6.121,
+    "closest": [
+     [
+      3.5,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "pw_sen",
+    "name": "SEN \u00b7 motor sensor to the Ubox HALL port",
+    "od": 4.0,
+    "cond": 1.2,
+    "bend": 3.9,
+    "closest": [
+     [
+      4.14,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      4.5,
+      "deck_r",
+      "hard"
+     ],
+     [
+      5.56,
+      "seal_t1",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pw_ubp",
+    "name": "UB+ \u00b7 The Ubox's battery lead + into the XT90-S male's + cup (solder, heat shrink)",
+    "od": 5.5,
+    "cond": 5.5,
+    "bend": 7.0,
+    "closest": [
+     [
+      2.55,
+      "seal_t2",
+      "hard"
+     ],
+     [
+      3.75,
+      "bayf",
+      "hard"
+     ],
+     [
+      4.84,
+      "peme_l0",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "pw_ubn",
+    "name": "UB- \u00b7 The Ubox's battery lead - into the XT90-S male's - cup (solder, heat shrink)",
+    "od": 5.5,
+    "cond": 5.5,
+    "bend": 5.586,
+    "closest": [
+     [
+      2.24,
+      "bayf",
+      "hard"
+     ],
+     [
+      3.8,
+      "peme_l0",
+      "hard"
+     ],
+     [
+      3.94,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "bul_pa",
+    "name": "Bullet pair 4 mm, phase A, in heat shrink (\u00d87 \u00d7 32): the Ubox's lead \u2194 the motor's lead",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      4.15,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "bul_pb",
+    "name": "Bullet pair 4 mm, phase B, in heat shrink (\u00d87 \u00d7 32): the Ubox's lead \u2194 the motor's lead",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      4.15,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "bul_pc",
+    "name": "Bullet pair 4 mm, phase C, in heat shrink (\u00d87 \u00d7 32): the Ubox's lead \u2194 the motor's lead",
+    "od": 7.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      4.16,
+      "tray",
+      "moving"
+     ],
+     [
+      4.28,
+      "pack_1",
+      "moving"
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "name": "C2 \u00b7 D1's anodes (both, in parallel) \u2192 the charge port's pins 1 and 2 + (18 AWG trunk with paired 22 AWG cup ends)",
+    "od": 2.2,
+    "cond": 2.2,
+    "bend": 3.0,
+    "closest": [
+     [
+      2.25,
+      "deck_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "c1b",
+    "name": "C1 \u00b7 D1's cathode \u2192 the charge plug's pin + (18 AWG, along the front gap over the plugs)",
+    "od": 2.2,
+    "cond": 2.2,
+    "bend": 3.0,
+    "closest": [
+     [
+      1.41,
+      "bayf",
+      "hard"
+     ],
+     [
+      2.32,
+      "deck_r",
+      "hard"
+     ],
+     [
+      2.71,
+      "seal_top",
+      "seal"
+     ]
+    ]
+   },
+   {
+    "id": "c3b",
+    "name": "C3 \u00b7 the charge port's pins 3 and 4 \u2212 \u2192 the charge plug's pin \u2212 (18 AWG)",
+    "od": 2.2,
+    "cond": 2.2,
+    "bend": 3.0,
+    "closest": [
+     [
+      2.13,
+      "d1",
+      "hard"
+     ],
+     [
+      3.4,
+      "pack_4",
+      "moving"
+     ],
+     [
+      3.41,
+      "bayf",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "c1a",
+    "name": "C1 \u00b7 the + splice \u2192 F5 (F5's own 12 AWG lead, on the tray's strip)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      3.03,
+      "ctrl",
+      "hard"
+     ],
+     [
+      5.5,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "c1",
+    "name": "C1 \u00b7 F5 (5 A) \u2192 the charge plug's socket + (18 AWG: out of F5 over W3 into the channel's right lane, under the sense leads; up in front of the BMS over C4 and W4, right in front of F3 and along the tray's right edge)",
+    "od": 2.2,
+    "cond": 2.2,
+    "bend": 3.0,
+    "closest": [
+     [
+      1.88,
+      "bms",
+      "hard"
+     ],
+     [
+      5.53,
+      "foam_1b",
+      "hard"
+     ],
+     [
+      5.91,
+      "foam_n",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "name": "C3 \u00b7 the BMS's P\u2212 \u2192 the charge plug's socket \u2212 (18 AWG, along the tray's right edge)",
+    "od": 2.2,
+    "cond": 2.2,
+    "bend": 3.0,
+    "closest": [
+     [
+      5.91,
+      "xt60_4",
+      "hard"
+     ],
+     [
+      6.0,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "name": "C4 \u00b7 the BMS's B\u2212 \u2192 the \u2212 splice (12 AWG, the BMS's own B\u2212 lead, extended: out of its front end, across the channel one layer up over W7 and W8 and under the sense leads, down to the strip)",
+    "od": 4.5,
+    "cond": 4.5,
+    "bend": 4.5,
+    "closest": [
+     [
+      1.05,
+      "pan",
+      "hard"
+     ],
+     [
+      4.67,
+      "foam_n",
+      "hard"
+     ],
+     [
+      4.95,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptcg1",
+    "name": "B1 \u00b7 its five PTCs RXEF110 (72 V, 1.1 A), one in each tap wire right under socket 1, each in heat shrink, in one 20 mm heat shrink",
+    "od": 9.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.04,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      1.5,
+      "xt60_1",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptcg2",
+    "name": "B3 \u00b7 its five PTCs RXEF110 (72 V, 1.1 A), one in each tap wire right under socket 2, each in heat shrink, in one 20 mm heat shrink",
+    "od": 9.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.04,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      1.6,
+      "xt60_2",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptcg3",
+    "name": "B2 \u00b7 its five PTCs RXEF110 (72 V, 1.1 A), one in each tap wire right under socket 3, each in heat shrink, in one 20 mm heat shrink",
+    "od": 9.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.95,
+      "foam_3b",
+      "hard"
+     ],
+     [
+      5.59,
+      "bayf",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptcg4",
+    "name": "B4 \u00b7 its five PTCs RXEF110 (72 V, 1.1 A), one in each tap wire right under socket 4, each in heat shrink, in one 20 mm heat shrink",
+    "od": 9.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      1.6,
+      "xt60_4",
+      "hard"
+     ],
+     [
+      1.95,
+      "foam_4b",
+      "hard"
+     ],
+     [
+      5.59,
+      "bayf",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "b1",
+    "name": "B1 \u00b7 slot 1's socket and PTCs \u2192 the sense splices, lower block a (L1-L5; 5 \u00d7 22 AWG)",
+    "od": 3.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": [
+     [
+      3.9,
+      "bulk_r",
+      "hard"
+     ],
+     [
+      5.29,
+      "bms",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "b3",
+    "name": "B3 \u00b7 slot 2's socket and PTCs \u2192 the sense splices, upper block a (L7-L11; 5 \u00d7 22 AWG)",
+    "od": 3.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": [
+     [
+      1.5,
+      "bms",
+      "hard"
+     ],
+     [
+      2.87,
+      "bulk_r",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "b2",
+    "name": "B2 \u00b7 slot 3's socket and PTCs \u2192 the sense splices, lower block b (L1-L5; 5 \u00d7 22 AWG)",
+    "od": 3.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": [
+     [
+      3.55,
+      "foam_3a",
+      "hard"
+     ],
+     [
+      3.55,
+      "foam_3b",
+      "hard"
+     ],
+     [
+      4.44,
+      "foam_1b",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "b4",
+    "name": "B4 \u00b7 slot 4's socket and PTCs \u2192 the sense splices, upper block b (L7-L11; 5 \u00d7 22 AWG)",
+    "od": 3.5,
+    "cond": 1.3,
+    "bend": 3.0,
+    "closest": [
+     [
+      3.35,
+      "bms",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptc0",
+    "name": "In-line PTC RXEF110 (72 V, 1.1 A) soldered into the \u2212 splice's end, in heat shrink: S0",
+    "od": 5.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      2.7,
+      "pan",
+      "hard"
+     ],
+     [
+      2.8,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptc12",
+    "name": "In-line PTC RXEF110 soldered into the + splice's end, in heat shrink: S12",
+    "od": 5.0,
+    "cond": null,
+    "bend": null,
+    "closest": [
+     [
+      2.8,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "ptc6",
+    "name": "In-line PTC RXEF110 at M2, in heat shrink: S6",
+    "od": 5.0,
+    "cond": null,
+    "bend": null,
+    "closest": []
+   },
+   {
+    "id": "s0",
+    "name": "S0 \u00b7 the \u2212 splice (L0) \u2192 the sense splices (22 AWG, from its PTC, along the strip)",
+    "od": 1.8,
+    "cond": 1.4,
+    "bend": 2.0,
+    "closest": [
+     [
+      3.6,
+      "pan",
+      "hard"
+     ],
+     [
+      3.7,
+      "ctrl",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "s12",
+    "name": "S12 \u00b7 the + splice (L12) \u2192 the sense splices (22 AWG, from its PTC, along the strip)",
+    "od": 1.8,
+    "cond": 1.4,
+    "bend": 2.0,
+    "closest": [
+     [
+      3.7,
+      "ctrl",
+      "hard"
+     ],
+     [
+      5.19,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "s6",
+    "name": "S6 \u00b7 M2 (L6) \u2192 ptc6 \u2192 the sense splices (22 AWG, beside the other sense leads)",
+    "od": 1.8,
+    "cond": 1.4,
+    "bend": 2.0,
+    "closest": [
+     [
+      1.45,
+      "bms",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "h1",
+    "name": "H1 \u00b7 the sense splices (L0-L12) \u2192 the BMS's sense plug (its own harness, across the channel one layer up, over W3 and W8)",
+    "od": 4.0,
+    "cond": 1.2,
+    "bend": 2.5,
+    "closest": [
+     [
+      5.85,
+      "pan",
+      "hard"
+     ]
+    ]
+   },
+   {
+    "id": "t1",
+    "name": "T1 \u00b7 the BMS's temperature sensor \u2192 the groove under the packs where they meet",
+    "od": 2.5,
+    "cond": 1.2,
+    "bend": 2.5,
+    "closest": []
+   },
+   {
+    "id": "w_mot",
+    "name": "Motor leads (3 phases twisted + the sensor cable beside them), cut to length: gland \u2192 bulkhead grommet",
+    "od": 9.0,
+    "cond": 4.2,
+    "bend": 5.0,
+    "closest": [
+     [
+      1.07,
+      "pan",
+      "hard"
+     ],
+     [
+      1.22,
+      "mplate",
+      "hard"
+     ],
+     [
+      4.53,
+      "seal_pan",
+      "seal"
+     ]
+    ]
+   }
+  ],
+  "public_crossings": []
+ },
+ "problems": [],
+ "ok": true
+}

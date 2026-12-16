@@ -1,0 +1,90 @@
+{
+ "id": "tme",
+ "name": "TME (Transfer Multisort Elektronik)",
+ "kind": "distributor",
+ "url": "https://www.tme.eu/de/",
+ "market": "DE",
+ "shipsTo": [
+  "DE"
+ ],
+ "buyers": [
+  "individual"
+ ],
+ "leadTime": "Germany: DHL Paket 1-2 working days, GLS 2-3, DHL Express 1 (indicative)",
+ "returns": "14-day withdrawal for consumers; the withdrawal page lists no exceptions; complaints via an online form",
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://www.tme.eu/de/katalog/",
+  "webfetch": "HTTP 403",
+  "pageReader": "captcha/blocked (Cloudflare 'Just a moment...')"
+ },
+ "notes": "German storefront operated by TME Germany GmbH (invoices in EUR). Shipping DE: 7.90 EUR net (9.40 EUR gross) up to 15 kg by DHL Paket or GLS; pallets via DACHSER/RABEN; no free-shipping threshold stated. Guest orders possible without registration. Other countries use their own TME country sites; on the international (en) site transport is arranged with the export department. The whole site is behind Cloudflare for the page reader; help pages are readable with WebFetch only. importCharges n/a for DE.",
+ "category": "electronics",
+ "unverified": {
+  "items": "Catalogue blocked: /katalog/ returns HTTP 403 to WebFetch and a Cloudflare challenge to the page reader; the home page text shows no category menu",
+  "sells": "Catalogue unreadable",
+  "shipsFrom": "Not stated; the DE help pages give a Leipzig address for postal orders (TME Germany GmbH) and the international site a Łódź (PL) address for letters, neither named as the dispatch point",
+  "minimumOrder": "No minimum order value stated; products carry minimum quantities in their price tables",
+  "smallOrderFee": "None stated on the transport, orders or prices pages",
+  "madeToOrder": "Catalogue unreadable",
+  "lookup": "Catalogue unreadable"
+ },
+ "evidence": [
+  {
+   "field": "buyers",
+   "url": "https://www.tme.eu/de/how-to-buy/7347/widerrufsbelehrung/",
+   "quote": "Verbrauchern im Sinne des § 13 BGB steht ein Widerrufsrecht nach den folgenden Maßgaben zu:",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.tme.eu/de/how-to-buy/7346/verkaufsdokumente-35/",
+   "quote": "Die Rechnungen von TME Germany GmbH werden in Deutschland nur in EUR ausgestellt.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.tme.eu/de/how-to-buy/7345/Transportart-und-Transportkosten/",
+   "quote": "Für Pakete bis 15 kg betragen die Versandkosten einheitlich 7,90 EUR Nettopreis (9,40 EUR Bruttopreise).",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.tme.eu/de/how-to-buy/7343/lieferzeit-32/",
+   "quote": "DHL Paket - 1-2 Arbeitstage",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.tme.eu/de/how-to-buy/7343/lieferzeit-32/",
+   "quote": "Die angegebenen Lieferfristen sind nur als Hinweis zu verstehen",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.tme.eu/de/how-to-buy/7347/widerrufsbelehrung/",
+   "quote": "Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.tme.eu/de/how-to-buy/7349/bestellungen-117/",
+   "quote": "Mindestmenge der Ware, die für das bestimmte Produkt in der Preistabelle angegeben ist.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.tme.eu/de/how-to-buy/7349/bestellungen-117/",
+   "quote": "können Sie eine Bestellung ohne Registrierung aufgeben.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.tme.eu/en/how-to-buy/7086/means-and-cost-of-transport/",
+   "quote": "To fix the way, time and costs of transport please contact the Export department:",
+   "reviewed": "2026-12-09"
+  }
+ ],
+ "items": [],
+ "shipsFrom": []
+}

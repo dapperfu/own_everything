@@ -1,0 +1,1118 @@
+{
+ "failed_mesh": [],
+ "motions": {
+  "ride_steer": [],
+  "latch_pull": [],
+  "wheel_out": [],
+  "latch_out": [],
+  "hinge_unlock": [],
+  "fold": [],
+  "folded": [],
+  "wheel_home": []
+ },
+ "allowed": [
+  [
+   "deck_r",
+   "grip_r",
+   5.44
+  ],
+  [
+   "deck_f",
+   "grip_f",
+   6.9
+  ],
+  [
+   "bhcsf_M4x20_1",
+   "nyloc_M4_1",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_1",
+   "nyloc_M4_2",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_2",
+   "nyloc_M4_3",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_2",
+   "nyloc_M4_4",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_3",
+   "nyloc_M4_5",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_3",
+   "nyloc_M4_6",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_4",
+   "nyloc_M4_7",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_4",
+   "nyloc_M4_8",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_5",
+   "nyloc_M4_9",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_5",
+   "nyloc_M4_10",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_6",
+   "nyloc_M4_11",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_6",
+   "nyloc_M4_12",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_7",
+   "nyloc_M4_13",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_7",
+   "nyloc_M4_14",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_8",
+   "nyloc_M4_15",
+   9.01
+  ],
+  [
+   "fhcs_M4x25_8",
+   "nyloc_M4_16",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_9",
+   "nyloc_M4_17",
+   9.01
+  ],
+  [
+   "fhcs_M4x20_1",
+   "nyloc_M4_18",
+   9.01
+  ],
+  [
+   "bhcsf_M4x20_10",
+   "nyloc_M4_19",
+   9.01
+  ],
+  [
+   "fhcs_M4x20_2",
+   "nyloc_M4_20",
+   9.01
+  ],
+  [
+   "bhcs_M8x40_1",
+   "hnut_M8_1",
+   49.04
+  ],
+  [
+   "fhcs_M8x40_1",
+   "hnut_M8_2",
+   49.04
+  ],
+  [
+   "bhcs_M8x40_2",
+   "hnut_M8_3",
+   49.04
+  ],
+  [
+   "fhcs_M8x40_2",
+   "hnut_M8_4",
+   49.04
+  ],
+  [
+   "bhcs_M8x40_3",
+   "hnut_M8_5",
+   49.04
+  ],
+  [
+   "fhcs_M8x40_3",
+   "hnut_M8_6",
+   49.04
+  ],
+  [
+   "bhcs_M8x40_4",
+   "hnut_M8_7",
+   49.04
+  ],
+  [
+   "fhcs_M8x40_4",
+   "hnut_M8_8",
+   49.04
+  ],
+  [
+   "pin",
+   "bhcs_M8x16_1",
+   102.44
+  ],
+  [
+   "pin",
+   "bhcs_M8x16_2",
+   102.44
+  ],
+  [
+   "pemg_l",
+   "shcs_M6x12_1",
+   28.54
+  ],
+  [
+   "shcs_M6x18_1",
+   "fnut_M6_1",
+   24.34
+  ],
+  [
+   "hbolt_M12x45_1",
+   "hnut_M12_1",
+   162.25
+  ],
+  [
+   "pemg_r",
+   "shcs_M6x12_2",
+   28.54
+  ],
+  [
+   "shcs_M6x18_2",
+   "fnut_M6_2",
+   24.34
+  ],
+  [
+   "hbolt_M12x45_2",
+   "hnut_M12_2",
+   162.25
+  ],
+  [
+   "rtyre",
+   "rrim",
+   1086.35
+  ],
+  [
+   "rbearings",
+   "axr",
+   1.97
+  ],
+  [
+   "wpulley",
+   "belt",
+   2260.52
+  ],
+  [
+   "axr",
+   "nyloc_M10_1",
+   112.68
+  ],
+  [
+   "axr",
+   "rplt",
+   1.53
+  ],
+  [
+   "hbolt_M12x220_1",
+   "hnut_M12_3",
+   162.25
+  ],
+  [
+   "hbolt_M12x220_2",
+   "hnut_M12_4",
+   162.25
+  ],
+  [
+   "motor",
+   "w_mot",
+   332.3
+  ],
+  [
+   "mpulley",
+   "belt",
+   141.52
+  ],
+  [
+   "shcs_M6x55_1",
+   "drv",
+   49.06
+  ],
+  [
+   "shcs_M6x55_2",
+   "drv",
+   49.06
+  ],
+  [
+   "shcs_M6x55_3",
+   "drv",
+   49.06
+  ],
+  [
+   "pemb_l0",
+   "shcs_M5x16_1",
+   9.17
+  ],
+  [
+   "pemb_l1",
+   "shcs_M5x16_2",
+   9.17
+  ],
+  [
+   "pemb_r0",
+   "shcs_M5x16_3",
+   9.17
+  ],
+  [
+   "pemb_r1",
+   "shcs_M5x16_4",
+   9.17
+  ],
+  [
+   "bhcs_M3x12_1",
+   "nyloc_M3_1",
+   4.06
+  ],
+  [
+   "bhcs_M3x12_1",
+   "seal_t1",
+   25.1
+  ],
+  [
+   "bhcs_M3x12_2",
+   "nyloc_M3_2",
+   4.06
+  ],
+  [
+   "bhcs_M3x12_2",
+   "seal_t1",
+   25.1
+  ],
+  [
+   "fhcs_M3x12_1",
+   "nyloc_M3_3",
+   4.06
+  ],
+  [
+   "fhcs_M3x12_2",
+   "nyloc_M3_4",
+   4.06
+  ],
+  [
+   "bayf",
+   "seal_t2",
+   15.64
+  ],
+  [
+   "bayf",
+   "seal_t3",
+   7.82
+  ],
+  [
+   "bayf",
+   "seal_t5",
+   15.64
+  ],
+  [
+   "bayf",
+   "seal_t6",
+   7.82
+  ],
+  [
+   "peme_l0",
+   "shcs_M5x16_5",
+   9.17
+  ],
+  [
+   "peme_l1",
+   "shcs_M5x16_6",
+   9.17
+  ],
+  [
+   "peme_r0",
+   "shcs_M5x16_7",
+   9.17
+  ],
+  [
+   "peme_r1",
+   "shcs_M5x16_8",
+   9.17
+  ],
+  [
+   "pemh_1",
+   "thumb_1",
+   10.65
+  ],
+  [
+   "pemh_2",
+   "thumb_2",
+   10.65
+  ],
+  [
+   "pemh_3",
+   "thumb_3",
+   10.65
+  ],
+  [
+   "pemh_4",
+   "thumb_4",
+   10.65
+  ],
+  [
+   "bhcs_M5x25_1",
+   "nyloc_M5_1",
+   14.08
+  ],
+  [
+   "bhcs_M5x25_2",
+   "nyloc_M5_2",
+   14.08
+  ],
+  [
+   "bhcs_M5x25_3",
+   "nyloc_M5_3",
+   14.08
+  ],
+  [
+   "bhcs_M5x25_4",
+   "nyloc_M5_4",
+   14.08
+  ],
+  [
+   "w_mot",
+   "grommet",
+   28.18
+  ],
+  [
+   "grommet",
+   "seal_t1",
+   13.41
+  ],
+  [
+   "seal_t2",
+   "side_l",
+   1.09
+  ],
+  [
+   "seal_t5",
+   "side_r",
+   1.09
+  ],
+  [
+   "bhcs_M6x12_1",
+   "drv",
+   39.35
+  ],
+  [
+   "bhcs_M6x12_2",
+   "drv",
+   39.35
+  ],
+  [
+   "bhcs_M6x12_3",
+   "drv",
+   39.35
+  ],
+  [
+   "bhcs_M6x12_4",
+   "drv",
+   39.35
+  ],
+  [
+   "bhcs_M6x12_5",
+   "drv",
+   39.35
+  ],
+  [
+   "ftyre",
+   "frim",
+   1086.39
+  ],
+  [
+   "fbearings",
+   "axf",
+   1.97
+  ],
+  [
+   "axf",
+   "nyloc_M10_2",
+   112.67
+  ],
+  [
+   "axf",
+   "leg_l",
+   1.9
+  ],
+  [
+   "fnut_M8_1",
+   "fhcs_M8x30_1",
+   57.69
+  ],
+  [
+   "fnut_M8_2",
+   "fhcs_M8x30_2",
+   57.69
+  ],
+  [
+   "fnut_M8_3",
+   "fhcs_M8x30_3",
+   57.69
+  ],
+  [
+   "fnut_M8_4",
+   "fhcs_M8x30_4",
+   57.69
+  ],
+  [
+   "brg_i",
+   "shcs_M5x20_7",
+   22.15
+  ],
+  [
+   "brg_i",
+   "shcs_M5x20_8",
+   22.15
+  ],
+  [
+   "brg_i",
+   "shcs_M5x20_9",
+   22.15
+  ],
+  [
+   "brg_i",
+   "shcs_M5x20_10",
+   22.15
+  ],
+  [
+   "brg_i",
+   "fhcs_M5x20_1",
+   25.3
+  ],
+  [
+   "brg_i",
+   "shcs_M5x20_11",
+   22.15
+  ],
+  [
+   "shcs_M5x20_1",
+   "crown",
+   25.21
+  ],
+  [
+   "shcs_M5x20_2",
+   "crown",
+   25.21
+  ],
+  [
+   "shcs_M5x20_3",
+   "crown",
+   25.21
+  ],
+  [
+   "shcs_M5x20_4",
+   "crown",
+   25.21
+  ],
+  [
+   "shcs_M5x20_5",
+   "crown",
+   25.21
+  ],
+  [
+   "shcs_M5x20_6",
+   "crown",
+   25.21
+  ],
+  [
+   "fhcs_M8x25_1",
+   "hnut_M8_9",
+   49.04
+  ],
+  [
+   "fhcs_M8x25_2",
+   "hnut_M8_10",
+   49.04
+  ],
+  [
+   "hbolt_M12x30_1",
+   "st_pin",
+   333.22
+  ],
+  [
+   "fnut_M8_5",
+   "fhcs_M8x30_5",
+   57.69
+  ],
+  [
+   "fnut_M8_6",
+   "fhcs_M8x30_6",
+   57.69
+  ],
+  [
+   "fnut_M8_7",
+   "fhcs_M8x30_7",
+   57.69
+  ],
+  [
+   "fnut_M8_8",
+   "fhcs_M8x30_8",
+   57.69
+  ],
+  [
+   "fnut_M6_3",
+   "bhcs_M6x25_1",
+   24.34
+  ],
+  [
+   "fnut_M6_4",
+   "bhcs_M6x25_2",
+   24.34
+  ],
+  [
+   "fnut_M6_5",
+   "bhcs_M6x25_3",
+   24.34
+  ],
+  [
+   "fnut_M6_6",
+   "bhcs_M6x25_4",
+   24.34
+  ],
+  [
+   "bar_1",
+   "hbolt_M10x35_1",
+   198.79
+  ],
+  [
+   "bar_1",
+   "hbolt_M10x35_2",
+   198.79
+  ],
+  [
+   "bar_2",
+   "hbolt_M10x35_3",
+   198.79
+  ],
+  [
+   "bar_2",
+   "hbolt_M10x35_4",
+   198.79
+  ],
+  [
+   "fnut_M6_7",
+   "bhcs_M6x20_1",
+   24.34
+  ],
+  [
+   "fnut_M6_8",
+   "bhcs_M6x20_1",
+   14.37
+  ],
+  [
+   "fnut_M6_9",
+   "bhcs_M6x16_1",
+   22.48
+  ],
+  [
+   "fnut_M6_10",
+   "shcs_M6x30_1",
+   24.34
+  ],
+  [
+   "fnut_M6_11",
+   "shcs_M6x30_2",
+   24.34
+  ],
+  [
+   "pemk_1",
+   "fhcs_M5x14_1",
+   9.17
+  ],
+  [
+   "pemk_2",
+   "fhcs_M5x14_2",
+   9.17
+  ],
+  [
+   "fhcs_M5x20_2",
+   "nyloc_M5_5",
+   14.08
+  ],
+  [
+   "fhcs_M5x20_3",
+   "nyloc_M5_6",
+   14.08
+  ],
+  [
+   "hnut_M4_1",
+   "hbolt_M4x20_1",
+   5.77
+  ],
+  [
+   "hbolt_M4x20_1",
+   "nyloc_M4_21",
+   9.01
+  ],
+  [
+   "hnut_M4_2",
+   "hbolt_M4x20_2",
+   5.77
+  ],
+  [
+   "hbolt_M4x20_2",
+   "nyloc_M4_22",
+   9.01
+  ],
+  [
+   "hnut_M4_3",
+   "shcs_M4x12_1",
+   5.77
+  ],
+  [
+   "cfs_coil",
+   "cfs_band",
+   6.16
+  ],
+  [
+   "bhcs_M5x25_5",
+   "nyloc_M5_7",
+   14.08
+  ],
+  [
+   "bhcs_M5x25_6",
+   "nyloc_M5_8",
+   14.08
+  ],
+  [
+   "fhcs_M5x16_1",
+   "nyloc_M5_9",
+   14.08
+  ],
+  [
+   "fhcs_M5x16_2",
+   "nyloc_M5_10",
+   14.08
+  ],
+  [
+   "rail_rl",
+   "grip_r",
+   26.47
+  ],
+  [
+   "rail_rr",
+   "grip_r",
+   26.47
+  ],
+  [
+   "rail_fl",
+   "grip_f",
+   26.47
+  ],
+  [
+   "rail_fr",
+   "grip_f",
+   26.47
+  ]
+ ],
+ "seatedSolidChecks": [],
+ "static": [],
+ "lowest": [
+  [
+   40.0,
+   "wpulley"
+  ],
+  [
+   41.6,
+   "belt"
+  ],
+  [
+   46.8,
+   "crown"
+  ],
+  [
+   47.1,
+   "leg_l"
+  ],
+  [
+   47.1,
+   "leg_r"
+  ],
+  [
+   47.7,
+   "brg_o"
+  ],
+  [
+   48.8,
+   "bguard"
+  ],
+  [
+   50.1,
+   "sp_out"
+  ]
+ ],
+ "lean_limit": [
+  42.0,
+  "rail_rl"
+ ],
+ "lean_steer": [
+  {
+   "steer": -45.0,
+   "side": "right",
+   "lean": 42.0,
+   "part": "rail_rr"
+  },
+  {
+   "steer": -45.0,
+   "side": "left",
+   "lean": 40.5,
+   "part": "leg_l"
+  },
+  {
+   "steer": -30.0,
+   "side": "right",
+   "lean": 42.0,
+   "part": "rail_rr"
+  },
+  {
+   "steer": -30.0,
+   "side": "left",
+   "lean": 42.0,
+   "part": "rail_rl"
+  },
+  {
+   "steer": -15.0,
+   "side": "right",
+   "lean": 42.0,
+   "part": "rail_rr"
+  },
+  {
+   "steer": -15.0,
+   "side": "left",
+   "lean": 42.0,
+   "part": "rail_rl"
+  },
+  {
+   "steer": 0.0,
+   "side": "right",
+   "lean": 42.0,
+   "part": "rail_rr"
+  },
+  {
+   "steer": 0.0,
+   "side": "left",
+   "lean": 42.0,
+   "part": "rail_rl"
+  },
+  {
+   "steer": 15.0,
+   "side": "right",
+   "lean": 42.0,
+   "part": "rail_rr"
+  },
+  {
+   "steer": 15.0,
+   "side": "left",
+   "lean": 42.0,
+   "part": "rail_rl"
+  },
+  {
+   "steer": 30.0,
+   "side": "right",
+   "lean": 42.0,
+   "part": "rail_rr"
+  },
+  {
+   "steer": 30.0,
+   "side": "left",
+   "lean": 42.0,
+   "part": "rail_rl"
+  },
+  {
+   "steer": 45.0,
+   "side": "right",
+   "lean": 33.25,
+   "part": "axf"
+  },
+  {
+   "steer": 45.0,
+   "side": "left",
+   "lean": 42.0,
+   "part": "rail_rl"
+  }
+ ],
+ "folded_size": {
+  "size": [
+   692.7,
+   211.6,
+   264.0
+  ],
+  "lo": [
+   -100.05742181355822,
+   -5.554233054496677,
+   -118.0
+  ],
+  "hi": [
+   592.6041425362483,
+   206.0,
+   146.0
+  ],
+  "by": {
+   "-x": "ftyre",
+   "+x": "leaf_r",
+   "-y": "grip_f",
+   "+y": "drv",
+   "-z": "bhcs_M8x40_3",
+   "+z": "brg_o"
+  }
+ },
+ "allowed_growing": [
+  {
+   "motion": "ride_steer",
+   "a": "dspring",
+   "b": "espr_l",
+   "vol": 863.85,
+   "riding": 0.0,
+   "at": {
+    "steer": -65.0
+   }
+  },
+  {
+   "motion": "ride_steer",
+   "a": "dspring",
+   "b": "espr_r",
+   "vol": 863.85,
+   "riding": 0.0,
+   "at": {
+    "steer": 29.25
+   }
+  },
+  {
+   "motion": "ride_steer",
+   "a": "dspring",
+   "b": "yoke",
+   "vol": 140.83,
+   "riding": 0.0,
+   "at": {
+    "steer": -65.0
+   }
+  },
+  {
+   "motion": "ride_steer",
+   "a": "dspring",
+   "b": "yoke_2",
+   "vol": 140.83,
+   "riding": 0.0,
+   "at": {
+    "steer": -65.0
+   }
+  },
+  {
+   "motion": "wheel_out",
+   "a": "fnut_M6_9",
+   "b": "rail_fr",
+   "vol": 6.58,
+   "riding": 0.0,
+   "at": {
+    "latch": 1,
+    "wheel": 1.0
+   }
+  },
+  {
+   "motion": "latch_out",
+   "a": "fnut_M6_9",
+   "b": "rail_fr",
+   "vol": 6.58,
+   "riding": 0.0,
+   "at": {
+    "latch": 1.0,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "hinge_unlock",
+   "a": "fnut_M6_9",
+   "b": "rail_fr",
+   "vol": 6.58,
+   "riding": 0.0,
+   "at": {
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "fold",
+   "a": "fnut_M6_9",
+   "b": "rail_fr",
+   "vol": 6.58,
+   "riding": 0.0,
+   "at": {
+    "hlock": 1,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "folded",
+   "a": "fnut_M6_9",
+   "b": "rail_fr",
+   "vol": 6.58,
+   "riding": 0.0,
+   "at": {
+    "hlock": 1,
+    "fold": 180,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "wheel_home",
+   "a": "fnut_M6_9",
+   "b": "rail_fr",
+   "vol": 6.58,
+   "riding": 0.0,
+   "at": {
+    "wheel": 1.0
+   }
+  },
+  {
+   "motion": "wheel_out",
+   "a": "shcs_M4x12_1",
+   "b": "cfs_band",
+   "vol": 2.77,
+   "riding": 0.0,
+   "at": {
+    "latch": 1,
+    "wheel": 0.6551724137931034
+   }
+  },
+  {
+   "motion": "latch_out",
+   "a": "shcs_M4x12_1",
+   "b": "cfs_band",
+   "vol": 2.77,
+   "riding": 0.0,
+   "at": {
+    "latch": 1.0,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "hinge_unlock",
+   "a": "shcs_M4x12_1",
+   "b": "cfs_band",
+   "vol": 2.77,
+   "riding": 0.0,
+   "at": {
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "fold",
+   "a": "shcs_M4x12_1",
+   "b": "cfs_band",
+   "vol": 2.77,
+   "riding": 0.0,
+   "at": {
+    "hlock": 1,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "folded",
+   "a": "shcs_M4x12_1",
+   "b": "cfs_band",
+   "vol": 2.77,
+   "riding": 0.0,
+   "at": {
+    "hlock": 1,
+    "fold": 180,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "wheel_home",
+   "a": "shcs_M4x12_1",
+   "b": "cfs_band",
+   "vol": 2.77,
+   "riding": 0.0,
+   "at": {
+    "wheel": 1.0
+   }
+  },
+  {
+   "motion": "wheel_out",
+   "a": "bhcs_M6x16_1",
+   "b": "rail_fr",
+   "vol": 1.75,
+   "riding": 0.0,
+   "at": {
+    "latch": 1,
+    "wheel": 1.0
+   }
+  },
+  {
+   "motion": "latch_out",
+   "a": "bhcs_M6x16_1",
+   "b": "rail_fr",
+   "vol": 1.75,
+   "riding": 0.0,
+   "at": {
+    "latch": 1.0,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "hinge_unlock",
+   "a": "bhcs_M6x16_1",
+   "b": "rail_fr",
+   "vol": 1.75,
+   "riding": 0.0,
+   "at": {
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "fold",
+   "a": "bhcs_M6x16_1",
+   "b": "rail_fr",
+   "vol": 1.75,
+   "riding": 0.0,
+   "at": {
+    "hlock": 1,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "folded",
+   "a": "bhcs_M6x16_1",
+   "b": "rail_fr",
+   "vol": 1.75,
+   "riding": 0.0,
+   "at": {
+    "hlock": 1,
+    "fold": 180,
+    "wheel": 1
+   }
+  },
+  {
+   "motion": "wheel_home",
+   "a": "bhcs_M6x16_1",
+   "b": "rail_fr",
+   "vol": 1.75,
+   "riding": 0.0,
+   "at": {
+    "wheel": 1.0
+   }
+  }
+ ]
+}

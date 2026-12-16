@@ -1,0 +1,121 @@
+/* wiring.css - the Assembly guide's Electronics (wiring.js): the schematic dock, the electrical step cards */
+:root{--ew-power:#c8102e;--ew-charge:#b25e00;--ew-phases:#1f5fd1;--ew-feed:#1b7f45;--ew-signal:#7d3cc8;--ew-other:#6a6e74;--ew-h:clamp(220px,50%,560px)}
+:root[data-theme="dark"]{--ew-power:#ff6b6b;--ew-charge:#ffb454;--ew-phases:#79a8ff;--ew-feed:#5fd08f;--ew-signal:#c39bff;--ew-other:#9a9fa6}
+
+/* the dock: over the 3D view's bottom or top on a desk, a block of the guide's panel on a phone. (12 Dec) wiring.js keeps its side and its height
+   (--ew-h on the view, px); the 3D canvas keeps its size under it and the viewer frames in what it leaves free (BoardViewer.cover) */
+#ew-dock{position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);min-height:0}
+body:not(.in-assembly) #ew-dock,body:not(.ew-on) #ew-dock,body:not(.in-assembly) #ew-legend3d,body:not(.ew-on) #ew-legend3d{display:none}
+.view>#ew-dock{position:absolute;left:0;right:0;bottom:0;height:var(--ew-h);z-index:6}
+.view>#ew-dock[data-side="top"]{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}
+body.in-assembly.ew-on:not(.ew-top) .view:has(>#ew-dock) #triad{bottom:calc(var(--ew-h) + 10px)}
+body.in-assembly.ew-on:not(.ew-top) .view:has(>#ew-dock) #as-detail{bottom:calc(var(--ew-h) + 12px)}
+body.in-assembly.ew-on .view:has(>#ew-dock) .hidn{z-index:7}
+body.in-assembly.ew-on.ew-top .view:has(>#ew-dock)>.vt{top:calc(var(--ew-h) + 12px)}          /* (docked at the top: the view's top tools under it) */
+body.in-assembly.ew-on.ew-top .view:has(>#ew-dock)>.camera-head{top:calc(var(--ew-h) + 10px)}
+body.in-assembly.ew-on.ew-top .view:has(>#ew-dock)>.vc{top:calc(var(--ew-h) + 6px)}
+body.in-assembly.ew-on.ew-top .view:has(>#ew-dock)>.hidn{top:calc(var(--ew-h) + 44px)}
+/* its edge drags its height (its title row too); double-click: half the view */
+.ew-sash{position:absolute;left:0;right:0;top:-5px;height:10px;z-index:2;cursor:row-resize;touch-action:none}
+#ew-dock[data-side="top"] .ew-sash,#ew-dock[data-side="panel"] .ew-sash{top:auto;bottom:-5px}
+.ew-sash::after{content:'';position:absolute;left:50%;top:3px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+.ew-sash:hover::after,.ew-sash:focus-visible::after,body.ew-resizing .ew-sash::after{background:var(--ink)}
+.ew-sash:focus-visible{outline:none}
+body.ew-resizing,body.ew-resizing *{cursor:row-resize!important;user-select:none!important}
+.ew-dh{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);min-height:40px;flex:none;cursor:row-resize;user-select:none;touch-action:none}
+#ew-dock[data-side="panel"] .ew-dh{cursor:auto;user-select:auto;touch-action:pan-y}          /* (in the guide's panel a finger on the title row scrolls the panel: the edge alone resizes) */
+#ew-dock[data-side="top"] .ew-dh{order:2;border-bottom:0;border-top:1px solid var(--line)}          /* (docked at the top: its title row on the edge it shares with the 3D view, where it drags) */
+#ew-dock[data-side="top"] .ew-pane{order:1}
+.ew-dh button{cursor:pointer}
+.ew-kind{display:flex;flex:none}
+.ew-kind button{padding:5px 9px;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+#ew-info{flex:1;min-width:0;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ew-info b{color:var(--ink)}
+.ew-tools{display:flex;gap:4px;flex:none}
+.ew-tools .ib svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ew-pane{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:none;background:var(--bg);outline:none}
+.ew-pane:focus-visible{box-shadow:inset 0 0 0 2px var(--sel-edge)}
+.ew-pane.drag{cursor:grabbing}
+.ew-pane>svg{display:block;width:100%;height:100%}
+.ew-empty{padding:14px 16px;color:var(--muted)}
+#ws-assembly #ew-dock{height:min(46vh,340px);border:1px solid var(--line);margin:0 0 10px}
+
+/* the 3D view's legend: each circuit's colour */
+body.ew-top #ew-legend3d{bottom:12px}
+#ew-legend3d{position:absolute;z-index:3;left:58px;bottom:calc(var(--ew-h) + 12px);display:flex;flex-wrap:wrap;gap:3px 10px;max-width:calc(100% - 300px);min-width:min(300px,calc(100% - 70px));padding:4px 8px;background:var(--hud);border:1px solid var(--line);border-radius:2px;font-size:10px;pointer-events:none}
+#ew-legend3d span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#ew-legend3d i,.ew-legend i{display:inline-block;width:14px;height:4px;border-radius:1px}
+@media(max-width:820px){#ew-legend3d{left:8px;top:8px;bottom:auto;min-width:0;max-width:calc(50% - 32px);gap:2px 8px;font-size:9.5px}}
+@media(min-width:700px) and (max-width:820px){#ew-legend3d{left:52px;top:96px;max-width:min(360px,calc(100% - 300px))}}          /* (the tablet: right of the tool column, under the display row) */
+
+/* the schematic: every colour from the page's tokens, so light and dark both read */
+.ew-svg{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-weight:300}
+.ew-svg .ttl{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;letter-spacing:.08em;fill:var(--ink)}
+.ew-svg .tx{fill:var(--ink)}.ew-svg .mu{fill:var(--muted)}.ew-svg .em{font-weight:500}
+.ew-svg .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.ew-svg .head{fill:var(--soft);stroke:var(--ink);stroke-width:1.2}
+.ew-svg .row{stroke:var(--line);stroke-width:.8}
+.ew-svg .off{fill:var(--muted);opacity:.75}
+.ew-svg .gl{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ew-svg .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ew-svg .ln.multi{stroke-width:3.4}
+.ew-svg .halo{fill:none;stroke:var(--bg);stroke-width:6;stroke-linejoin:round}
+.ew-svg .hit{fill:none;stroke:transparent;stroke-width:12;stroke-linejoin:round}
+.ew-svg .lab rect.bg{fill:var(--bg);opacity:.92}
+.ew-svg .sw{stroke:var(--ink);stroke-width:.8}
+.ew-svg .link{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3}
+.ew-svg .end{stroke-width:1.4}
+.ew-svg .c-power{stroke:var(--ew-power);color:var(--ew-power)}.ew-svg .c-charge{stroke:var(--ew-charge);color:var(--ew-charge)}
+.ew-svg .c-phases{stroke:var(--ew-phases);color:var(--ew-phases)}.ew-svg .c-feed{stroke:var(--ew-feed);color:var(--ew-feed)}
+.ew-svg .c-signal{stroke:var(--ew-signal);color:var(--ew-signal)}.ew-svg .c-other{stroke:var(--ew-other);color:var(--ew-other)}
+.ew-svg .fc-power{fill:var(--ew-power)}.ew-svg .fc-charge{fill:var(--ew-charge)}.ew-svg .fc-phases{fill:var(--ew-phases)}.ew-svg .fc-feed{fill:var(--ew-feed)}.ew-svg .fc-signal{fill:var(--ew-signal)}.ew-svg .fc-other{fill:var(--ew-other)}
+.ew-legend .k-power,.ew-svg .k-power{background:var(--ew-power)}.ew-legend .k-charge{background:var(--ew-charge)}.ew-legend .k-phases{background:var(--ew-phases)}.ew-legend .k-feed{background:var(--ew-feed)}.ew-legend .k-signal{background:var(--ew-signal)}.ew-legend .k-other{background:var(--ew-other)}
+.ew-svg [data-wire],.ew-svg [data-comp]{cursor:pointer}
+.ew-svg .dim{opacity:.22}
+.ew-svg .on .ln{stroke-width:3.6}.ew-svg .on .ln.multi{stroke-width:4.8}
+.ew-svg .on .halo{stroke:var(--sel);stroke-width:9;opacity:.75}
+.ew-svg .on>.box{stroke:var(--sel-edge);stroke-width:2.4}
+.ew-svg .hov .ln{stroke-width:3.2}.ew-svg .hov>.box{stroke-width:2}
+.ew-svg .tbl line{stroke:var(--line);stroke-width:.8}
+
+/* the electrical cards (the guide's panel) */
+#as-content .ew-sub{margin:2px 0 8px;color:var(--muted);font-size:10.5px}
+#as-content .ew-spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:6px 0 10px}
+#as-content .ew-spec dt{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding-top:1px}
+#as-content .ew-spec dd{margin:0;overflow-wrap:anywhere}
+#as-content h4{margin:12px 0 4px;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+#as-content .ew-steps{margin:0 0 6px;padding-left:18px}
+#as-content .ew-steps li,#as-content .ew-checks li{margin:3px 0;line-height:1.5}
+#as-content .ew-checks{margin:0 0 6px;padding-left:0;list-style:none}
+#as-content .ew-checks li{padding-left:16px;position:relative}
+#as-content .ew-checks li::before{content:'';position:absolute;left:1px;top:.45em;width:8px;height:8px;border:1px solid var(--ink);border-radius:1px}
+#as-content .ew-tools-row{margin:0 0 6px}
+#as-content .ew-hold{border-left:2px solid var(--warn);padding-left:8px}
+#as-content .ew-xs{margin:10px 0 4px;border:1px solid var(--line);background:var(--bg)}
+#as-content .ew-xs svg{display:block;width:100%;height:auto}
+#as-content .ew-xs figcaption{padding:3px 6px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+#as-content .ew-legend{display:flex;flex-direction:column;gap:3px;margin:6px 0 10px;padding:0;list-style:none}
+#as-content .ew-legend li{display:flex;align-items:center;gap:7px}
+#as-content .ew-legend i{width:18px;height:5px}
+#as-content .ew-comps{margin:4px 0 8px;padding:0;list-style:none}
+#as-content .ew-comps li{padding:2px 4px;margin-left:-4px;cursor:pointer;overflow-wrap:anywhere}
+#as-content .ew-comps li:hover{background:var(--soft)}
+#as-content .ew-comps li.on{background:color-mix(in srgb,var(--sel) 34%,var(--bg));font-weight:500}
+#as-content .ew-comps b{display:inline-block;min-width:7.5em}
+#as-content .ew-gaps li{color:var(--muted)}
+#as-content details>summary{cursor:pointer}
+.ew-sw{display:inline-block;width:10px;height:10px;border:1px solid var(--ink);border-radius:1px;vertical-align:-1px;margin-right:4px}
+body.ew-on #ws-assembly .aw-tools,body.ew-on #as-context{display:none}
+
+/* print: the schematic alone, on white */
+#ew-print{display:none}
+@media print{
+  @page{size:A3 landscape;margin:10mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.ew-printing>*:not(#ew-print){display:none!important}
+  body.ew-printing #ew-print{display:block!important;color:#121314;
+    --bg:#ffffff;--ink:#121314;--muted:#5a5e64;--line:#d8dadd;--soft:#f2f3f4;--sel:#ffd21a;--sel-edge:#8a6400;
+    --ew-power:#c8102e;--ew-charge:#b25e00;--ew-phases:#1f5fd1;--ew-feed:#1b7f45;--ew-signal:#7d3cc8;--ew-other:#6a6e74}
+  #ew-print svg{display:block;width:100%;height:auto;max-height:none}
+  #ew-print .ew-svg .dim{opacity:1}
+}

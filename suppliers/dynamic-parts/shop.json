@@ -1,0 +1,114 @@
+{
+ "id": "dynamic-parts",
+ "name": "Dynamic Parts",
+ "kind": "service",
+ "url": "https://dynamicparts.eu/en/",
+ "market": "DE",
+ "sells": "Metal parts laser-cut to the buyer's drawing, flat or bent on a press brake, from a single piece",
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "shipsFrom": [
+  "DE"
+ ],
+ "shipsTo": [
+  "DE",
+  "NL",
+  "IT",
+  "CH"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "minimumOrder": {
+  "amount": 0,
+  "currency": "EUR",
+  "basis": "no minimum order value and no setup fee"
+ },
+ "importCharges": "included",
+ "leadTime": "Germany: 3 working days on average, at the latest 8 working days after order and payment",
+ "madeToOrder": "always",
+ "returns": "Every part is cut for the individual order, so the withdrawal right does not apply (terms section 11(2))",
+ "returnsCustom": "excluded",
+ "prices": "quote",
+ "priceCheck": {
+  "url": "https://dynamicparts.eu/en/facts",
+  "webfetch": "price shown in the browser while uploading or drawing a part",
+  "pageReader": "not needed"
+ },
+ "lookup": "Upload a DXF or STEP, or start from a part template; the price shows in the browser while you upload or draw.",
+ "notes": "Dynamic Parts GmbH, Rosenfeld (DE), founded in 2026 (facts page). Parts are cut in its own workshop in Rosenfeld. Swiss deliveries include an 8.1 % surcharge covering import tax and customs clearance, paid by the shop. Orders of EUR 39 incl. VAT or more ship free within Germany.",
+ "unverified": {
+  "smallOrderFee": "none published"
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://dynamicparts.eu/en/facts",
+   "quote": "Metal parts laser-cut to your drawing, from a single piece, flat or bent on a press brake.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://dynamicparts.eu/en/facts",
+   "quote": "Every part is cut by fibre laser in our workshop in Rosenfeld.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "quote": "(4) We deliver exclusively to delivery addresses in Germany, the Netherlands, Italy and Switzerland.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://dynamicparts.eu/en/facts",
+   "quote": "Private customers and businesses, without a VAT ID and without a customer account.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "quote": "(4) The customer indicates during checkout whether they are ordering as a consumer or as an entrepreneur.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://dynamicparts.eu/en/facts",
+   "quote": "No minimum order value and no setup fee.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "importCharges",
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "quote": "We pay these, that is the import tax and the cost of customs clearance, where they arise; the customer pays nothing further on delivery.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://dynamicparts.eu/en/facts",
+   "quote": "In Germany parts arrive after 3 working days on average, and at the latest 8 working days after order and payment.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "quote": "Every part is cut for the individual order from the material the customer selected, in the thickness, finish and geometry they selected, and manufacture only begins once the order has been received.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "quote": "We hold no prefabricated stock. Every part is cut for the individual order from the material the customer selected",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "prices",
+   "url": "https://dynamicparts.eu/en/facts",
+   "quote": "You see the price in the browser while you upload or draw the part, without an enquiry.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

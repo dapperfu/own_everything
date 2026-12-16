@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "note": "The builder's own manufacturing methods, in the order Manufacturing shows them. madeAt: printers (the owner's printers plan and print them) or suppliers (the shops in providers/ that list the method as a capability, and the suppliers a project adds). A project adds its own methods in its local data (manufacturers.save_method), never here.",
+  "methods": [
+    {"id": "printing", "name": "3D printing", "makes": "Plastic parts printed layer by layer from the CAD", "madeAt": "printers"},
+    {"id": "laser", "name": "Laser cutting", "makes": "Flat parts cut from sheet or plate", "madeAt": "suppliers"},
+    {"id": "bend", "name": "Bending", "makes": "Sheet parts bent along straight lines", "madeAt": "suppliers"},
+    {"id": "cnc", "name": "CNC milling", "makes": "Parts milled from solid stock", "madeAt": "suppliers"},
+    {"id": "pcb", "name": "PCB", "makes": "Printed circuit boards, bare or assembled", "madeAt": "suppliers"}
+  ]
+}

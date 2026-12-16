@@ -1,0 +1,409 @@
+{
+ "bay_bulkhead_rear": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 3.0,
+  "name": "Bay rear bulkhead (3 mm 5052-H32, laser + 2 bends, inside R 3, 4 pressed-in nuts CLS-M5-2, 2 countersinks M3): its ears lie on the rails, 2 \u00d7 M5 each; its straight lower edge presses the pan's seal; the two hatch lugs are screwed to its back",
+  "features": {
+   "countersink": 2,
+   "hole": 3,
+   "pem": 4
+  }
+ },
+ "bay_front_panel": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 3.0,
+  "name": "Bay front panel (3 mm 5052-H32, laser + 7 bends, inside R 3, 6 pressed-in nuts CLS-M5-2), as the stress runs model it: one cut-out more than the panel the board is built with (bay_front_panel_public) and its bottom flange from the returns, the weaker of the two; never made",
+  "features": {
+   "hole": 2,
+   "pem": 6
+  }
+ },
+ "bay_front_panel_public": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 3.0,
+  "name": "Bay front panel (3 mm 5052-H32, laser + 7 bends, inside R 3, 6 pressed-in nuts CLS-M5-2), public charging equipment, power button (in its printed guard) and receiver window",
+  "features": {
+   "hole": 2,
+   "pem": 6
+  }
+ },
+ "bay_side_plate": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al5052",
+  "t": 2.0,
+  "name": "Battery box side plate (2 mm 5052-H32, cut flat; left and right the same): closes the box beside the rail, down to the pan's seal; the left one carries the controller and the switch",
+  "features": {
+   "hole": 2
+  }
+ },
+ "belly_pan": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 3.0,
+  "name": "Belly pan = battery hatch (3 mm 5052-H32, laser + 4 bends, inside R 3): one sheet under the motor and the battery box, flat under the box; four thumb screws hold it: no tools",
+  "features": {
+   "hole": 4
+  }
+ },
+ "belt_guard": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 2.0,
+  "name": "Belt guard (2 mm 5052-H32, laser + 1 bend, inside R 2): side panel on the left plate + a floor under the belt's lower run; 5 \u00d7 M6 button heads with washers in \u00d88 holes, into threads in the left plate",
+  "features": {
+   "hole": 5
+  }
+ },
+ "carriage_front_plate": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Carriage front plate (10 mm 6061-T6, cut flat; 4 countersinks M8 for the webs, 1 countersink M5 for the bearing's inner ring): the bearing's inner ring bolts to it; the ends of its curved slot stop the steering at \u00b165\u00b0",
+  "features": {
+   "hole": 5,
+   "countersink": 5
+  }
+ },
+ "carriage_rib": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Carriage rib (8 mm 6061-T6, cut flat; no threads: T-slots for its nuts): between the side plates; the printed filler is screwed to it",
+  "features": {
+   "hole": 2
+  }
+ },
+ "carriage_web": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Carriage side plate (10 mm 6061-T6, cut flat; left and right the same): 2 bronze bushes, the yoke's slot",
+  "features": {
+   "hole": 3
+  }
+ },
+ "cross_plate_long": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Cross plate, long (10 mm 6061-T6, cut flat; 1: the one over the belt): squeezed by the long M12 bolts",
+  "features": {}
+ },
+ "cross_plate_long_full": {
+  "qty": 3,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Cross plate, long, full height (10 mm 6061-T6, cut flat; 3 the same): squeezed by the long M12 bolts",
+  "features": {}
+ },
+ "cross_plate_short": {
+  "qty": 4,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Cross plate, short (10 mm 6061-T6, cut flat; 4 the same): squeezed by the long M12 bolts",
+  "features": {}
+ },
+ "deck_front": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 5.0,
+  "name": "Deck sheet, front (5 mm 5052-H32, laser + 4 bends: 2 \u00d7 13\u00b0 per curve, 20 mm apart, inside R 5): lies on the rails; their tabs place it, the deck clips hold it down",
+  "features": {
+   "countersink": 6,
+   "hole": 1
+  }
+ },
+ "deck_rear": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 5.0,
+  "name": "Deck sheet, rear (5 mm 5052-H32, laser + 4 bends: 2 \u00d7 12\u00b0 per curve, 25 mm apart, inside R 5): lies on the rails; their tabs place it, the deck clips hold it down",
+  "features": {
+   "countersink": 6,
+   "hole": 1
+  }
+ },
+ "fork_crown": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Fork crown (8 mm 6061-T6, cut flat; 6 countersinks M8: 4 for the legs, 2 for the pin base; 6 M5 threads for the bearing's outer ring): carries both legs, bolts to the bearing's outer ring; notched for the tyre",
+  "features": {
+   "countersink": 6,
+   "hole": 1,
+   "thread": 6
+  }
+ },
+ "fork_leg_left": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Fork leg, left (10 mm 6061-T6, cut flat; countersunk for the axle bolt)",
+  "features": {
+   "countersink": 1
+  }
+ },
+ "fork_leg_right": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Fork leg, right (10 mm 6061-T6, cut flat; \u00d810.3 axle hole)",
+  "features": {
+   "hole": 1
+  }
+ },
+ "grip_end_plate_left": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 6.0,
+  "name": "Grip end plate, left (6 mm 6061-T6, cut flat; one PEM CLS-M6-2 pressed in by the shop, its body on the FRONT face as drawn): its bore's 3 slots take the grip's keys; the head of its M6 screw turns the lock strut",
+  "features": {
+   "pem": 1
+  }
+ },
+ "grip_end_plate_right": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 6.0,
+  "name": "Grip end plate, right (6 mm 6061-T6, cut flat; one PEM CLS-M6-2 pressed in by the shop, its body on the BACK face as drawn): its bore's 3 slots take the grip's keys; the head of its M6 screw turns the lock strut",
+  "features": {
+   "pem": 1
+  }
+ },
+ "hatch_lug_left": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 3.0,
+  "name": "Hatch lug, left (3 mm 5052-H32, laser + 1 bend, inside R 3, its nut CLS-M5-2 pressed in by the shop): screwed to the bulkhead's back (2 \u00d7 M3), it takes the belly pan's left rear thumb screw",
+  "features": {
+   "hole": 2,
+   "pem": 1
+  }
+ },
+ "hatch_lug_right": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "al5052",
+  "t": 3.0,
+  "name": "Hatch lug, right (3 mm 5052-H32, laser + 1 bend, inside R 3, its nut CLS-M5-2 pressed in by the shop): screwed to the bulkhead's back (2 \u00d7 M3), it takes the belly pan's right rear thumb screw",
+  "features": {
+   "hole": 2,
+   "pem": 1
+  }
+ },
+ "hinge_leaf_left": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Front hinge leaf, inner left (10 mm 6061-T6, cut flat): on the front rail's inner face; a curved notch holds the lock screw's head",
+  "features": {
+   "hole": 3,
+   "countersink": 2
+  }
+ },
+ "hinge_leaf_outer": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Front hinge leaf, outer (8 mm 6061-T6, cut flat; left and right the same): on the front rail's outer face, the rear rail turns between it and the inner leaf",
+  "features": {
+   "hole": 5
+  }
+ },
+ "hinge_leaf_right": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Front hinge leaf, inner right (10 mm 6061-T6, cut flat): on the front rail's inner face; a curved notch holds the lock screw's head",
+  "features": {
+   "hole": 3,
+   "countersink": 2
+  }
+ },
+ "hinge_lock_strut": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Hinge-lock strut (8 mm 6061-T6, cut flat; left and right the same): its \u00d818.3 hole turns on a hardened ring IR 12 \u00d7 18 \u00d7 16; the head of its M6 screw props the leaf; the load line passes through its pivot",
+  "features": {
+   "hole": 2
+  }
+ },
+ "hinge_shim": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al5052",
+  "t": 1.0,
+  "name": "Hinge shim (1 mm 5052-H32, cut flat; 2 the same): between the front rail and its outer leaf, so the rear rail turns freely between the leaves",
+  "features": {
+   "hole": 4
+  }
+ },
+ "latch_key": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Latch key (8 mm 6061-T6, cut flat, 2 countersinks M5 on its front): slides in the lock bar's slot; its tooth locks the wheel against the right side plate",
+  "features": {
+   "countersink": 2
+  }
+ },
+ "latch_lip_plate": {
+  "qty": 1,
+  "proc": "LASER+BEND",
+  "mat": "st235",
+  "t": 3.0,
+  "name": "Lip plate (3 mm mild steel 1018, zinc plated, laser + 1 bend, inside R 3, 2 M5 nuts pressed in by the shop): pull its lip up through the deck with two fingers",
+  "features": {
+   "hole": 2,
+   "pem": 2
+  }
+ },
+ "left_plate": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Left plate (10 mm 6061-T6, cut flat; 8 M6 threads: 3 for the motor plate's spacers, 5 for the belt guard): carries the rear axle and, on 3 spacers, the motor plate; its end is one of the folded board's two feet; the bar over the wheel has M6 places for add-ons",
+  "features": {
+   "hole": 5,
+   "thread": 8
+  }
+ },
+ "lock_bar": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Lock bar (8 mm 6061-T6, cut flat, 2 countersinks M5 and 2 M4 on its front): fixed between the front rails; the latch's key slides in its slot",
+  "features": {
+   "hole": 2,
+   "countersink": 2
+  }
+ },
+ "motor_plate": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Motor plate (8 mm 6061-T6, cut flat): the motor on 4 \u00d7 M4 on a 44 mm circle, in slots along the belt (\u00b13 mm of belt tension; 8 slots: use the 4 that let the cable point down and forward)",
+  "features": {
+   "hole": 3
+  }
+ },
+ "rail_front": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Rail, front (10 mm 6061-T6, cut flat; left and right are the same part): follows the deck, ends 25 mm before its tip, the end's bottom corner cut 19 \u00d7 19",
+  "features": {
+   "hole": 11
+  }
+ },
+ "rail_rear": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Rail, rear (10 mm 6061-T6, cut flat; left and right are the same part): follows the deck, ends 25 mm before its tip, the end's bottom corner cut 19 \u00d7 19",
+  "features": {
+   "hole": 13
+  }
+ },
+ "right_plate": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Right plate (10 mm 6061-T6, cut flat; countersunk for the axle bolt): holds the rear wheel's right side; its end is one of the folded board's two feet; the bar over the wheel has M6 places for add-ons",
+  "features": {
+   "hole": 4,
+   "countersink": 1
+  }
+ },
+ "spacer_plate": {
+  "qty": 4,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 10.0,
+  "name": "Spacer plate (10 mm 6061-T6, cut flat; 4 the same): two between the left rail and the left plate, two inside the right rail; the inner one there holds the short cross plates' tabs",
+  "features": {
+   "hole": 3
+  }
+ },
+ "spacer_ring_inner": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "st235",
+  "t": 1.5,
+  "name": "Spacer ring, inner (1.5 mm mild steel, \u00d876 / \u00d856, 8 holes): between the bearing's inner ring and the carriage's front plate",
+  "features": {
+   "hole": 8
+  }
+ },
+ "spacer_ring_outer": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "st235",
+  "t": 1.5,
+  "name": "Spacer, outer (1.5 mm mild steel, open ring \u00d8118 / \u00d894, 6 holes): between the crown and the bearing's outer ring",
+  "features": {
+   "hole": 6
+  }
+ },
+ "spring_end_plate": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "st235",
+  "t": 4.0,
+  "name": "Spring end plate 20 \u00d7 32 \u00d7 4 (mild steel, cut flat; 2 the same)",
+  "features": {}
+ },
+ "steering_pin_base": {
+  "qty": 1,
+  "proc": "LASER",
+  "mat": "al6061",
+  "t": 8.0,
+  "name": "Steering pin base (8 mm 6061-T6, cut flat): behind the crown, inside the bearing",
+  "features": {
+   "hole": 3
+  }
+ },
+ "steering_yoke": {
+  "qty": 2,
+  "proc": "LASER",
+  "mat": "st235",
+  "t": 4.0,
+  "name": "Steering yoke, front half (4 mm mild steel, cut flat; 2 the same, stacked in the carriage side plates' slots): the crown's pin moves them sideways; they squeeze the spring either way",
+  "features": {}
+ }
+}

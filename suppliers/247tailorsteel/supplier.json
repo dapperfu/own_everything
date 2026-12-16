@@ -1,0 +1,147 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "247tailorsteel",
+ "name": "247TailorSteel",
+ "site": "https://247tailorsteel.com/en",
+ "kind": "service",
+ "based": [
+  "NL",
+  "BE",
+  "DE"
+ ],
+ "processes": [
+  "laser",
+  "bend"
+ ],
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "EN AW-5754-H111"
+  },
+  {
+   "process": "bend",
+   "material": "EN AW-5754-H111"
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "NL",
+   "BE",
+   "DE",
+   "AT",
+   "LU",
+   "FR"
+  ],
+  "note": "Northern France only. Confirm the delivery postcode and service window."
+ },
+ "buyers": [
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://247tailorsteel.com/en",
+  "steps": "Register a business account in Sophia®, upload DXF/STEP files or use the Parts Builder, set material, thickness, quantity and delivery date, then request the quote in checkout.",
+  "driver": null
+ },
+ "fileFormats": [
+  "DXF",
+  "STEP"
+ ],
+ "designRules": 3,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://247tailorsteel.com/en/submission-guidelines/guidelines-for-laser-cutting",
+   "reviewed": "2026-12-08",
+   "what": "sheet"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/submission-guidelines/guidelines-for-bending",
+   "reviewed": "2026-12-08",
+   "what": "bending"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/metalworking/bending/almg3-en-aw-5754-h111",
+   "reviewed": "2026-12-08",
+   "what": "stock"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "reviewed": "2026-12-08",
+   "what": "quote"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/about-us/contact",
+   "reviewed": "2026-12-08",
+   "what": "delivery"
+  },
+  {
+   "url": "https://247tailorsteel.com/de/sophia",
+   "reviewed": "2026-12-08",
+   "what": "buyer-registration"
+  },
+  {
+   "url": "https://247tailorsteel.com/en",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://247tailorsteel.com/en",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/about-us/contact",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/about-us/contact",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/support/question/can-i-place-an-order-with-247tailorsteel-as-a-consumer",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/delivery-options",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/general-terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://247tailorsteel.com/en/support/question/can-i-cancel-my-order",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://247tailorsteel.com/en",
+   "reviewed": "2026-12-09",
+   "what": "prices"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

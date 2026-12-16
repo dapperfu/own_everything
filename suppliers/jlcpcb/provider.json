@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "jlcpcb",
+  "name": "JLCPCB",
+  "delivery": {
+    "regions": [
+      {
+        "country": "DE"
+      }
+    ],
+    "source": "delivery",
+    "note": "JLCPCB ships PCB and PCBA orders to most countries; its checkout shows the shipping options for the address. Its EU customs notice lists the carriers' duty and tax fees for Germany: every EU shipment is declared and pays duty. Confirm the landed total at checkout."
+  },
+  "capabilities": [
+    {
+      "process": "pcb",
+      "stock": [
+        "FR-4"
+      ],
+      "source": "pcb",
+      "pcb": {
+        "layers": [
+          1,
+          32
+        ],
+        "minTraceMm": 0.1,
+        "minSpaceMm": 0.1,
+        "drillMm": [
+          0.15,
+          6.3
+        ],
+        "thicknessMm": [
+          0.4,
+          4.5
+        ],
+        "finishes": [
+          "HASL (leaded)",
+          "HASL (lead-free)",
+          "ENIG",
+          "OSP"
+        ],
+        "note": "Track and space at 1 oz copper: 0.10/0.10 mm on 1- and 2-layer boards, 0.09/0.09 mm on multilayer boards. Drills 0.15-6.3 mm on 2-layer and multilayer boards, 0.3-6.3 mm on 1-layer boards; 0.1 mm holes only on boards up to 1 mm thick with ENIG or OSP. FR-4 is 0.4-2.0 mm thick (2.5 mm and above for 12 or more layers)."
+      },
+      "orderFiles": [
+        {
+          "file": "Gerber files (RS-274X)",
+          "source": "pcb-files"
+        },
+        {
+          "file": "Drill file (Excellon)",
+          "source": "pcb-files"
+        },
+        {
+          "file": "BOM (bill of materials)",
+          "source": "pcb-assembly",
+          "assembly": true
+        },
+        {
+          "file": "CPL (pick-and-place) file",
+          "source": "pcb-assembly",
+          "assembly": true
+        }
+      ]
+    }
+  ],
+  "rules": [],
+  "sources": {
+    "pcb": {
+      "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+      "reviewed": "2026-12-11",
+      "sha256": "67130578bd74e66635ba62bf595d5659e43558d392f2ded6b8978838f4d6221e"
+    },
+    "pcb-files": {
+      "url": "https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9",
+      "reviewed": "2026-12-11",
+      "sha256": "9445cd3577a4ddaaf77897e31e224ff574c573d72aeeac6753b1bfd16a566988"
+    },
+    "pcb-assembly": {
+      "url": "https://jlcpcb.com/help/article/pcb-assembly-faqs",
+      "reviewed": "2026-12-11",
+      "sha256": "d022aef610d2d2aa805ad33dbe3951753ca9ea63f53373dd8399b5e969577b9b"
+    },
+    "delivery": {
+      "url": "https://jlcpcb.com/help/article/eu-customs-reform-faq",
+      "reviewed": "2026-12-11",
+      "sha256": "5bc5605c1c0879166aef97bae1b2e1c4bf9815cc88e925ded06576d78adaaeb2"
+    },
+    "shipping": {
+      "url": "https://jlcpcb.com/help/article/do-you-ship-boards-to-my-country",
+      "reviewed": "2026-12-11",
+      "sha256": "041c7c2104e6ac44e5ae97d9203febe29f487aca6dedd4f60fca147d72bbc5f3"
+    }
+  },
+  "quote": {
+    "how": "calculator",
+    "login": "none",
+    "driver": null,
+    "evidence": [
+      {
+        "url": "https://jlcpcb.com/help/article/how-do-i-get-a-price-do-i-have-to-register-as-a-user",
+        "says": "You can use our online quote system to get your price instantly and immediately after you enter the board details into the online Price calculator.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://jlcpcb.com/help/article/how-do-i-get-a-price-do-i-have-to-register-as-a-user",
+        "says": "You will only be asked to log in or register when you click 'Save to Cart' to save items in your shopping cart.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://jlcpcb.com/help/article/jlcpcb-online-api-available-now",
+        "says": "Please be aware that not all applications will be approved",
+        "read": "2026-12-12"
+      }
+    ],
+    "note": "Its API (api.jlcpcb.com) is by application and review, not open to every buyer."
+  }
+}

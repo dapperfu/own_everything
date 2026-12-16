@@ -1,0 +1,189 @@
+{
+ "design": "2e298439c36faffe",
+ "checks": {
+  "pan": {
+   "path": [
+    [
+     0.0,
+     -60.0
+    ]
+   ],
+   "stops": null,
+   "name": "the belly pan, straight down",
+   "ok": true
+  },
+  "public_plugs": {
+   "path": [],
+   "stops": null,
+   "plugs": [
+    [
+     "xt60_1",
+     []
+    ],
+    [
+     "xt60_2",
+     []
+    ],
+    [
+     "xt60_3",
+     []
+    ],
+    [
+     "xt60_4",
+     []
+    ],
+    [
+     "bal_k1",
+     []
+    ],
+    [
+     "bal_k2",
+     []
+    ],
+    [
+     "bal_k3",
+     []
+    ],
+    [
+     "bal_k4",
+     []
+    ],
+    [
+     "cplug",
+     []
+    ],
+    [
+     "xt90_bat",
+     []
+    ]
+   ],
+   "name": "public kit: every plug that is pulled has a free way to the pan's side (xt60_1, xt60_2, xt60_3, xt60_4, bal_k1, bal_k2, bal_k3, bal_k4, cplug, xt90_bat)",
+   "ok": true
+  },
+  "public_xt90_first": {
+   "path": [
+    [
+     0.0,
+     -14.5
+    ]
+   ],
+   "stops": null,
+   "lift_mm": 14.5,
+   "leads": [
+    [
+     "hp",
+     28.0,
+     24.6
+    ],
+    [
+     "hn",
+     28.0,
+     25.6
+    ],
+    [
+     "pw_ubp",
+     43.0,
+     35.2
+    ],
+    [
+     "pw_ubn",
+     73.0,
+     52.8
+    ]
+   ],
+   "grip": [],
+   "packs": [
+    [
+     24.86,
+     "pk3a"
+    ],
+    [
+     27.35,
+     "pk3b"
+    ],
+    [
+     38.6,
+     "pw_ubn/pk3a"
+    ],
+    [
+     39.11,
+     "bal_k3"
+    ]
+   ],
+   "name": "public kit: the XT90-S apart FIRST, with the pan off and all else in: lifted 14.5 mm out of the box on its leads (hp 28/25 mm, hn 28/26 mm, pw_ubp 43/35 mm, pw_ubn 73/53 mm), gripped outside (8 mm all round), clear of the pack leads and balance plugs (pk3a 24.9 mm, pk3b 27.4 mm)",
+   "ok": true
+  },
+  "public_tray": {
+   "path": [
+    [
+     0.0,
+     -70.0
+    ]
+   ],
+   "stops": null,
+   "name": "public kit: the tray with its parts, 70 mm out (the board upside down, the pan off, the plugs pulled)",
+   "ok": true
+  },
+  "public_tray_wires": {
+   "path": [
+    [
+     0.0,
+     -70.0
+    ]
+   ],
+   "stops": null,
+   "hits": [],
+   "name": "public kit: the tray's wires (centre lines), 70 mm out",
+   "ok": true
+  },
+  "public_pack_1": {
+   "path": [
+    [
+     0.0,
+     -70.0
+    ]
+   ],
+   "stops": null,
+   "leads": [],
+   "name": "public kit: pack 1, 70 mm out (the tray out), and its two leads (centre lines)",
+   "ok": true
+  },
+  "public_pack_2": {
+   "path": [
+    [
+     0.0,
+     -70.0
+    ]
+   ],
+   "stops": null,
+   "leads": [],
+   "name": "public kit: pack 2, 70 mm out (the tray out), and its two leads (centre lines)",
+   "ok": true
+  },
+  "public_pack_3": {
+   "path": [
+    [
+     0.0,
+     -70.0
+    ]
+   ],
+   "stops": null,
+   "leads": [],
+   "name": "public kit: pack 3, 70 mm out (the tray out), and its two leads (centre lines)",
+   "ok": true
+  },
+  "public_pack_4": {
+   "path": [
+    [
+     0.0,
+     -70.0
+    ]
+   ],
+   "stops": null,
+   "leads": [],
+   "name": "public kit: pack 4, 70 mm out (the tray out), and its two leads (centre lines)",
+   "ok": true
+  }
+ },
+ "ok": true
+}

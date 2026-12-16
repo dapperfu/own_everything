@@ -1,0 +1,24 @@
+{
+ "design": "2e298439c36faffe",
+ "openings": [],
+ "public": {
+  "openings": [],
+  "litres": 1.93,
+  "through_panel": {
+   "button": "an O-ring behind its rim, on its printed guard, the guard on a 1 mm EPDM ring on the panel",
+   "carrier": "compressed EPDM face gasket, retained by DSH-30 ring",
+   "gx12": "the port socket's O-ring under its flange; IP67 with its cap"
+  },
+  "ok": true
+ },
+ "through_panel": {
+  "button": "an O-ring behind its rim, on its printed guard, the guard on a 1 mm EPDM ring on the panel",
+  "carrier": "compressed EPDM face gasket, retained by DSH-30 ring",
+  "gx12": "the port socket's O-ring under its flange; IP67 with its cap"
+ },
+ "unsealed": [],
+ "step": 0.5,
+ "smallest": 1.1,
+ "litres": 1.93,
+ "ok": true
+}

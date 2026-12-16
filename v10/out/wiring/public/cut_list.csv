@@ -1,0 +1,12 @@
+id,tag,frm_name,to_name,gauge,color,od_mm,route_mm,cut_mm,bends,min_bend_mm,factory_lead,status
+PA,PA UBOX>BULLET A 10 AWG,"UBOX phase A (12 cm lead, 4 mm bullet)","BULLET A female, the Ubox lead",10 AWG,black,5.5,75.4,95.0,2,6.1,False,routed
+MA,MA BULLET A>GROMMET 12 AWG,"BULLET A male, the motor lead",GROMMET motor phase B,12 AWG,black,4.2,29.6,50.0,2,6.0,False,routed
+PB,PB UBOX>BULLET B 10 AWG,"UBOX phase B (12 cm lead, 4 mm bullet)","BULLET B female, the Ubox lead",10 AWG,black,5.5,48.1,70.0,3,6.5,False,routed
+MB,MB BULLET B>GROMMET 12 AWG,"BULLET B male, the motor lead",GROMMET motor phase A,12 AWG,black,4.2,27.1,45.0,2,6.0,False,routed
+PC,PC UBOX>BULLET C 10 AWG,"UBOX phase C (12 cm lead, 4 mm bullet)","BULLET C female, the Ubox lead",10 AWG,black,5.5,30.6,50.0,2,6.1,False,routed
+MC,MC BULLET C>GROMMET 12 AWG,"BULLET C male, the motor lead",GROMMET motor phase C,12 AWG,black,4.2,22.0,40.0,2,6.0,False,routed
+SEN,SEN GROMMET>UBOX 6 x 28 AWG,GROMMET motor sensor,"UBOX HALL (JST, on top)",6 x 28 AWG,white,4.0,106.6,130.0,4,3.9,False,routed
+COM,COM UBOX>RX 4 x 26 AWG,"UBOX COMM (JST, on top)","RX receiver lead (out of its top edge, along it to the left: the button is 6 mm above)",4 x 26 AWG,white,2.4,130.2,155.0,5,4.9,False,routed
+UB+,UB+ XT90-S>UBOX 10 AWG,XT90-S harness +,"UBOX battery + (12 cm lead, XT90)",10 AWG,red,5.5,35.2,55.0,2,7.0,False,routed
+UB-,UB- XT90-S>UBOX 10 AWG,XT90-S harness -,"UBOX battery - (12 cm lead, XT90)",10 AWG,black,5.5,63.4,85.0,5,5.6,False,routed
+BTN,BTN UBOX>BUTTON 4 x 26 AWG,"UBOX PWR.BTN (JST, on top)",BUTTON button lead,4 x 26 AWG,black,3.0,91.0,115.0,4,3.2,False,routed

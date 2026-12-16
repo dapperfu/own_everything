@@ -1,0 +1,198 @@
+/* ---------------- (13 Dec, made simpler and clearer) Manufacturing, inlined in the
+   page (review_page.py) so the page opened from a file has it too. On the left the methods (a card each, always in view; who makes the chosen one
+   under its card: workshop.css) above the chosen method's overview (what it costs, when its suppliers deliver, what is still needed); in the centre the 3D view above the COMPONENTS
+   dock (the electronics dock's edge and title row: wiring.css .ew-sash, .ew-dh), the bill of materials' table in it (mfg-table.js). On a phone the
+   three stack in the panel: the methods, the overview, the components.
+   (12 Dec: the BOM view merged into Manufacturing, as a table) the table: a row per component, a header row per group with
+   its subtotal, the unit's total in its foot. A method's components: the same table, with the row's tool. Always a table under its header row: 600 px
+   and more, the six columns; narrower, the unit price folds under the total ("4 × €0.03"); under 470 px each row's status goes under its name; under
+   380 px each row a small card. ---------------- */
+/* the left panel: the methods on top (they scroll when there are many), the overview at the bottom */
+#ws-manufacturing:not([hidden]){display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden;overflow-wrap:anywhere}
+#ws-manufacturing .mfg-methods{flex:1 1 auto;min-height:96px;overflow:auto;overscroll-behavior:contain;padding:10px 12px 10px}
+.mfg-cards{display:flex;flex-direction:column;gap:6px}
+.mfg-card{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:8px 10px;
+  border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;text-align:left;cursor:pointer}
+.mfg-card svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mfg-card>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfg-card::after{content:attr(data-count);color:var(--muted);font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}          /* (its components: the rows its list shows) */
+.mfg-card:hover{background:var(--soft)}
+.mfg-card[aria-selected=true]{border-color:var(--ink);background:var(--soft);box-shadow:inset 3px 0 0 var(--ink);font-weight:500}
+.mfg-card[aria-selected=true]::after{color:var(--ink)}
+.mfg-card:focus-visible{outline:2px solid var(--sel-edge);outline-offset:1px}
+#ws-manufacturing .mfg-addmethod{display:flex;align-items:center;gap:6px;box-sizing:border-box;width:100%;margin:6px 0 0;padding:8px 10px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;text-align:left;cursor:pointer}
+#ws-manufacturing .mfg-addmethod:hover{color:var(--ink)}
+#ws-manufacturing .mfg-addmethod:focus-visible{outline:2px solid var(--sel-edge);outline-offset:-2px}
+#ws-manufacturing .mfg-addmethod svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+/* the overview: one line each, its label and its number */
+#ws-manufacturing .mfg-overview{flex:none;min-width:0;padding:10px 14px 14px;border-top:1px solid var(--line);background:var(--bg)}
+#ws-manufacturing .mfg-overview>h3{margin:0 0 10px;font:800 12px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.mfg-ov{display:flex;flex-direction:column;gap:9px;margin:0}
+.mfg-ov:empty{display:none}
+.mfg-ov>div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;column-gap:10px;margin:0}
+.mfg-ov dt{color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.mfg-ov dd{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0;margin:0}
+.mfg-ov dd b{color:var(--ink);font:500 18px/1.15 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mfg-ov dd small{color:var(--muted);font-size:10.5px}
+#ws-manufacturing [data-shop=workspace]:empty{display:none}
+#ws-manufacturing [data-shop=workspace]>p{margin:9px 0 0;color:var(--muted);font-size:11px}
+#ws-manufacturing .mfg-overview [role=alert]{margin:8px 0 0;color:var(--warn)}
+#ws-manufacturing .mfg-overview [role=status]{margin:8px 0 0;color:var(--muted);font-size:11px}
+/* the COMPONENTS dock: over the 3D view's bottom on a desk (review8.js keeps its height, --mfg-h on the view; dragged all the way down, its title line) */
+#mfg-dock{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
+body:not(.in-manufacturing) #mfg-dock{display:none}
+.view>#mfg-dock{position:absolute;left:0;right:0;bottom:0;height:var(--mfg-h,25%);z-index:6}
+.mfg-dh h3{flex:1 1 auto;min-width:0;margin:0;font:800 12px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mfg-dh .ib{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;cursor:pointer}
+.mfg-dh .ib svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mfg-dh #mfg-view circle{fill:var(--bg)}
+.mfg-dh #mfg-view[aria-expanded=true]{border-color:var(--ink)}
+.mfg-dh a.ib[aria-disabled=true]{opacity:.45;cursor:progress}
+.mfg-dh .ib[hidden]{display:none}
+#mfg-dock .mfg-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px 10px 14px}
+#mfg-dock.folded .mfg-scroll{display:none}
+#mfg-dock.folded .ew-dh{border-bottom:0}
+body.in-manufacturing .view:has(>#mfg-dock) #triad{bottom:calc(var(--mfg-h,25%) + 10px)}
+/* the sliders' menu: Group by and Status, two dropdowns (fixed beside its button: review8.js) */
+.mfg-viewmenu{position:fixed;z-index:1000;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;min-width:200px;max-width:calc(100vw - 16px);padding:10px 12px 12px;
+  border:1px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink);box-shadow:0 8px 22px #12171c33;font:300 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,monospace}
+.mfg-viewmenu[hidden]{display:none}
+.mfg-viewmenu label{display:flex;flex-direction:column;gap:4px}
+.mfg-viewmenu label[hidden]{display:none}
+.mfg-viewmenu span{color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.mfg-viewmenu select{min-height:30px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:inherit}
+.mfg-viewmenu select:focus{outline:none;border-color:var(--ink)}
+/* a phone, a tablet: the dock is a block of the panel, after the overview; the panel scrolls */
+@media(max-width:820px){
+  #ws-manufacturing:not([hidden]){display:block;overflow:visible}
+  #ws-manufacturing .mfg-methods{overflow:visible;min-height:0}
+  #ws-manufacturing #mfg-dock{position:static;height:auto}
+  #ws-manufacturing #mfg-dock .ew-sash{display:none}
+  #ws-manufacturing #mfg-dock .ew-dh{cursor:auto;user-select:auto;touch-action:pan-y}
+  #ws-manufacturing #mfg-dock .mfg-scroll{overflow:visible;padding:0 12px 14px}
+}
+/* the table: six columns */
+#mfg-dock .mfg-bom{container-type:inline-size;min-width:0}
+#mfg-dock .mfg-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;line-height:1.35;color:var(--ink)}
+#mfg-dock .mfg-table :is(th,td){padding:5px 6px;vertical-align:top;text-align:left;font-weight:300;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#mfg-dock .mfg-table thead th{position:sticky;top:0;z-index:2;padding:8px 6px 6px;background:var(--bg);color:var(--muted);font:500 9.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink);overflow-wrap:normal}
+#mfg-dock .mfg-table thead th:nth-child(2){width:40px}
+#mfg-dock .mfg-table thead th:nth-child(3){width:22%}
+#mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(3){width:20%}          /* (a method's rows: its name is the title's) */
+#mfg-dock .mfg-table thead th:nth-child(4){width:72px}
+#mfg-dock .mfg-table thead th:nth-child(5){width:84px}
+#mfg-dock .mfg-table thead th.pg-head{width:90px;padding-left:4px}
+#mfg-dock .mfg-table thead th.mfg-toolcol{width:40px}
+#mfg-dock .mfg-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+#mfg-dock .mfg-table tbody tr.mfg-row{cursor:pointer}
+#mfg-dock .mfg-table tbody tr.mfg-row>*{background:var(--bg)}
+#mfg-dock .mfg-table tbody tr.mfg-row:hover>*{background:var(--soft)}
+#mfg-dock .mfg-table tbody tr.mfg-row:has(button.is-selected)>*{background:color-mix(in srgb,var(--sel) 34%,var(--bg))}
+#mfg-dock .mfg-table tbody tr.mfg-row:has(button.is-partial)>:is(th,.pg-cell){box-shadow:inset 2px 0 0 var(--sel-edge)}
+#mfg-dock .mfg-table tbody tr.mfg-row:has(button.menu-target)>*{box-shadow:inset 0 1px 0 var(--sel-edge),inset 0 -1px 0 var(--sel-edge)}
+#mfg-dock .mfg-table tbody tr.mfg-row[hidden],#mfg-dock .mfg-table tbody tr.mfg-row.pg-out{display:none}
+#mfg-dock .mfg-pick{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#mfg-dock .mfg-pick:focus-visible{outline:2px solid var(--sel-edge);outline-offset:1px}
+#mfg-dock .mfg-table :is(.mfg-pick,.mfg-plain) .mfg-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}          /* (300 as the body; a chosen row 500: the shared row look) */
+#mfg-dock .mfg-table tr.is-lit .mfg-name::before{content:'';display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:#ed621e;vertical-align:middle}
+#mfg-dock .mfg-table .mfg-meta{display:block;color:var(--muted);font-size:10px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mfg-dock .mfg-table .mfg-maker a{color:var(--link);text-decoration:none}          /* (a bought part's number: its maker's page) */
+#mfg-dock .mfg-table .mfg-maker a:hover{text-decoration:underline}
+#mfg-dock .mfg-files{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+#mfg-dock .mfg-src .mfg-how{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mfg-dock .mfg-src small{display:flex;min-width:0;color:var(--muted);font-size:10px;white-space:nowrap}
+#mfg-dock .mfg-src small>*{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#mfg-dock .mfg-src small>.mfg-region{flex:none;white-space:pre}          /* (the supplier shortened, never past its cell; its country always shown) */
+#mfg-dock .mfg-src a{color:var(--link);text-decoration:none}
+#mfg-dock .mfg-src a:hover{text-decoration:underline}
+#mfg-dock .mfg-table:has(th.mfg-toolcol) .mfg-src:has(small) .mfg-how{display:none}          /* (a method's rows: the method is the title's; its supplier and country are what the row adds) */
+#mfg-dock .mfg-table:has(th.mfg-toolcol) .mfg-src small{color:var(--ink);font-size:11px}
+#mfg-dock .mfg-table:has(th.mfg-toolcol) .mfg-src small>.mfg-region{color:var(--muted)}
+#mfg-dock .mfg-total .mfg-x{display:block;color:var(--muted);font-size:9.5px}
+#mfg-dock .mfg-total .mfg-x:not(.mfg-from){display:none}          /* (the unit price has its column; folded under the total where it has none) */
+#mfg-dock .mfg-total .mfg-from{font-style:italic}          /* (another supplier's quote than the one in Source: an estimate) */
+#mfg-dock .mfg-word{color:var(--muted);font-size:10px}
+#mfg-dock .mfg-table td.pg-cell{padding-left:4px;padding-right:0;white-space:nowrap;overflow-wrap:normal}
+#mfg-dock .mfg-table td.pg-cell .pg-status{flex-wrap:wrap}
+#mfg-dock .mfg-table td.mfg-tools{padding:3px 4px;text-align:right}
+/* a group: its name, its rows (and those to price), its subtotal in the Total column; the foot: the unit's total */
+#mfg-dock .mfg-table tbody[hidden]{display:none}
+#mfg-dock .mfg-table .mfg-grouprow>*{padding:14px 6px 5px;border-bottom:1px solid var(--ink);background:var(--bg)}
+#mfg-dock .mfg-table .mfg-grouprow .mfg-gname{font:800 11px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#mfg-dock .mfg-table .mfg-gcount{margin-left:8px;color:var(--muted);font-size:10px;letter-spacing:0;text-transform:none}
+#mfg-dock .mfg-table .mfg-sub{font-weight:500}
+#mfg-dock .mfg-table tfoot>tr>*{padding:9px 6px 8px;border-top:2px solid var(--ink);border-bottom:0;background:var(--bg)}
+#mfg-dock .mfg-table tfoot .mfg-gname{font:800 11.5px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#mfg-dock .mfg-table tfoot .mfg-sub{font-size:13px}
+#mfg-dock .mfg-cur{margin:6px 0 0;color:var(--muted);font-size:10.5px}
+#mfg-dock .mfg-cur:empty{display:none}
+/* below the All components table: the automatic status items folded under one Status line, with the resolved records (a project: its wires to cut) */
+#mfg-dock .mfg-bomend{margin-top:14px}
+#mfg-dock .mfg-bomend[hidden]{display:none}
+/* under 600 px: the unit price under the total, its column kept at no width (never removed: the group and foot rows span the columns before it) */
+@container (max-width:599px){
+  #mfg-dock .mfg-table thead th.mfg-unit{width:0}
+  #mfg-dock .mfg-table .mfg-unit{padding-left:0;padding-right:0;overflow:hidden;visibility:hidden}
+  #mfg-dock .mfg-table thead th:nth-child(2){width:36px}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(3){width:18%}
+  #mfg-dock .mfg-table thead th:nth-child(5){width:80px}
+  #mfg-dock .mfg-table thead th.pg-head{width:86px}
+  #mfg-dock .mfg-table thead th.mfg-toolcol{width:34px}
+  #mfg-dock .mfg-total .mfg-x:not(.mfg-from){display:block}
+}
+/* under 470 px: the same header row and columns on a grid; each row's status under its name */
+@container (max-width:469px){
+  #mfg-dock .mfg-table,#mfg-dock .mfg-table :is(thead,tbody,tfoot){display:block}
+  #mfg-dock .mfg-table tr{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,26%) 82px}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr{grid-template-columns:minmax(0,1fr) 34px minmax(0,22%) 82px 36px}
+  #mfg-dock .mfg-table thead{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ink)}
+  #mfg-dock .mfg-table thead th:nth-child(n),#mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(n){position:static;width:auto;border-bottom:0}          /* (the grid's columns size them; the head row sticks as one) */
+  #mfg-dock .mfg-table thead tr{grid-template-areas:"name qty src total"}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) thead tr{grid-template-areas:"name qty src total tools"}
+  #mfg-dock .mfg-table thead th:nth-child(1){grid-area:name}
+  #mfg-dock .mfg-table thead th:nth-child(2){grid-area:qty}
+  #mfg-dock .mfg-table thead th:nth-child(3){grid-area:src}
+  #mfg-dock .mfg-table thead th:nth-child(5){grid-area:total}
+  #mfg-dock .mfg-table thead th.mfg-toolcol{grid-area:tools}
+  #mfg-dock .mfg-table :is(thead th.mfg-unit,thead th.pg-head,tr.mfg-row>.mfg-unit){display:none}          /* (the status: under each name) */
+  #mfg-dock .mfg-table tr.mfg-row{grid-template-areas:"name qty src total" "st qty src total";border-bottom:1px solid var(--line)}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr.mfg-row{grid-template-areas:"name qty src total tools" "st qty src total tools"}
+  #mfg-dock .mfg-table tr.mfg-row>*{border-bottom:0}
+  #mfg-dock .mfg-table tr.mfg-row>th{grid-area:name}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty{grid-area:qty}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-src{grid-area:src}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-total{grid-area:total}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-tools{grid-area:tools}
+  #mfg-dock .mfg-table tr.mfg-row>.pg-cell{grid-area:st;padding:0 6px 6px}
+  #mfg-dock .mfg-table tr.mfg-row:has(.pg-cell .pg-status)>th{padding-bottom:4px}
+  #mfg-dock .mfg-table tbody tr.mfg-row:is([hidden],.pg-out){display:none}
+  #mfg-dock .mfg-table tbody tr.mfg-row:has(button.menu-target)>*{box-shadow:none}
+  #mfg-dock .mfg-table tbody tr.mfg-row:has(button.menu-target){outline:1px solid var(--sel-edge);outline-offset:-1px}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr){grid-template-areas:"g g g sub"}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) :is(.mfg-grouprow,tfoot>tr){grid-template-areas:"g g g sub ."}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>th{grid-area:g}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>.mfg-sub{grid-area:sub}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>td:not(.mfg-sub){display:none}
+  #mfg-dock .mfg-table .mfg-grouprow>*{border-bottom:0}
+  #mfg-dock .mfg-table .mfg-grouprow{border-bottom:1px solid var(--ink)}
+  #mfg-dock .mfg-table tfoot>tr>*{border-top:0}
+  #mfg-dock .mfg-table tfoot>tr{border-top:2px solid var(--ink)}
+}
+/* a phone (under 380 px): each row a small card: its name and status, then its quantity, source and total */
+@container (max-width:379px){
+  #mfg-dock .mfg-table thead{display:none}
+  #mfg-dock .mfg-table tr.mfg-row{grid-template-columns:30px minmax(0,1fr) auto auto;grid-template-areas:"name name st tools" "qty src total total";gap:2px 8px;padding:7px 0}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr.mfg-row{grid-template-columns:30px minmax(0,1fr) auto auto;grid-template-areas:"name name st tools" "qty src total total"}
+  #mfg-dock .mfg-table tr.mfg-row>*{padding:0;border:0;min-width:0}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty{text-align:left;color:var(--muted)}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty::before{content:'×'}
+  #mfg-dock .mfg-table tr.mfg-row>.pg-cell{text-align:right;padding:0}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr){display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>:empty{display:none}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>th{flex:1 1 auto;min-width:0}
+}
+/* (14 Dec: checkboxes to select several components) a row's box, the header's for all of them */
+#print-parts .mfg-check{width:14px;height:14px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--ink);cursor:pointer}
+#print-parts th .mfg-check-all{margin-right:8px}
+#print-parts tbody th[scope=row]:has(>.mfg-check){position:relative;padding-left:24px}
+#print-parts tbody th[scope=row]>.mfg-check{position:absolute;left:3px;top:50%;margin:-7px 0 0}

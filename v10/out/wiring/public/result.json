@@ -1,0 +1,2209 @@
+{
+ "audit": {
+  "bend_violations": [],
+  "failed": [],
+  "wire_overlaps": []
+ },
+ "cut_list": [
+  {
+   "bends": 2,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 95.0,
+   "factory_lead": false,
+   "frm": "ctrl.A",
+   "frm_name": "UBOX phase A (12 cm lead, 4 mm bullet)",
+   "gauge": "10 AWG",
+   "id": "PA",
+   "label": "PA",
+   "min_bend_mm": 6.1,
+   "name": "Ubox phase A (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+   "net": "PA",
+   "od_mm": 5.5,
+   "route_mm": 75.4,
+   "spec": "10 AWG factory lead, cut and its bullet re-soldered if long",
+   "status": "routed",
+   "tag": "PA UBOX>BULLET A 10 AWG",
+   "to": "bul_a.f",
+   "to_name": "BULLET A female, the Ubox lead"
+  },
+  {
+   "bends": 2,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 50.0,
+   "factory_lead": false,
+   "frm": "bul_a.m",
+   "frm_name": "BULLET A male, the motor lead",
+   "gauge": "12 AWG",
+   "id": "MA",
+   "label": "MA",
+   "min_bend_mm": 6.0,
+   "name": "motor lead (grommet position B) to bullet pair A",
+   "net": "MA",
+   "od_mm": 4.2,
+   "route_mm": 29.6,
+   "spec": "12 AWG, the motor's own lead cut to length, its 4 mm male bullet soldered on",
+   "status": "routed",
+   "tag": "MA BULLET A>GROMMET 12 AWG",
+   "to": "grommet.B",
+   "to_name": "GROMMET motor phase B"
+  },
+  {
+   "bends": 3,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 70.0,
+   "factory_lead": false,
+   "frm": "ctrl.B",
+   "frm_name": "UBOX phase B (12 cm lead, 4 mm bullet)",
+   "gauge": "10 AWG",
+   "id": "PB",
+   "label": "PB",
+   "min_bend_mm": 6.5,
+   "name": "Ubox phase B (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+   "net": "PB",
+   "od_mm": 5.5,
+   "route_mm": 48.1,
+   "spec": "10 AWG factory lead, cut and its bullet re-soldered if long",
+   "status": "routed",
+   "tag": "PB UBOX>BULLET B 10 AWG",
+   "to": "bul_b.f",
+   "to_name": "BULLET B female, the Ubox lead"
+  },
+  {
+   "bends": 2,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 45.0,
+   "factory_lead": false,
+   "frm": "bul_b.m",
+   "frm_name": "BULLET B male, the motor lead",
+   "gauge": "12 AWG",
+   "id": "MB",
+   "label": "MB",
+   "min_bend_mm": 6.0,
+   "name": "motor lead (grommet position A) to bullet pair B",
+   "net": "MB",
+   "od_mm": 4.2,
+   "route_mm": 27.1,
+   "spec": "12 AWG, the motor's own lead cut to length, its 4 mm male bullet soldered on",
+   "status": "routed",
+   "tag": "MB BULLET B>GROMMET 12 AWG",
+   "to": "grommet.A",
+   "to_name": "GROMMET motor phase A"
+  },
+  {
+   "bends": 2,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 50.0,
+   "factory_lead": false,
+   "frm": "ctrl.C",
+   "frm_name": "UBOX phase C (12 cm lead, 4 mm bullet)",
+   "gauge": "10 AWG",
+   "id": "PC",
+   "label": "PC",
+   "min_bend_mm": 6.1,
+   "name": "Ubox phase C (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+   "net": "PC",
+   "od_mm": 5.5,
+   "route_mm": 30.6,
+   "spec": "10 AWG factory lead, cut and its bullet re-soldered if long",
+   "status": "routed",
+   "tag": "PC UBOX>BULLET C 10 AWG",
+   "to": "bul_c.f",
+   "to_name": "BULLET C female, the Ubox lead"
+  },
+  {
+   "bends": 2,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 40.0,
+   "factory_lead": false,
+   "frm": "bul_c.m",
+   "frm_name": "BULLET C male, the motor lead",
+   "gauge": "12 AWG",
+   "id": "MC",
+   "label": "MC",
+   "min_bend_mm": 6.0,
+   "name": "motor lead (grommet position C) to bullet pair C",
+   "net": "MC",
+   "od_mm": 4.2,
+   "route_mm": 22.0,
+   "spec": "12 AWG, the motor's own lead cut to length, its 4 mm male bullet soldered on",
+   "status": "routed",
+   "tag": "MC BULLET C>GROMMET 12 AWG",
+   "to": "grommet.C",
+   "to_name": "GROMMET motor phase C"
+  },
+  {
+   "bends": 4,
+   "color": "white",
+   "current_A": 0.0,
+   "cut_mm": 130.0,
+   "factory_lead": false,
+   "frm": "grommet.S",
+   "frm_name": "GROMMET motor sensor",
+   "gauge": "6 x 28 AWG",
+   "id": "SEN",
+   "label": "SEN",
+   "min_bend_mm": 3.9,
+   "name": "motor sensor to the Ubox HALL port",
+   "net": "SEN",
+   "od_mm": 4.0,
+   "route_mm": 106.6,
+   "spec": "6-wire sensor cable",
+   "status": "routed",
+   "tag": "SEN GROMMET>UBOX 6 x 28 AWG",
+   "to": "ctrl.HALL",
+   "to_name": "UBOX HALL (JST, on top)"
+  },
+  {
+   "bends": 5,
+   "color": "white",
+   "current_A": 0.0,
+   "cut_mm": 155.0,
+   "factory_lead": false,
+   "frm": "ctrl.COMM",
+   "frm_name": "UBOX COMM (JST, on top)",
+   "gauge": "4 x 26 AWG",
+   "id": "COM",
+   "label": "COM",
+   "min_bend_mm": 4.9,
+   "name": "Ubox COMM to the receiver",
+   "net": "COM",
+   "od_mm": 2.4,
+   "route_mm": 130.2,
+   "spec": "JST 4-wire",
+   "status": "routed",
+   "tag": "COM UBOX>RX 4 x 26 AWG",
+   "to": "rx.comm",
+   "to_name": "RX receiver lead (out of its top edge, along it to the left: the button is 6 mm above)"
+  },
+  {
+   "bends": 2,
+   "color": "red",
+   "current_A": 40.0,
+   "cut_mm": 55.0,
+   "factory_lead": false,
+   "frm": "xt90_hrn.h+",
+   "frm_name": "XT90-S harness +",
+   "gauge": "10 AWG",
+   "id": "UB+",
+   "label": "UB+",
+   "min_bend_mm": 7.0,
+   "name": "The Ubox's battery lead + into the XT90-S male's + cup (solder, heat shrink)",
+   "net": "UB+",
+   "od_mm": 5.5,
+   "route_mm": 35.2,
+   "spec": "the Ubox's own 10 AWG battery lead (12 cm: its XT90 plug cut off, the lead cut to its length on the cut list), soldered into the XT90-S male's + cup",
+   "status": "routed",
+   "tag": "UB+ XT90-S>UBOX 10 AWG",
+   "to": "ctrl.B+",
+   "to_name": "UBOX battery + (12 cm lead, XT90)"
+  },
+  {
+   "bends": 5,
+   "color": "black",
+   "current_A": 40.0,
+   "cut_mm": 85.0,
+   "factory_lead": false,
+   "frm": "xt90_hrn.h-",
+   "frm_name": "XT90-S harness -",
+   "gauge": "10 AWG",
+   "id": "UB-",
+   "label": "UB-",
+   "min_bend_mm": 5.6,
+   "name": "The Ubox's battery lead - into the XT90-S male's - cup (solder, heat shrink)",
+   "net": "UB-",
+   "od_mm": 5.5,
+   "route_mm": 63.4,
+   "spec": "the Ubox's own 10 AWG battery lead (12 cm: its XT90 plug cut off, the lead cut to its length on the cut list), soldered into the XT90-S male's - cup",
+   "status": "routed",
+   "tag": "UB- XT90-S>UBOX 10 AWG",
+   "to": "ctrl.B-",
+   "to_name": "UBOX battery - (12 cm lead, XT90)"
+  },
+  {
+   "bends": 4,
+   "color": "black",
+   "current_A": 0.0,
+   "cut_mm": 115.0,
+   "factory_lead": false,
+   "frm": "ctrl.PWR",
+   "frm_name": "UBOX PWR.BTN (JST, on top)",
+   "gauge": "4 x 26 AWG",
+   "id": "BTN",
+   "label": "BTN",
+   "min_bend_mm": 3.2,
+   "name": "Ubox PWR.BTN to its latching button (panel)",
+   "net": "BTN",
+   "od_mm": 3.0,
+   "route_mm": 91.0,
+   "spec": "the button's own lead (GH1.25, 4 wires)",
+   "status": "routed",
+   "tag": "BTN UBOX>BUTTON 4 x 26 AWG",
+   "to": "button.p",
+   "to_name": "BUTTON button lead"
+  }
+ ],
+ "files": {
+  "cables": "cables.stl",
+  "cut_list": "cut_list.csv",
+  "schematic_pdf": "schematic.pdf",
+  "schematic_svg": "schematic.svg"
+ },
+ "key": "f677be5994ad5f23",
+ "name": "V9 - public kit (4pack, Ubox button only)",
+ "ok": true,
+ "parts": {
+  "bul_a": {
+   "box": [
+    [
+     326.0,
+     132.5,
+     -59.5
+    ],
+    [
+     358.0,
+     139.5,
+     -52.5
+    ]
+   ],
+   "cad": "pub_bul_pa",
+   "pins": {
+    "f": {
+     "at": [
+      358.0,
+      136.0,
+      -56.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "female, the Ubox lead"
+    },
+    "m": {
+     "at": [
+      326.0,
+      136.0,
+      -56.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "male, the motor lead"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     326.0,
+     132.5,
+     -59.5
+    ]
+   }
+  },
+  "bul_b": {
+   "box": [
+    [
+     326.0,
+     122.5,
+     -59.5
+    ],
+    [
+     358.0,
+     129.5,
+     -52.5
+    ]
+   ],
+   "cad": "pub_bul_pb",
+   "pins": {
+    "f": {
+     "at": [
+      358.0,
+      126.0,
+      -56.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "female, the Ubox lead"
+    },
+    "m": {
+     "at": [
+      326.0,
+      126.0,
+      -56.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "male, the motor lead"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     326.0,
+     122.5,
+     -59.5
+    ]
+   }
+  },
+  "bul_c": {
+   "box": [
+    [
+     326.0,
+     108.5,
+     -59.5
+    ],
+    [
+     358.0,
+     115.5,
+     -52.5
+    ]
+   ],
+   "cad": "pub_bul_pc",
+   "pins": {
+    "f": {
+     "at": [
+      358.0,
+      112.0,
+      -56.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "female, the Ubox lead"
+    },
+    "m": {
+     "at": [
+      326.0,
+      112.0,
+      -56.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "male, the motor lead"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     326.0,
+     108.5,
+     -59.5
+    ]
+   }
+  },
+  "button": {
+   "box": [
+    [
+     488.257,
+     129.0,
+     -29.0
+    ],
+    [
+     515.457,
+     145.0,
+     -13.0
+    ]
+   ],
+   "cad": "pub_button",
+   "pins": {
+    "p": {
+     "at": [
+      488.257,
+      137.0,
+      -21.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "button lead"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     488.2573,
+     129.0,
+     -29.0
+    ]
+   }
+  },
+  "ctrl": {
+   "box": [
+    [
+     364.35,
+     92.5,
+     -83.7
+    ],
+    [
+     466.35,
+     149.5,
+     -62.7
+    ]
+   ],
+   "cad": "pub_ctrl",
+   "pins": {
+    "A": {
+     "at": [
+      414.35,
+      119.5,
+      -62.7
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "phase A (12 cm lead, 4 mm bullet)"
+    },
+    "B": {
+     "at": [
+      397.35,
+      119.5,
+      -62.7
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "phase B (12 cm lead, 4 mm bullet)"
+    },
+    "B+": {
+     "at": [
+      466.35,
+      105.5,
+      -76.7
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "battery + (12 cm lead, XT90)"
+    },
+    "B-": {
+     "at": [
+      466.35,
+      119.5,
+      -76.7
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "battery - (12 cm lead, XT90)"
+    },
+    "C": {
+     "at": [
+      381.35,
+      119.5,
+      -62.7
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "phase C (12 cm lead, 4 mm bullet)"
+    },
+    "COMM": {
+     "at": [
+      406.35,
+      143.5,
+      -62.7
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "COMM (JST, on top)"
+    },
+    "HALL": {
+     "at": [
+      378.35,
+      143.5,
+      -62.7
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "HALL (JST, on top)"
+    },
+    "PWR": {
+     "at": [
+      438.35,
+      143.5,
+      -62.7
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "PWR.BTN (JST, on top)"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": "left_wall",
+    "t": [
+     466.35,
+     149.5,
+     -83.7
+    ]
+   }
+  },
+  "grommet": {
+   "box": [
+    [
+     299.457,
+     104.0,
+     -70.3
+    ],
+    [
+     305.957,
+     124.6,
+     -49.7
+    ]
+   ],
+   "pins": {
+    "A": {
+     "at": [
+      305.957,
+      111.3,
+      -57.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "motor phase A"
+    },
+    "B": {
+     "at": [
+      305.957,
+      117.3,
+      -57.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "motor phase B"
+    },
+    "C": {
+     "at": [
+      305.957,
+      111.3,
+      -63.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "motor phase C"
+    },
+    "S": {
+     "at": [
+      305.957,
+      117.3,
+      -63.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "motor sensor"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     299.4573,
+     104.0,
+     -70.3
+    ]
+   }
+  },
+  "pack_1": {
+   "box": [
+    [
+     313.0,
+     105.0,
+     -48.35
+    ],
+    [
+     390.0,
+     148.0,
+     15.65
+    ]
+   ],
+   "cad": "pub_pack_1",
+   "pins": {
+    "lead": {
+     "at": [
+      313.0,
+      126.5,
+      -16.35
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "leads"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     313.0,
+     105.0,
+     -48.35
+    ]
+   }
+  },
+  "pack_2": {
+   "box": [
+    [
+     313.0,
+     105.0,
+     16.15
+    ],
+    [
+     390.0,
+     148.0,
+     80.15
+    ]
+   ],
+   "cad": "pub_pack_2",
+   "pins": {
+    "lead": {
+     "at": [
+      313.0,
+      126.5,
+      48.15
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "leads"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     313.0,
+     105.0,
+     16.15
+    ]
+   }
+  },
+  "pack_3": {
+   "box": [
+    [
+     390.0,
+     105.0,
+     -48.35
+    ],
+    [
+     467.0,
+     148.0,
+     15.65
+    ]
+   ],
+   "cad": "pub_pack_3",
+   "pins": {
+    "lead": {
+     "at": [
+      467.0,
+      126.5,
+      -16.35
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "leads"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     390.0,
+     105.0,
+     -48.35
+    ]
+   }
+  },
+  "pack_4": {
+   "box": [
+    [
+     390.0,
+     105.0,
+     16.15
+    ],
+    [
+     467.0,
+     148.0,
+     80.15
+    ]
+   ],
+   "cad": "pub_pack_4",
+   "pins": {
+    "lead": {
+     "at": [
+      467.0,
+      126.5,
+      48.15
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "leads"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     390.0,
+     105.0,
+     16.15
+    ]
+   }
+  },
+  "rx": {
+   "box": [
+    [
+     508.457,
+     103.0,
+     -38.5
+    ],
+    [
+     513.457,
+     123.0,
+     4.5
+    ]
+   ],
+   "pins": {
+    "comm": {
+     "at": [
+      510.957,
+      124.6,
+      -26.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "receiver lead (out of its top edge, along it to the left: the button is 6 mm above)"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     508.4573,
+     103.0,
+     -38.5
+    ]
+   }
+  },
+  "xt90_hrn": {
+   "box": [
+    [
+     413.0,
+     90.5,
+     -61.2
+    ],
+    [
+     467.0,
+     111.5,
+     -51.0
+    ]
+   ],
+   "cad": "pub_xt90_hrn",
+   "pins": {
+    "b+": {
+     "at": [
+      413.0,
+      105.5,
+      -56.1
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "battery +"
+    },
+    "b-": {
+     "at": [
+      413.0,
+      96.5,
+      -56.1
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "battery -"
+    },
+    "h+": {
+     "at": [
+      467.0,
+      105.5,
+      -56.1
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "harness +"
+    },
+    "h-": {
+     "at": [
+      467.0,
+      96.5,
+      -56.1
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "harness -"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     413.0,
+     90.5,
+     -61.2
+    ]
+   }
+  }
+ },
+ "placement": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "extra_room": {},
+    "failed": [],
+    "overlaps": 0
+   }
+  ],
+  "candidates": {
+   "bul_a": 1,
+   "bul_b": 1,
+   "bul_c": 1,
+   "button": 1,
+   "ctrl": 1,
+   "grommet": 1,
+   "pack_1": 1,
+   "pack_2": 1,
+   "pack_3": 1,
+   "pack_4": 1,
+   "rx": 1,
+   "xt90_hrn": 1
+  },
+  "cost": 4047.6518973748716,
+  "failed": [],
+  "orders_tried": [
+   {
+    "failed": [],
+    "order": []
+   }
+  ],
+  "temperature_C": {
+   "ctrl": 66.5
+  }
+ },
+ "seconds": 48.7,
+ "steps": [
+  {
+   "box": [
+    [
+     488.26,
+     129.0,
+     -29.0
+    ],
+    [
+     515.46,
+     145.0,
+     -13.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 1,
+   "name": "Power button: the Ubox's latching button \u00d816 in its guard (panel)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "button",
+   "show": [
+    "button"
+   ]
+  },
+  {
+   "box": [
+    [
+     326.0,
+     132.5,
+     -59.5
+    ],
+    [
+     358.0,
+     139.5,
+     -52.5
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 2,
+   "name": "Bullet pair 4 mm, phase A (male + female in heat shrink, \u00d87 x 32)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "bul_a",
+   "show": [
+    "bul_a"
+   ]
+  },
+  {
+   "box": [
+    [
+     313.0,
+     105.0,
+     -48.35
+    ],
+    [
+     390.0,
+     148.0,
+     15.65
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 3,
+   "name": "Pack 1: iFlight Fullsend 6S 4000 mAh (77 x 64 x 43), 88.8 Wh",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "pack_1",
+   "show": [
+    "pack_1"
+   ]
+  },
+  {
+   "box": [
+    [
+     313.0,
+     105.0,
+     16.15
+    ],
+    [
+     390.0,
+     148.0,
+     80.15
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 4,
+   "name": "Pack 2: iFlight Fullsend 6S 4000 mAh (77 x 64 x 43), 88.8 Wh",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "pack_2",
+   "show": [
+    "pack_2"
+   ]
+  },
+  {
+   "box": [
+    [
+     390.0,
+     105.0,
+     -48.35
+    ],
+    [
+     467.0,
+     148.0,
+     15.65
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 5,
+   "name": "Pack 3: iFlight Fullsend 6S 4000 mAh (77 x 64 x 43), 88.8 Wh",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "pack_3",
+   "show": [
+    "pack_3"
+   ]
+  },
+  {
+   "box": [
+    [
+     390.0,
+     105.0,
+     16.15
+    ],
+    [
+     467.0,
+     148.0,
+     80.15
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 6,
+   "name": "Pack 4: iFlight Fullsend 6S 4000 mAh (77 x 64 x 43), 88.8 Wh",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "pack_4",
+   "show": [
+    "pack_4"
+   ]
+  },
+  {
+   "box": [
+    [
+     326.0,
+     122.5,
+     -59.5
+    ],
+    [
+     358.0,
+     129.5,
+     -52.5
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 7,
+   "name": "Bullet pair 4 mm, phase B (male + female in heat shrink, \u00d87 x 32)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "bul_b",
+   "show": [
+    "bul_b"
+   ]
+  },
+  {
+   "box": [
+    [
+     364.35,
+     92.5,
+     -83.7
+    ],
+    [
+     466.35,
+     149.5,
+     -62.7
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 8,
+   "name": "Controller Spintend Ubox ALU 85V 150A (102 x 57 x 21; its three 12 cm 10 AWG phase leads leave the broad top face, the 12 cm battery leads one end: live listing and photos read 9 Dec 2026)",
+   "note": "fixed by the design",
+   "on": "left_wall",
+   "part": "ctrl",
+   "show": [
+    "ctrl"
+   ]
+  },
+  {
+   "box": [
+    [
+     299.46,
+     104.0,
+     -70.3
+    ],
+    [
+     305.96,
+     124.6,
+     -49.7
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 9,
+   "name": "Bulkhead grommet (motor leads)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "grommet",
+   "show": [
+    "grommet"
+   ]
+  },
+  {
+   "box": [
+    [
+     508.46,
+     103.0,
+     -38.5
+    ],
+    [
+     513.46,
+     123.0,
+     4.5
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 10,
+   "name": "Remote receiver (VX3)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "rx",
+   "show": [
+    "rx"
+   ]
+  },
+  {
+   "box": [
+    [
+     326.0,
+     108.5,
+     -59.5
+    ],
+    [
+     358.0,
+     115.5,
+     -52.5
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 11,
+   "name": "Bullet pair 4 mm, phase C (male + female in heat shrink, \u00d87 x 32)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "bul_c",
+   "show": [
+    "bul_c"
+   ]
+  },
+  {
+   "box": [
+    [
+     413.0,
+     90.5,
+     -61.2
+    ],
+    [
+     467.0,
+     111.5,
+     -51.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 12,
+   "name": "XT90-S pair (battery half + harness half, mated)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "xt90_hrn",
+   "show": [
+    "xt90_hrn"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "ctrl.PWR",
+   "gauge": "4 x 26 AWG",
+   "kind": "wire",
+   "label": "BTN",
+   "length_mm": 91.0,
+   "lies_on": [],
+   "n": 13,
+   "name": "Ubox PWR.BTN to its latching button (panel)",
+   "show": [
+    "ctrl",
+    "button"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "button.p",
+   "wire": "BTN",
+   "wires_shown": [
+    "BTN"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "white",
+   "frm": "ctrl.COMM",
+   "gauge": "4 x 26 AWG",
+   "kind": "wire",
+   "label": "COM",
+   "length_mm": 130.2,
+   "lies_on": [
+    "BTN"
+   ],
+   "n": 14,
+   "name": "Ubox COMM to the receiver",
+   "show": [
+    "ctrl",
+    "rx"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "rx.comm",
+   "wire": "COM",
+   "wires_shown": [
+    "COM"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "white",
+   "frm": "grommet.S",
+   "gauge": "6 x 28 AWG",
+   "kind": "wire",
+   "label": "SEN",
+   "length_mm": 106.6,
+   "lies_on": [],
+   "n": 15,
+   "name": "motor sensor to the Ubox HALL port",
+   "show": [
+    "grommet",
+    "ctrl"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "ctrl.HALL",
+   "wire": "SEN",
+   "wires_shown": [
+    "SEN"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "ctrl.A",
+   "gauge": "10 AWG",
+   "kind": "wire",
+   "label": "PA",
+   "length_mm": 75.4,
+   "lies_on": [
+    "COM",
+    "SEN"
+   ],
+   "n": 16,
+   "name": "Ubox phase A (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+   "show": [
+    "ctrl",
+    "bul_a"
+   ],
+   "terminations": [
+    "lead",
+    "terminal"
+   ],
+   "to": "bul_a.f",
+   "wire": "PA",
+   "wires_shown": [
+    "PA"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "bul_a.m",
+   "gauge": "12 AWG",
+   "kind": "wire",
+   "label": "MA",
+   "length_mm": 29.6,
+   "lies_on": [],
+   "n": 17,
+   "name": "motor lead (grommet position B) to bullet pair A",
+   "show": [
+    "bul_a",
+    "grommet"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "grommet.B",
+   "wire": "MA",
+   "wires_shown": [
+    "MA"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "ctrl.B",
+   "gauge": "10 AWG",
+   "kind": "wire",
+   "label": "PB",
+   "length_mm": 48.1,
+   "lies_on": [
+    "PA",
+    "SEN"
+   ],
+   "n": 18,
+   "name": "Ubox phase B (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+   "show": [
+    "ctrl",
+    "bul_b"
+   ],
+   "terminations": [
+    "lead",
+    "terminal"
+   ],
+   "to": "bul_b.f",
+   "wire": "PB",
+   "wires_shown": [
+    "PB"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "bul_b.m",
+   "gauge": "12 AWG",
+   "kind": "wire",
+   "label": "MB",
+   "length_mm": 27.1,
+   "lies_on": [
+    "MA"
+   ],
+   "n": 19,
+   "name": "motor lead (grommet position A) to bullet pair B",
+   "show": [
+    "bul_b",
+    "grommet"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "grommet.A",
+   "wire": "MB",
+   "wires_shown": [
+    "MB"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "ctrl.C",
+   "gauge": "10 AWG",
+   "kind": "wire",
+   "label": "PC",
+   "length_mm": 30.6,
+   "lies_on": [
+    "PA",
+    "PB",
+    "SEN"
+   ],
+   "n": 20,
+   "name": "Ubox phase C (its 12 cm factory lead with its 4 mm female bullet) to its bullet pair",
+   "show": [
+    "ctrl",
+    "bul_c"
+   ],
+   "terminations": [
+    "lead",
+    "terminal"
+   ],
+   "to": "bul_c.f",
+   "wire": "PC",
+   "wires_shown": [
+    "PC"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "xt90_hrn.h-",
+   "gauge": "10 AWG",
+   "kind": "wire",
+   "label": "UB-",
+   "length_mm": 63.4,
+   "lies_on": [
+    "BTN",
+    "COM"
+   ],
+   "n": 21,
+   "name": "The Ubox's battery lead - into the XT90-S male's - cup (solder, heat shrink)",
+   "show": [
+    "xt90_hrn",
+    "ctrl"
+   ],
+   "terminations": [
+    "terminal",
+    "lead"
+   ],
+   "to": "ctrl.B-",
+   "wire": "UB-",
+   "wires_shown": [
+    "UB-"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "bul_c.m",
+   "gauge": "12 AWG",
+   "kind": "wire",
+   "label": "MC",
+   "length_mm": 22.0,
+   "lies_on": [
+    "MA",
+    "MB",
+    "SEN"
+   ],
+   "n": 22,
+   "name": "motor lead (grommet position C) to bullet pair C",
+   "show": [
+    "bul_c",
+    "grommet"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "grommet.C",
+   "wire": "MC",
+   "wires_shown": [
+    "MC"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "red",
+   "frm": "xt90_hrn.h+",
+   "gauge": "10 AWG",
+   "kind": "wire",
+   "label": "UB+",
+   "length_mm": 35.2,
+   "lies_on": [
+    "BTN",
+    "COM",
+    "UB-"
+   ],
+   "n": 23,
+   "name": "The Ubox's battery lead + into the XT90-S male's + cup (solder, heat shrink)",
+   "show": [
+    "xt90_hrn",
+    "ctrl"
+   ],
+   "terminations": [
+    "terminal",
+    "lead"
+   ],
+   "to": "ctrl.B+",
+   "wire": "UB+",
+   "wires_shown": [
+    "UB+"
+   ]
+  }
+ ],
+ "version": "wiring 1.0",
+ "wires": {
+  "BTN": {
+   "items": {},
+   "length_mm": 91.03,
+   "method": "orthogonal",
+   "od_mm": 3.0,
+   "points": [
+    [
+     438.35,
+     143.5,
+     -62.7
+    ],
+    [
+     438.35,
+     143.5,
+     -52.25
+    ],
+    [
+     438.35,
+     137.0,
+     -52.25
+    ],
+    [
+     477.75,
+     137.0,
+     -52.25
+    ],
+    [
+     477.75,
+     137.0,
+     -21.0
+    ],
+    [
+     488.257,
+     137.0,
+     -21.0
+    ]
+   ],
+   "radii": [
+    3.25,
+    3.25,
+    5.0,
+    5.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "COM": {
+   "items": {},
+   "length_mm": 130.17,
+   "method": "planar, through others",
+   "od_mm": 2.4,
+   "points": [
+    [
+     406.35,
+     143.5,
+     -62.7
+    ],
+    [
+     406.35,
+     143.5,
+     -54.7
+    ],
+    [
+     417.25,
+     132.75,
+     -51.75
+    ],
+    [
+     483.25,
+     132.75,
+     -51.75
+    ],
+    [
+     502.75,
+     132.75,
+     -32.25
+    ],
+    [
+     510.957,
+     124.6,
+     -32.5
+    ],
+    [
+     510.957,
+     124.6,
+     -26.5
+    ]
+   ],
+   "radii": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    4.893
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "MA": {
+   "items": {},
+   "length_mm": 29.59,
+   "method": "direct",
+   "od_mm": 4.2,
+   "points": [
+    [
+     326.0,
+     136.0,
+     -56.0
+    ],
+    [
+     321.391,
+     136.0,
+     -56.0
+    ],
+    [
+     310.566,
+     117.3,
+     -57.5
+    ],
+    [
+     305.957,
+     117.3,
+     -57.5
+    ]
+   ],
+   "radii": [
+    6.0,
+    6.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "MB": {
+   "items": {},
+   "length_mm": 27.14,
+   "method": "direct",
+   "od_mm": 4.2,
+   "points": [
+    [
+     326.0,
+     126.0,
+     -56.0
+    ],
+    [
+     321.391,
+     126.0,
+     -56.0
+    ],
+    [
+     312.37,
+     111.3,
+     -57.5
+    ],
+    [
+     305.957,
+     111.3,
+     -57.5
+    ]
+   ],
+   "radii": [
+    6.0,
+    6.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "MC": {
+   "items": {},
+   "length_mm": 21.96,
+   "method": "direct",
+   "od_mm": 4.2,
+   "points": [
+    [
+     326.0,
+     112.0,
+     -56.0
+    ],
+    [
+     323.196,
+     112.0,
+     -56.0
+    ],
+    [
+     310.566,
+     111.3,
+     -63.5
+    ],
+    [
+     305.957,
+     111.3,
+     -63.5
+    ]
+   ],
+   "radii": [
+    6.0,
+    6.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "PA": {
+   "items": {},
+   "length_mm": 75.42,
+   "method": "orthogonal",
+   "od_mm": 5.5,
+   "points": [
+    [
+     414.35,
+     119.5,
+     -62.7
+    ],
+    [
+     414.35,
+     119.5,
+     -53.7
+    ],
+    [
+     414.35,
+     136.0,
+     -56.0
+    ],
+    [
+     358.0,
+     136.0,
+     -56.0
+    ]
+   ],
+   "radii": [
+    6.092,
+    7.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "PB": {
+   "items": {},
+   "length_mm": 48.14,
+   "method": "planar",
+   "od_mm": 5.5,
+   "points": [
+    [
+     397.35,
+     119.5,
+     -62.7
+    ],
+    [
+     397.35,
+     119.5,
+     -53.7
+    ],
+    [
+     390.75,
+     126.25,
+     -53.75
+    ],
+    [
+     366.0,
+     126.0,
+     -56.0
+    ],
+    [
+     358.0,
+     126.0,
+     -56.0
+    ]
+   ],
+   "radii": [
+    6.549,
+    6.576,
+    7.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "PC": {
+   "items": {},
+   "length_mm": 30.61,
+   "method": "orthogonal",
+   "od_mm": 5.5,
+   "points": [
+    [
+     381.35,
+     119.5,
+     -62.7
+    ],
+    [
+     381.35,
+     119.5,
+     -53.7
+    ],
+    [
+     366.0,
+     112.0,
+     -56.0
+    ],
+    [
+     358.0,
+     112.0,
+     -56.0
+    ]
+   ],
+   "radii": [
+    6.121,
+    7.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "SEN": {
+   "items": {},
+   "length_mm": 106.61,
+   "method": "orthogonal",
+   "od_mm": 4.0,
+   "points": [
+    [
+     305.957,
+     117.3,
+     -63.5
+    ],
+    [
+     361.75,
+     117.3,
+     -63.5
+    ],
+    [
+     361.75,
+     143.5,
+     -63.5
+    ],
+    [
+     361.75,
+     143.5,
+     -55.7
+    ],
+    [
+     378.35,
+     143.5,
+     -55.7
+    ],
+    [
+     378.35,
+     143.5,
+     -62.7
+    ]
+   ],
+   "radii": [
+    4.0,
+    3.9,
+    3.9,
+    4.0
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "UB+": {
+   "items": {},
+   "length_mm": 35.24,
+   "method": "orthogonal, through others",
+   "od_mm": 5.5,
+   "points": [
+    [
+     467.0,
+     105.5,
+     -56.1
+    ],
+    [
+     477.0,
+     105.5,
+     -56.1
+    ],
+    [
+     477.0,
+     105.5,
+     -76.7
+    ],
+    [
+     466.35,
+     105.5,
+     -76.7
+    ]
+   ],
+   "radii": [
+    7.0,
+    7.0
+   ],
+   "rips": 1,
+   "status": "routed"
+  },
+  "UB-": {
+   "items": {},
+   "length_mm": 63.38,
+   "method": "planar",
+   "od_mm": 5.5,
+   "points": [
+    [
+     467.0,
+     96.5,
+     -56.1
+    ],
+    [
+     475.5,
+     96.5,
+     -56.1
+    ],
+    [
+     475.75,
+     103.25,
+     -49.75
+    ],
+    [
+     475.75,
+     116.75,
+     -49.75
+    ],
+    [
+     475.75,
+     123.25,
+     -56.25
+    ],
+    [
+     473.85,
+     119.5,
+     -76.7
+    ],
+    [
+     466.35,
+     119.5,
+     -76.7
+    ]
+   ],
+   "radii": [
+    5.586,
+    6.353,
+    7.0,
+    7.0,
+    6.026
+   ],
+   "rips": 2,
+   "status": "routed"
+  }
+ }
+}

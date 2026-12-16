@@ -1,0 +1,144 @@
+{
+ "id": "mbo-osswald",
+ "name": "mbo Oßwald",
+ "kind": "maker",
+ "url": "https://www.mbo-osswald.de/",
+ "market": "DE",
+ "sells": "Clevis joints and pins, angle and ball joints, rod ends and spherical plain bearings, universal joints, keys, shaft collars, T-slot nuts, cylindrical pins, assembly tools; configurators for pins, threaded rods, sleeves, special screws and sleeve nuts; CNC turned parts to drawing.",
+ "items": [
+  "pins",
+  "plain-bearings",
+  "couplings",
+  "nuts",
+  "screws",
+  "threaded-rod",
+  "tools",
+  "cnc-machining"
+ ],
+ "shipsFrom": [
+  "DE"
+ ],
+ "shipsTo": [
+  "DE",
+  "EU"
+ ],
+ "businessShipsTo": [
+  "CH",
+  "NO"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "minimumOrder": {
+  "amount": 0,
+  "currency": "EUR"
+ },
+ "smallOrderFee": [
+  {
+   "amount": 9.99,
+   "currency": "EUR",
+   "below": 75,
+   "from": "2027-01-01"
+  }
+ ],
+ "leadTime": "Expected lead time shown per article while ordering; no partial deliveries, so the longest item sets the order's lead time; B2C terms: up to 3 working days within Germany after the dispatch confirmation.",
+ "madeToOrder": "some",
+ "returns": "Consumer terms (eShop B2C and 'AGB Verkauf Privatkunden'): no right of withdrawal for goods that are not prefabricated and are made to the consumer's individual selection or specification, or clearly tailored to their needs. The terms do not name the configurators explicitly. Otherwise statutory withdrawal, and the consumer pays return shipping.",
+ "returnsCustom": "excluded",
+ "prices": "quote",
+ "priceCheck": {
+  "url": "https://www.mbo-osswald.de/shop/gabelkoepfe-din-71752-din-iso-8140-cetop-rp102p",
+  "webfetch": "no prices in HTML ('Preis pro Stück' label without an amount)",
+  "pageReader": "'Preis pro Stück: Auf Anfrage' for the default article (same on a second product page)"
+ },
+ "caution": "Orders outside the web shop fall under its private-customer sales terms: minimum invoice EUR 150 (EUR 200 from 1 Jan 2027), EUR 30 (EUR 50) surcharge below it; which terms apply to configurator orders is not stated. Prices show \"Auf Anfrage\" until the buyer type is chosen.",
+ "lookup": "Shop categories by product type and standard (DIN/ISO number), then pick the article; custom pins, threaded rods, sleeves or special screws go through the matching configurator; drawing parts via a request (Anfrage).",
+ "notes": "Two sets of consumer terms. The eShop (AGB Onlineshop B2C) has no minimum order and no surcharge until 31 Dec 2026; from 1 Jan 2027 it charges 9.99 EUR incl. VAT below 75 EUR (B2B shop: 8.39 EUR net below 75 EUR net). 'AGB Verkauf Privatkunden' (sales outside the eShop) sets a minimum invoice value of 150 EUR (200 EUR from 2027), with a 30 EUR (50 EUR) surcharge below it. Which terms apply to configurator orders is not stated. CH and NO: business customers only, flat 50 EUR shipping including 26 EUR customs-clearance costs. Germany: 6.99 EUR shipping below 50 EUR, free above; EU: 20 EUR until 31 Dec 2026, then 20/30/50 EUR by country group. Visitors without an account see 'Preis pro Stück: Auf Anfrage' and an 'Anfragekorb'; the FAQ says prices show incl. or excl. VAT once the visitor chooses private or business customer at the start of shopping (not done here, as that is a form choice).",
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.mbo-osswald.de/",
+   "quote": "Gabelköpfe / Gabelgelenke / Bolzen (passend für Gabelköpfe) / Winkelgelenke […] Gelenkköpfe / Gelenklager / Sicherungselemente / Gelenkaugen / Augenschrauben / Wellengelenke […] Muttern für T-Nuten […] Zylinderstifte / Keilstähle / Montagewerkzeuge",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://www.mbo-osswald.de/",
+   "quote": "Zeichnungsteile / CNC Drehteile / Sonderschrauben gedreht / Hülsen nach Zeichnung / Hülsenmuttern gedreht / Sondermuttern gedreht / Achsen nach Zeichnung / Bolzen-Konfigurator mit Einstich / Gewindestangen-Konfigurator",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.mbo-osswald.de/faq/",
+   "quote": "Wer kann bei mbo Oßwald bestellen? / Innerhalb Deutschlands und des EU-Auslandes können sowohl Firmenkunden als auch Privatkunden Ware über den Shop beziehen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.mbo-osswald.de/faq/",
+   "quote": "Innerhalb Deutschlands und des EU-Auslandes können sowohl Firmenkunden als auch Privatkunden Ware über den Shop beziehen. […] Außerhalb der EU können in den freigeschalteten Ländern (Schweiz, Norwegen) alle Firmenkunden bei uns bestellen.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.mbo-osswald.de/impressum/",
+   "quote": "mbo Oßwald GmbH & Co KG / Metallbearbeitung • Verbindungstechnik / Adresse / Steingasse 13 / D-97900 Külsheim-Steinbach",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://www.mbo-osswald.de/faq/",
+   "quote": "Kein Mindestbestellwert / Auch Klein- und Kleinstmengen können über den Shop bezogen werden. Ab 01.01.2027 fällt bei Bestellungen unter 75,00 € Warenwert ein Mindermengenzuschlag von 9,99 € an.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "minimumOrder",
+   "url": "https://www.mbo-osswald.de/agb/",
+   "quote": "Dieser Mindestrechnungswert je Auftrag beträgt im Inland und im Ausland bis 31.12.2026 150,00 €, ab 01.01.2027 200,00 €. Wird der jeweilige Mindestrechnungswert je Auftrag nicht erreicht, wird ein Mindermengenzuschlag von zusätzlich jeweils 30,00 €, ab 01.01.2027 von 50,00 €,",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "smallOrderFee",
+   "url": "https://www.mbo-osswald.de/agb/",
+   "quote": "Ab dem 01.01.2027 erhebt die Verkäuferin bei Bestellungen mit einem Warenwert unter 75,00 € (einschließlich Umsatzsteuer) einen Mindermengenzuschlag von 9,99 € (einschließlich Umsatzsteuer) je Bestellung.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "smallOrderFee",
+   "url": "https://www.mbo-osswald.de/faq/",
+   "quote": "Bis 31.12.2026 berechnen wir im Shop keinen Mindermengenzuschlag.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.mbo-osswald.de/faq/",
+   "quote": "Wie lange dauert die Lieferung? / Im Zuge Ihrer Artikelauswahl und -bestellung zeigen wir Ihnen die voraussichtliche Lieferzeit.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.mbo-osswald.de/agb/",
+   "quote": "Die Lieferzeit beträgt nach Erhalt der Versandbestätigung bis zu 3 Werktage beim Versand innerhalb Deutschlands.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "madeToOrder",
+   "url": "https://www.mbo-osswald.de/",
+   "quote": "individuelle Zeichnungsteile und Sonderanfertigungen nach Ihren Vorgaben mit höchster Präzision. […] Konfiguratoren / Konfigurieren Sie sich schnell und bequem Ihre Wunsch-Produkte mit uns",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.mbo-osswald.de/agb/",
+   "quote": "Das Widerrufsrecht besteht nicht bei Verträgen zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist oder die eindeutig auf die persönlichen Bedürfnisse des Verbrauchers zugeschnitten sind.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.mbo-osswald.de/faq/",
+   "quote": "Bei einem Widerruf tragen Sie als Verbraucher die Kosten für die Rücksendung der Ware.",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

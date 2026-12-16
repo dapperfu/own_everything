@@ -1,0 +1,645 @@
+{
+ "name": "Bench box B",
+ "subtitle": "regression example: AC-DC supply 12 V 25 W (bigger, terminals on its long side, illustrative)",
+ "space": {
+  "bounds": [
+   [
+    -2.0,
+    -2.0,
+    -2.0
+   ],
+   [
+    162.0,
+    62.0,
+    102.0
+   ]
+  ],
+  "voxel_mm": 1.0,
+  "obstacles": [
+   {
+    "id": "floor",
+    "box": [
+     [
+      -2.0,
+      -2.0,
+      -2.0
+     ],
+     [
+      162.0,
+      0,
+      102.0
+     ]
+    ]
+   },
+   {
+    "id": "lid",
+    "box": [
+     [
+      -2.0,
+      60.0,
+      -2.0
+     ],
+     [
+      162.0,
+      62.0,
+      102.0
+     ]
+    ]
+   },
+   {
+    "id": "left",
+    "box": [
+     [
+      -2.0,
+      0,
+      -2.0
+     ],
+     [
+      0,
+      60.0,
+      102.0
+     ]
+    ]
+   },
+   {
+    "id": "right",
+    "box": [
+     [
+      160.0,
+      0,
+      -2.0
+     ],
+     [
+      162.0,
+      60.0,
+      102.0
+     ]
+    ]
+   },
+   {
+    "id": "front",
+    "box": [
+     [
+      0,
+      0,
+      -2.0
+     ],
+     [
+      160.0,
+      60.0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "back",
+    "box": [
+     [
+      0,
+      0,
+      100.0
+     ],
+     [
+      160.0,
+      60.0,
+      102.0
+     ]
+    ]
+   },
+   {
+    "id": "boss",
+    "box": [
+     [
+      76,
+      0,
+      46
+     ],
+     [
+      84,
+      12,
+      54
+     ]
+    ],
+    "clearance": "hard"
+   }
+  ],
+  "surfaces": {
+   "floor": {
+    "normal": "+y",
+    "at": 0.0,
+    "region": [
+     [
+      0,
+      0
+     ],
+     [
+      160.0,
+      100.0
+     ]
+    ],
+    "R_KW": 6.0
+   },
+   "back": {
+    "normal": "-z",
+    "at": 100.0,
+    "region": [
+     [
+      0,
+      0
+     ],
+     [
+      160.0,
+      60.0
+     ]
+    ],
+    "R_KW": 5.0,
+    "name": "aluminium back panel"
+   },
+   "left": {
+    "normal": "+x",
+    "at": 0.0,
+    "region": [
+     [
+      0,
+      0
+     ],
+     [
+      60.0,
+      100.0
+     ]
+    ],
+    "R_KW": 8.0
+   }
+  }
+ },
+ "components": {
+  "inlet": {
+   "name": "IEC inlet with fuse drawer (illustrative)",
+   "label": "INLET",
+   "role": "source",
+   "size": [
+    20,
+    28,
+    18
+   ],
+   "mount": {
+    "fixed": {
+     "origin": [
+      0,
+      44,
+      30
+     ],
+     "x": [
+      0,
+      0,
+      1
+     ],
+     "z": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "pins": {
+    "L": {
+     "at": [
+      6,
+      8,
+      18
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "label": "L"
+    },
+    "N": {
+     "at": [
+      14,
+      8,
+      18
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "label": "N"
+    }
+   }
+  },
+  "switch": {
+   "name": "rocker switch, 2-pole (illustrative)",
+   "label": "SW",
+   "size": [
+    13,
+    20,
+    22
+   ],
+   "mount": {
+    "fixed": {
+     "origin": [
+      40,
+      20,
+      0
+     ],
+     "x": [
+      1,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "role": "switch",
+   "pins": {
+    "A": {
+     "at": [
+      4,
+      10,
+      22
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "label": "in"
+    },
+    "B": {
+     "at": [
+      9,
+      10,
+      22
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "label": "out"
+    }
+   }
+  },
+  "fuse": {
+   "name": "in-line fuse holder 5x20 (illustrative)",
+   "label": "F1",
+   "size": [
+    30,
+    10,
+    10
+   ],
+   "role": "protection",
+   "mount": {
+    "surfaces": [
+     "floor",
+     "left",
+     "back"
+    ],
+    "pad_mm": 0.0
+   },
+   "pins": {
+    "a": {
+     "at": [
+      0,
+      5,
+      5
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "label": "line"
+    },
+    "b": {
+     "at": [
+      30,
+      5,
+      5
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "label": "load"
+    }
+   }
+  },
+  "psu": {
+   "name": "AC-DC supply 12 V 25 W (bigger, terminals on its long side, illustrative)",
+   "label": "PSU",
+   "size": [
+    85,
+    50,
+    30
+   ],
+   "heat": {
+    "W": 4.0,
+    "max_C": 70,
+    "R_case_KW": 1.5
+   },
+   "mount": {
+    "surfaces": [
+     "floor",
+     "back"
+    ],
+    "pad_mm": 0.0
+   },
+   "role": "convert",
+   "pins": {
+    "L": {
+     "at": [
+      10,
+      0,
+      15
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "label": "AC L"
+    },
+    "N": {
+     "at": [
+      22,
+      0,
+      15
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "label": "AC N"
+    },
+    "V+": {
+     "at": [
+      63,
+      0,
+      15
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "label": "+12 V"
+    },
+    "V-": {
+     "at": [
+      75,
+      0,
+      15
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "label": "0 V"
+    }
+   }
+  },
+  "buck": {
+   "name": "12 V to 5 V converter 3 A (illustrative)",
+   "label": "DC-DC",
+   "size": [
+    40,
+    22,
+    12
+   ],
+   "heat": {
+    "W": 1.5,
+    "max_C": 80,
+    "R_case_KW": 6.0
+   },
+   "role": "convert",
+   "mount": {
+    "surfaces": [
+     "floor",
+     "back"
+    ],
+    "pad_mm": 0.0
+   },
+   "pins": {
+    "IN+": {
+     "at": [
+      0,
+      6,
+      6
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "label": "IN+"
+    },
+    "IN-": {
+     "at": [
+      0,
+      16,
+      6
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "label": "IN-"
+    },
+    "OUT+": {
+     "at": [
+      40,
+      6,
+      6
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "label": "OUT+"
+    },
+    "OUT-": {
+     "at": [
+      40,
+      16,
+      6
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "label": "OUT-"
+    }
+   }
+  },
+  "usb": {
+   "name": "panel USB outlet (illustrative)",
+   "label": "USB",
+   "size": [
+    22,
+    16,
+    20
+   ],
+   "role": "load",
+   "mount": {
+    "fixed": {
+     "origin": [
+      118,
+      22,
+      0
+     ],
+     "x": [
+      1,
+      0,
+      0
+     ],
+     "z": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "pins": {
+    "+": {
+     "at": [
+      6,
+      8,
+      20
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "label": "5 V"
+    },
+    "-": {
+     "at": [
+      16,
+      8,
+      20
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ],
+     "label": "GND"
+    }
+   }
+  }
+ },
+ "wires": [
+  {
+   "id": "A1",
+   "from": "inlet.L",
+   "to": "fuse.a",
+   "color": "brown",
+   "gauge": "18 AWG",
+   "od_mm": 2.4,
+   "current_A": 1.0
+  },
+  {
+   "id": "A2",
+   "from": "fuse.b",
+   "to": "switch.A",
+   "color": "brown",
+   "gauge": "18 AWG",
+   "od_mm": 2.4,
+   "current_A": 1.0
+  },
+  {
+   "id": "A3",
+   "from": "switch.B",
+   "to": "psu.L",
+   "color": "brown",
+   "gauge": "18 AWG",
+   "od_mm": 2.4,
+   "current_A": 1.0
+  },
+  {
+   "id": "A4",
+   "from": "inlet.N",
+   "to": "psu.N",
+   "color": "blue",
+   "gauge": "18 AWG",
+   "od_mm": 2.4,
+   "current_A": 1.0
+  },
+  {
+   "id": "D1",
+   "from": "psu.V+",
+   "to": "buck.IN+",
+   "color": "red",
+   "gauge": "18 AWG",
+   "od_mm": 2.2,
+   "current_A": 3.0
+  },
+  {
+   "id": "D2",
+   "from": "psu.V-",
+   "to": "buck.IN-",
+   "color": "black",
+   "gauge": "18 AWG",
+   "od_mm": 2.2,
+   "current_A": 3.0
+  },
+  {
+   "id": "D3",
+   "from": "buck.OUT+",
+   "to": "usb.+",
+   "color": "red",
+   "gauge": "18 AWG",
+   "od_mm": 2.2,
+   "current_A": 3.0
+  },
+  {
+   "id": "D4",
+   "from": "buck.OUT-",
+   "to": "usb.-",
+   "color": "black",
+   "gauge": "18 AWG",
+   "od_mm": 2.2,
+   "current_A": 3.0
+  }
+ ],
+ "rules": {
+  "stub_mm": 3.0,
+  "bend_factor": 1.0
+ },
+ "priorities": {
+  "length": 1.0,
+  "heat": 1.0,
+  "safety": 1.0,
+  "tidy": 0.3
+ },
+ "assembly": {
+  "open_dir": "+y"
+ },
+ "carrier": {
+  "surface": "floor",
+  "thickness_mm": 1.6,
+  "spacing_mm": 25,
+  "max_reach_mm": 30
+ },
+ "search": {
+  "step_mm": 1.0,
+  "beam": 6,
+  "per_state": 6,
+  "rounds": 3
+ }
+}

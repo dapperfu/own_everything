@@ -1,0 +1,201 @@
+{
+ "design": "2e298439c36faffe",
+ "plates": {
+  "left_plate_PLAIN": {
+   "instead_of": "left_plate",
+   "qty": 1,
+   "mat": "al6061",
+   "t": 10.0,
+   "name": "Left plate (10 mm 6061-T6, cut flat; 8 M6 threads: 3 for the motor plate's spacers, 5 for the belt guard): carries the rear axle and, on 3 spacers, the motor plate; plain, without a foot",
+   "kg": 0.509,
+   "features": {
+    "hole": 3,
+    "thread": 8
+   }
+  },
+  "right_plate_PLAIN": {
+   "instead_of": "right_plate",
+   "qty": 1,
+   "mat": "al6061",
+   "t": 10.0,
+   "name": "Right plate (10 mm 6061-T6, cut flat; countersunk for the axle bolt): holds the rear wheel's right side; plain, without a foot",
+   "kg": 0.263,
+   "features": {
+    "hole": 2,
+    "countersink": 1
+   }
+  }
+ },
+ "hand": {
+  "n": 146,
+  "bad": []
+ },
+ "holes": {
+  "n": 309,
+  "bad": []
+ },
+ "dfm": {
+  "left_plate": {
+   "fails": [],
+   "confirm": [
+    "[tap_edge] M6 thread at (266, 138): centre 10.0 mm from an edge (PCBWay: 2 d = 12)  -- confirm: the belt guard's front screw: in front of the motor post the plate is 20 mm tall, so no M6 thread has 12 mm to both edges there; if not: a plain 6.6 hole and a nut on the plate's outside",
+    "[tap_edge] M6 thread at (290, 140): centre 9.0 mm from an edge (PCBWay: 2 d = 12)  -- confirm: the motor plate's front spacer: the motor (70 across), the bulkhead 1.5 mm in front of the plate and the plate's top edge leave its thread 9 mm from the front edge; if not: cut only the 5.0 mm pilot hole; the builder taps M6 by hand (a nut outside would touch the left hatch lug's M3 screw)"
+   ],
+   "notes": 22
+  },
+  "right_plate": {
+   "fails": [],
+   "confirm": [],
+   "notes": 15
+  }
+ },
+ "prints": {
+  "rear": {
+   "deck_r": [
+    543747.9,
+    300.956,
+    166.254,
+    0.053
+   ],
+   "rail_rl": [
+    232027.4,
+    340.772,
+    133.71,
+    -93.0
+   ],
+   "rail_rr": [
+    232027.4,
+    340.772,
+    133.71,
+    93.0
+   ],
+   "drv": [
+    188351.1,
+    121.093,
+    135.403,
+    -63.0
+   ],
+   "rplt": [
+    97283.4,
+    99.124,
+    145.107,
+    37.482
+   ],
+   "dsp_1": [
+    38492.2,
+    159.859,
+    166.697,
+    -83.0
+   ],
+   "dsp_2": [
+    38492.2,
+    159.859,
+    166.697,
+    -73.0
+   ],
+   "dsp_3": [
+    38492.2,
+    159.859,
+    166.697,
+    73.0
+   ],
+   "dsp_4": [
+    38492.2,
+    159.859,
+    166.697,
+    83.0
+   ],
+   "xa_1": [
+    31617.5,
+    109.119,
+    181.95,
+    -13.105
+   ],
+   "xa_2": [
+    31617.5,
+    140.881,
+    178.05,
+    -13.105
+   ],
+   "xa_3": [
+    31617.5,
+    176.383,
+    162.208,
+    -13.105
+   ],
+   "xa_4": [
+    30321.3,
+    205.617,
+    149.192,
+    -11.955
+   ],
+   "xb_1": [
+    9517.5,
+    109.119,
+    181.95,
+    55.724
+   ],
+   "xb_2": [
+    9517.5,
+    140.881,
+    178.05,
+    55.724
+   ],
+   "xb_3": [
+    9517.5,
+    176.383,
+    162.208,
+    55.724
+   ],
+   "xb_4": [
+    9517.5,
+    205.617,
+    149.192,
+    55.724
+   ],
+   "bulk_r": [
+    33108.7,
+    299.954,
+    122.48,
+    1.723
+   ],
+   "bayf": [
+    47656.5,
+    495.733,
+    116.701,
+    -0.06
+   ],
+   "mplate": [
+    33776.8,
+    256.6,
+    114.898,
+    -19.0
+   ],
+   "plug:axr": [
+    17646.3,
+    0.0,
+    100.0,
+    -14.282
+   ],
+   "plug:post_1": [
+    2748.9,
+    230.957,
+    139.5,
+    -40.5
+   ],
+   "plug:post_2": [
+    2748.9,
+    290.457,
+    139.5,
+    -40.5
+   ],
+   "plug:post_3": [
+    2748.9,
+    230.957,
+    82.5,
+    -40.5
+   ]
+  }
+ },
+ "ok": true
+}

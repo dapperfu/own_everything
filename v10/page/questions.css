@@ -1,0 +1,57 @@
+/* questions.css — the owner's questions inside NEEDS YOU (questions.js): batch cards with a deadline, typed forms, the ASSUMED register.
+   The workbench's tokens (--bg --ink --muted --line --soft --ok --bad --warn --link); white by default, the persisted dark theme by the same tokens. */
+#needs-questions{display:flex;flex-direction:column;gap:8px;margin:2px 0 8px}
+#needs-questions figure{margin:4px 0;max-width:240px}
+#needs-questions figure.photo-guide{position:relative}
+#needs-questions figure.photo-guide img{display:block;width:100%;height:auto;border-radius:2px}
+#needs-questions figure.photo-guide svg{position:absolute;inset:0;width:100%;height:100%}
+#needs-questions figure svg{display:block;width:100%;height:auto}
+.q-i{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.q-batch{border:1px solid var(--line);border-radius:2px;padding:6px 8px 8px}
+.q-bh{display:flex;align-items:center;gap:6px;min-height:28px;flex-wrap:wrap}
+.q-bh strong,.q-reg summary strong{font:800 11px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.q-bh .q-i{color:var(--warn)}
+.q-when{font-size:10px;color:var(--muted);font-weight:300}
+.q-dl{margin-left:auto;height:24px;font:300 10px 'JetBrains Mono',ui-monospace,monospace;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.q-send{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);
+  font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}
+.q-send:disabled{opacity:.5;cursor:default}
+.q-why{margin:2px 0 4px;font-size:10.5px;color:var(--muted)}
+.q-items{display:flex;flex-direction:column}
+.q-item{border-top:1px solid var(--line);padding:6px 0}
+.q-item:first-child{border-top:0}
+.q-card{margin:0;padding:0;border:0;background:none}
+.q-card h3{margin:0 0 2px;font:500 11.5px/1.35 'JetBrains Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0}
+.q-ins{margin:0 0 6px;font-size:10.5px;color:var(--muted);font-weight:300}
+.q-ref{display:block;max-width:100%;max-height:120px;margin:4px 0;border-radius:2px}
+.q-form{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q-opts{display:flex;flex-direction:column;gap:3px;width:100%}
+.q-opt{display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer}
+.q-yn button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q-text{width:100%;min-height:42px;font:300 11px/1.4 'JetBrains Mono',ui-monospace,monospace;border:1px solid var(--line);border-radius:2px;padding:4px 6px;background:var(--bg);color:var(--ink)}
+.q-country,.q-region{height:28px;font:300 11px 'JetBrains Mono',ui-monospace,monospace;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.q-region{width:11em}
+.q-file{font-size:10.5px;max-width:100%}
+.q-priv{display:block;margin-top:4px;font-size:9.5px;color:var(--muted)}
+.q-fb{margin:5px 0 0;font-size:10px;color:var(--muted)}.q-fb b{font-weight:500;color:var(--warn);letter-spacing:.06em}.q-fb a{color:var(--link)}
+.q-done{display:flex;align-items:center;gap:6px;margin:0;font-size:11px}.q-done .q-i{color:var(--ok)}.q-done b{margin-left:auto;font-weight:500}
+.q-err{color:var(--bad);font-size:10.5px;margin:0}
+.q-reg{border:1px solid var(--line);border-radius:2px;padding:4px 8px}
+.q-reg summary{display:flex;align-items:center;gap:6px;min-height:26px;cursor:pointer;list-style:none}
+.q-reg summary::-webkit-details-marker{display:none}
+.q-reg summary .q-i{color:var(--warn)}
+.q-n{min-width:16px;height:16px;padding:0 4px;border-radius:2px;background:var(--warn);color:#fff;font:500 9.5px/16px 'JetBrains Mono',ui-monospace,monospace;text-align:center}
+.q-arow{display:flex;align-items:baseline;gap:6px;margin:0;font-size:10.5px;flex-wrap:wrap}
+.q-arow b{font-weight:500}.q-arow a{color:var(--link)}.q-arow i{font-style:normal;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14em}
+.q-ans{margin-left:auto;height:22px;padding:0 7px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:500 9.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}
+.q-abody{padding:4px 0 0}
+#set-questions select{max-width:100%}
+#set-questions small{display:block;margin-top:4px}
+@media (max-width:699px){
+  .q-send,.q-dl{height:40px}.q-send{padding:0 12px;font-size:11.5px}
+  .q-card h3{font-size:12.5px}.q-opt{font-size:12.5px;min-height:40px}.q-yn button,.q-form .btn{min-height:44px;min-width:44px}
+  .q-country,.q-region{height:40px;font-size:12.5px}.q-ans{height:40px}
+}
+/* (14 Dec) a measurement's words, sharp and to the point: one short line under its picture, two at most */
+.question .q-hint{margin:6px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted)}
+.question .q-fb{margin:4px 0 8px;color:var(--muted);font-size:11px}.question .q-fb a{text-decoration:none;margin-left:4px}

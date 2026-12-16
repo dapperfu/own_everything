@@ -1,0 +1,147 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "sendcutsend",
+ "name": "SendCutSend",
+ "site": "https://sendcutsend.com/",
+ "kind": "service",
+ "based": [
+  "US"
+ ],
+ "processes": [
+  "laser",
+  "bend",
+  "cnc"
+ ],
+ "items": [
+  "laser-cutting",
+  "bending",
+  "cnc-machining"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "5052-H32",
+   "thicknessMm": [
+    1.016,
+    1.6002,
+    2.032,
+    2.286,
+    2.54,
+    3.175,
+    4.7498,
+    6.35,
+    7.9502,
+    9.525,
+    12.7
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "5052-H32",
+   "thicknessMm": [
+    1.016,
+    1.6002,
+    2.032,
+    2.286,
+    2.54,
+    3.175,
+    4.7498,
+    6.35
+   ]
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "US",
+   "CA"
+  ],
+  "note": "US and Canada. Canadian freight service has additional restrictions."
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://app.sendcutsend.com/customer#/quote",
+  "steps": "Open the quote app, drop up to 10 DXF/STEP files or use the template Parts Builder, then pick material, thickness, bending, hardware and finish; pricing is instant per part.",
+  "driver": null
+ },
+ "fileFormats": [
+  "DXF",
+  "STEP"
+ ],
+ "designRules": 2,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://sendcutsend.com/materials/5052-aluminum/",
+   "reviewed": "2026-12-08",
+   "what": "stock"
+  },
+  {
+   "url": "https://sendcutsend.com/blog/how-to-apply-hole-distance-specifications/",
+   "reviewed": "2026-12-08",
+   "what": "bending"
+  },
+  {
+   "url": "https://sendcutsend.com/shipping/",
+   "reviewed": "2026-12-08",
+   "what": "delivery"
+  },
+  {
+   "url": "https://sendcutsend.com/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://sendcutsend.com/faq/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://sendcutsend.com/terms-of-service/",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://sendcutsend.com/shipping/",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://sendcutsend.com/terms-of-service/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://sendcutsend.com/terms-of-service/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://sendcutsend.com/shipping/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://sendcutsend.com/terms-of-service/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://sendcutsend.com/refund-policy/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://sendcutsend.com/terms-of-service/",
+   "reviewed": "2026-12-09",
+   "what": "prices"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

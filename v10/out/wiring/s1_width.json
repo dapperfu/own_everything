@@ -1,0 +1,59 @@
+[
+ {
+  "width": 132,
+  "fits": false,
+  "failed": [
+   "s1: its 384 legal poses all clash with parts already placed (ctrl 640); alone it was limited by: its removal path is blocked: 812, too close to a fixed part: 1872"
+  ],
+  "box": null
+ },
+ {
+  "width": 131,
+  "fits": false,
+  "failed": [
+   "s1: its 400 legal poses all clash with parts already placed (ctrl 656); alone it was limited by: its removal path is blocked: 832, too close to a fixed part: 1908"
+  ],
+  "box": null
+ },
+ {
+  "width": 130,
+  "fits": false,
+  "failed": [
+   "s1: its 416 legal poses all clash with parts already placed (ctrl 672); alone it was limited by: its removal path is blocked: 852, too close to a fixed part: 1944"
+  ],
+  "box": null
+ },
+ {
+  "width": 129,
+  "fits": false,
+  "failed": [
+   "s1: its 432 legal poses all clash with parts already placed (ctrl 688); alone it was limited by: its removal path is blocked: 872, too close to a fixed part: 1980"
+  ],
+  "box": null
+ },
+ {
+  "width": 128,
+  "fits": false,
+  "failed": [
+   "s1: its 448 legal poses all clash with parts already placed (ctrl 704); alone it was limited by: its removal path is blocked: 892, too close to a fixed part: 2016"
+  ],
+  "box": null
+ },
+ {
+  "width": 127,
+  "fits": true,
+  "failed": [],
+  "box": [
+   [
+    311.0,
+    98.0,
+    -49.9
+   ],
+   [
+    469.0,
+    148.0,
+    77.1
+   ]
+  ]
+ }
+]

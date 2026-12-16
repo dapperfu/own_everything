@@ -1,0 +1,157 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "laserteile4you",
+ "name": "Laserteile4you",
+ "site": "https://www.laserteile4you.de/",
+ "kind": "service",
+ "based": [
+  "DE"
+ ],
+ "processes": [
+  "laser",
+  "bend"
+ ],
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "EN AW-5754-H111",
+   "thicknessMm": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0,
+    20.0
+   ]
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "DE"
+  ],
+  "note": "German delivery through the .de portal. For a private account, choose Privat in the registration type menu. The FAQ lists a €95 net minimum order value. Obtain the actual landed total for the drawing and destination."
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://www.laserteile4you.de/user/login/",
+  "steps": "Register and log in, open 'Übersicht' > 'Platinen & Kantteile', upload DXF or STEP files, add processing steps (bending, threads, countersinks, coating), pick the ship date; the quote is valid 4 weeks.",
+  "driver": null
+ },
+ "fileFormats": [
+  "DXF",
+  "STEP"
+ ],
+ "designRules": 6,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.laserteile4you.de/materialien/aluminium/",
+   "reviewed": "2026-12-08",
+   "what": "stock"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-08",
+   "what": "guide"
+  },
+  {
+   "url": "https://www.laserteile4you.de/agb/",
+   "reviewed": "2026-12-08",
+   "what": "buyer"
+  },
+  {
+   "url": "https://www.laserteile4you.de/fileadmin/user_upload/AGB/Kaysser_KG_AGB_Verbraucher.pdf",
+   "reviewed": "2026-12-08",
+   "what": "consumer"
+  },
+  {
+   "url": "https://www.laserteile4you.de/fertigungsverfahren/entgraten/",
+   "reviewed": "2026-12-08",
+   "what": "finish"
+  },
+  {
+   "url": "https://www.laserteile4you.de/app/forms/register",
+   "reviewed": "2026-12-08",
+   "what": "register"
+  },
+  {
+   "url": "https://www.laserteile4you.de/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.laserteile4you.de/agb/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.laserteile4you.de/fileadmin/user_upload/AGB/Kaysser_KG_AGB_Verbraucher.pdf",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "minimumOrder"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "prices"
+  },
+  {
+   "url": "https://www.laserteile4you.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "prices"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

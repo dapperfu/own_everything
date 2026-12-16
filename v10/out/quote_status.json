@@ -1,0 +1,46 @@
+{
+ "note": "compared with V8 manual (the version quoted on 1 Dec 2026) by volume, surface area and size",
+ "same": [
+  "bay_bulkhead_rear",
+  "belt_guard",
+  "cross_plate_short",
+  "fuse_shelf",
+  "hinge_leaf_outer",
+  "hinge_shim",
+  "latch_key",
+  "motor_plate",
+  "spacer_ring_inner",
+  "spacer_ring_outer",
+  "spring_end_plate"
+ ],
+ "changed": [
+  "bay_front_panel",
+  "bay_side_plate",
+  "belly_pan",
+  "carriage_front_plate",
+  "carriage_rib",
+  "carriage_web",
+  "cross_plate_long",
+  "deck_front",
+  "deck_rear",
+  "fork_crown",
+  "fork_leg_left",
+  "fork_leg_right",
+  "grip_end_plate",
+  "hinge_leaf",
+  "hinge_lock_strut",
+  "latch_lip_plate",
+  "left_plate",
+  "lock_bar",
+  "rail_rear",
+  "right_plate",
+  "spacer_plate",
+  "steering_pin_base",
+  "steering_yoke"
+ ],
+ "new": [
+  "cross_plate_long_full",
+  "rail_front_left",
+  "rail_front_right"
+ ]
+}

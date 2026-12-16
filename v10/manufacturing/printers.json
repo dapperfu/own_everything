@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "note": "The printer series the workshop knows how to connect: the connection (driver, the ports to look on), the first connection's steps, and each model's build volume (a connected printer is named from the bed size it reports) with what its maker publishes, each from the maker's own page with the date read. The owner's own printers (address, model, profiles) live only in the local data.",
+  "series": [
+    {
+      "id": "creality-k2",
+      "name": "Creality K2 series",
+      "driver": "moonraker",
+      "ports": [4408, 7125],
+      "portNote": "Stock K2 firmware serves Fluidd and the Moonraker API on port 4408, usually with no login on the home network; 7125 is Moonraker itself, which on some models only listens inside the printer.",
+      "firstConnection": [
+        "On the printer's touchscreen, open its network settings and join your Wi-Fi.",
+        "Read the printer's IP address on that screen.",
+        "Find it on your network here, or type that address with port 4408."
+      ],
+      "models": [
+        {
+          "name": "K2 SE",
+          "volume": [220, 215, 245],
+          "nozzle": 0.4,
+          "maxNozzleC": 300,
+          "maxBedC": 100,
+          "materials": ["PLA", "PETG", "TPU 95A", "PLA-CF"],
+          "withCfs": ["PLA", "PETG", "ABS", "ASA", "PET", "PLA-CF"],
+          "source": {"url": "https://www.creality.com/de/products/k2-se", "read": "2026-12-11",
+                     "sha256": "6760810258863fa579f9abe5df2a32b07d2330084d54eca67ffed27fa9b28e9d"}
+        },
+        {
+          "name": "K2",
+          "volume": [260, 260, 260],
+          "source": {"url": "https://www.creality.com/blog/which-to-buy-k2-series-3d-printers", "read": "2026-12-11",
+                     "sha256": "18d3e66163f99998a8ed8d52c0825895308d4e3ce617f1542d1df754b78b6261"}
+        },
+        {
+          "name": "K2 Pro",
+          "volume": [300, 300, 300],
+          "source": {"url": "https://www.creality.com/products/k2-series", "read": "2026-12-11",
+                     "sha256": "2f9f2bccbd9025c0329fdc15ea8da9451f4bc952a796fa0458dc20a3ae945532"}
+        },
+        {
+          "name": "K2 Plus",
+          "volume": [350, 350, 350],
+          "source": {"url": "https://www.creality.com/support/creality-k2-plus-cfs-combo", "read": "2026-12-11",
+                     "sha256": "c1dc353ed65111ab65976ab70fe398937ceaa2de4adf23852916db694c0c7aad"}
+        }
+      ]
+    },
+    {
+      "id": "klipper",
+      "name": "Another Klipper printer (Moonraker)",
+      "driver": "moonraker",
+      "ports": [7125, 80],
+      "firstConnection": [
+        "Connect the printer to your Wi-Fi as its maker describes.",
+        "Find it on your network here, or type its address with the Moonraker port (often 7125, or 80 behind Mainsail or Fluidd)."
+      ],
+      "models": []
+    },
+    {
+      "id": "octoprint",
+      "name": "An OctoPrint printer",
+      "driver": "octoprint",
+      "ports": [],
+      "firstConnection": [
+        "In OctoPrint's settings, open API and copy its API key.",
+        "Type OctoPrint's address here and paste the key."
+      ],
+      "models": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Technical drawing (fixture)</title>
+<!-- FIXTURE: PCBWay's technical-drawing window (/quote/draw_technical_pop) as read on 5 and 9 Dec 2026: the drawing upload, Threads and Tapped
+     Holes (items data=No|Yes), Tolerance (.js-required-tolerance, .js-technical-custom with Custom, .js-tolerance-set input.get-tolerance), Save and
+     Cancel. The 3D printing form's window has no Tolerance row (type=2), as on the live page. Behaviour: a mock. -->
+<style>body{font:13px sans-serif}.view-row{margin:8px 0}.item{display:inline-block;border:1px solid #ccc;padding:2px 6px;margin:2px;cursor:pointer}.tool-btn{border:1px solid #333;padding:4px 10px;margin:6px;display:inline-block}</style></head>
+<body>
+<div class="head-title">Technical drawing</div>
+<div class="upload-box"><span class="up-txt">Upload</span> <input type="file" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png" multiple id="tdfile"></div>
+<div class="file-list" id="files"></div>
+<h5 class="rules-title">Technical drawing specifications</h5>
+<div class="view-row required"><div class="row-title">Threads and Tapped Holes</div><div class="row-params"><div class="the-technical-dropdown js-technical-dropdown js-required-threads">
+ <div class="set-technical-el js-set-technical"><input type="text" placeholder="Select an option" readonly></div><div class="set-views-dropdown js-set-views"><div class="toggle-items-params">
+ <div class="item" data="No" show="No">No</div><div class="item" data="Yes" show="Yes">Yes</div></div></div></div></div></div>
+<div id="tolrow"></div>
+<a class="tool-btn cancel" href="javascript:void(0)">Cancel</a> <a class="tool-btn submit" href="javascript:void(0)">Save</a>
+<script>
+(function(){
+const Q=new URLSearchParams(location.search), I=Q.get('cncIndex'), T=Q.get('type')||'3';
+if(T!=='2')document.getElementById('tolrow').outerHTML='<div class="view-row required"><div class="row-title">Tolerance</div><div class="row-params js-required-tolerance"><div class="the-technical-dropdown js-technical-dropdown">'+
+ '<div class="set-technical-el js-set-technical"><input type="text" placeholder="Select an option" readonly></div><div class="set-views-dropdown up js-set-views"><div class="toggle-items-params">'+
+ '<div class="item" data="No" show="No tighter tolerances required (ISO 2768-1)">No tighter tolerances required (ISO 2768-1)</div><div class="item" data="Yes" show="Tighter tolerances required">Tighter tolerances required</div></div></div></div></div>'+
+ '<div class="row-params js-technical-custom"><div class="the-technical-dropdown up js-technical-dropdown"><div class="set-technical-el js-set-technical"><input type="text" placeholder="Select an option" readonly></div>'+
+ '<div class="set-views-dropdown js-set-views"><div class="toggle-items-params"><div class="item" data="0.125">±0.125mm</div><div class="item" data="0.05">±0.05mm</div><div class="item" data="Custom" show="Custom">Custom</div></div></div></div></div>'+
+ '<div class="row-params js-tolerance-set"><div class="enter-tolerance">Enter the tolerance: <input type="text" class="get-tolerance"> mm</div></div></div>';
+const st={threads:'',tolType:'',custom:'',file:''};
+document.getElementById('tdfile').addEventListener('change',e=>{[...e.target.files].forEach(f=>{const fd=new FormData();fd.append('file',f,f.name);fd.append('uptype','cadimgfile');
+ fetch('/common/upfile/',{method:'POST',body:fd}).then(r=>r.json()).then(res=>{st.file=res.original;document.getElementById('files').insertAdjacentHTML('beforeend','<div class="draw-row"><span class="file-nick js-file-nick">'+res.original+'</span> <span class="file-size">'+Math.ceil(f.size/1024)+'KB</span></div>')})})});
+document.addEventListener('click',e=>{const it=e.target.closest('.item');if(it){const dd=it.closest('.js-technical-dropdown');dd.querySelector('.js-set-technical input').value=(it.getAttribute('show')||it.textContent).trim();
+  if(dd.classList.contains('js-required-threads'))st.threads=it.getAttribute('data');else if(it.closest('.js-required-tolerance'))st.tolType=it.getAttribute('data');else st.custom=it.getAttribute('data');return}
+ if(e.target.matches('.tool-btn.cancel'))parent.mockCloseLayer();
+ if(e.target.matches('.tool-btn.submit')){const tv=(document.querySelector('.js-tolerance-set input.get-tolerance')||{}).value||'';
+  parent.mockSetDrawing(I,{threads:st.threads||'No',tolType:st.tolType||'No',tol:st.tolType==='Yes'?(st.custom==='Custom'?tv:st.custom):'0',file:st.file})}});
+})();
+</script>
+</body></html>

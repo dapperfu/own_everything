@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Request CNC machining quotes | Online Manufacturing - PCBWay (fixture)</title>
+<!-- FIXTURE for check_quote_drivers.py: the structure of https://www.pcbway.com/rapid-prototyping/manufacture/?type=3 as read on 9 Dec 2026
+     (the class names, field names, windows and side panel the live page has: see quote_driver_pcbway.FORM; the live page passed the same selector
+     check in a dry run that day). Its behaviour is a MOCK: the upload, the 3D analysis, the price and the shipping come from the check's own server
+     on 127.0.0.1 (deterministic, not prices). ?variant=login|changed|captcha|rfq|autoupload makes the failure cases. -->
+<style>
+body{font:13px sans-serif;margin:0;background:#f4f4f4}.wcontainer{width:1200px;margin:0 auto}.hide{display:none}
+.upload-area{border:1px dashed #999;padding:20px;margin:10px 0;position:relative;background:#fff}.moxie-shim{position:absolute;inset:0;overflow:hidden}
+.moxie-shim input{opacity:0;width:100%;height:100%;cursor:pointer}.js-calc-div{background:#fff;margin:8px 0;padding:10px;width:760px;display:inline-block;vertical-align:top}
+li{display:inline-block;border:1px solid #ccc;margin:2px;padding:3px 6px;cursor:pointer}li.active,.radio-item.active{border-color:#2a2;color:#2a2;font-weight:bold}
+.radio-item{display:inline-block;margin-right:8px;cursor:pointer}.filter-item{margin:6px 0}#cncCalculate{position:fixed;right:20px;top:120px;width:330px;background:#fff;padding:10px}
+.js-cnc-toggle-shipping{display:none;position:fixed;left:200px;top:100px;width:700px;background:#fff;border:2px solid #333;padding:10px;z-index:9}.js-cnc-toggle-shipping.show{display:block}
+.layui-layer{position:fixed;left:150px;top:60px;width:900px;height:520px;background:#fff;border:2px solid #333;z-index:10}.layui-layer iframe{width:100%;height:460px;border:0}
+.notchoose-tkship{color:#aaa}.js-cnc-ship-row.active{background:#dfd}.cookies-pop-alert{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;border-top:1px solid #333}
+</style></head><body>
+<div class="wcontainer" id="page">
+ <h2>1 Upload Design and configure parts to get a quote</h2>
+ <div class="upload-area js-top-upload" id="js-container"><div class="area-box fileinput-button" id="pickfiles">Drag and drop here or select files</div>
+  <div class="moxie-shim moxie-shim-html5"><input id="html5_top" type="file" multiple accept=".iges,.igs,.step,.stp,.x_t,.sldprt,.dwg,.dxf,.pdf,.rar,.zip,.7z"></div></div>
+ <form id="orderForm" method="post"><div class="the-order"><div class="order-parameters" id="rows"></div></div></form>
+ <div class="upload-area js-body-upload" id="js-container1" style="display:none"><div class="area-box fileinput-button" id="pickfiles1">Add another part</div>
+  <div class="moxie-shim moxie-shim-html5"><input id="html5_body" type="file" multiple accept=".iges,.igs,.step,.stp,.x_t,.sldprt,.dwg,.dxf,.pdf,.rar,.zip,.7z"></div></div>
+ <p class="area-tips">Note: The price currently displayed is the system's pre-quotation (for reference ONLY), and the official quotation will be generated after manual review by engineer in according to the complexity of the part structure and process requirements.</p>
+ <div style="display:none" class="js-mock-box"></div>
+</div>
+<div class="view-ship-area" id="cncCalculate" style="display:none;">
+ <div class="shipping-name">Shipping Cost: <span class="shipping-price" id="cncShipMoney">-</span></div>
+ <div class="shipping-info-box js-cnc-pop-shipping"><span class="flag-name" id="cncCountryName">UNITED STATES OF AMERICA</span> ▾</div>
+ <div class="shipping-info-box logistics-pictures js-cnc-pop-shipping">carrier ▾</div>
+ <div><span class="c-country" id="cncShipName">DHL</span> <span class="c-date" id="cncShipDays">-</span> <span id="cncWeightTip" style="display:none">kg</span></div>
+ <div>Shipment Date <b id="cncShipmentDate">-</b> <b id="cncShipmentTime"></b> · Delivery Date <b id="cncDeliveryDate">-</b></div>
+ <div>CNC Cost: <span id="cncProductMoney">RFQ</span> · Shipping: <span id="cncShippingTotal">-</span> · Total: <span id="cncTotalMoney">RFQ</span></div>
+ <div class="tariff-tips">Notice: Customs duties and VAT are not included!</div>
+</div>
+<input type="hidden" id="cncSelShipCountry" value="231"><input type="hidden" id="cncSelShipCountryCode" value="US"><input type="hidden" id="cncSelShip" value="1">
+<div class="js-cnc-toggle-shipping">
+ <div class="js-cnc-country-title fold"><span class="country-text">UNITED STATES OF AMERICA</span></div>
+ <ul class="js-cnc-country-list" style="display:none">
+  <li class="js-cnc-country" data-id="231" data-pic="10" data-code="US" data-name="UNITED STATES OF AMERICA">UNITED STATES OF AMERICA</li>
+  <li class="even js-cnc-country" data-id="49" data-pic="89" data-code="DE" data-name="GERMANY">GERMANY</li>
+  <li class="js-cnc-country" data-id="61" data-pic="73" data-code="FR" data-name="FRANCE">FRANCE</li>
+ </ul>
+ <table class="js-cnc-method-table"><tbody id="cncShipMethodBody"></tbody></table>
+ <a class="js-cnc-ship-submit" href="javascript:void(0)">Confirm</a> <a class="js-cnc-close-ship" href="javascript:void(0)">Close</a>
+</div>
+<div class="cookies-pop-alert"><div class="close-btn js-tkclose-btn">×</div><div class="pop-alert-title">PCBWay and Cookies</div>
+ <a class="cookie-btn js-preferences-btn">Cookie Preferences</a> <a class="cookie-btn agree js-agree-all">Accept All</a> <a class="cookie-btn js-decline-btn" style="display:none">Decline All</a></div>
+<script>
+(function(){
+const Q=new URLSearchParams(location.search), VARIANT=Q.get('variant')||'', T=Q.get('type')||'3';
+document.getElementById('cncCalculate').dataset.type=T;
+const FAM={87:'Aluminum',88:'Stainless steel',89:'Mild steel',90:'Copper',91:'Titanium',92:'PMMA (Acrylic)'};
+const SUB={87:[[121,'Aluminum 5052-H32'],[122,'Aluminum 6061-T6']],88:[[201,'Stainless steel 304'],[202,'Stainless steel 201']],89:[[328,'Mild steel 1018'],[329,'Mild steel 1045'],[330,'Mild steel A36']],
+           90:[[401,'Copper C110']],91:[[501,'Titanium Gr5 (TC4)']],92:[[601,'PMMA (Acrylic)']]};
+const THICK=[0.5,0.8,1.0,1.2,1.5,1.6,2.0,2.5,3.0,4.0,5.0,6.0,8.0,10.0];
+const HID=['hidMaterial','hidSubMaterial','hidThickness','hidThreads','hidTolerance','hidToleranceType','hidInserts','hidSurfaceIndex','hidTechnicalDrawing','hidFileName','hidFilePath','hidMoney','hidDay','hidDeliveryDays','hidVolume'];
+function rowHTML(i){
+ const s=i===''?'':'_'+i;
+ return '<div class="folding-item"><div class="dw-number magic-parent active-dw js-part-selection" style="display:none"></div>'+
+ '<div class="item-title js-file-detail"><span class="js-hid-number">'+i+'</span> <span class="js-file-name"></span> <span class="js-span-size"></span></div>'+
+ '<div class="js-mask5" style="display:none">Analysing the 3D model…</div><div class="js-the-loading" style="display:none">uploading…</div>'+
+ '<div class="folding-body"><div class="filter-item">Quantity: <input type="number" class="flag-val js-get-params js-cnc-qty-input js-hidNum" name="hidNum'+s+'" value="1">'+
+ ' <span class="js-product-price1"><span class="qty">Qty:1</span> <span class="qty-price">RFQ</span></span><span class="js-product-price2" style="display:none"><span class="qty"></span> <span class="qty-price"></span></span></div>'+
+ '<div class="filter-item js-Material-div">Material: <ul class="js-select-Material">'+Object.keys(FAM).map(k=>'<li data-val="'+k+'"'+(k==87?' class="active"':'')+'>'+FAM[k]+'</li>').join('')+'</ul>'+
+ '<div>Type: <ul class="js-select-SubMaterial"></ul></div></div>'+
+ (T==='3'?'<div class="filter-item js-Thickness-div js-show">Thickness: <div class="radio-item js-radio-Thickness active" data-val="0">Subject to 3D file</div><div class="radio-item js-radio-Thickness" data-val="1">Standard thickness</div>'+
+ '<ul class="js-select-Thickness" style="display:none">'+THICK.map(t=>'<li class="thickness-list" data-val="'+t.toFixed(1)+'">'+t.toFixed(1)+'mm</li>').join('')+'</ul></div>':'')+
+ '<div class="js-diy-color">Surface finish: <span class="order-state">Select</span> <span class="js-finish-name"></span></div>'+
+ '<div class="drawing-box">Technical drawing: <span class="js-draw-technical-pop">Upload a technical drawing</span> <span class="js-view-technical"></span></div>'+
+ '<div class="filter-item js-Threads-div">Threads: <div class="radio-item active js-radio-Threads" data-val="No">No</div><div class="radio-item js-radio-Threads" data-val="Yes">Yes</div></div>'+
+ '<div class="filter-item js-Inserts-div">Inserts: <div class="radio-item active js-radio-Inserts" data-val="No">No</div><div class="radio-item js-radio-Inserts" data-val="Yes">Yes</div></div>'+
+ '<div class="filter-item">Other special request: <textarea class="comments js-hidNote" name="hidNote'+s+'" maxlength="600"></textarea></div>'+
+ HID.map(h=>'<input type="hidden" class="js-'+h+'" name="'+h+s+'" value="'+(h==='hidMaterial'?'87':h==='hidSubMaterial'?'121':h==='hidThreads'||h==='hidInserts'||h==='hidToleranceType'?'No':h==='hidTolerance'?'0':'')+'">').join('')+
+ '</div></div>';
+}
+const rows=document.getElementById('rows');
+let idx=1, first=true;
+function addRow(i){const d=document.createElement('div');d.className='js-calc-div js-cnc-'+i+' js-no-sub';d.dataset.index=i;d.dataset.hasfile='false';d.innerHTML=rowHTML(i);rows.appendChild(d);subs(i);return d}
+const R=i=>document.querySelector('.js-cnc-'+i), H=(i,n)=>document.querySelector('[name="'+n+'_'+i+'"]');
+document.querySelector('.js-mock-box').innerHTML=rowHTML('');
+addRow(1);
+function subs(i){const r=R(i),fam=r.querySelector('.js-select-Material li.active').dataset.val;const cur=H(i,'hidSubMaterial').value;
+ const L=SUB[fam];const keep=L.some(x=>String(x[0])===cur)?cur:String(L[0][0]);H(i,'hidMaterial').value=fam;H(i,'hidSubMaterial').value=keep;
+ r.querySelector('.js-select-SubMaterial').innerHTML=L.map(x=>'<li data-val="'+x[0]+'"'+(String(x[0])===keep?' class="active"':'')+'>'+x[1]+'</li>').join('')}
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+function params(i){const r=R(i);return {index:i,type:T,variant:VARIANT,file:H(i,'hidFileName').value,material:(r.querySelector('.js-select-SubMaterial li.active')||{}).textContent||'',
+ thickness:H(i,'hidThickness').value,threads:H(i,'hidThreads').value,tolerance_type:H(i,'hidToleranceType').value,tolerance:H(i,'hidTolerance').value,inserts:H(i,'hidInserts').value,
+ finish:r.querySelector('.js-finish-name').textContent,drawing:H(i,'hidTechnicalDrawing').value,qty:parseInt(H(i,'hidNum').value||'1',10),volume:parseFloat(H(i,'hidVolume').value||'0')}}
+function calc(i){const r=R(i);if(r.dataset.hasfile!=='true'||!(parseFloat(H(i,'hidVolume').value)>0))return;
+ r.querySelector('.js-product-price1 .qty-price').textContent='RFQ';H(i,'hidMoney').value='0';
+ r.dataset.req=String((+r.dataset.req||0)+1);const my=r.dataset.req;
+ post('/Quote/GetDeliveryDays/?cncIndexSingle='+i,params(i)).then(d=>{if(r.dataset.req!==my)return;
+  r.querySelector('.js-product-price1 .qty').textContent='Qty:'+d.ListQty[0];r.querySelector('.js-product-price1 .qty-price').textContent=parseFloat(d.Price)>0?'$'+Number(d.Price).toFixed(2):d.Price;
+  H(i,'hidMoney').value=d.Price;H(i,'hidDay').value=d.Data;H(i,'hidDeliveryDays').value=d.DeliveryDays;totals()})}
+const sel=r=>!r.querySelector('.js-part-selection')||r.querySelector('.js-part-selection').classList.contains('active-dw');
+function totals(){let t=0,has=false;document.querySelectorAll('.js-calc-div[data-hasfile="true"]').forEach(r=>{has=true;if(!sel(r))return;const v=parseFloat(H(r.dataset.index,'hidMoney').value);if(v>0)t+=v});
+ const c=document.getElementById('cncCalculate');c.style.display=has?'block':'none';document.getElementById('cncProductMoney').textContent=t>0?'$'+t.toFixed(2):'RFQ';
+ document.getElementById('cncShipmentDate').textContent=t>0?'2026/12/14':'-';ship.total=t;if(t>0)ship.load(document.getElementById('cncSelShipCountry').value,true)}
+function upload(i,f){const r=R(i);r.querySelector('.js-the-loading').style.display='block';const fd=new FormData();fd.append('file',f,f.name);fd.append('uptype','cadfile');
+ fetch('/common/upfile/',{method:'POST',body:fd}).then(x=>x.json()).then(res=>{r.querySelector('.js-the-loading').style.display='none';
+  if(res.state!=='SUCCESS'){alert(res.state);return}H(i,'hidFileName').value=res.original;H(i,'hidFilePath').value=res.url;r.querySelector('.js-mask5').style.display='block';
+  post('/Quote/GetThreeDFileDetail/',{filename:res.original,filepath:res.url}).then(d=>{H(i,'hidVolume').value=d.msg.volume;if(d.msg.sizeX>0)r.querySelector('.js-span-size').textContent=d.msg.sizeX+' × '+d.msg.sizeY+' × '+d.msg.sizeZ+' mm';
+   setTimeout(()=>{r.querySelector('.js-mask5').style.display='none';if(d.msg.volume>0)calc(i);else totals()},300)})})}
+function onFiles(e){const fs=[...e.target.files];fs.forEach(f=>{let i;if(first){first=false;i=1}else{i=++idx;addRow(i)}const r=R(i);r.dataset.hasfile='true';r.querySelector('.js-file-name').textContent=f.name.replace(/,|\|/g,'');upload(i,f)});
+ document.getElementById('js-container').style.display='none';document.getElementById('js-container1').style.display='block';e.target.value=''}
+document.getElementById('html5_top').addEventListener('change',onFiles);document.getElementById('html5_body').addEventListener('change',onFiles);
+// the row's controls
+let layerFor=0;
+document.addEventListener('click',e=>{const t=e.target,row=t.closest&&t.closest('.js-calc-div');const i=row&&row.dataset.index;
+ if(t.matches('.js-part-selection')){t.classList.toggle('active-dw');totals();return}
+ if(t.matches('.js-select-Material li')){row.querySelectorAll('.js-select-Material li').forEach(x=>x.classList.remove('active'));t.classList.add('active');subs(i);row.querySelector('.js-finish-name').textContent='';fetch('/web/GetSubMaterialNote/',{method:'POST',body:'material='+H(i,'hidSubMaterial').value,headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(()=>calc(i))}
+ else if(t.matches('.js-select-SubMaterial li')){row.querySelectorAll('.js-select-SubMaterial li').forEach(x=>x.classList.remove('active'));t.classList.add('active');H(i,'hidSubMaterial').value=t.dataset.val;calc(i)}
+ else if(t.closest('.js-radio-Thickness')){const x=t.closest('.js-radio-Thickness');row.querySelectorAll('.js-radio-Thickness').forEach(y=>y.classList.remove('active'));x.classList.add('active');row.querySelector('.js-select-Thickness').style.display=x.dataset.val==='1'?'block':'none';if(x.dataset.val==='0'){H(i,'hidThickness').value='Subject to 3D file';calc(i)}}
+ else if(t.matches('li.thickness-list')){row.querySelectorAll('li.thickness-list').forEach(x=>x.classList.remove('active'));t.classList.add('active');H(i,'hidThickness').value=t.dataset.val;calc(i)}
+ else if(t.closest('.js-radio-Inserts')||t.closest('.js-radio-Threads')){const x=t.closest('.radio-item');const k=x.classList.contains('js-radio-Inserts')?'Inserts':'Threads';row.querySelectorAll('.js-radio-'+k).forEach(y=>y.classList.remove('active'));x.classList.add('active');H(i,'hid'+k).value=x.dataset.val;calc(i)}
+ else if(t.matches('.js-draw-technical-pop')){layer('pcbway_draw_technical_pop.html?cncIndex='+i+'&type='+T+'&r='+Math.random(),i)}
+ else if(t.matches('.js-diy-color .order-state')){layer('pcbway_CNCSurfaceFinish.html?cnctype='+T+'&material='+H(i,'hidSubMaterial').value+'&cncIndex='+i,i,true)}
+ else if(t.matches('.layui-layer-btn0')){const f=document.querySelector('.layui-layer iframe');const sel=f&&f.contentDocument.querySelector('.cur[data-val]');if(sel){R(layerFor).querySelector('.js-finish-name').textContent=sel.dataset.val;H(layerFor,'hidSurfaceIndex').value=sel.dataset.val;calc(layerFor)}closeLayer()}
+ else if(t.matches('.layui-layer-close,.layui-layer-btn1')){closeLayer()}
+ else if(t.matches('.js-tkclose-btn')||t.matches('.js-decline-btn')){document.querySelector('.cookies-pop-alert').style.display='none'}
+});
+document.addEventListener('change',e=>{const t=e.target,row=t.closest&&t.closest('.js-calc-div');if(!row)return;const i=row.dataset.index;if(t.matches('.js-hidNum')){clearTimeout(row._q);row._q=setTimeout(()=>calc(i),150)}});
+function layer(src,i,btns){closeLayer();layerFor=i;const d=document.createElement('div');d.className='layui-layer';d.innerHTML='<span class="layui-layer-close">×</span><iframe src="'+src+'"></iframe>'+(btns?'<a class="layui-layer-btn0">Submit</a> <a class="layui-layer-btn1">Cancel</a>':'');document.body.appendChild(d)}
+function closeLayer(){document.querySelectorAll('.layui-layer').forEach(x=>x.remove())}
+window.mockSetDrawing=function(i,d){H(i,'hidThreads').value=d.threads||'No';H(i,'hidToleranceType').value=d.tolType||'No';H(i,'hidTolerance').value=d.tol||'0';H(i,'hidTechnicalDrawing').value=(d.file||'')+'|/files/'+(d.file||'');
+ R(i).querySelector('.js-view-technical').textContent=d.file||'';closeLayer();calc(i)};
+window.mockCloseLayer=closeLayer;
+// the shipping window
+const ship={total:0,pending:null,load(cid,apply){const code=(document.querySelector('.js-cnc-country[data-id="'+cid+'"]')||{}).dataset;const my=(this.req=(this.req||0)+1);
+ post('/Order/GetShipTypeIncludePrice',{cid:cid,code:code?code.code:'',proMoneyTotal:this.total,parts:[...document.querySelectorAll('.js-calc-div[data-hasfile="true"]')].filter(sel).map(r=>params(r.dataset.index))}).then(res=>{if(my!==this.req)return;
+  let first=true;document.getElementById('cncShipMethodBody').innerHTML=res.data.map(it=>{const en=it.ShipMoney!=-1;const act=en&&first;if(act)first=false;
+   return '<tr class="js-cnc-ship-row '+(act?'active ':'')+(en?'':'notchoose-tkship')+'" data-id="'+it.Id+'" data-name="'+it.ClassName+'" data-money="'+it.ShipMoney+'" data-service="0" data-days="'+(it.ShipDays||'')+'" data-weight="'+(it.TotalBoxVolumeWeight==null?'':it.TotalBoxVolumeWeight)+'"><td><label class="radio-item"></label></td><td><span class="ship-type">'+it.ClassName+'</span></td>'+
+   (en?'<td>$'+Number(it.ShipMoney).toFixed(2)+'</td><td>'+it.ShipDays+' business days</td>':'<td colspan="2" class="notallowed-td">'+(it.Msg||'Not available')+'</td>')+'</tr>'}).join('');
+  if(apply){const a=document.querySelector('.js-cnc-ship-row.active');if(a)this.apply(a)}})},
+ apply(row){document.getElementById('cncShipName').textContent=row.dataset.name;document.getElementById('cncShipMoney').textContent='$'+Number(row.dataset.money).toFixed(2);
+  document.getElementById('cncShipDays').textContent=row.dataset.days+' business days';document.getElementById('cncShippingTotal').textContent='$'+Number(row.dataset.money).toFixed(2);
+  document.getElementById('cncDeliveryDate').textContent=document.getElementById('cncSelShipCountryCode').value==='DE'?'2026/12/17':'2026/12/18';
+  document.getElementById('cncTotalMoney').textContent='$'+(this.total+Number(row.dataset.money)).toFixed(2)}};
+document.querySelectorAll('.js-cnc-pop-shipping').forEach(x=>x.addEventListener('click',()=>{if(!document.querySelector('.js-calc-div[data-hasfile="true"]'))return;ship.pending=null;document.querySelector('.js-cnc-toggle-shipping').classList.add('show');ship.load(document.getElementById('cncSelShipCountry').value,false)}));
+document.querySelectorAll('.js-cnc-country').forEach(x=>x.addEventListener('click',()=>{ship.pending=x.dataset;document.querySelector('.js-cnc-country-title .country-text').textContent=x.dataset.name;ship.load(x.dataset.id,false)}));
+document.addEventListener('click',e=>{const tr=e.target.closest&&e.target.closest('.js-cnc-ship-row');if(tr&&!tr.classList.contains('notchoose-tkship')){document.querySelectorAll('.js-cnc-ship-row').forEach(x=>x.classList.remove('active'));tr.classList.add('active')}});
+document.querySelector('.js-cnc-ship-submit').addEventListener('click',()=>{const row=document.querySelector('.js-cnc-ship-row.active');if(!row)return;const p=ship.pending;
+ if(p){document.getElementById('cncSelShipCountry').value=p.id;document.getElementById('cncSelShipCountryCode').value=p.code;document.getElementById('cncCountryName').textContent=p.name}
+ ship.apply(row);document.querySelector('.js-cnc-toggle-shipping').classList.remove('show')});
+document.querySelector('.js-cnc-close-ship').addEventListener('click',()=>document.querySelector('.js-cnc-toggle-shipping').classList.remove('show'));
+// the failure cases
+if(VARIANT==='login'){document.getElementById('page').innerHTML='<h2>Sign in to PCBWay</h2><input type="text" name="email"><input type="password" name="password"><button>Sign in</button>'}
+if(VARIANT==='changed'){const q=document.querySelector('input[name=hidNum_1]');q.name='qty_1'}
+if(VARIANT==='captcha'){const f=document.createElement('iframe');f.src='/captcha/challenge.html';f.style.cssText='width:300px;height:80px';document.body.prepend(f)}
+if(VARIANT==='autoupload'){const fd=new FormData();fd.append('file',new Blob(['ISO-10303-21;'],{type:'application/octet-stream'}),'page_script.step');fetch('/common/upfile/',{method:'POST',body:fd}).catch(()=>0);
+ fetch('/Quote/GetDeliveryDays/?cncIndexSingle=1',{method:'POST',body:'{}',headers:{'Content-Type':'application/json'}}).catch(()=>0)}
+fetch('/web/GetSubMaterialNote/',{method:'POST',body:'material=121',headers:{'Content-Type':'application/x-www-form-urlencoded'}}).catch(()=>0);
+})();
+</script>
+</body></html>

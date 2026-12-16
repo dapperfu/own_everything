@@ -1,0 +1,226 @@
+{
+ "ok": true,
+ "problems": [],
+ "taken_out": [
+  "bayf"
+ ],
+ "nearest": [
+  [
+   0.0,
+   "btngasket",
+   "bayf"
+  ],
+  [
+   0.0,
+   "carrierclip",
+   "bayf"
+  ],
+  [
+   0.0,
+   "carrierseal",
+   "bayf"
+  ],
+  [
+   0.0,
+   "ctrl",
+   "seal_t2"
+  ],
+  [
+   0.0,
+   "ctrl_vhb1",
+   "side_l"
+  ],
+  [
+   0.0,
+   "ctrl_vhb2",
+   "side_l"
+  ]
+ ],
+ "pad_mm": 2.0,
+ "pads": {
+  "pub_tpad_1": [
+   75.0,
+   48.0,
+   2.0
+  ],
+  "pub_tpad_2": [
+   75.0,
+   48.0,
+   2.0
+  ],
+  "pub_tpad_3": [
+   75.0,
+   48.0,
+   2.0
+  ],
+  "pub_tpad_4": [
+   75.0,
+   48.0,
+   2.0
+  ]
+ },
+ "foam": [
+  [
+   "foam_1a",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_1b",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_2a",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_2b",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_3a",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_3b",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_4a",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_4b",
+   4.0,
+   3.0,
+   10.4
+  ],
+  [
+   "foam_n",
+   4.0,
+   2.5,
+   1.7
+  ]
+ ],
+ "foam_per_pack": {
+  "1": 20.8,
+  "2": 20.8,
+  "3": 20.8,
+  "4": 20.8
+ },
+ "foam_ctrl_N": 0.0,
+ "foam_total_N": 85.0,
+ "ntc_mm": {
+  "pack_1": 0.03,
+  "pack_2": 0.03,
+  "pack_3": 0.03,
+  "pack_4": 0.03
+ },
+ "plug_approach_mm": {
+  "grip": 2.0,
+  "pan": 29.5,
+  "bayf": 4.972,
+  "carrier": 2.05,
+  "carrierseal": 6.15,
+  "carrierclip": 3.75
+ },
+ "cap_to_grip_mm": 46.97,
+ "port_to_grip_mm": {
+  "seal_top (board)": 61.54,
+  "pan (board)": 41.0,
+  "button (public)": 44.36,
+  "btnguard (public)": 39.08,
+  "btngasket (public)": 47.88,
+  "carrier (public)": 39.29,
+  "carrierseal (public)": 40.77
+ },
+ "proud_to_grip_mm": {
+  "seal_top (board)": 61.54,
+  "pan (board)": 41.0,
+  "button (public)": 44.36,
+  "btnguard (public)": 39.08,
+  "btngasket (public)": 47.88,
+  "carrier (public)": 39.29,
+  "carrierseal (public)": 40.77
+ },
+ "finger_mm": 36.5,
+ "leads_mm": {
+  "pk1a": [
+   43.0,
+   100.0
+  ],
+  "pk1b": [
+   61.0,
+   100.0
+  ],
+  "bal1": [
+   23.0,
+   40.0
+  ],
+  "pk2a": [
+   39.0,
+   100.0
+  ],
+  "pk2b": [
+   57.0,
+   100.0
+  ],
+  "bal2": [
+   19.0,
+   40.0
+  ],
+  "pk3a": [
+   57.0,
+   100.0
+  ],
+  "pk3b": [
+   75.0,
+   100.0
+  ],
+  "bal3": [
+   27.0,
+   40.0
+  ],
+  "pk4a": [
+   46.0,
+   100.0
+  ],
+  "pk4b": [
+   64.0,
+   100.0
+  ],
+  "bal4": [
+   26.0,
+   40.0
+  ]
+ },
+ "tray_g": 33,
+ "pack": {
+  "size": [
+   77.0,
+   64.0,
+   43.0
+  ],
+  "name": "iFlight Fullsend 6S 4000 mAh",
+  "wh": 88.8,
+  "g": 430,
+  "leads_min_mm": {
+   "xt60": 100.0,
+   "balance": 40.0
+  }
+ },
+ "moving": []
+}

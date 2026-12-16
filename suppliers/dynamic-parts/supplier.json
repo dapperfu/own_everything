@@ -1,0 +1,245 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "dynamic-parts",
+ "name": "Dynamic Parts",
+ "site": "https://dynamicparts.eu/en/",
+ "kind": "service",
+ "based": [
+  "DE"
+ ],
+ "processes": [
+  "laser",
+  "bend"
+ ],
+ "items": [
+  "laser-cutting",
+  "bending"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "EN AW-5754",
+   "thicknessMm": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "DC01",
+   "thicknessMm": [
+    1.0,
+    1.5,
+    2.0,
+    2.5
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "S355MC",
+   "thicknessMm": [
+    3.0,
+    4.0,
+    5.0,
+    6.0
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "1.4301",
+   "thicknessMm": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "C75S +QT",
+   "thicknessMm": [
+    0.2,
+    0.3,
+    0.5,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "DC01",
+   "thicknessMm": [
+    1.0,
+    1.5,
+    2.0,
+    2.5
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "S355MC",
+   "thicknessMm": [
+    3.0
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "1.4301",
+   "thicknessMm": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "EN AW-5754",
+   "thicknessMm": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ]
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "DE",
+   "NL",
+   "IT",
+   "CH"
+  ],
+  "note": "Delivery to DE, NL, IT and CH. Confirm freight, tax and delivery terms for the order."
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://dynamicparts.eu/en/facts",
+  "steps": "Upload a DXF or STEP, or start from a part template; the price shows in the browser while you upload or draw.",
+  "driver": null
+ },
+ "fileFormats": [
+  "DXF",
+  "STEP"
+ ],
+ "designRules": 20,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://dynamicparts.eu/en/materials/aluminium-almg3",
+   "reviewed": "2026-12-08",
+   "what": "aluminium-almg3"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/design-guidelines",
+   "reviewed": "2026-12-08",
+   "what": "design-guidelines"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-08",
+   "what": "facts"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/sheet-metal-bending",
+   "reviewed": "2026-12-08",
+   "what": "sheet-metal-bending"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/materials/spring-steel-c75s",
+   "reviewed": "2026-12-08",
+   "what": "spring-steel-c75s"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/materials/stainless-steel-304",
+   "reviewed": "2026-12-08",
+   "what": "stainless-steel-304"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/materials/steel-dc01",
+   "reviewed": "2026-12-08",
+   "what": "steel-dc01"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/materials/steel-s355mc",
+   "reviewed": "2026-12-08",
+   "what": "steel-s355mc"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "reviewed": "2026-12-08",
+   "what": "terms-of-service"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-09",
+   "what": "minimumOrder"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/terms-of-service",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://dynamicparts.eu/en/facts",
+   "reviewed": "2026-12-09",
+   "what": "prices"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

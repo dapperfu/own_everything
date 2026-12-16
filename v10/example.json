@@ -1,0 +1,9 @@
+{
+ "name": "Universal Commuter",
+ "maker": "Own Everything",
+ "kits": [
+  "public"
+ ],
+ "rear": "plain",
+ "brief": "Universal Commuter, the example project by Own Everything: a folding electric board for the daily commute, built from parts anyone can buy and flat-cut or bent metal, screwed together. Its CAD, checks, stress results, parts list and assembly guide are in its workspaces. Its stress runs modelled the front panel with one cut-out more and a shorter bottom flange than the panel it is built with (the modelled panel lies inside the built one), so they hold for it."
+}

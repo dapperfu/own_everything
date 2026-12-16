@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "id": "sendcutsend",
+  "name": "SendCutSend",
+  "delivery": {
+    "regions": [
+      {
+        "country": "US"
+      },
+      {
+        "country": "CA"
+      }
+    ],
+    "source": "delivery",
+    "note": "US and Canada. Canadian freight service has additional restrictions."
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "5052-H32"
+      ],
+      "source": "stock",
+      "thicknessMm": [
+        1.016,
+        1.6002,
+        2.032,
+        2.286,
+        2.54,
+        3.175,
+        4.7498,
+        6.35,
+        7.9502,
+        9.525,
+        12.7
+      ]
+    },
+    {
+      "process": "bend",
+      "stock": [
+        "5052-H32"
+      ],
+      "source": "stock",
+      "thicknessMm": [
+        1.016,
+        1.6002,
+        2.032,
+        2.286,
+        2.54,
+        3.175,
+        4.7498,
+        6.35
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "bend-line",
+      "process": "bend",
+      "source": "bending",
+      "section": "Hole distance specifications",
+      "description": "Measure the nearest feature edge from the bend centreline. Use the table for the exact stock."
+    },
+    {
+      "id": "stock",
+      "process": "laser",
+      "source": "stock",
+      "section": "Material details and specifications",
+      "description": "Use the listed inch gauge and its tolerance. Nominal metric stock needs a separate qualification."
+    }
+  ],
+  "sources": {
+    "stock": {
+      "url": "https://sendcutsend.com/materials/5052-aluminum/",
+      "reviewed": "2026-12-08",
+      "sha256": "a79cc3dad3a5083acccf301673d48b545a93d3245e35b5bc5b66f9b96316c06b"
+    },
+    "bending": {
+      "url": "https://sendcutsend.com/blog/how-to-apply-hole-distance-specifications/",
+      "reviewed": "2026-12-08",
+      "sha256": "cbe3449b3e6517c7f7cafe529160107b62549055441b8d0569abb4aaa1f537fc"
+    },
+    "delivery": {
+      "url": "https://sendcutsend.com/shipping/",
+      "reviewed": "2026-12-08",
+      "sha256": "aa27968b7a8afb93b206e2b307e7cc34f69fbe2831a3841f16011d2dffe8c9b7"
+    }
+  },
+  "quote": {
+    "how": "calculator",
+    "login": "some",
+    "loginFor": "formal quotes (a PDF with a payment link); the instant price comes before signing in",
+    "driver": null,
+    "evidence": [
+      {
+        "url": "https://sendcutsend.com/faq/how-to-get-a-custom-quote/",
+        "says": "Our system instantly calculates a price for your part after you select a material and add desired services.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://sendcutsend.com/faq/how-does-a-formal-quote-work/",
+        "says": "Formal Quotes can be created during the checkout process of creating your order when you have a free account.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://sendcutsend.com/blog/how-to-order-parts-from-sendcutsend/",
+        "says": "Log in if you\u2019re not already, or sign up and create your free SendCutSend account.",
+        "read": "2026-12-12"
+      }
+    ]
+  }
+}

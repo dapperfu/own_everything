@@ -1,0 +1,127 @@
+{
+ "design": "2e298439c36faffe",
+ "reach": 60.0,
+ "width": 16.0,
+ "places": {
+  "left bar, hole at -30, outside": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    60.0,
+    ""
+   ]
+  },
+  "left bar, hole at -30, inside": {
+   "riding": [
+    33.4,
+    "rtyre"
+   ],
+   "folding": [
+    33.4,
+    "rtyre"
+   ]
+  },
+  "left bar, hole at +0, outside": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    60.0,
+    ""
+   ]
+  },
+  "left bar, hole at +0, inside": {
+   "riding": [
+    33.0,
+    "rtyre"
+   ],
+   "folding": [
+    33.0,
+    "rtyre"
+   ]
+  },
+  "left bar, slot at -60, above": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    60.0,
+    ""
+   ]
+  },
+  "left bar, slot at +30, above": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    60.0,
+    ""
+   ]
+  },
+  "right bar, hole at -30, outside": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    18.9,
+    "ftyre"
+   ]
+  },
+  "right bar, hole at -30, inside": {
+   "riding": [
+    7.9,
+    "rtyre"
+   ],
+   "folding": [
+    7.9,
+    "rtyre"
+   ]
+  },
+  "right bar, hole at +0, outside": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    18.5,
+    "ftyre"
+   ]
+  },
+  "right bar, hole at +0, inside": {
+   "riding": [
+    7.5,
+    "rtyre"
+   ],
+   "folding": [
+    7.5,
+    "rtyre"
+   ]
+  },
+  "right bar, slot at -60, above": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    60.0,
+    ""
+   ]
+  },
+  "right bar, slot at +30, above": {
+   "riding": [
+    60.0,
+    ""
+   ],
+   "folding": [
+    60.0,
+    ""
+   ]
+  }
+ }
+}

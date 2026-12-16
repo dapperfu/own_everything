@@ -1,0 +1,2024 @@
+{
+  "electrical_review": {
+    "b1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "b2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "b3": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "b4": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "bal1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "bal2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "bal3": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "bal4": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c1a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c1b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c3": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c3b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "c4": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "h1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "he1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "he1a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "he2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "he2a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "he3": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "he4": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hm": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hn": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hp": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hs1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hs1b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hs2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hs2b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hs2c": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "hs2d": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pbtn": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pcom": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pf": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk1a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk1b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk2a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk2b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk3a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk3b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk4a": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pk4b": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pm1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pm2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pm3": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pn": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pph1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pph2": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "pph3": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "psen": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "s0": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "s12": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "s6": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "so+": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "inline current rating",
+        "inline pin confirmation",
+        "inline voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "so-": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "inline current rating",
+        "inline pin confirmation",
+        "inline voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "t1": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "w_h_p": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    },
+    "w_mot": {
+      "conflicts": [],
+      "missing": [
+        "derated conductor rating",
+        "design current",
+        "destination current rating",
+        "destination pin confirmation",
+        "destination voltage rating",
+        "insulation rating",
+        "source current rating",
+        "source pin confirmation",
+        "source voltage rating",
+        "working voltage"
+      ],
+      "status": "inputs open"
+    }
+  },
+  "kit": "public",
+  "origins": {},
+  "rejected_placements": [],
+  "revision": "97112fbf04d8c859",
+  "routes": {
+    "b1": {
+      "optimized_corridor_rejections": {
+        "clearance bms": 1,
+        "clearance f1": 1,
+        "clearance ptcg1": 2
+      },
+      "original_issue": "clearance pack_1",
+      "rejected": {
+        "clearance bal_k1": 4,
+        "clearance bms": 8,
+        "clearance f1": 4,
+        "clearance f5": 2,
+        "clearance pack_1": 4,
+        "clearance ptcg1": 2,
+        "insufficient length for bend radius": 12,
+        "path reverses at a corner": 9
+      },
+      "status": "unrouted"
+    },
+    "b2": {
+      "optimized_corridor_rejections": {
+        "clearance foam_n": 3
+      },
+      "original_issue": "clearance ptcg3",
+      "rejected": {
+        "clearance bms": 6,
+        "clearance f4": 14,
+        "clearance f5": 11,
+        "clearance ptcg3": 1,
+        "insufficient length for bend radius": 14,
+        "outside routing bounds": 14,
+        "path reverses at a corner": 8
+      },
+      "status": "unrouted"
+    },
+    "b3": {
+      "optimized_corridor_rejections": {
+        "clearance f1": 4,
+        "clearance ptcg2": 1
+      },
+      "original_issue": "clearance ptcg2",
+      "rejected": {
+        "clearance bal_k1": 1,
+        "clearance bal_k2": 3,
+        "clearance bms": 3,
+        "clearance f1": 3,
+        "clearance f5": 2,
+        "clearance pack_1": 4,
+        "clearance ptcg2": 3,
+        "insufficient length for bend radius": 12,
+        "path reverses at a corner": 8
+      },
+      "status": "unrouted"
+    },
+    "b4": {
+      "optimized_corridor_rejections": {
+        "clearance f4": 2,
+        "clearance foam_n": 1
+      },
+      "original_issue": "clearance ptcg4",
+      "rejected": {
+        "clearance bms": 6,
+        "clearance f4": 17,
+        "clearance f5": 10,
+        "clearance pan": 1,
+        "clearance ptcg4": 1,
+        "insufficient length for bend radius": 12,
+        "outside routing bounds": 15,
+        "path reverses at a corner": 8
+      },
+      "status": "unrouted"
+    },
+    "bal1": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k1": 3
+      },
+      "original_issue": "clearance pack_1",
+      "rejected": {
+        "cable length": 2,
+        "clearance bal_k1": 5,
+        "clearance bulk_r": 1,
+        "clearance pack_1": 1,
+        "insufficient length for bend radius": 29,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "bal2": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k2": 1
+      },
+      "original_issue": "clearance pack_1",
+      "rejected": {
+        "cable length": 2,
+        "clearance bal_k2": 1,
+        "clearance pack_1": 1,
+        "insufficient length for bend radius": 27,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "bal3": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k3": 2,
+        "clearance pack_3": 1
+      },
+      "original_issue": "clearance pack_3",
+      "rejected": {
+        "cable length": 3,
+        "clearance bal_k3": 6,
+        "clearance pack_3": 2,
+        "clearance pack_4": 3,
+        "insufficient length for bend radius": 28,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "bal4": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k3": 1,
+        "clearance bal_k4": 1
+      },
+      "original_issue": "clearance pack_3",
+      "rejected": {
+        "cable length": 22,
+        "clearance bal_k3": 10,
+        "clearance pack_3": 1,
+        "insufficient length for bend radius": 30,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "c1": {
+      "optimized_corridor_rejections": {
+        "clearance cplug": 2
+      },
+      "original_issue": "clearance cplug",
+      "rejected": {
+        "clearance bal_k3": 2,
+        "clearance cplug": 28,
+        "insufficient length for bend radius": 28,
+        "outside routing bounds": 2
+      },
+      "status": "unrouted"
+    },
+    "c1a": {
+      "optimized_corridor_rejections": {
+        "clearance ctrl": 1,
+        "clearance tray": 2
+      },
+      "original_issue": "clearance pack_3",
+      "rejected": {
+        "clearance ctrl": 25,
+        "clearance pack_3": 2,
+        "clearance spl_n": 1,
+        "insufficient length for bend radius": 35,
+        "outside routing bounds": 12,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "c1b": {
+      "length_mm": 83.073,
+      "method": "original",
+      "points": [
+        [
+          489.5,
+          146.65,
+          7.0
+        ],
+        [
+          489.5,
+          146.5,
+          2.0
+        ],
+        [
+          482.0,
+          146.5,
+          -6.0
+        ],
+        [
+          472.0,
+          146.5,
+          -36.0
+        ],
+        [
+          472.0,
+          146.5,
+          -58.0
+        ],
+        [
+          474.5,
+          144.0,
+          -63.0
+        ],
+        [
+          474.5,
+          136.0,
+          -63.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "c2": {
+      "length_mm": 40.917,
+      "method": "original",
+      "points": [
+        [
+          492.04,
+          146.65,
+          7.5
+        ],
+        [
+          492.04,
+          146.65,
+          1.5
+        ],
+        [
+          492.04,
+          138.5,
+          4.0
+        ],
+        [
+          485.8,
+          134.5,
+          15.0
+        ],
+        [
+          485.8,
+          130.0,
+          26.0
+        ],
+        [
+          491.16,
+          130.0,
+          26.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "c3": {
+      "optimized_corridor_rejections": {
+        "clearance cplug": 5
+      },
+      "original_issue": "clearance cplug",
+      "rejected": {
+        "clearance bal_k3": 4,
+        "clearance cplug": 47,
+        "clearance ctrl": 1,
+        "clearance f5": 2,
+        "insufficient length for bend radius": 19,
+        "outside routing bounds": 2,
+        "path reverses at a corner": 4
+      },
+      "status": "unrouted"
+    },
+    "c3b": {
+      "optimized_corridor_rejections": {
+        "clearance button": 1,
+        "clearance cplug_b": 3
+      },
+      "original_issue": "clearance cplug_b",
+      "rejected": {
+        "clearance bal_k3": 3,
+        "clearance bal_k4": 6,
+        "clearance bayf": 2,
+        "clearance cplug_b": 15,
+        "clearance wire/pf": 1,
+        "insufficient length for bend radius": 18,
+        "outside routing bounds": 30,
+        "path reverses at a corner": 2
+      },
+      "status": "unrouted"
+    },
+    "c4": {
+      "optimized_corridor_rejections": {
+        "clearance f3": 5
+      },
+      "original_issue": "clearance tray",
+      "rejected": {
+        "clearance f3": 52,
+        "clearance tray": 1,
+        "insufficient length for bend radius": 36,
+        "outside routing bounds": 3,
+        "path reverses at a corner": 4
+      },
+      "status": "unrouted"
+    },
+    "h1": {
+      "length_mm": 20.5,
+      "method": "original",
+      "points": [
+        [
+          355.5,
+          94.5,
+          -13.0
+        ],
+        [
+          355.5,
+          94.5,
+          7.5
+        ]
+      ],
+      "status": "routed"
+    },
+    "he1": {
+      "optimized_corridor_rejections": {
+        "clearance f5": 3,
+        "clearance spl_n": 1
+      },
+      "original_issue": "clearance tray",
+      "rejected": {
+        "clearance bms": 24,
+        "clearance f5": 4,
+        "clearance tray": 9,
+        "insufficient length for bend radius": 34,
+        "outside routing bounds": 13,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "he1a": {
+      "optimized_corridor_rejections": {
+        "clearance bulk_r": 1
+      },
+      "original_issue": "clearance spl_m1",
+      "rejected": {
+        "clearance f1": 4,
+        "clearance seal_pan": 1,
+        "clearance spl_m1": 1,
+        "insufficient length for bend radius": 27,
+        "outside routing bounds": 3,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "he2": {
+      "optimized_corridor_rejections": {
+        "clearance f3": 1
+      },
+      "original_issue": "clearance pack_3",
+      "rejected": {
+        "clearance bal_k3": 2,
+        "clearance bms": 4,
+        "clearance f1": 3,
+        "clearance f2": 3,
+        "clearance pack_1": 3,
+        "clearance pack_3": 1,
+        "insufficient length for bend radius": 34,
+        "outside routing bounds": 20
+      },
+      "status": "unrouted"
+    },
+    "he2a": {
+      "optimized_corridor_rejections": {
+        "clearance pack_2": 1,
+        "clearance tray": 2
+      },
+      "original_issue": "clearance f2",
+      "rejected": {
+        "clearance f2": 6,
+        "clearance seal_pan": 1,
+        "insufficient length for bend radius": 26,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "he3": {
+      "optimized_corridor_rejections": {
+        "clearance f4": 1,
+        "clearance ptcg3": 1,
+        "clearance ptcg4": 3
+      },
+      "original_issue": "clearance tray",
+      "rejected": {
+        "clearance f4": 3,
+        "clearance pan": 14,
+        "clearance ptcg3": 2,
+        "clearance ptcg4": 3,
+        "clearance tray": 4,
+        "insufficient length for bend radius": 31,
+        "outside routing bounds": 17,
+        "path reverses at a corner": 4
+      },
+      "status": "unrouted"
+    },
+    "he4": {
+      "length_mm": 143.179,
+      "method": "clearance-grid",
+      "points": [
+        [
+          472.45,
+          106.0,
+          64.6
+        ],
+        [
+          472.45,
+          98.05,
+          64.6
+        ],
+        [
+          475.0,
+          98.0,
+          53.0
+        ],
+        [
+          481.0,
+          104.0,
+          47.0
+        ],
+        [
+          484.0,
+          122.0,
+          -1.0
+        ],
+        [
+          475.0,
+          122.0,
+          -52.0
+        ],
+        [
+          473.36102,
+          119.24217,
+          -54.93156
+        ],
+        [
+          476.7,
+          112.5,
+          -57.5
+        ]
+      ],
+      "status": "routed"
+    },
+    "hm": {
+      "optimized_corridor_rejections": {
+        "clearance bms": 2,
+        "clearance f3": 1,
+        "clearance foam_n": 1
+      },
+      "original_issue": "clearance tray",
+      "rejected": {
+        "clearance bms": 20,
+        "clearance f1": 3,
+        "clearance f3": 1,
+        "clearance f5": 20,
+        "clearance foam_n": 2,
+        "clearance tray": 9,
+        "clearance wire/h1": 1,
+        "insufficient length for bend radius": 33,
+        "outside routing bounds": 3
+      },
+      "status": "unrouted"
+    },
+    "hn": {
+      "length_mm": 6.0,
+      "method": "original",
+      "points": [
+        [
+          477.2,
+          101.5,
+          -54.0
+        ],
+        [
+          477.2,
+          101.5,
+          -48.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "hp": {
+      "length_mm": 6.0,
+      "method": "original",
+      "points": [
+        [
+          477.2,
+          110.5,
+          -54.0
+        ],
+        [
+          477.2,
+          110.5,
+          -48.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "hs1": {
+      "optimized_corridor_rejections": {
+        "BRepFill_Sweep::BuildEdge": 1,
+        "clearance ptcg2": 2
+      },
+      "original_issue": "clearance ptcg2",
+      "rejected": {
+        "clearance bulk_r": 4,
+        "clearance pan": 8,
+        "clearance ptcg2": 13,
+        "clearance seal_pan": 1,
+        "insufficient length for bend radius": 35,
+        "path reverses at a corner": 4
+      },
+      "status": "unrouted"
+    },
+    "hs1b": {
+      "optimized_corridor_rejections": {
+        "BRepFill_Sweep::BuildEdge": 1,
+        "clearance ptcg2": 4
+      },
+      "original_issue": "clearance ptcg2",
+      "rejected": {
+        "clearance pan": 2,
+        "clearance ptcg2": 14,
+        "clearance seal_pan": 2,
+        "insufficient length for bend radius": 35,
+        "path reverses at a corner": 4
+      },
+      "status": "unrouted"
+    },
+    "hs2": {
+      "optimized_corridor_rejections": {
+        "clearance f4": 2
+      },
+      "original_issue": "clearance tray",
+      "rejected": {
+        "clearance f4": 13,
+        "clearance pan": 1,
+        "clearance tray": 2,
+        "insufficient length for bend radius": 26,
+        "outside routing bounds": 12,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "hs2b": {
+      "optimized_corridor_rejections": {
+        "clearance f4": 1,
+        "clearance tray": 2
+      },
+      "original_issue": "clearance wire/he4",
+      "rejected": {
+        "clearance f4": 5,
+        "clearance wire/he4": 1,
+        "insufficient length for bend radius": 29,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "hs2c": {
+      "length_mm": 28.598,
+      "method": "original",
+      "points": [
+        [
+          404.0,
+          95.0,
+          10.0
+        ],
+        [
+          404.0,
+          95.0,
+          4.5
+        ],
+        [
+          418.0,
+          95.0,
+          4.5
+        ],
+        [
+          426.0,
+          95.0,
+          12.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "hs2d": {
+      "length_mm": 31.098,
+      "method": "original",
+      "points": [
+        [
+          434.0,
+          95.0,
+          12.0
+        ],
+        [
+          442.0,
+          95.0,
+          4.5
+        ],
+        [
+          458.5,
+          95.0,
+          4.5
+        ],
+        [
+          458.5,
+          95.0,
+          10.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "pbtn": {
+      "optimized_corridor_rejections": {
+        "clearance button": 4
+      },
+      "original_issue": "clearance button",
+      "rejected": {
+        "clearance bayf": 4,
+        "clearance button": 8,
+        "clearance pack_3": 2,
+        "clearance xt60_4": 1,
+        "insufficient length for bend radius": 23,
+        "outside routing bounds": 27,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pcom": {
+      "optimized_corridor_rejections": {
+        "clearance bayf": 3,
+        "clearance cplug_b": 2
+      },
+      "original_issue": "clearance rx",
+      "rejected": {
+        "clearance bayf": 27,
+        "clearance button": 1,
+        "clearance fuseblk": 2,
+        "clearance rx": 1,
+        "insufficient length for bend radius": 14,
+        "outside routing bounds": 8,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pf": {
+      "length_mm": 158.168,
+      "method": "original",
+      "points": [
+        [
+          497.1,
+          125.5,
+          -32.15
+        ],
+        [
+          497.1,
+          133.5,
+          -32.15
+        ],
+        [
+          483.0,
+          133.5,
+          -32.15
+        ],
+        [
+          480.0,
+          129.0,
+          -26.0
+        ],
+        [
+          480.0,
+          129.0,
+          73.6
+        ],
+        [
+          457.0,
+          138.0,
+          73.6
+        ],
+        [
+          448.2,
+          138.0,
+          72.3
+        ]
+      ],
+      "status": "routed"
+    },
+    "pk1a": {
+      "length_mm": 63.223,
+      "method": "original",
+      "points": [
+        [
+          313.0,
+          143.0,
+          -1.2
+        ],
+        [
+          308.4,
+          143.0,
+          -1.2
+        ],
+        [
+          308.4,
+          143.0,
+          49.2
+        ],
+        [
+          308.4,
+          131.0,
+          49.2
+        ]
+      ],
+      "status": "routed"
+    },
+    "pk1b": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k2": 2,
+        "clearance bulk_r": 1
+      },
+      "original_issue": "clearance pack_1",
+      "rejected": {
+        "cable length": 7,
+        "clearance bal_k2": 5,
+        "clearance bulk_r": 2,
+        "clearance pack_1": 1,
+        "insufficient length for bend radius": 26,
+        "outside routing bounds": 12,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pk2a": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k2": 2
+      },
+      "original_issue": "clearance wire/pk1a",
+      "rejected": {
+        "clearance bulk_r": 3,
+        "clearance wire/pk1a": 2,
+        "insufficient length for bend radius": 23,
+        "outside routing bounds": 10,
+        "path reverses at a corner": 10
+      },
+      "status": "unrouted"
+    },
+    "pk2b": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k2": 2
+      },
+      "original_issue": "clearance pack_2",
+      "rejected": {
+        "clearance pack_2": 1,
+        "insufficient length for bend radius": 28,
+        "outside routing bounds": 5,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pk3a": {
+      "length_mm": 59.923,
+      "method": "original",
+      "points": [
+        [
+          467.0,
+          143.0,
+          -1.2
+        ],
+        [
+          471.6,
+          143.0,
+          -1.2
+        ],
+        [
+          471.6,
+          143.0,
+          45.9
+        ],
+        [
+          471.6,
+          131.0,
+          45.9
+        ]
+      ],
+      "status": "routed"
+    },
+    "pk3b": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k3": 2
+      },
+      "original_issue": "clearance pack_3",
+      "rejected": {
+        "cable length": 4,
+        "clearance bal_k3": 8,
+        "clearance d1": 1,
+        "clearance pack_3": 1,
+        "clearance pack_4": 5,
+        "insufficient length for bend radius": 37,
+        "outside routing bounds": 8,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pk4a": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k3": 3
+      },
+      "original_issue": "clearance wire/pk3a",
+      "rejected": {
+        "cable length": 10,
+        "clearance d1": 7,
+        "clearance wire/pk3a": 8,
+        "insufficient length for bend radius": 26,
+        "outside routing bounds": 7,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "pk4b": {
+      "optimized_corridor_rejections": {
+        "clearance bal_k3": 2
+      },
+      "original_issue": "clearance pack_4",
+      "rejected": {
+        "cable length": 12,
+        "clearance bal_k3": 18,
+        "clearance pack_4": 1,
+        "insufficient length for bend radius": 35,
+        "outside routing bounds": 3,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pm1": {
+      "optimized_corridor_rejections": {
+        "clearance pack_1": 5
+      },
+      "original_issue": "clearance seal_t1",
+      "rejected": {
+        "clearance pack_1": 5,
+        "clearance pan": 2,
+        "clearance seal_t1": 2,
+        "insufficient length for bend radius": 33,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pm2": {
+      "optimized_corridor_rejections": {},
+      "original_issue": "clearance seal_t1",
+      "rejected": {
+        "clearance pack_1": 6,
+        "clearance pan": 2,
+        "clearance seal_t1": 2,
+        "insufficient length for bend radius": 24,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pm3": {
+      "optimized_corridor_rejections": {
+        "clearance pack_1": 1,
+        "clearance wire/w_mot": 4
+      },
+      "original_issue": "clearance seal_t1",
+      "rejected": {
+        "clearance bal_k1": 4,
+        "clearance pack_1": 7,
+        "clearance pan": 2,
+        "clearance seal_t1": 5,
+        "clearance wire/w_mot": 2,
+        "insufficient length for bend radius": 18,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "pn": {
+      "optimized_corridor_rejections": {
+        "clearance bayf": 3,
+        "clearance f4": 1
+      },
+      "original_issue": "clearance ptcg3",
+      "rejected": {
+        "clearance bal_k3": 2,
+        "clearance bayf": 15,
+        "clearance f4": 3,
+        "clearance pack_4": 4,
+        "clearance ptcg3": 17,
+        "clearance seal_t5": 2,
+        "insufficient length for bend radius": 19,
+        "outside routing bounds": 2,
+        "path reverses at a corner": 10
+      },
+      "status": "unrouted"
+    },
+    "pph1": {
+      "optimized_corridor_rejections": {},
+      "original_issue": "cable length",
+      "rejected": {
+        "cable length": 4,
+        "insufficient length for bend radius": 27,
+        "path reverses at a corner": 2
+      },
+      "status": "unrouted"
+    },
+    "pph2": {
+      "optimized_corridor_rejections": {},
+      "original_issue": "cable length",
+      "rejected": {
+        "cable length": 4,
+        "insufficient length for bend radius": 27,
+        "path reverses at a corner": 2
+      },
+      "status": "unrouted"
+    },
+    "pph3": {
+      "optimized_corridor_rejections": {},
+      "original_issue": "cable length",
+      "rejected": {
+        "cable length": 4,
+        "insufficient length for bend radius": 27,
+        "path reverses at a corner": 2
+      },
+      "status": "unrouted"
+    },
+    "psen": {
+      "optimized_corridor_rejections": {
+        "clearance bul_pub": 4,
+        "clearance wire/w_mot": 1
+      },
+      "original_issue": "clearance seal_t1",
+      "rejected": {
+        "clearance bal_k1": 4,
+        "clearance bul_pub": 26,
+        "clearance ctrl": 7,
+        "clearance pack_1": 3,
+        "clearance seal_t1": 3,
+        "clearance wire/w_mot": 1,
+        "insufficient length for bend radius": 17,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "s0": {
+      "optimized_corridor_rejections": {},
+      "original_issue": "clearance ptc0",
+      "rejected": {
+        "clearance cplug_b": 1,
+        "clearance ctrl": 8,
+        "clearance f5": 1,
+        "clearance pack_1": 1,
+        "clearance pan": 2,
+        "clearance ptc0": 1,
+        "insufficient length for bend radius": 24,
+        "outside routing bounds": 8,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "s12": {
+      "optimized_corridor_rejections": {},
+      "original_issue": "clearance pack_3",
+      "rejected": {
+        "clearance bayf": 2,
+        "clearance ctrl": 6,
+        "clearance f5": 1,
+        "clearance pack_1": 1,
+        "clearance pack_3": 1,
+        "clearance pan": 2,
+        "insufficient length for bend radius": 25,
+        "outside routing bounds": 10,
+        "path reverses at a corner": 12
+      },
+      "status": "unrouted"
+    },
+    "s6": {
+      "length_mm": 70.444,
+      "method": "clearance-grid",
+      "points": [
+        [
+          430.0,
+          100.7,
+          16.0
+        ],
+        [
+          430.0,
+          100.7,
+          13.25
+        ],
+        [
+          385.0,
+          98.0,
+          -4.0
+        ],
+        [
+          375.75,
+          94.0,
+          -18.0
+        ],
+        [
+          373.0,
+          94.0,
+          -18.0
+        ]
+      ],
+      "status": "routed"
+    },
+    "so+": {
+      "reason": "Factory 120 mm battery lead and XT90 male are identified. The CAD lacks verified case exits, mating housings and withdrawal room.",
+      "status": "unrouted"
+    },
+    "so-": {
+      "reason": "Factory 120 mm battery lead and XT90 male are identified. The CAD lacks verified case exits, mating housings and withdrawal room.",
+      "status": "unrouted"
+    },
+    "t1": {
+      "optimized_corridor_rejections": {
+        "clearance bms": 2
+      },
+      "original_issue": "clearance bms",
+      "rejected": {
+        "clearance bms": 11,
+        "insufficient length for bend radius": 26,
+        "path reverses at a corner": 4
+      },
+      "status": "unrouted"
+    },
+    "w_h_p": {
+      "optimized_corridor_rejections": {
+        "clearance wire/pf": 2
+      },
+      "original_issue": "clearance wire/pf",
+      "rejected": {
+        "clearance pack_1": 2,
+        "clearance pack_3": 2,
+        "clearance ptcg3": 1,
+        "clearance wire/pf": 1,
+        "insufficient length for bend radius": 27,
+        "outside routing bounds": 2,
+        "path reverses at a corner": 6
+      },
+      "status": "unrouted"
+    },
+    "w_mot": {
+      "length_mm": 86.058,
+      "method": "original",
+      "points": [
+        [
+          286.96,
+          90.68,
+          -4.5
+        ],
+        [
+          291.69,
+          86.99,
+          -4.5
+        ],
+        [
+          292.3,
+          88.0,
+          -13.0
+        ],
+        [
+          292.1,
+          87.8,
+          -24.5
+        ],
+        [
+          284.0,
+          89.5,
+          -36.0
+        ],
+        [
+          284.5,
+          103.0,
+          -48.0
+        ],
+        [
+          293.96,
+          114.3,
+          -60.0
+        ],
+        [
+          305.96,
+          114.3,
+          -60.0
+        ]
+      ],
+      "status": "routed"
+    }
+  },
+  "thermal": {},
+  "units": "mm"
+}

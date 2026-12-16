@@ -1,0 +1,29 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "mouser",
+ "name": "Mouser Electronics",
+ "site": "https://www.mouser.de/",
+ "kind": "distributor",
+ "based": [],
+ "processes": [],
+ "items": [],
+ "materials": [],
+ "delivery": {
+  "countries": [],
+  "note": ""
+ },
+ "buyers": [],
+ "quote": {
+  "how": "page",
+  "url": "https://www.mouser.de/",
+  "steps": "",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [],
+ "reviewed": "2026-12-09"
+}

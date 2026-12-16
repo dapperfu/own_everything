@@ -1,0 +1,112 @@
+{
+ "id": "screwfix",
+ "name": "Screwfix",
+ "kind": "diy-store",
+ "url": "https://www.screwfix.com/",
+ "market": "GB",
+ "sells": "Trade tools and hardware: power and hand tools, screws, nails and fixings, nuts, bolts and washers, sealants and adhesives, ironmongery, electrical, plumbing and building supplies",
+ "items": [
+  "screws",
+  "nuts",
+  "washers",
+  "hinges-latches",
+  "castors-wheels",
+  "adhesives",
+  "tools"
+ ],
+ "shipsFrom": [
+  "GB"
+ ],
+ "shipsTo": [
+  "GB",
+  "IM"
+ ],
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "leadTime": "Next day when ordered by 9pm weekdays, 6pm Saturdays or 5pm Sundays; 48–72 hours to Northern Ireland, Scottish Isles, Isle of Man and some postcodes; Click & Collect in as little as 1 minute",
+ "madeToOrder": "never",
+ "returns": "The 30-day unwanted-returns policy excludes goods that are cut, mixed or made to your requirements (plus used macerators, toilets and water pumps); excluded items are marked on the product page",
+ "returnsCustom": "excluded",
+ "prices": "javascript",
+ "priceCheck": {
+  "url": "https://www.screwfix.com/c/screws-nails-fixings/cat840002",
+  "webfetch": "empty content (home page HTTP 403)",
+  "pageReader": "prices visible"
+ },
+ "lookup": "Browse Screws, Nails & Fixings (Screws; Nuts, Bolts & Washers; Fixings & Fasteners) and filter by type, size and material, or search; a toggle shows prices inc or ex VAT",
+ "notes": "screwfix.com delivers within the UK only (no Channel Islands, PO Box or BFPO). Its delivery FAQ sends the Republic of Ireland to Screwfix.ie and France to Screwfix.fr, and says Screwfix.eu delivers about 5,000 products to Spain, Poland, Netherlands, Belgium, Austria and Sweden; Germany is not named (those sites were not checked). Terms say goods are intended for use in the UK only. Seat: Screwfix Direct Ltd, Yeovil (address in the terms); dispatch site not stated.",
+ "unverified": {
+  "minimumOrder": "No minimum order stated on the delivery page or terms.",
+  "smallOrderFee": "No small-order surcharge published (standard delivery £5 under £50, free over £50)."
+ },
+ "evidence": [
+  {
+   "field": "items",
+   "url": "https://www.screwfix.com/c/screws-nails-fixings/cat840002",
+   "quote": "Screws, Nails & Fixings | Screws | … | Nuts, Bolts & Washers | Bolts | Nuts | Washers",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "items",
+   "url": "https://www.screwfix.com/",
+   "quote": "Wheels & Castors | … | Door Hinges | … | Sealants & Adhesives | Adhesives & Glues | … | Tools",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "quote": "8.14 The provisions of this clause 8 do not affect your legal rights if you are a consumer.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "buyers",
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "quote": "9.2 If you are a trade customer, we shall have no liability to compensate you (whether in contract, tort (including negligence), breach of statutory duty or otherwise)",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.screwfix.com/help/delivery/",
+   "quote": "Please note: we currently do not offer delivery to the Channel Islands, PO Box or BFPO addresses. For delivery to Republic of Ireland, please visit Screwfix.ie.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsTo",
+   "url": "https://www.screwfix.com/help/delivery/",
+   "quote": "For Northern Ireland, the Scottish Isles, The Isle Of Man and certain mainland postcodes, the delivery service is between 48-72 hours.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "shipsFrom",
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "quote": "1.1 These Terms and Conditions govern the supply of goods sold by Screwfix Direct Ltd (No. 3006378) of Trade House, Mead Avenue, Yeovil, BA22 8RT",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "leadTime",
+   "url": "https://www.screwfix.com/help/delivery/",
+   "quote": "Order by 9pm Weekdays, 6pm Saturdays and 5pm Sundays for next day delivery.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "returns",
+   "url": "https://www.screwfix.com/help/returns",
+   "quote": "Certain items are marked in the catalogue or on the website as being excluded from the 30-day unwanted items return policy. This includes goods that are cut, mixed or made to your requirements, as well as used macerators, toilets and water pumps.",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.screwfix.com/help/delivery/",
+   "quote": "We currently deliver a range of 5,000 products to Spain, Poland, Netherlands, Belgium, Austria and Sweden. Please visit Screwfix.eu / For the Republic of Ireland, please visit Screwfix.ie / For France, please visit Screwfix.fr",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "field": "notes",
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "quote": "9.6 Goods are intended for use in the UK only",
+   "reviewed": "2026-12-09"
+  }
+ ]
+}

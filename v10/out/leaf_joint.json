@@ -1,0 +1,99 @@
+{
+ "screws": [
+  [
+   19.5,
+   135.0
+  ],
+  [
+   30.5,
+   114.5
+  ],
+  [
+   39.5,
+   130.0
+  ],
+  [
+   48.0,
+   112.8
+  ]
+ ],
+ "d": 8.0,
+ "cap": 17790.064,
+ "split": 0.6,
+ "rows": [
+  {
+   "case": "worst stance, M 1033 N\u00b7m",
+   "share": 0.5,
+   "F_side": 14350,
+   "worst_screw": 9514,
+   "by": "thread shear in one plane",
+   "screw": 4,
+   "fs": 3.12,
+   "req": 1.1,
+   "ratio": 2.83,
+   "ok": true
+  },
+  {
+   "case": "LC1 3 g, stance 400, M 806 N\u00b7m",
+   "share": 0.5,
+   "F_side": 11205,
+   "worst_screw": 7429,
+   "by": "thread shear in one plane",
+   "screw": 4,
+   "fs": 3.99,
+   "req": 1.5,
+   "ratio": 2.66,
+   "ok": true
+  },
+  {
+   "case": "worst stance, M 1033 N\u00b7m",
+   "share": 0.56,
+   "F_side": 16072,
+   "worst_screw": 10656,
+   "by": "thread shear in one plane",
+   "screw": 4,
+   "fs": 2.78,
+   "req": 1.1,
+   "ratio": 2.53,
+   "ok": true
+  },
+  {
+   "case": "LC1 3 g, stance 400, M 806 N\u00b7m",
+   "share": 0.56,
+   "F_side": 12550,
+   "worst_screw": 8321,
+   "by": "thread shear in one plane",
+   "screw": 4,
+   "fs": 3.56,
+   "req": 1.5,
+   "ratio": 2.38,
+   "ok": true
+  },
+  {
+   "case": "worst stance, M 1033 N\u00b7m",
+   "share": 0.65,
+   "F_side": 18655,
+   "worst_screw": 12368,
+   "by": "thread shear in one plane",
+   "screw": 4,
+   "fs": 2.4,
+   "req": 1.1,
+   "ratio": 2.18,
+   "ok": true
+  },
+  {
+   "case": "LC1 3 g, stance 400, M 806 N\u00b7m",
+   "share": 0.65,
+   "F_side": 14567,
+   "worst_screw": 9658,
+   "by": "thread shear in one plane",
+   "screw": 4,
+   "fs": 3.07,
+   "req": 1.5,
+   "ratio": 2.05,
+   "ok": true
+  }
+ ],
+ "overlap_mm2": 2010,
+ "ok": true
+}

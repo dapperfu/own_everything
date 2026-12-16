@@ -1,0 +1,31 @@
+/* settings.css (11 Dec evening) — the one Settings pop-up (settings.js) on every page that has it, by the dialog standard (dialogs.css dims the page):
+   its title row (Gabarito capitals, the light/dark switch, the X), ONE row of tabs (Gabarito capitals, the chosen one underlined; it scrolls sideways
+   on a phone), then one tab's rows: a label and its control, a muted one-line hint at most. The same size whatever the tab; a phone: the whole screen. */
+.setp{box-sizing:border-box;width:min(760px,calc(100vw - 32px));height:min(640px,calc(100dvh - 40px));max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--ink);flex-direction:column;font-size:11.5px}.setp[open]{display:flex}
+.set-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px 6px 18px}.set-head h2{margin:0;font-family:'Gabarito',system-ui,sans-serif;font-weight:800;font-size:14px;letter-spacing:.09em;text-transform:uppercase}
+.set-tools{display:inline-flex;align-items:center;gap:10px}.setp .x svg,.set-theme svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.set-tabs{position:relative;display:flex;flex:none;gap:4px;padding:0 10px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.set-tabs::-webkit-scrollbar{display:none}
+.set-tabs [role=tab]{flex:none;margin:0 0 -1px;padding:9px 8px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font:800 11.5px/1.2 'Gabarito',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.set-tabs [role=tab]:hover,.set-tabs [role=tab][aria-selected="true"]{color:var(--ink)}.set-tabs [role=tab][aria-selected="true"]{border-bottom-color:var(--ink)}.set-tabs [role=tab]:focus-visible{outline:1px solid var(--ink);outline-offset:-4px}
+.set-body{flex:1;overflow:auto;min-height:0;padding:4px 18px 16px}.set-panel[hidden]{display:none}
+.setp .sg{display:grid;grid-template-columns:minmax(0,112px) minmax(0,1fr) auto;align-items:center;gap:2px 10px;min-height:32px;margin:0;padding:3px 0;border-top:1px solid var(--line)}
+.set-panel>.sg:first-child,.set-panel>form>.sg:first-child,.set-panel>div:first-child>.sg:first-child{border-top:0}
+.setp .sg>label{min-width:0;font-weight:300;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.setp .sg>small{grid-column:2/-1;margin:0;color:var(--muted);font-size:10.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.setp .sg>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.setp select{width:100%;max-width:250px;font:inherit;font-size:11.5px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);padding:4px}.setp .seg{display:inline-flex}.setp .sg .btn{justify-self:start}.setp .btn.arm{border-color:var(--bad);color:var(--bad)}
+.setp .sg>input:not([type=checkbox]):not([type=radio]){box-sizing:border-box;width:100%;max-width:250px;min-height:28px;font:inherit;font-size:11.5px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);padding:4px 6px}
+.setp .sg>:is(input,select):focus{outline:none;border-color:var(--ink)}:root[data-theme=dark] .setp :is(input,select){color-scheme:dark}
+.setp .sg>.btn:last-child:not(:nth-child(2)){justify-self:end}.setp .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}.setp .btn:disabled{opacity:.5;cursor:default}
+.setp .g{color:var(--ok)}.setp .r{color:var(--bad)}.setp .w,.set-pair .w{color:var(--warn)}.set-pair .r{color:var(--bad)}.set-pair .qr svg{width:200px;height:200px}.set-build ul{margin:6px 0 0;padding-left:18px}
+.setp .set-sw{display:inline-flex;align-items:center;gap:8px}.setp .set-sw[aria-checked="true"] .apv-sw{background:var(--ink)}.setp .set-sw[aria-checked="true"] .apv-sw::after{left:14px;background:var(--bg)}.set-tokens h4{margin:10px 0 4px;font-size:11px}
+/* Logins (logins.js): a saved login's row (who, use, last test) and its Test / Remove; the add rows use the rows above */
+.setp .lg-acts{display:inline-flex;gap:6px;justify-self:end}.setp .lg-who b{font-weight:500}.setp .lg-save>small{grid-column:2}
+.setp .sg[data-focus=store]>span,.setp .sg.lg-row>small,.setp .sg.lg-save>small,.setp .sg>span.lg-who{white-space:normal;overflow:visible;text-overflow:clip}          /* (12 Dec) LOGINS: where logins are kept, what one is needed for, a test's answer: read whole on a phone too, never cut */
+/* Workshop: the workshop's own blocks (workshop.css, .shop-embed), at the tab's left edge */
+.set-panel.shop-embed [data-shop=workspace]>.shop-card:first-child{padding-top:4px}
+@media (max-width:700px){
+  .setp{font-size:13px}.set-head{padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left))}.set-head h2{font-size:15px}
+  .set-tabs{padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}.set-tabs [role=tab]{min-height:44px;padding:12px 10px 11px;font-size:12.5px}
+  .set-body{padding:0 max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .setp .x{width:44px;height:44px}.set-theme button{min-width:40px;min-height:40px}.setp .sg{min-height:48px;grid-template-columns:minmax(0,96px) minmax(0,1fr) auto}.setp :is(select,.sg>input){min-height:40px}.setp .sg>small{font-size:11.5px;grid-column:1/-1}.setp .btn{min-height:40px}
+}

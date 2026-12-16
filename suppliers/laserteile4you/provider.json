@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "id": "laserteile4you",
+  "name": "Laserteile4you · H.P. Kaysser",
+  "buyerEligibility": {
+    "accepted": [
+      "individual",
+      "business"
+    ],
+    "sourceId": "buyer"
+  },
+  "delivery": {
+    "regions": [
+      {
+        "country": "DE"
+      }
+    ],
+    "source": "guide",
+    "note": "German delivery through the .de portal. For a private account, choose Privat in the registration type menu. The FAQ lists a €95 net minimum order value. Obtain the actual landed total for the drawing and destination."
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "EN AW-5754-H111"
+      ],
+      "stockThicknessMm": {
+        "EN AW-5754-H111": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          15.0,
+          20.0
+        ]
+      },
+      "source": "stock"
+    }
+  ],
+  "rules": [
+    {
+      "id": "nominal-cut-size",
+      "process": "laser",
+      "source": "guide",
+      "section": "FAQ · Wie sind die Toleranzen für Laserzuschnitte? · Toleranzklasse 1",
+      "description": "At 3 mm sheet thickness, nominal cut-size tolerances are ±0.10 mm below 3 mm, ±0.15 mm at 3 to <10 mm, ±0.20 mm at 10 to <35 mm and ±0.25 mm at 35 to <125 mm. Use the published table for other spans and stock gauges."
+    },
+    {
+      "id": "cut-flanks",
+      "process": "laser",
+      "source": "guide",
+      "section": "FAQ · DIN EN ISO 9013-221 for sheet up to 8 mm",
+      "description": "Check fit-critical entry and exit profiles separately. The published nominal dimensions and cut-quality designation do not establish an exact contour through the full sheet thickness on the finished part."
+    },
+    {
+      "id": "edge-treatment",
+      "process": "laser",
+      "source": "finish",
+      "section": "Entgraten · Zusatzoptionen",
+      "description": "Two-sided machine brushing can mark both faces. Manual finishing is listed for the back face. Tumbling is offered up to 300 × 300 mm and changes the surface to matte. Confirm edge-only treatment, retained mill finish and machine size limits on the exact part."
+    },
+    {
+      "id": "cut-file",
+      "process": "laser",
+      "source": "guide",
+      "section": "FAQ · DXF und STEP",
+      "description": "For DXF include clean blank contours only. Remove dimensions, notes, title block and stray entities. Mark extra operations separately."
+    },
+    {
+      "id": "private-registration",
+      "process": "laser",
+      "source": "buyer",
+      "section": "AGB für Unternehmer / AGB für Verbraucher",
+      "description": "Private and business orders have separate terms. The German registration offers Firma and Privat. Selecting Privat removes the business form and VAT fields."
+    },
+    {
+      "id": "minimum-order",
+      "process": "laser",
+      "source": "guide",
+      "section": "FAQ · Gibt es einen Mindestbestellwert?",
+      "description": "The current portal lists a €95 minimum net order value before shipping or applicable tax. This is a minimum basket value, not a quoted part price."
+    }
+  ],
+  "sources": {
+    "stock": {
+      "url": "https://www.laserteile4you.de/materialien/aluminium/",
+      "reviewed": "2026-12-08",
+      "sha256": "05794e09ea053a4e162b6019a32c48224b9797d3fbf8ab953149978878a06d06"
+    },
+    "guide": {
+      "url": "https://www.laserteile4you.de/faq/",
+      "reviewed": "2026-12-08",
+      "sha256": "eb167656fb14e1580d5c12e60997e3b075b5216582c2735a9b26b8ed8c5bdebb"
+    },
+    "buyer": {
+      "url": "https://www.laserteile4you.de/agb/",
+      "reviewed": "2026-12-08",
+      "sha256": "d4264eef4eef588fee9c990ef291cbd20cfb325c8711396f59012d28dc10c399"
+    },
+    "consumer": {
+      "url": "https://www.laserteile4you.de/fileadmin/user_upload/AGB/Kaysser_KG_AGB_Verbraucher.pdf",
+      "reviewed": "2026-12-08",
+      "sha256": "726e033902dc2c7c7ad54a71f1edf1ef7fdf29de5928dcf826a89f15a1e4f642",
+      "format": "pdf"
+    },
+    "finish": {
+      "url": "https://www.laserteile4you.de/fertigungsverfahren/entgraten/",
+      "reviewed": "2026-12-08",
+      "sha256": "0e5fa76df446d87b500eed79464705532a07687ff8cf91b01fa9c5336f249ef3"
+    },
+    "register": {
+      "url": "https://www.laserteile4you.de/app/forms/register",
+      "reviewed": "2026-12-08",
+      "sha256": "cc8724a3eb8c94de005fecea62a32e106f9e1393156a86e107274c959c9c2cf8"
+    }
+  },
+  "quote": {
+    "how": "login-flow",
+    "login": "required",
+    "loginFor": "every quote: the portal prices after registration and login (German addresses only)",
+    "driver": null,
+    "evidence": [
+      {
+        "url": "https://www.laserteile4you.de/faq/",
+        "says": "Nach der Registrierung und dem Login haben Sie in der Übersicht die Möglichkeit zwischen verschiedenen Anfragemöglichkeiten zu wählen:",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://www.laserteile4you.de/faq/",
+        "says": "Die Anmeldung mit einer Auslandsadresse auf www.laserteile4you.de ist aktuell nicht möglich.",
+        "read": "2026-12-12"
+      }
+    ]
+  }
+}

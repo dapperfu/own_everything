@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "id": "pcbway",
+  "name": "PCBWay",
+  "delivery": {
+    "regions": [
+      {
+        "country": "DE",
+        "verification": "quote"
+      }
+    ],
+    "source": "delivery",
+    "note": "German shipping was offered for the archived V9 metal basket. The quote excluded import charges."
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "5052-H32",
+        "6061-T6",
+        "Stainless steel 304",
+        "Stainless steel 316L",
+        "Mild steel 1018"
+      ],
+      "source": "sheet"
+    },
+    {
+      "process": "bend",
+      "stock": [],
+      "source": "bending"
+    },
+    {
+      "process": "cnc",
+      "stock": [],
+      "source": "milling"
+    },
+    {
+      "process": "pcb",
+      "stock": [
+        "FR-4",
+        "Aluminum",
+        "Copper Base"
+      ],
+      "source": "pcb",
+      "pcb": {
+        "layers": [
+          1,
+          14
+        ],
+        "minTraceMm": 0.1,
+        "minSpaceMm": 0.1,
+        "drillMm": [
+          0.15,
+          6.0
+        ],
+        "thicknessMm": [
+          0.2,
+          3.2
+        ],
+        "finishes": [
+          "HASL with lead",
+          "HASL lead free",
+          "Immersion gold (ENIG)",
+          "OSP",
+          "Hard gold",
+          "Immersion silver",
+          "Immersion tin",
+          "ENEPIG"
+        ],
+        "note": "Standard PCB table: 1-14 layers (more layers, flex and HDI are its Advanced PCB). Holes under 0.2 mm or over 6 mm cost extra."
+      },
+      "orderFiles": [
+        {
+          "file": "Gerber files: board outline, copper, solder mask, silkscreen",
+          "source": "pcb-files"
+        },
+        {
+          "file": "NC drill file",
+          "source": "pcb-files"
+        },
+        {
+          "file": "Solder paste layer (Gerber, RS-274X)",
+          "source": "pcb-assembly",
+          "assembly": true
+        },
+        {
+          "file": "BOM (CSV or Excel)",
+          "source": "pcb-assembly",
+          "assembly": true
+        },
+        {
+          "file": "Pick-and-place (centroid) file",
+          "source": "pcb-assembly",
+          "assembly": true
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "cut-hole",
+      "process": "laser",
+      "source": "sheet",
+      "section": "Laser Cutting Capability",
+      "description": "Minimum cut hole is half the stock thickness, subject to material-specific limits.",
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "thicknessFactor": 0.5
+    },
+    {
+      "id": "cut-edge",
+      "process": "laser",
+      "source": "sheet",
+      "section": "Laser Cutting Capability",
+      "description": "Minimum distance from hole edge to outside edge is 0.5 mm.",
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "floorMm": 0.5
+    },
+    {
+      "id": "flange",
+      "process": "bend",
+      "source": "bending",
+      "section": "Minimum Flange Length",
+      "description": "Recommended flange is 2.5–4 sheet thicknesses or longer, depending on actual punch and die."
+    },
+    {
+      "id": "inside-radius",
+      "process": "bend",
+      "source": "bending",
+      "section": "Minimum Bend Radius",
+      "description": "Verify inside radius against temper, grain direction and tooling."
+    },
+    {
+      "id": "cnc-review",
+      "process": "cnc",
+      "source": "milling",
+      "section": "CNC machining",
+      "description": "Select the exact stock, machining process and finish. Obtain drawing-specific acceptance for tolerances."
+    }
+  ],
+  "sources": {
+    "sheet": {
+      "url": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html",
+      "reviewed": "2026-12-08",
+      "sha256": "d3f29ac69a75e1836678cf09ee7095d96e16ecc00a97193174bb3b146129ec05"
+    },
+    "bending": {
+      "url": "https://www.pcbway.com/blog/Bending/Sheet_Metal_Bending_Design_Guidelines_cbefb6cf.html",
+      "reviewed": "2026-12-08",
+      "sha256": "1fa7373413a43ae51a80f591467fa23da09cc39076c25d192777545d55a1dd4a"
+    },
+    "milling": {
+      "url": "https://www.pcbway.com/rapid-prototyping/manufacture/?type=2",
+      "reviewed": "2026-12-08",
+      "sha256": "581c5607bca74146ba4989257194903cbca2f3ebca8d65840b780281e7ee02e2"
+    },
+    "delivery": {
+      "url": "https://www.pcbway.com/helpcenter/Findproducts/Do_I_have_to_pay_for_customs_and_import_taxes_.html",
+      "reviewed": "2026-12-08",
+      "sha256": "f509d8c71e5d36f71f020a41261834a2996c26a7a420837524b69fbae148dae9"
+    },
+    "pcb": {
+      "url": "https://www.pcbway.com/capabilities.html",
+      "reviewed": "2026-12-11",
+      "sha256": "5c8b4b222f43e6e1574d141ea85f1a5cb26facb4f705b1363d721e88ba3a4ffb"
+    },
+    "pcb-files": {
+      "url": "https://www.pcbway.com/helpcenter/file_issues/Gerber_files_are_not_completed.html",
+      "reviewed": "2026-12-11",
+      "sha256": "068b09896a6d3b1ea2a491ef049ff707b3b73e70932861f39477f3c22c5cd778"
+    },
+    "pcb-assembly": {
+      "url": "https://www.pcbway.com/assembly-file-requirements.html",
+      "reviewed": "2026-12-11",
+      "sha256": "be7af017541c7482acaba74f886ee7e5d0a90b78ba7d4b80f0d93f5f6c417071"
+    }
+  },
+  "quote": {
+    "how": "calculator",
+    "login": "required",
+    "loginFor": "uploading your own files, so every custom-part quote; manual quotes arrive on the account's order page",
+    "driver": "pcbway",
+    "evidence": [
+      {
+        "url": "https://www.pcbway.com/rapid-prototyping/cnc-faq.html",
+        "says": "You’ll need to signup for an account if you want to upload your own files.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://www.pcbway.com/rapid-prototyping/cnc-faq.html",
+        "says": "Don't see a price? Maybe one of the parts requires a manual review.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://www.pcbway.com/rapid-prototyping/cnc-faq.html",
+        "says": "All quotation can be found at your order page , you will get notified via email if there’re any updates.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://www.pcbway.com/api_cooperation.html",
+        "says": "Note: The PCBWay API is for partner who have the ability to develop their own websites.",
+        "read": "2026-12-12"
+      }
+    ],
+    "note": "The PCB API is for approved partners only; the CNC, sheet-metal and 3D-printing price is provisional until its engineers review the order."
+  }
+}

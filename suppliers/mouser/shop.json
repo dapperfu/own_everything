@@ -1,0 +1,37 @@
+{
+ "id": "mouser",
+ "name": "Mouser Electronics",
+ "kind": "distributor",
+ "url": "https://www.mouser.de/",
+ "market": "DE",
+ "sites": {
+  "GB": "https://www.mouser.co.uk/",
+  "US": "https://www.mouser.com/"
+ },
+ "prices": "blocked",
+ "priceCheck": {
+  "url": "https://www.mouser.de/",
+  "webfetch": "timeout after 60 s (mouser.de home, mouser.de/shipping/germany, mouser.co.uk/shipping/unitedkingdom, mouser.com/shipping)",
+  "pageReader": "captcha/blocked (empty document titled 'mouser.de' / 'mouser.com', no text)"
+ },
+ "notes": "Still sells online as far as the domains respond, but no page could be read with either tool on 9 Dec 2026 (WebFetch timeouts, empty DOM in headless Chrome, consistent with bot protection). Every policy needs a manual check in a normal browser before relying on this shop.",
+ "category": "electronics",
+ "unverified": {
+  "items": "Navigation unreadable: WebFetch timed out and the page reader received an empty document on mouser.de, mouser.co.uk and mouser.com",
+  "sells": "Same: no page of the site could be read",
+  "shipsFrom": "Shipping pages unreadable (timeouts / empty document)",
+  "shipsTo": "Shipping pages unreadable (timeouts / empty document)",
+  "buyers": "Terms and registration pages unreadable",
+  "minimumOrder": "Terms unreadable",
+  "smallOrderFee": "Terms unreadable",
+  "importCharges": "Shipping and duty pages unreadable; EU/UK duty terms not verified",
+  "leadTime": "Shipping pages unreadable",
+  "madeToOrder": "Navigation unreadable",
+  "returns": "Terms unreadable",
+  "lookup": "Site unreadable"
+ },
+ "items": [],
+ "shipsFrom": [],
+ "shipsTo": [],
+ "buyers": []
+}

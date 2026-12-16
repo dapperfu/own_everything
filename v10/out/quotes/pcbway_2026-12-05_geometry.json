@@ -1,0 +1,525 @@
+{
+  "basis": "CAD reconstructed from the source named in the supplier price record. This is a historical automatic estimate. Each revision needs a fabricator review and a delivered quote.",
+  "commit": "5897c4a",
+  "design": "3f6891da2de177a8",
+  "parts": {
+    "bay_side_plate": {
+      "areaMm2": 9022.724764,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 2
+        },
+        "material": "al5052",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "9a658f78969d6532e845f5466ccd7e3ee9912c350f943f3c7df18132b827d5a0",
+        "quantity": 2,
+        "solid": "e0b3794c81e8a4ccf702a88ec904f22a00c77c32906fd4f32c6bb1b2d818262d",
+        "thickness": 2.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "carriage_front_plate": {
+      "areaMm2": 10636.89528,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 5,
+          "hole": 5
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "a01a45a9e4f38908c64b5f345cf0d372db50c30a20546476ac742d4f279dad88",
+        "quantity": 1,
+        "solid": "8933ee6b5ff5ffaf3a98b4effed2a2ffe63e2da803eb9a4851e42df06c89b4a0",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "carriage_rib": {
+      "areaMm2": 5464.789671,
+      "finish": "standard",
+      "scope": {
+        "features": {},
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "02f29c9d4e9bb76127454f9f36861b679127ffb4188ecc9f5857c641f8d13a5a",
+        "quantity": 1,
+        "solid": "8b0e2f64ce90a5122fc99cbb026ce7e07ea10e79a39c61ed468c3bdc4b4176d4",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "carriage_web": {
+      "areaMm2": 5234.417191,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 3
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "c7cfae4ab41fa93c689df03d02d7b68011d144f62dc7e7a81a7734cb19fb2f62",
+        "quantity": 2,
+        "solid": "21c25a06fa06bf40cc7643d60cc111bde1deafb422815ba2fb908b47e4d16c85",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "cross_plate_long": {
+      "areaMm2": 3032.229002,
+      "finish": "standard",
+      "scope": {
+        "features": {},
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "a8642f7b805b2af89b01fcf7bf06a6595c969219f2662f63de1ef0695780dc2d",
+        "quantity": 1,
+        "solid": "342f892293bfd26012d3decdc78bf812579a3bdbf004f75adebb7819307709d4",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "cross_plate_long_full": {
+      "areaMm2": 3161.800356,
+      "finish": "standard",
+      "scope": {
+        "features": {},
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "4fe603899930d66889a208b319a3bab4a0cea42cc59a9524a48af564533741f8",
+        "quantity": 3,
+        "solid": "1bc5891de1996dadc516449e72843d0f2164ae2f04e943130a6c20687573eaba",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "cross_plate_short": {
+      "areaMm2": 951.807911,
+      "finish": "standard",
+      "scope": {
+        "features": {},
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "3917da60b312cbf92ce6db775f7921e838fdb581b98385fadc72c7ef7365ad8d",
+        "quantity": 4,
+        "solid": "52735d857108cef6d4b8eed89fcb85a1c009c54e598f0f6f0278bb9d45336aa0",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "fork_crown": {
+      "areaMm2": 7509.09875,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 6,
+          "hole": 1,
+          "thread": 6
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": true,
+        "process": "LASER",
+        "profile": "1b71e1a331523ca794ff3df29dc88d6ec9b3ffdefd7de3da3548d66af2fbc6b6",
+        "quantity": 1,
+        "solid": "1ac90f533fc066ce6647d5fa6012c87f66cf18be0e1d461b97a34ef1c5dfc742",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "fork_leg_left": {
+      "areaMm2": 6304.095855,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 1
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "96f91df4a792e33794203ed367f157453e5d5e7baa8901d174755c4f6512e44d",
+        "quantity": 1,
+        "solid": "5d7ae47ed658ddf03ac1990df819529cf7e505c1bceaaf29acd0b9c303fa0f17",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "fork_leg_right": {
+      "areaMm2": 6304.095855,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 1
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "96f91df4a792e33794203ed367f157453e5d5e7baa8901d174755c4f6512e44d",
+        "quantity": 1,
+        "solid": "5d44abaf8f2e52f383af265c5113cbba75422008b2db0b936cb906d4bb90f437",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "grip_end_plate": {
+      "areaMm2": 1829.177335,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 1
+        },
+        "material": "al6061",
+        "needsInsert": true,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "6c6eae914e17c6939911f13f98267e25de7ec248141f97a2819b43f00f78a190",
+        "quantity": 2,
+        "solid": "004eb1822fa536e7633522d9d65d66a99813c002ee8e7aba385a636007586074",
+        "thickness": 6.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "hinge_leaf": {
+      "areaMm2": 3333.948592,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 2,
+          "hole": 3
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "a9b5b4335152f7b84abf77cbd9960af2d6c12ea55b4bdcc14b3dda2dd07bbd61",
+        "quantity": 2,
+        "solid": "d6867d0cadb739fd48846a1b7f3512b39ccfa4d078c57a62c0cc569faeb7ccfe",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "hinge_leaf_outer": {
+      "areaMm2": 3428.902333,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 5
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "0703b42fa61ca682b09f0fad6cda384e8cb0151e310e7a6627bb242f94521e9b",
+        "quantity": 2,
+        "solid": "eb473332e20c481811050790f4ed3c85e7a586b97d4d2217bb43e3259dea8f8b",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "hinge_lock_strut": {
+      "areaMm2": 1852.596291,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 2
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "779d7fb3c46ad2b2724d05fb0d74c20165962c299d42961aa129bc7c9385c0ea",
+        "quantity": 2,
+        "solid": "a6fed6c53344f0eb43a7c6994529e8e65c028f5a1674e273e21b6409dc336089",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "hinge_shim": {
+      "areaMm2": 1841.141943,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 4
+        },
+        "material": "al5052",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "ef606ebf59b9bce109f51dd2ffe2844ee9c2b38b7cac8682f412ab191fc3ae58",
+        "quantity": 2,
+        "solid": "e2797ff0be7999401b4b9e71e039954e3e38a1a1068668343e0f6f10463f7212",
+        "thickness": 1.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "latch_key": {
+      "areaMm2": 574.196635,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 2
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "6921d43a5548bbe1dda7fcd53c3d5f13a0f1dfe65391a917dbb6fe71e83f185f",
+        "quantity": 1,
+        "solid": "e23fc27f4a9133330a5b9fef1439c7c35dba390b8f6d7d9bfa3f74020c366f69",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "left_plate": {
+      "areaMm2": 26424.54247,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 5,
+          "thread": 8
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": true,
+        "process": "LASER",
+        "profile": "17dd5f7dc35e121a831ba3fc19c2a5f5042e13778f9a7ef683733e431411578d",
+        "quantity": 1,
+        "solid": "7b5ef3ed5375e1eeb246ad9ec220e553ed0dc0d3d08e9ccc4e280585b7ad54a3",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "lock_bar": {
+      "areaMm2": 6266.53691,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 2,
+          "hole": 2
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "b3f918c48c762b8fe57385aa386e8e237c5c4a394d137c3960ec109dfc6ad5d9",
+        "quantity": 1,
+        "solid": "8390ab6466b86cb10022a3f80b2bcad834fbeaeba2b3321246a8153f35c19ca0",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "motor_plate": {
+      "areaMm2": 4222.33002,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 3
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "133172ccda9320a0fdf6378248d8392f11ceea78ec7219d964483b4cbc2bc294",
+        "quantity": 1,
+        "solid": "4c946ab69978d5ad6d1231c17be792221f9395b70054a9b22aa6d50a02e56192",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "rail_front_left": {
+      "areaMm2": 21951.940922,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 10
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "5a18976319511f16b28770a164bdbe2c237d457c5a7b9139e87099cd7828829c",
+        "quantity": 1,
+        "solid": "e56fe9b2842bb1e12458dcb54eca38fdaecc74f533e029fff81b7d96deb767c4",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "rail_front_right": {
+      "areaMm2": 21904.487416,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 12
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "9ada805297d4e8d47eafe5019063c7069740e11eaef2f7e211d35b3e6f56fa77",
+        "quantity": 1,
+        "solid": "91071c56725a3cf895d1e4f793221580a233c1b1571a94dfc5211ec3e7bd79fe",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "rail_rear": {
+      "areaMm2": 23203.89593,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 13
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "f9c35a9d4ab041e5c2123240a4007eed0ab33f521d4a300a4133474fe9e059c2",
+        "quantity": 2,
+        "solid": "1a9327c849e183dfe0b9ad7de391e920ed655f35d871387b812c13bee9582339",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "right_plate": {
+      "areaMm2": 17989.314027,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "countersink": 1,
+          "hole": 4
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "0189ab184d01e6645485afa9ae74fe84dba004d8adec2e00f0f02905ae56fefd",
+        "quantity": 1,
+        "solid": "131dc92e5fa222d503e182454ea3229b62f8ce1e9bbd3aa9e2279c9a846e619b",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "spacer_plate": {
+      "areaMm2": 3849.806979,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 3
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "0e39eb281ed394c123d1905eb42c97f70a3612a9915deaf63bf182a67a615902",
+        "quantity": 4,
+        "solid": "5ab549c2008ebe200e3b7eb43f6a8c153734ef7568ba2100ef00673ebf3c9028",
+        "thickness": 10.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "spacer_ring_inner": {
+      "areaMm2": 1884.751931,
+      "finish": "zinc plating",
+      "scope": {
+        "features": {
+          "hole": 8
+        },
+        "material": "st235",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "5770e3258a57444a95f6962847655db36e2587b2b355085a7197a72a423bd26e",
+        "quantity": 1,
+        "solid": "4f13515ca9b47730d2a1441f3d7e5bb510a41e26a516cf3708a8674bdc296fb7",
+        "thickness": 1.5
+      },
+      "toleranceMm": "0.2"
+    },
+    "spacer_ring_outer": {
+      "areaMm2": 3065.597348,
+      "finish": "zinc plating",
+      "scope": {
+        "features": {
+          "hole": 6
+        },
+        "material": "st235",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "488c546bb8c4173a2868b7366c16828c3eb44be2b98a482211dbc476a10059a8",
+        "quantity": 1,
+        "solid": "a626c83708d3aa4899f0ea250b272f44f63d443a95ef5ae986840c1f6b37ff5b",
+        "thickness": 1.5
+      },
+      "toleranceMm": "0.2"
+    },
+    "spring_end_plate": {
+      "areaMm2": 588.923241,
+      "finish": "zinc plating",
+      "scope": {
+        "features": {},
+        "material": "st235",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "12dba99d3a06b094c7a2983648fec463ae082e85ea5f39bfb3112e2e4020cd9b",
+        "quantity": 2,
+        "solid": "ba049cca68deb00d2b65c707ab7653eea2450b9fc5be66c2b0a9483907820193",
+        "thickness": 4.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "steering_pin_base": {
+      "areaMm2": 1946.292052,
+      "finish": "standard",
+      "scope": {
+        "features": {
+          "hole": 3
+        },
+        "material": "al6061",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "f11b8fbc6ea6fad36adff08570dc8354a8db51c2029e2467bd52a3ec5df43a53",
+        "quantity": 1,
+        "solid": "9d957527216a100bf54038559b16ca21ea47bdb9cf16bbd7403b9d1f09bad938",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    },
+    "steering_yoke": {
+      "areaMm2": 2207.731222,
+      "finish": "zinc plating",
+      "scope": {
+        "features": {},
+        "material": "st235",
+        "needsInsert": false,
+        "needsThreads": false,
+        "process": "LASER",
+        "profile": "c4042a8aea8cf9441ca210f4397638c5548683967638d8c0261b00c3972180e9",
+        "quantity": 1,
+        "solid": "e8d6eb822f7b7fd7d74aa6b60bfcf86542be9c0c956f30bf85b4b83bdfe3d5f0",
+        "thickness": 8.0
+      },
+      "toleranceMm": "0.2"
+    }
+  },
+  "quoteSha256": "00e04eacc0b864ae08550268bde1ef2aacf322eb77c497efdae456dddfb6a1f9"
+}

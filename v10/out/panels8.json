@@ -1,0 +1,564 @@
+{
+ "design": "2e298439c36faffe",
+ "quote": "pcbway_2026-12-05.json",
+ "price_scope": {
+  "bay_side_plate": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 19.57,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "carriage_front_plate": {
+   "matched": false,
+   "differences": [
+    "solid"
+   ],
+   "estimateUsd": 16.63,
+   "unpricedOperations": [
+    "countersinking"
+   ],
+   "basis": "Model estimate. Historical scope differs: solid. Unpriced: countersinking.",
+   "deliveredQuote": false
+  },
+  "carriage_rib": {
+   "matched": false,
+   "differences": [
+    "solid",
+    "profile",
+    "features"
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [],
+   "basis": "Model estimate. Historical scope differs: solid, profile, features",
+   "deliveredQuote": false
+  },
+  "carriage_web": {
+   "matched": false,
+   "differences": [
+    "solid",
+    "profile"
+   ],
+   "estimateUsd": 21.9,
+   "unpricedOperations": [],
+   "basis": "Model estimate. Historical scope differs: solid, profile",
+   "deliveredQuote": false
+  },
+  "cross_plate_long": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "cross_plate_long_full": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 28.86,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "cross_plate_short": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 33.34,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "fork_crown": {
+   "matched": false,
+   "differences": [
+    "solid"
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "tapping",
+    "countersinking"
+   ],
+   "basis": "Model estimate. Historical scope differs: solid. Unpriced: tapping, countersinking.",
+   "deliveredQuote": false
+  },
+  "fork_leg_left": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "fork_leg_right": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "grip_end_plate_left": {
+   "matched": false,
+   "differences": [
+    "No historical price for this part."
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "pressed-in hardware and installation"
+   ],
+   "basis": "Model estimate. Historical scope differs: No historical price for this part. Unpriced: pressed-in hardware and installation.",
+   "deliveredQuote": false
+  },
+  "grip_end_plate_right": {
+   "matched": false,
+   "differences": [
+    "No historical price for this part."
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "pressed-in hardware and installation"
+   ],
+   "basis": "Model estimate. Historical scope differs: No historical price for this part. Unpriced: pressed-in hardware and installation.",
+   "deliveredQuote": false
+  },
+  "hinge_leaf_left": {
+   "matched": false,
+   "differences": [
+    "No historical price for this part."
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "countersinking"
+   ],
+   "basis": "Model estimate. Historical scope differs: No historical price for this part. Unpriced: countersinking.",
+   "deliveredQuote": false
+  },
+  "hinge_leaf_outer": {
+   "matched": false,
+   "differences": [
+    "solid",
+    "profile"
+   ],
+   "estimateUsd": 20.23,
+   "unpricedOperations": [],
+   "basis": "Model estimate. Historical scope differs: solid, profile",
+   "deliveredQuote": false
+  },
+  "hinge_leaf_right": {
+   "matched": false,
+   "differences": [
+    "No historical price for this part."
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "countersinking"
+   ],
+   "basis": "Model estimate. Historical scope differs: No historical price for this part. Unpriced: countersinking.",
+   "deliveredQuote": false
+  },
+  "hinge_lock_strut": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 19.47,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "hinge_shim": {
+   "matched": false,
+   "differences": [
+    "solid",
+    "profile"
+   ],
+   "estimateUsd": 18.63,
+   "unpricedOperations": [],
+   "basis": "Model estimate. Historical scope differs: solid, profile",
+   "deliveredQuote": false
+  },
+  "latch_key": {
+   "matched": false,
+   "differences": [
+    "solid"
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "countersinking"
+   ],
+   "basis": "Model estimate. Historical scope differs: solid. Unpriced: countersinking.",
+   "deliveredQuote": false
+  },
+  "left_plate": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 41.37,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "lock_bar": {
+   "matched": false,
+   "differences": [
+    "solid",
+    "profile"
+   ],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [
+    "countersinking"
+   ],
+   "basis": "Model estimate. Historical scope differs: solid, profile. Unpriced: countersinking.",
+   "deliveredQuote": false
+  },
+  "motor_plate": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "rail_front": {
+   "matched": false,
+   "differences": [
+    "No historical price for this part."
+   ],
+   "estimateUsd": 32.28,
+   "unpricedOperations": [],
+   "basis": "Model estimate. Historical scope differs: No historical price for this part",
+   "deliveredQuote": false
+  },
+  "rail_rear": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 65.76,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "right_plate": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 28.09,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "spacer_plate": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 36.97,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "spacer_ring_inner": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 15.02,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "spacer_ring_outer": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 15.07,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "spring_end_plate": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 28.63,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "steering_pin_base": {
+   "matched": true,
+   "differences": [],
+   "estimateUsd": 12.45,
+   "unpricedOperations": [],
+   "basis": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+   "deliveredQuote": false
+  },
+  "steering_yoke": {
+   "matched": false,
+   "differences": [
+    "solid",
+    "thickness",
+    "quantity"
+   ],
+   "estimateUsd": 29.0,
+   "unpricedOperations": [],
+   "basis": "Model estimate. Historical scope differs: solid, thickness, quantity",
+   "deliveredQuote": false
+  }
+ },
+ "rules": {
+  "pre_nesting": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html",
+  "spacing": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/Laser-Cutting.html",
+  "read": "2026-12-06",
+  "text": "Pre-nested layouts are permitted only when all parts share the same material and thickness and the file is a 2D vector format (.dxf, .dwg); pre-nested 3D formats are not accepted; bending, tapping, or hardware-inserted parts must be uploaded as individual single-part files; do not share a cutting line between adjacent parts; keep sufficient spacing between adjacent parts"
+ },
+ "model": {
+  "r1": 0.00015637678260813252,
+  "a": {
+   "2": 9.25765207133937,
+   "3": 8.627154824899856,
+   "4": 8.034866193392967
+  },
+  "b": 3.14012607791625e-05,
+  "beta": 0.20237639631051338,
+  "lines_fitted": 15,
+  "worst_residual": 0.01548440831870022,
+  "steel": {
+   "c0": 14.939873622969863,
+   "k": 2.8316201597704918e-05,
+   "a2": 14.24829572312908,
+   "lines": 4,
+   "worst_residual": 5.489831114748293e-06
+  }
+ },
+ "eur_per_usd": 0.92,
+ "minimum_kinds": 25,
+ "panels": {
+  "PANEL_6061_10mm": {
+   "material": "al6061",
+   "t": 10.0,
+   "gap_mm": 10.0,
+   "size_mm": [
+    442.0,
+    326.4
+   ],
+   "pieces": 15,
+   "parts": {
+    "carriage_web": 2,
+    "cross_plate_long": 1,
+    "cross_plate_long_full": 3,
+    "cross_plate_short": 4,
+    "fork_leg_right": 1,
+    "spacer_plate": 4
+   },
+   "holes": 42,
+   "closest_mm": 10.0,
+   "net_area_mm2": 48815,
+   "use": 0.338,
+   "volume_cm3": 488.1,
+   "ok": true,
+   "usd_now": 145.97,
+   "usd_est": 76.34,
+   "usd_high": 107.69,
+   "files": [
+    "PANEL_6061_10mm.dxf",
+    "PANEL_6061_10mm.svg"
+   ],
+   "usd_now_part": {
+    "carriage_web": 21.9,
+    "cross_plate_long": 12.45,
+    "cross_plate_long_full": 28.86,
+    "cross_plate_short": 33.34,
+    "fork_leg_right": 12.45,
+    "spacer_plate": 36.97
+   },
+   "usd_now_how": {
+    "carriage_web": "Model estimate. Historical scope differs: solid, profile",
+    "cross_plate_long": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "cross_plate_long_full": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "cross_plate_short": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "fork_leg_right": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "spacer_plate": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price."
+   },
+   "usd_est_part": {
+    "carriage_web": 16.87,
+    "cross_plate_long": 4.74,
+    "cross_plate_long_full": 14.83,
+    "cross_plate_short": 5.95,
+    "fork_leg_right": 9.86,
+    "spacer_plate": 24.08
+   },
+   "turned": []
+  },
+  "PANEL_6061_8mm": {
+   "material": "al6061",
+   "t": 8.0,
+   "gap_mm": 8.0,
+   "size_mm": [
+    310.1,
+    148.6
+   ],
+   "pieces": 7,
+   "parts": {
+    "carriage_rib": 1,
+    "hinge_leaf_outer": 2,
+    "hinge_lock_strut": 2,
+    "motor_plate": 1,
+    "steering_pin_base": 1
+   },
+   "holes": 34,
+   "closest_mm": 8.0,
+   "net_area_mm2": 22067,
+   "use": 0.479,
+   "volume_cm3": 176.5,
+   "ok": true,
+   "usd_now": 77.05,
+   "usd_est": 27.61,
+   "usd_high": 55.83,
+   "files": [
+    "PANEL_6061_8mm.dxf",
+    "PANEL_6061_8mm.svg"
+   ],
+   "usd_now_part": {
+    "carriage_rib": 12.45,
+    "hinge_leaf_outer": 20.23,
+    "hinge_lock_strut": 19.47,
+    "motor_plate": 12.45,
+    "steering_pin_base": 12.45
+   },
+   "usd_now_how": {
+    "carriage_rib": "Model estimate. Historical scope differs: solid, profile, features",
+    "hinge_leaf_outer": "Model estimate. Historical scope differs: solid, profile",
+    "hinge_lock_strut": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "motor_plate": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "steering_pin_base": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price."
+   },
+   "usd_est_part": {
+    "carriage_rib": 6.72,
+    "hinge_leaf_outer": 8.54,
+    "hinge_lock_strut": 4.64,
+    "motor_plate": 5.28,
+    "steering_pin_base": 2.43
+   },
+   "turned": []
+  },
+  "PANEL_steel_4mm": {
+   "material": "st235",
+   "t": 4.0,
+   "gap_mm": 5.0,
+   "size_mm": [
+    96.2,
+    114.0
+   ],
+   "pieces": 4,
+   "parts": {
+    "spring_end_plate": 2,
+    "steering_yoke": 2
+   },
+   "holes": 6,
+   "closest_mm": 5.0,
+   "net_area_mm2": 5593,
+   "use": 0.51,
+   "volume_cm3": 22.4,
+   "ok": true,
+   "usd_now": 57.63,
+   "usd_est": 15.57,
+   "usd_high": 50.1,
+   "files": [
+    "PANEL_steel_4mm.dxf",
+    "PANEL_steel_4mm.svg"
+   ],
+   "usd_now_part": {
+    "spring_end_plate": 28.63,
+    "steering_yoke": 29.0
+   },
+   "usd_now_how": {
+    "spring_end_plate": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "steering_yoke": "Model estimate. Historical scope differs: solid, thickness, quantity"
+   },
+   "usd_est_part": {
+    "spring_end_plate": 3.28,
+    "steering_yoke": 12.29
+   },
+   "turned": []
+  },
+  "PANEL_steel_1.5mm": {
+   "material": "st235",
+   "t": 1.5,
+   "gap_mm": 5.0,
+   "size_mm": [
+    199.0,
+    103.0
+   ],
+   "pieces": 2,
+   "parts": {
+    "spacer_ring_inner": 1,
+    "spacer_ring_outer": 1
+   },
+   "holes": 15,
+   "closest_mm": 6.66,
+   "net_area_mm2": 4950,
+   "use": 0.242,
+   "volume_cm3": 7.4,
+   "ok": true,
+   "usd_now": 30.09,
+   "usd_est": 15.15,
+   "usd_high": 28.71,
+   "files": [
+    "PANEL_steel_1.5mm.dxf",
+    "PANEL_steel_1.5mm.svg"
+   ],
+   "usd_now_part": {
+    "spacer_ring_inner": 15.02,
+    "spacer_ring_outer": 15.07
+   },
+   "usd_now_how": {
+    "spacer_ring_inner": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price.",
+    "spacer_ring_outer": "5 Dec automatic estimate on matching CAD. Confirm finish, tolerances and landed price."
+   },
+   "usd_est_part": {
+    "spacer_ring_inner": 5.77,
+    "spacer_ring_outer": 9.38
+   },
+   "turned": []
+  }
+ },
+ "own_file": {
+  "bay_side_plate": {
+   "why": "the only one of its material and thickness",
+   "usd": 19.57
+  },
+  "fork_crown": {
+   "why": "tapped",
+   "usd": 12.45
+  },
+  "fork_leg_left": {
+   "why": "countersunk",
+   "usd": 12.45
+  },
+  "grip_end_plate_left": {
+   "why": "pressed-in nut",
+   "usd": 12.45
+  },
+  "grip_end_plate_right": {
+   "why": "pressed-in nut",
+   "usd": 12.45
+  },
+  "hinge_leaf_left": {
+   "why": "countersunk",
+   "usd": 12.45
+  },
+  "hinge_leaf_right": {
+   "why": "countersunk",
+   "usd": 12.45
+  },
+  "hinge_shim": {
+   "why": "the only one of its material and thickness",
+   "usd": 18.63
+  },
+  "latch_key": {
+   "why": "countersunk",
+   "usd": 12.45
+  },
+  "lock_bar": {
+   "why": "countersunk",
+   "usd": 12.45
+  }
+ },
+ "usd": {
+  "now": 448.54,
+  "est": 272.47,
+  "high": 380.13
+ },
+ "ok": true
+}

@@ -1,0 +1,101 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "screwfix",
+ "name": "Screwfix",
+ "site": "https://www.screwfix.com/",
+ "kind": "diy-store",
+ "based": [
+  "GB"
+ ],
+ "processes": [],
+ "items": [
+  "screws",
+  "nuts",
+  "washers",
+  "hinges-latches",
+  "castors-wheels",
+  "adhesives",
+  "tools"
+ ],
+ "materials": [],
+ "delivery": {
+  "countries": [
+   "GB",
+   "IM"
+  ],
+  "note": ""
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://www.screwfix.com/c/screws-nails-fixings/cat840002",
+  "steps": "Browse Screws, Nails & Fixings (Screws; Nuts, Bolts & Washers; Fixings & Fasteners) and filter by type, size and material, or search; a toggle shows prices inc or ex VAT",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.screwfix.com/c/screws-nails-fixings/cat840002",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.screwfix.com/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.screwfix.com/help/delivery/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.screwfix.com/help/delivery/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://www.screwfix.com/help/delivery/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.screwfix.com/help/returns",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.screwfix.com/help/delivery/",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  },
+  {
+   "url": "https://www.screwfix.com/help/termsandconditions",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

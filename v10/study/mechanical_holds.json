@@ -1,0 +1,49 @@
+[
+ {
+  "designs": [
+   "8c301bbeeef8e56a",
+   "130b5672f9f4bd02",
+   "9171b6fb7d007ed3",
+   "111d3e75bbc6cb39",
+   "8e67436bce526807"
+  ],
+  "findings": [
+   "Wheel bearings and rear axle: qualify the replacement wheel stack against the measured hubs, clamp and applied loads",
+   "Carriage and deployment: qualify the guide mounting, cold breakaway and spring force through the full travel",
+   "Deck retention: verify installed preload, lift/slip and fatigue on the selected deck and clip joints"
+  ],
+  "evidence": [
+   "the wheel bearing and rear axle load checks of these designs",
+   "the wheel-shift and formed deck clip trials of their manufacturing and fit review"
+  ]
+ },
+ {
+  "designs": [
+   "dccf6fa714ba0d74",
+   "36ffa03b25914964"
+  ],
+  "findings": [
+   "Order review of 10 Dec: 66 confirmed findings (3 blockers, 25 majors) in the drawings, screws, order lines and guide steps are being fixed; the package is rebuilt and checked again after the fixes"
+  ],
+  "evidence": [
+   "the order review of 10 Dec (its 66 confirmed findings)"
+  ]
+ },
+ {
+  "designs": [
+   "ff8aab6ddaaa14b2",
+   "ea501eb003cc0eb6",
+   "cf7b18cd2ecdec27",
+   "8ad84d20c769b530",
+   "c8db7cf3107ec867"
+  ],
+  "findings": [
+   "Motor-lead seal: the four motor leads (4.0-4.2 mm) pass the rear bulkhead through one closed grommet pierced four times, outside its rated 7-13 mm range; no rated entry fits the bay as laid out (the battery box must be re-laid round the personal kit's electronics, moving the bulkhead, ears, lugs or side plates)",
+   "Charge path: the 5 A charge fuse sits after 310-396 mm of lead plus the XT30 from the pack (only the pack's BMS protects that run)",
+   "Rear bulkhead bulk_r, plain rear plates, LC2 side load: safety factor 1.4953 before rounding against 1.5 (it passes only by rounding)"
+  ],
+  "evidence": [
+   "the bay re-layout of 11 Dec and its independent check"
+  ]
+ }
+]

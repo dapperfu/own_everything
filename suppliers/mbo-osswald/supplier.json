@@ -1,0 +1,119 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "mbo-osswald",
+ "name": "mbo Oßwald",
+ "site": "https://www.mbo-osswald.de/",
+ "kind": "maker",
+ "based": [
+  "DE"
+ ],
+ "processes": [
+  "cnc"
+ ],
+ "items": [
+  "pins",
+  "plain-bearings",
+  "couplings",
+  "nuts",
+  "screws",
+  "threaded-rod",
+  "tools",
+  "cnc-machining"
+ ],
+ "materials": [],
+ "delivery": {
+  "countries": [
+   "DE",
+   "EU"
+  ],
+  "note": ""
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://www.mbo-osswald.de/shop/gabelkoepfe-din-71752-din-iso-8140-cetop-rp102p",
+  "steps": "Shop categories by product type and standard (DIN/ISO number), then pick the article; custom pins, threaded rods, sleeves or special screws go through the matching configurator; drawing parts via a request (Anfrage).",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.mbo-osswald.de/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/impressum/",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "minimumOrder"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/agb/",
+   "reviewed": "2026-12-09",
+   "what": "minimumOrder"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/agb/",
+   "reviewed": "2026-12-09",
+   "what": "smallOrderFee"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "smallOrderFee"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/agb/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/agb/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.mbo-osswald.de/faq/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

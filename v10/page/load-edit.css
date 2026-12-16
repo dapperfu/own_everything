@@ -1,0 +1,61 @@
+/* load-edit.css (12 Dec) — Analysis as an agentic CAD: the chips that ask the agent in the chat (analysis-view.js chip(): a project's actions), the force bar
+   over the 3D (load-edit.js) and the forces' grips on the model (review8.js) */
+.an-chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;margin:0;padding:4px 9px;color:var(--ink);text-align:left;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.an-chip svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.an-chip:hover{border-color:var(--ink)}
+.an-note{display:block;margin:3px 0;color:var(--bad);font-size:10px}
+.face-load .an-chip{margin-left:6px;min-height:24px;padding:2px 7px;font-size:9.5px;vertical-align:1px}.face-loads>div>.an-chip{margin-top:6px}
+.analysis-action{margin:8px 0 0}
+.project-analysis .balance-table th:first-child{width:24%;overflow-wrap:anywhere}.project-analysis .balance-table :is(th,td){padding:6px 2px}.project-analysis .balance-table td{font-size:10.5px;white-space:nowrap}          /* (12 Dec: a moment's five figures overlapped the next column) */
+.load-hint{margin:8px 0 0;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.slive-ends{color:var(--ink);font-weight:500}          /* (a run in Analysis: when it should end, beside its cases done) */
+/* the bar over the 3D: where X-ray's bar is (under the display buttons), under it when both show */
+.le-bar{left:0;right:0;top:44px;margin:0 auto;width:fit-content;max-width:calc(100% - 220px);display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:3px 3px 4px 10px;font-weight:500;letter-spacing:.06em;z-index:3}          /* (centred by its margins, clear of the tools on the left and the view cube on the right) */
+.le-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.le-row:first-child .le-feet{margin-right:auto}
+.view:has(#hidn:not([hidden])) .le-bar{top:80px}
+.le-bar .le-t{font-weight:500;color:var(--orange)}
+.le-bar .seg button{padding:3px 8px;font-size:10px}
+.le-f{display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--muted);font-size:10px;white-space:nowrap}
+.le-f input{width:54px;min-height:24px;box-sizing:border-box;padding:2px 4px;font:inherit;font-size:11px;font-weight:500;letter-spacing:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.le-f input:focus{outline:none;border-color:var(--ink)}
+.le-pad input{width:46px}.le-pad i{font-style:normal;color:var(--muted)}
+.le-u{color:var(--muted);font-size:9px;margin-left:-3px}
+.le-bar .ib{width:26px;height:26px}.le-bar .ib svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.le-bar .btn{padding:4px 8px;font-size:10px}
+.le-bar .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* the forces on the model: each foot's grip, its pad (drag them to move the foot), its pad's corners while it is edited */
+.gz .lfoot [data-g=f],.gz .lgrab{cursor:move}
+#gz{touch-action:none}          /* (ANA2: a finger drags them too. An SVG shape is inline, so the browser reads touch-action from the <svg> itself: set on the shapes
+   only, a finger's drag was taken for a page pan after a few moves, pointercancel ended it; on a tablet at once. The layer takes no touch of its own, pointer-events
+   none, so the 3D under it keeps its own) */
+.gz .lgrip{fill:var(--bg);stroke:var(--orange);stroke-width:2}
+.gz .lhit,.gz .lchit{fill:transparent;stroke:none}.gz .lhit{cursor:move}.gz .lforce{cursor:move}          /* (the press areas round the grip and the corners; the force's number takes the foot too) */
+.gz .lfoot:hover .lpad,.gz .lfoot.on .lpad{fill:color-mix(in srgb,var(--orange) 38%,transparent);stroke-width:2.2}
+.gz .lfoot:hover .lgrip,.gz .lfoot.on .lgrip{fill:var(--orange)}
+.gz .lfoot.draft .lpad{stroke-dasharray:6 3}
+.gz .lpad.lwin{fill:none;stroke-dasharray:4 3;pointer-events:none}
+.gz .lcorner{fill:var(--bg);stroke:var(--orange);stroke-width:1.6}.gz .lcorner:hover{fill:var(--orange)}
+.gz .mlab.lsize rect{fill:var(--orange)}.gz .mlab.lsize text{fill:#fff}
+.view:has(#le-bar:not([hidden])) #wm{z-index:1}          /* (while a foot is edited its grips and corners are above the work markers: a task's circle on the deck never takes the drag) */
+@media(max-width:820px){.le-bar{top:50px;max-width:calc(100% - 16px);padding:4px 4px 4px 8px}.le-f input{width:60px;min-height:32px}.le-pad input{width:52px}.le-bar .ib{width:32px;height:32px}.le-bar .btn{min-height:32px}.an-chip{min-height:36px}}
+@media(max-width:699px){.le-bar,.view:has(#hidn:not([hidden])) .le-bar{top:auto;bottom:56px;padding:4px 4px 4px 8px}.le-bar .le-row{gap:4px}.le-nums{flex-wrap:nowrap}.le-f{gap:2px;font-size:9px}.le-f input{width:54px;padding:2px 3px}.le-pad input{width:46px}.le-u{display:none}}          /* (a phone: the bar at the BOTTOM of the 3D, above the workspace select and the colours, two rows with every number, the pad's too:
+   at the top it covered the foot being edited, its force's number and the view cube) */
+/* (12 Dec) the board's Analysis panel in sections, as Design's MECHANISMS and its groups:
+   Gabarito 800, uppercase, wide tracking, a line between sections; (13 Dec) SCENARIO, then RESULTS: each half's strength, pass or fail and its weakest part */
+#ws-loads .an-sec{padding:12px 0;border-top:1px solid var(--line)}#ws-loads .an-sec:first-child{padding-top:2px;border-top:0}
+.an-h{display:block;margin:0 0 8px;font:800 11px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+#ws-loads .force-table{margin-top:2px}
+.an-res{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;font-variant-numeric:tabular-nums}
+.an-res th,.an-res td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-res thead th{color:var(--muted);font-size:9px;font-weight:500}.an-res tbody th{font-weight:300}
+.an-res th:first-child{width:19%}.an-res th:nth-child(2){width:19%}.an-res th:nth-child(3){width:15%}.an-res td:nth-child(2){text-align:right;padding-right:8px}
+.an-res td.ok{color:var(--ok);font-weight:500}.an-res td.bad{color:var(--bad);font-weight:500}.an-res td.old{opacity:.55}.an-res td.na{color:var(--muted)}
+.an-res .lk{max-width:100%;height:auto;min-height:20px;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;letter-spacing:0;font-size:10.5px;border:0;background:none;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}.an-res .lk:hover{text-decoration-style:solid}
+.an-src{margin:0 0 6px;font-size:10px;color:var(--muted)}
+.an-runs{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}
+.an-run{display:block;width:100%;margin:0;padding:6px 8px;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;font:inherit;cursor:pointer}
+.an-run b{display:block;font-weight:500;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an-run small{display:block;color:var(--muted);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-run:hover{background:var(--soft)}.an-run[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--orange)}
+.an-says{margin:8px 0 0;font-size:10.5px;line-height:1.45}.an-says.bad{color:var(--bad)}
+#ws-loads .stress-live{margin:0 0 8px}
+@media(max-width:820px){.an-run{min-height:44px}.an-res .lk{min-height:32px}}

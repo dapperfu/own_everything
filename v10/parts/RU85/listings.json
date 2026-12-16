@@ -1,0 +1,56 @@
+{
+ "read": "2026-12-04, in a browser",
+ "part": "TRH (Tai Sheng Bearings) RU85UUCC0/P5, crossed-roller ring 55 x 120 x 15, sealed both sides",
+ "needs": {
+  "size": "55 x 120 x 15",
+  "inner_holes": "8 x M5 on 65",
+  "outer_holes": "8 x 5.5 through, 9.5 x 5.4 counterbore, on 105",
+  "C0_min_kN": 26.3,
+  "why": "worst static load P0 13.17 kN (LC4) x 2"
+ },
+ "maker_table": {
+  "d": 55,
+  "D": 120,
+  "dp": 85,
+  "B": 15,
+  "C_kN": 20.3,
+  "C0_kN": 29.5,
+  "mass_kg": 1.0,
+  "inner_holes": "8-M5 through on 65",
+  "outer_holes": "8 x 5.5 drilled through, 9.5 counterbore depth 5.4, on 105"
+ },
+ "shops": [
+  {
+   "role": "default",
+   "url": "https://www.aliexpress.com/item/1005008290588922.html",
+   "seller": "Hydraulic Tool Store (reseller, 89.6 % positive)",
+   "price_eur": 35.79,
+   "shipping_eur": 23.57,
+   "stock": 990,
+   "material": "alloy steel",
+   "origin": "CN",
+   "sold": 5,
+   "reviews": "1 x 5.0 (Jul 2026): very good quality, marked Made in Germany, perfect fit, threads in tolerance",
+   "returns": "free, 90 days"
+  },
+  {
+   "role": "second shop",
+   "url": "https://www.aliexpress.com/item/1005007420899929.html",
+   "seller": "Linear Motion Products Store (100 % positive)",
+   "price_eur": 69.69,
+   "stock": 945,
+   "material": "bearing steel",
+   "origin": "DE (claimed)",
+   "sold": 31,
+   "reviews": "4 x 5.0",
+   "ships": "on 4 Dec: cannot be shipped to the test address",
+   "manual": "the attached PDF is a THK linear-guide leaflet: not this part"
+  }
+ ],
+ "arrival_checks": [
+  "55 / 120 / 15 and both hole circles line up with the plates without force",
+  "smooth all round, drag < 0.7 N·m, no play",
+  "a file skates on the outer ring edge",
+  "proof load 115 kg on a 1 m lever for 1 min (2 x the worst case): afterwards smooth, no notch, no play"
+ ]
+}

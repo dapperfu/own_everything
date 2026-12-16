@@ -1,0 +1,181 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "pcbway",
+ "name": "PCBWay",
+ "site": "https://www.pcbway.com/",
+ "kind": "service",
+ "based": [
+  "HK"
+ ],
+ "processes": [
+  "printing",
+  "laser",
+  "bend",
+  "cnc",
+  "pcb"
+ ],
+ "items": [
+  "fdm",
+  "sla",
+  "sls",
+  "mjf",
+  "metal-print",
+  "laser-cutting",
+  "bending",
+  "cnc-machining"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "5052-H32"
+  },
+  {
+   "process": "laser",
+   "material": "6061-T6"
+  },
+  {
+   "process": "laser",
+   "material": "Stainless steel 304"
+  },
+  {
+   "process": "laser",
+   "material": "Stainless steel 316L"
+  },
+  {
+   "process": "laser",
+   "material": "Mild steel 1018"
+  },
+  {
+   "process": "pcb",
+   "material": "FR-4"
+  },
+  {
+   "process": "pcb",
+   "material": "Aluminum"
+  },
+  {
+   "process": "pcb",
+   "material": "Copper Base"
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "WORLD",
+   "DE"
+  ],
+  "note": "German shipping was offered for the archived V9 metal basket. The quote excluded import charges."
+ },
+ "buyers": [],
+ "quote": {
+  "how": "page",
+  "url": "https://www.pcbway.com/rapid-prototyping/manufacture/?type=2",
+  "steps": "Choose 'CNC | 3D Printing' in the main menu, open the online quote for the process (CNC, 3D printing, sheet metal), upload the CAD file and set material, finish and quantity; unusual materials go to a manual engineering review.",
+  "driver": null
+ },
+ "fileFormats": [
+  "Gerber"
+ ],
+ "designRules": 5,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html",
+   "reviewed": "2026-12-08",
+   "what": "sheet"
+  },
+  {
+   "url": "https://www.pcbway.com/blog/Bending/Sheet_Metal_Bending_Design_Guidelines_cbefb6cf.html",
+   "reviewed": "2026-12-08",
+   "what": "bending"
+  },
+  {
+   "url": "https://www.pcbway.com/rapid-prototyping/manufacture/?type=2",
+   "reviewed": "2026-12-08",
+   "what": "milling"
+  },
+  {
+   "url": "https://www.pcbway.com/helpcenter/Findproducts/Do_I_have_to_pay_for_customs_and_import_taxes_.html",
+   "reviewed": "2026-12-08",
+   "what": "delivery"
+  },
+  {
+   "url": "https://www.pcbway.com/capabilities.html",
+   "reviewed": "2026-12-11",
+   "what": "pcb"
+  },
+  {
+   "url": "https://www.pcbway.com/helpcenter/file_issues/Gerber_files_are_not_completed.html",
+   "reviewed": "2026-12-11",
+   "what": "pcb-files"
+  },
+  {
+   "url": "https://www.pcbway.com/assembly-file-requirements.html",
+   "reviewed": "2026-12-11",
+   "what": "pcb-assembly"
+  },
+  {
+   "url": "https://www.pcbway.com/rapid-prototyping/3d-printing/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.pcbway.com/rapid-prototyping/sheet-metal/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.pcbway.com/rapid-prototyping/cnc-machining/",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://www.pcbway.com/return_policy.html",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://www.pcbway.com/terms_service.html",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://www.pcbway.com/shipping_method_guide.aspx",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.pcbway.com/terms_service.html",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.pcbway.com/terms_service.html",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://www.pcbway.com/rapid-prototyping/sheet-metal/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.pcbway.com/shipping_method_guide.aspx",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.pcbway.com/return_policy.html",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.pcbway.com/return_policy.html",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  }
+ ],
+ "reviewed": "2026-12-11"
+}

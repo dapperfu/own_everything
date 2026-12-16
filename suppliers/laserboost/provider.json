@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "id": "laserboost",
+  "name": "LaserBoost",
+  "buyerEligibility": {
+    "accepted": [
+      "individual",
+      "business"
+    ],
+    "sourceId": "terms"
+  },
+  "delivery": {
+    "regions": [
+      {
+        "country": "DE"
+      }
+    ],
+    "source": "delivery",
+    "note": "The FAQ lists worldwide shipping. This entry verifies Germany. Confirm the delivery address, carrier, freight and lead time for each order."
+  },
+  "capabilities": [
+    {
+      "process": "laser",
+      "stock": [
+        "EN AW-5754-H111"
+      ],
+      "stockThicknessMm": {
+        "EN AW-5754-H111": [
+          0.5,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          15.0
+        ]
+      },
+      "source": "stock"
+    }
+  ],
+  "rules": [
+    {
+      "id": "cut-diameter",
+      "process": "laser",
+      "source": "guide",
+      "section": "Mindestperforationen",
+      "description": "Minimum cut bore diameter.",
+      "materials": [
+        "EN AW-5754-H111"
+      ],
+      "metric": "holeDiameterMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.5": 0.5,
+        "0.8": 0.5,
+        "1": 0.5,
+        "1.2": 0.8,
+        "1.5": 0.8,
+        "2": 1.5,
+        "2.5": 2.0,
+        "3": 2.5,
+        "4": 2.5,
+        "5": 3.5,
+        "6": 4.0,
+        "8": 5.0,
+        "10": 5.5,
+        "12": 6.0,
+        "15": 8.5
+      }
+    },
+    {
+      "id": "cutout-web",
+      "process": "laser",
+      "source": "guide",
+      "section": "Mindestbrücken",
+      "description": "Minimum ligament between cutouts.",
+      "materials": [
+        "EN AW-5754-H111"
+      ],
+      "metric": "holeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.5": 0.5,
+        "0.8": 0.5,
+        "1": 1.0,
+        "1.2": 1.0,
+        "1.5": 1.5,
+        "2": 1.5,
+        "2.5": 1.75,
+        "3": 2.1,
+        "4": 2.8,
+        "5": 3.5,
+        "6": 4.2,
+        "8": 5.0,
+        "10": 5.5,
+        "12": 6.0,
+        "15": 8.5
+      }
+    },
+    {
+      "id": "edge-web",
+      "process": "laser",
+      "source": "guide",
+      "section": "Mindestbrücken",
+      "description": "Minimum ligament to the outer contour.",
+      "materials": [
+        "EN AW-5754-H111"
+      ],
+      "metric": "edgeWebMm",
+      "predicate": "min",
+      "byThicknessMm": {
+        "0.5": 0.5,
+        "0.8": 0.5,
+        "1": 1.0,
+        "1.2": 1.0,
+        "1.5": 1.5,
+        "2": 1.5,
+        "2.5": 1.75,
+        "3": 2.1,
+        "4": 2.8,
+        "5": 3.5,
+        "6": 4.2,
+        "8": 5.0,
+        "10": 5.5,
+        "12": 6.0,
+        "15": 8.5
+      }
+    },
+    {
+      "id": "flat-files",
+      "process": "laser",
+      "source": "delivery",
+      "section": "Dateivorbereitung",
+      "description": "Supply the cut geometry at full scale in millimetres. Remove drafting dimensions and instructions."
+    },
+    {
+      "id": "cut-taper",
+      "process": "laser",
+      "source": "guide",
+      "section": "Mindestperforationen / Mindestbrücken",
+      "description": "The guide gives additional sheet-thickness guidance for taper-free holes and narrow bridges in aluminium. Confirm fit-critical edges and taper with the shop."
+    },
+    {
+      "id": "dimensional-tolerance",
+      "process": "laser",
+      "source": "tolerances",
+      "section": "Laserschneiden – Schneidtoleranzen",
+      "description": "Compare each drawing limit against the shop table for nominal gauge and measured feature size. A 3 mm sheet has ±0.20 mm for 3–10 mm dimensions and ±0.25 mm for 10–35 mm dimensions. Confirm tighter or asymmetric limits."
+    }
+  ],
+  "sources": {
+    "stock": {
+      "url": "https://www.laserboost.com/de/aluminium/",
+      "reviewed": "2026-12-08",
+      "sha256": "e0cd20da837d7e4e2b9f2af0c3722f9063a0e6601d8331da61700ae535657e03"
+    },
+    "guide": {
+      "url": "https://www.laserboost.com/de/2d-designhandbuch/",
+      "reviewed": "2026-12-08",
+      "sha256": "969610d6e52d4b9c614df2112bc7873114efc9e53189f9c055f90b813224177d"
+    },
+    "delivery": {
+      "url": "https://www.laserboost.com/de/faq/",
+      "reviewed": "2026-12-08",
+      "sha256": "366720562bd54bd5e8023b5857a9d4db560295af6b20b7b1fc3d61be326563e9"
+    },
+    "terms": {
+      "url": "https://www.laserboost.com/de/allgemeine-geschaeftsbedingungen/",
+      "reviewed": "2026-12-08",
+      "sha256": "1c26b2dec260ff6100fc68628990bd122a58c4f88e01515290e84a31711a0930"
+    },
+    "tolerances": {
+      "url": "https://www.laserboost.com/de/toleranzen/",
+      "reviewed": "2026-12-08",
+      "sha256": "59dbeee7c7c2aa3c42aed9f28a90fb58da1980bc2558a5d829625f9f213c27c1"
+    }
+  },
+  "quote": {
+    "how": "calculator",
+    "login": "none",
+    "driver": null,
+    "evidence": [
+      {
+        "url": "https://www.laserboost.com/faq/",
+        "says": "Upload your parts to our configurator, choose from a large selection of materials, get your price instantly and order instantly.",
+        "read": "2026-12-12"
+      },
+      {
+        "url": "https://www.laserboost.com/faq/",
+        "says": "Yes, you can place an order without any limitation with no user account, even if you are a company and you need an invoice.",
+        "read": "2026-12-12"
+      }
+    ]
+  }
+}

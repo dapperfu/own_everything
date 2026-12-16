@@ -1,0 +1,1386 @@
+{
+ "audit": {
+  "bend_violations": [],
+  "failed": [],
+  "wire_overlaps": []
+ },
+ "carrier": {
+  "clip_count": 0,
+  "clips": {},
+  "nests": [
+   "buck",
+   "fuse",
+   "psu"
+  ],
+  "pieces": 4,
+  "skipped": [],
+  "surface": "floor",
+  "volume_mm3": 27790.4
+ },
+ "cut_list": [
+  {
+   "bends": 4,
+   "color": "brown",
+   "current_A": 1.0,
+   "cut_mm": 70.0,
+   "factory_lead": false,
+   "frm": "inlet.L",
+   "frm_name": "INLET L",
+   "gauge": "18 AWG",
+   "id": "A1",
+   "label": "A1",
+   "min_bend_mm": 4.3,
+   "name": "A1",
+   "net": "A1",
+   "od_mm": 2.4,
+   "route_mm": 48.3,
+   "spec": "",
+   "status": "routed",
+   "tag": "A1 INLET>F1 18 AWG",
+   "to": "fuse.a",
+   "to_name": "F1 line"
+  },
+  {
+   "bends": 3,
+   "color": "brown",
+   "current_A": 1.0,
+   "cut_mm": 75.0,
+   "factory_lead": false,
+   "frm": "fuse.b",
+   "frm_name": "F1 load",
+   "gauge": "18 AWG",
+   "id": "A2",
+   "label": "A2",
+   "min_bend_mm": 4.8,
+   "name": "A2",
+   "net": "A2",
+   "od_mm": 2.4,
+   "route_mm": 56.4,
+   "spec": "",
+   "status": "routed",
+   "tag": "A2 F1>SW 18 AWG",
+   "to": "switch.A",
+   "to_name": "SW in"
+  },
+  {
+   "bends": 3,
+   "color": "brown",
+   "current_A": 1.0,
+   "cut_mm": 55.0,
+   "factory_lead": false,
+   "frm": "switch.B",
+   "frm_name": "SW out",
+   "gauge": "18 AWG",
+   "id": "A3",
+   "label": "A3",
+   "min_bend_mm": 3.1,
+   "name": "A3",
+   "net": "A3",
+   "od_mm": 2.4,
+   "route_mm": 36.0,
+   "spec": "",
+   "status": "routed",
+   "tag": "A3 SW>PSU 18 AWG",
+   "to": "psu.L",
+   "to_name": "PSU AC L"
+  },
+  {
+   "bends": 2,
+   "color": "blue",
+   "current_A": 1.0,
+   "cut_mm": 95.0,
+   "factory_lead": false,
+   "frm": "inlet.N",
+   "frm_name": "INLET N",
+   "gauge": "18 AWG",
+   "id": "A4",
+   "label": "A4",
+   "min_bend_mm": 4.8,
+   "name": "A4",
+   "net": "A4",
+   "od_mm": 2.4,
+   "route_mm": 74.3,
+   "spec": "",
+   "status": "routed",
+   "tag": "A4 INLET>PSU 18 AWG",
+   "to": "psu.N",
+   "to_name": "PSU AC N"
+  },
+  {
+   "bends": 5,
+   "color": "red",
+   "current_A": 3.0,
+   "cut_mm": 55.0,
+   "factory_lead": false,
+   "frm": "psu.V+",
+   "frm_name": "PSU +12 V",
+   "gauge": "18 AWG",
+   "id": "D1",
+   "label": "D1",
+   "min_bend_mm": 2.2,
+   "name": "D1",
+   "net": "D1",
+   "od_mm": 2.2,
+   "route_mm": 36.2,
+   "spec": "",
+   "status": "routed",
+   "tag": "D1 PSU>DC-DC 18 AWG",
+   "to": "buck.IN+",
+   "to_name": "DC-DC IN+"
+  },
+  {
+   "bends": 4,
+   "color": "black",
+   "current_A": 3.0,
+   "cut_mm": 55.0,
+   "factory_lead": false,
+   "frm": "psu.V-",
+   "frm_name": "PSU 0 V",
+   "gauge": "18 AWG",
+   "id": "D2",
+   "label": "D2",
+   "min_bend_mm": 2.2,
+   "name": "D2",
+   "net": "D2",
+   "od_mm": 2.2,
+   "route_mm": 37.3,
+   "spec": "",
+   "status": "routed",
+   "tag": "D2 PSU>DC-DC 18 AWG",
+   "to": "buck.IN-",
+   "to_name": "DC-DC IN-"
+  },
+  {
+   "bends": 3,
+   "color": "red",
+   "current_A": 3.0,
+   "cut_mm": 85.0,
+   "factory_lead": false,
+   "frm": "buck.OUT+",
+   "frm_name": "DC-DC OUT+",
+   "gauge": "18 AWG",
+   "id": "D3",
+   "label": "D3",
+   "min_bend_mm": 4.4,
+   "name": "D3",
+   "net": "D3",
+   "od_mm": 2.2,
+   "route_mm": 63.8,
+   "spec": "",
+   "status": "routed",
+   "tag": "D3 DC-DC>USB 18 AWG",
+   "to": "usb.+",
+   "to_name": "USB 5 V"
+  },
+  {
+   "bends": 3,
+   "color": "black",
+   "current_A": 3.0,
+   "cut_mm": 85.0,
+   "factory_lead": false,
+   "frm": "buck.OUT-",
+   "frm_name": "DC-DC OUT-",
+   "gauge": "18 AWG",
+   "id": "D4",
+   "label": "D4",
+   "min_bend_mm": 4.4,
+   "name": "D4",
+   "net": "D4",
+   "od_mm": 2.2,
+   "route_mm": 63.8,
+   "spec": "",
+   "status": "routed",
+   "tag": "D4 DC-DC>USB 18 AWG",
+   "to": "usb.-",
+   "to_name": "USB GND"
+  }
+ ],
+ "files": {
+  "cables": "cables.stl",
+  "carrier": "carrier.stl",
+  "cut_list": "cut_list.csv",
+  "schematic_pdf": "schematic.pdf",
+  "schematic_svg": "schematic.svg"
+ },
+ "key": "7c27f461e58382d4",
+ "name": "Bench box A",
+ "ok": true,
+ "parts": {
+  "buck": {
+   "box": [
+    [
+     114.0,
+     0.0,
+     8.0
+    ],
+    [
+     136.0,
+     12.0,
+     48.0
+    ]
+   ],
+   "pins": {
+    "IN+": {
+     "at": [
+      120.0,
+      6.0,
+      8.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "IN+"
+    },
+    "IN-": {
+     "at": [
+      130.0,
+      6.0,
+      8.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "label": "IN-"
+    },
+    "OUT+": {
+     "at": [
+      120.0,
+      6.0,
+      48.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "OUT+"
+    },
+    "OUT-": {
+     "at": [
+      130.0,
+      6.0,
+      48.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "OUT-"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "rot": 90,
+    "surface": "floor",
+    "t": [
+     114.0,
+     0.0,
+     8.0
+    ]
+   }
+  },
+  "fuse": {
+   "box": [
+    [
+     24.0,
+     0.0,
+     29.0
+    ],
+    [
+     54.0,
+     10.0,
+     39.0
+    ]
+   ],
+   "pins": {
+    "a": {
+     "at": [
+      24.0,
+      5.0,
+      34.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "line"
+    },
+    "b": {
+     "at": [
+      54.0,
+      5.0,
+      34.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "load"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    ],
+    "rot": 0,
+    "surface": "floor",
+    "t": [
+     24.0,
+     0.0,
+     39.0
+    ]
+   }
+  },
+  "inlet": {
+   "box": [
+    [
+     0.0,
+     16.0,
+     30.0
+    ],
+    [
+     18.0,
+     44.0,
+     50.0
+    ]
+   ],
+   "pins": {
+    "L": {
+     "at": [
+      18.0,
+      36.0,
+      36.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "L"
+    },
+    "N": {
+     "at": [
+      18.0,
+      36.0,
+      44.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "N"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     0.0,
+     44.0,
+     30.0
+    ]
+   }
+  },
+  "psu": {
+   "box": [
+    [
+     54.0,
+     0.0,
+     1.0
+    ],
+    [
+     106.0,
+     24.0,
+     28.0
+    ]
+   ],
+   "pins": {
+    "L": {
+     "at": [
+      54.0,
+      12.0,
+      20.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "AC L"
+    },
+    "N": {
+     "at": [
+      54.0,
+      12.0,
+      9.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "label": "AC N"
+    },
+    "V+": {
+     "at": [
+      106.0,
+      12.0,
+      20.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "+12 V"
+    },
+    "V-": {
+     "at": [
+      106.0,
+      12.0,
+      9.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "label": "0 V"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    ],
+    "rot": 0,
+    "surface": "floor",
+    "t": [
+     54.0,
+     0.0,
+     28.0
+    ]
+   }
+  },
+  "switch": {
+   "box": [
+    [
+     40.0,
+     20.0,
+     0.0
+    ],
+    [
+     53.0,
+     40.0,
+     22.0
+    ]
+   ],
+   "pins": {
+    "A": {
+     "at": [
+      44.0,
+      30.0,
+      22.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "in"
+    },
+    "B": {
+     "at": [
+      49.0,
+      30.0,
+      22.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "out"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     40.0,
+     20.0,
+     0.0
+    ]
+   }
+  },
+  "usb": {
+   "box": [
+    [
+     118.0,
+     22.0,
+     0.0
+    ],
+    [
+     140.0,
+     38.0,
+     20.0
+    ]
+   ],
+   "pins": {
+    "+": {
+     "at": [
+      124.0,
+      30.0,
+      20.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "5 V"
+    },
+    "-": {
+     "at": [
+      134.0,
+      30.0,
+      20.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "label": "GND"
+    }
+   },
+   "pose": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rot": 0,
+    "surface": null,
+    "t": [
+     118.0,
+     22.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "placement": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "extra_room": {},
+    "failed": [],
+    "overlaps": 0
+   }
+  ],
+  "candidates": {
+   "buck": 31168,
+   "fuse": 54620,
+   "inlet": 1,
+   "psu": 20168,
+   "switch": 1,
+   "usb": 1
+  },
+  "cost": 5.648229039942319,
+  "failed": [],
+  "orders_tried": [
+   {
+    "failed": [],
+    "order": [
+     "psu",
+     "buck",
+     "fuse"
+    ]
+   }
+  ],
+  "temperature_C": {
+   "buck": 53.0,
+   "psu": 55.0
+  }
+ },
+ "seconds": 20.4,
+ "steps": [
+  {
+   "box": [
+    [
+     0.0,
+     16.0,
+     30.0
+    ],
+    [
+     18.0,
+     44.0,
+     50.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 1,
+   "name": "IEC inlet with fuse drawer (illustrative)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "inlet",
+   "show": [
+    "inlet"
+   ]
+  },
+  {
+   "box": [
+    [
+     40.0,
+     20.0,
+     0.0
+    ],
+    [
+     53.0,
+     40.0,
+     22.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 2,
+   "name": "rocker switch, 2-pole (illustrative)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "switch",
+   "show": [
+    "switch"
+   ]
+  },
+  {
+   "box": [
+    [
+     118.0,
+     22.0,
+     0.0
+    ],
+    [
+     140.0,
+     38.0,
+     20.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 3,
+   "name": "panel USB outlet (illustrative)",
+   "note": "fixed by the design",
+   "on": null,
+   "part": "usb",
+   "show": [
+    "usb"
+   ]
+  },
+  {
+   "box": [
+    [
+     24.0,
+     0.0,
+     29.0
+    ],
+    [
+     54.0,
+     10.0,
+     39.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 4,
+   "name": "in-line fuse holder 5x20 (illustrative)",
+   "note": "placed by the solver",
+   "on": "floor",
+   "part": "fuse",
+   "show": [
+    "fuse"
+   ]
+  },
+  {
+   "box": [
+    [
+     114.0,
+     0.0,
+     8.0
+    ],
+    [
+     136.0,
+     12.0,
+     48.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 5,
+   "name": "12 V to 5 V converter 3 A (illustrative)",
+   "note": "placed by the solver",
+   "on": "floor",
+   "part": "buck",
+   "show": [
+    "buck"
+   ]
+  },
+  {
+   "box": [
+    [
+     54.0,
+     0.0,
+     1.0
+    ],
+    [
+     106.0,
+     24.0,
+     28.0
+    ]
+   ],
+   "how": "",
+   "kind": "place",
+   "n": 6,
+   "name": "AC-DC supply 12 V 15 W (compact, illustrative)",
+   "note": "placed by the solver",
+   "on": "floor",
+   "part": "psu",
+   "show": [
+    "psu"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "red",
+   "frm": "psu.V+",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "D1",
+   "length_mm": 36.2,
+   "lies_on": [],
+   "n": 7,
+   "name": "D1",
+   "show": [
+    "psu",
+    "buck"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "buck.IN+",
+   "wire": "D1",
+   "wires_shown": [
+    "D1"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "psu.V-",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "D2",
+   "length_mm": 37.3,
+   "lies_on": [
+    "D1"
+   ],
+   "n": 8,
+   "name": "D2",
+   "show": [
+    "psu",
+    "buck"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "buck.IN-",
+   "wire": "D2",
+   "wires_shown": [
+    "D2"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "brown",
+   "frm": "switch.B",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "A3",
+   "length_mm": 36.0,
+   "lies_on": [],
+   "n": 9,
+   "name": "A3",
+   "show": [
+    "switch",
+    "psu"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "psu.L",
+   "wire": "A3",
+   "wires_shown": [
+    "A3"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "brown",
+   "frm": "inlet.L",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "A1",
+   "length_mm": 48.3,
+   "lies_on": [],
+   "n": 10,
+   "name": "A1",
+   "show": [
+    "inlet",
+    "fuse"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "fuse.a",
+   "wire": "A1",
+   "wires_shown": [
+    "A1"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "brown",
+   "frm": "fuse.b",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "A2",
+   "length_mm": 56.4,
+   "lies_on": [],
+   "n": 11,
+   "name": "A2",
+   "show": [
+    "fuse",
+    "switch"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "switch.A",
+   "wire": "A2",
+   "wires_shown": [
+    "A2"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "red",
+   "frm": "buck.OUT+",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "D3",
+   "length_mm": 63.8,
+   "lies_on": [],
+   "n": 12,
+   "name": "D3",
+   "show": [
+    "buck",
+    "usb"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "usb.+",
+   "wire": "D3",
+   "wires_shown": [
+    "D3"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "black",
+   "frm": "buck.OUT-",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "D4",
+   "length_mm": 63.8,
+   "lies_on": [],
+   "n": 13,
+   "name": "D4",
+   "show": [
+    "buck",
+    "usb"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "usb.-",
+   "wire": "D4",
+   "wires_shown": [
+    "D4"
+   ]
+  },
+  {
+   "clips": [],
+   "color": "blue",
+   "frm": "inlet.N",
+   "gauge": "18 AWG",
+   "kind": "wire",
+   "label": "A4",
+   "length_mm": 74.3,
+   "lies_on": [],
+   "n": 14,
+   "name": "A4",
+   "show": [
+    "inlet",
+    "psu"
+   ],
+   "terminations": [
+    "terminal",
+    "terminal"
+   ],
+   "to": "psu.N",
+   "wire": "A4",
+   "wires_shown": [
+    "A4"
+   ]
+  }
+ ],
+ "version": "wiring 1.0",
+ "wires": {
+  "A1": {
+   "length_mm": 48.3,
+   "method": "orthogonal",
+   "od_mm": 2.4,
+   "points": [
+    [
+     18.0,
+     36.0,
+     36.0
+    ],
+    [
+     25.8,
+     36.0,
+     36.0
+    ],
+    [
+     25.5,
+     13.5,
+     36.5
+    ],
+    [
+     16.5,
+     13.5,
+     36.5
+    ],
+    [
+     16.2,
+     5.0,
+     34.0
+    ],
+    [
+     24.0,
+     5.0,
+     34.0
+    ]
+   ],
+   "radii": [
+    4.736,
+    4.607,
+    4.253,
+    4.255
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "A2": {
+   "length_mm": 56.42,
+   "method": "orthogonal",
+   "od_mm": 2.4,
+   "points": [
+    [
+     54.0,
+     5.0,
+     34.0
+    ],
+    [
+     61.8,
+     5.0,
+     34.0
+    ],
+    [
+     61.8,
+     30.0,
+     34.0
+    ],
+    [
+     44.0,
+     30.0,
+     34.0
+    ],
+    [
+     44.0,
+     30.0,
+     22.0
+    ]
+   ],
+   "radii": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "A3": {
+   "length_mm": 36.02,
+   "method": "orthogonal",
+   "od_mm": 2.4,
+   "points": [
+    [
+     49.0,
+     30.0,
+     22.0
+    ],
+    [
+     49.0,
+     30.0,
+     29.8
+    ],
+    [
+     49.5,
+     13.5,
+     29.5
+    ],
+    [
+     46.2,
+     12.0,
+     20.0
+    ],
+    [
+     54.0,
+     12.0,
+     20.0
+    ]
+   ],
+   "radii": [
+    4.714,
+    4.507,
+    3.135
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "A4": {
+   "length_mm": 74.32,
+   "method": "direct",
+   "od_mm": 2.4,
+   "points": [
+    [
+     18.0,
+     36.0,
+     44.0
+    ],
+    [
+     36.0,
+     36.0,
+     44.0
+    ],
+    [
+     36.0,
+     12.0,
+     9.0
+    ],
+    [
+     54.0,
+     12.0,
+     9.0
+    ]
+   ],
+   "radii": [
+    4.8,
+    4.8
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "D1": {
+   "length_mm": 36.22,
+   "method": "orthogonal",
+   "od_mm": 2.2,
+   "points": [
+    [
+     106.0,
+     12.0,
+     20.0
+    ],
+    [
+     111.2,
+     12.0,
+     20.0
+    ],
+    [
+     111.2,
+     12.0,
+     11.5
+    ],
+    [
+     111.2,
+     6.0,
+     11.5
+    ],
+    [
+     111.2,
+     6.0,
+     2.8
+    ],
+    [
+     120.0,
+     6.0,
+     2.8
+    ],
+    [
+     120.0,
+     6.0,
+     8.0
+    ]
+   ],
+   "radii": [
+    2.2,
+    2.802,
+    2.873,
+    4.324,
+    2.2
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "D2": {
+   "length_mm": 37.28,
+   "method": "orthogonal",
+   "od_mm": 2.2,
+   "points": [
+    [
+     106.0,
+     12.0,
+     9.0
+    ],
+    [
+     111.2,
+     12.0,
+     9.0
+    ],
+    [
+     111.2,
+     12.0,
+     2.8
+    ],
+    [
+     130.0,
+     12.0,
+     2.8
+    ],
+    [
+     130.0,
+     6.0,
+     2.8
+    ],
+    [
+     130.0,
+     6.0,
+     8.0
+    ]
+   ],
+   "radii": [
+    2.2,
+    2.2,
+    3.0,
+    2.2
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "D3": {
+   "length_mm": 63.78,
+   "method": "orthogonal",
+   "od_mm": 2.2,
+   "points": [
+    [
+     120.0,
+     6.0,
+     48.0
+    ],
+    [
+     120.0,
+     6.0,
+     55.4
+    ],
+    [
+     120.5,
+     30.5,
+     55.5
+    ],
+    [
+     124.0,
+     30.0,
+     27.4
+    ],
+    [
+     124.0,
+     30.0,
+     20.0
+    ]
+   ],
+   "radii": [
+    4.4,
+    4.4,
+    4.4
+   ],
+   "rips": 0,
+   "status": "routed"
+  },
+  "D4": {
+   "length_mm": 63.78,
+   "method": "orthogonal",
+   "od_mm": 2.2,
+   "points": [
+    [
+     130.0,
+     6.0,
+     48.0
+    ],
+    [
+     130.0,
+     6.0,
+     55.4
+    ],
+    [
+     130.5,
+     30.5,
+     55.5
+    ],
+    [
+     134.0,
+     30.0,
+     27.4
+    ],
+    [
+     134.0,
+     30.0,
+     20.0
+    ]
+   ],
+   "radii": [
+    4.4,
+    4.4,
+    4.4
+   ],
+   "rips": 0,
+   "status": "routed"
+  }
+ }
+}

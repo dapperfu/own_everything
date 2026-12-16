@@ -1,0 +1,1774 @@
+{
+ "rules": {
+  "materials": {
+   "level": "FAIL",
+   "value": [
+    "al5052",
+    "al6061",
+    "st235",
+    "ss304",
+    "pmma"
+   ],
+   "what": "a material PCBWay cuts and bends: Al 5052-H32, Al 6061-T6, mild steel 1018 (our st235 key: ordered as 1018, checked at 235 MPa), SS 304, PMMA",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "laser_t": {
+   "level": "FAIL",
+   "value": [
+    0.5,
+    10.0
+   ],
+   "what": "laser cutting 0.5-10 mm thick",
+   "source": "https://www.pcbway.com/rapid-prototyping/sheet-metal/"
+  },
+  "bend_t": {
+   "level": "FAIL",
+   "value": [
+    0.5,
+    6.0
+   ],
+   "what": "bending 0.5-6 mm thick",
+   "source": "https://www.pcbway.com/rapid-prototyping/sheet-metal/"
+  },
+  "cut_size": {
+   "level": "FAIL",
+   "value": [
+    10.0,
+    3000.0,
+    1500.0
+   ],
+   "what": "laser-cut part at least 10 x 10, at most 3000 x 1500",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "sheet_al": {
+   "level": "FAIL",
+   "value": [
+    2430.0,
+    1210.0
+   ],
+   "what": "aluminium sheet 2440 x 1220 with 5 mm kept free along each edge",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "sheet_st": {
+   "level": "FAIL",
+   "value": [
+    2990.0,
+    1490.0
+   ],
+   "what": "steel sheet 3000 x 1500 with 5 mm kept free along each edge",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "bend_blank": {
+   "level": "FAIL",
+   "value": [
+    3000.0,
+    1500.0,
+    3.0
+   ],
+   "what": "a bent part's flat blank at most 3000 x 1500, the finished part at least 3 x 3",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "bend_len": {
+   "level": "FAIL",
+   "value": 3000.0,
+   "what": "longest bend 3 m",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "hole_min": {
+   "level": "FAIL",
+   "value": 0.5,
+   "what": "hole or cut-out at least 0.5 T across",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/Laser-Cutting.html"
+  },
+  "web_min": {
+   "level": "FAIL",
+   "value": 0.5,
+   "what": "metal between two cuts, or a cut and the edge, at least 0.5 mm",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "web_ours": {
+   "level": "FAIL",
+   "value": [
+    0.25,
+    2.5,
+    0.5,
+    1.5
+   ],
+   "what": "our own laser limit: metal between cuts at least max(0.25 T, 2.5) over 4 mm, max(0.5 T, 1.5) up to 4 mm (stricter than PCBWay's 0.5)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/Laser-Cutting.html"
+  },
+  "inside_r": {
+   "level": "FAIL",
+   "value": 0.15,
+   "what": "no sharp inside corner: a laser leaves at least its kerf (0.15-0.30 mm) as radius",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "hole_t": {
+   "level": "NOTE",
+   "value": 1.0,
+   "what": "hole at least 1.0 T across (enclosure guide; PCBWay's laser page allows 0.5 T)",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Complete_Sheet_Metal_Box_Design_Guide_for_Electronic_Enclosures_d1eab9ae.html"
+  },
+  "slot_t": {
+   "level": "NOTE",
+   "value": 1.0,
+   "what": "slot at least 1.0 T wide (enclosure guide; PCBWay's laser page allows 0.5 T)",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Complete_Sheet_Metal_Box_Design_Guide_for_Electronic_Enclosures_d1eab9ae.html"
+  },
+  "hole_hole": {
+   "level": "NOTE",
+   "value": 1.5,
+   "what": "hole edge to hole edge at least 1.5 T (2022 punching note)",
+   "source": "https://www.pcbway.com/blog/Sheet_Metal/Design_Points_of_Sheet_Metal_Structure_f90d7ff0.html"
+  },
+  "hole_edge_x": {
+   "level": "NOTE",
+   "value": [
+    2.0,
+    3.0
+   ],
+   "what": "hole edge to part edge at least min(2 T, 3 mm) (Xometry EU cutting guide, cross-check)",
+   "source": "https://xometry.pro/wp-content/uploads/2023/07/EN-Sheet-Cutting-Design-Guide.pdf"
+  },
+  "csk_d": {
+   "level": "FAIL",
+   "value": [
+    3.5,
+    20.0
+   ],
+   "what": "countersink 3.5-20 mm across at the face",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/countersink-counterbore.html"
+  },
+  "csk_depth": {
+   "level": "FAIL",
+   "value": 0.7,
+   "what": "countersink at most 0.70 T deep",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/countersink-counterbore.html"
+  },
+  "csk_wall": {
+   "level": "FAIL",
+   "value": 0.5,
+   "what": "at least 0.5 mm of straight hole under a countersink",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/countersink-counterbore.html"
+  },
+  "csk_web": {
+   "level": "FAIL",
+   "value": 0.5,
+   "what": "a countersink's rim at least 0.5 mm from any other cut and the edge (metal between cuts)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "csk_edge": {
+   "level": "NOTE",
+   "value": 2.0,
+   "what": "countersink axis to the plate edge at least 2 x its big diameter",
+   "source": "https://www.pcbway.com/blog/Countersink-Counterbore/Countersink_Counterbore_Holes_Design_Guidelines_f328f60a.html"
+  },
+  "csk_std": {
+   "level": "NOTE",
+   "value": {
+    "3": 6.5,
+    "4": 8.6,
+    "5": 10.8,
+    "6": 12.8
+   },
+   "what": "PCBWay's standard 90 deg countersink (M3 6.5, M4 8.6, M5 10.8, M6 12.8; +-0.3): a bigger one is called out on the drawing",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/countersink-counterbore.html"
+  },
+  "tap_edge": {
+   "level": "FAIL",
+   "value": 2.0,
+   "what": "tapped hole centre at least 2 x its thread size from an edge",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "tap_feature": {
+   "level": "FAIL",
+   "value": 1.5,
+   "what": "tapped hole edge at least 1.5 T from other cut features",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "tap_pilot": {
+   "level": "FAIL",
+   "value": 0.05,
+   "what": "a laser-cut pilot hole 0.05-0.08 mm over the drill size (heat-affected zone)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "tap_range": {
+   "level": "FAIL",
+   "value": [
+    1.0,
+    18.0,
+    50.0
+   ],
+   "what": "threads M1-M18, in parts of at least 50 x 50",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "one_body": {
+   "level": "FAIL",
+   "value": 1,
+   "what": "one solid sheet-metal body per STEP",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "real_bend": {
+   "level": "FAIL",
+   "value": 0.0,
+   "what": "no theoretical R0 bend: every joint between two walls is a bend with its real inside radius (PCBWay reads it from the STEP)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "uniform_t": {
+   "level": "FAIL",
+   "value": 0.02,
+   "what": "uniform thickness: the part unfolds into one flat sheet (its area x T within 2 % of the volume)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "no_loop": {
+   "level": "FAIL",
+   "value": 0,
+   "what": "flanges from adjacent edges are never joined: each needs its own corner (SendCutSend: \"We can't bend intersecting lines that don't have separate flanges\")",
+   "source": "https://www.pcbway.com/blog/Sheet_Metal/Sheet_Metal_Bending_DFM_Guide_to_Prevent_Warping_Tearing_and_Bending_Deformation_5c476b7f.html"
+  },
+  "flat_one": {
+   "level": "FAIL",
+   "value": 0.05,
+   "what": "the flat pattern is one piece with no overlaps (mm2)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "flange_gap": {
+   "level": "FAIL",
+   "value": 0.4,
+   "what": "two flanges that meet in a corner keep at least 0.4 mm apart (SendCutSend)",
+   "source": "https://sendcutsend.com/blog/guide-to-designing-bend-reliefs/"
+  },
+  "bend_angle": {
+   "level": "FAIL",
+   "value": [
+    5.0,
+    175.0
+   ],
+   "what": "bend angle 5-175 deg",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "bend_sharp": {
+   "level": "NOTE",
+   "value": 130.0,
+   "what": "bends over 130 deg need PCBWay to confirm the tooling",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "bend_r": {
+   "level": "FAIL",
+   "value": {
+    "al5052": 1.0,
+    "ss304": 1.0,
+    "st235": 1.0
+   },
+   "what": "inside radius at least 1 T (PCBWay: 5052 1-2 T, 304 1-2 T, mild steel 1 T)",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Bending_Design_Guide_DFM_Rules_Bend_Radius_Bend_Allowance_and_Ma_cd445f27.html"
+  },
+  "bend_r_one": {
+   "level": "NOTE",
+   "value": 1,
+   "what": "one bend radius in a part (fewer tool changes)",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Bending_Design_Guide_DFM_Rules_Bend_Radius_Bend_Allowance_and_Ma_cd445f27.html"
+  },
+  "k_factor": {
+   "level": "NOTE",
+   "value": 0.3,
+   "what": "flat patterns developed with K 0.3 (PCBWay lists 0.3 / 0.5; it unfolds the STEP itself)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "flange_min": {
+   "level": "FAIL",
+   "value": 4.0,
+   "what": "every flange at least 4 mm (the machine's minimum bent height)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "flange_4t": {
+   "level": "FAIL",
+   "value": [
+    4.0,
+    0.5,
+    1.0
+   ],
+   "what": "flange at least 4 T from the outside of the bend to its end, on both sides, over at least 50 % of the bend's length (100 % over 3.43 mm sheet)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "flange_r4t": {
+   "level": "NOTE",
+   "value": 4.0,
+   "what": "flange at least R + 4 T (bending guide blog)",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Bending_Design_Guide_DFM_Rules_Bend_Radius_Bend_Allowance_and_Ma_cd445f27.html"
+  },
+  "flange_jlc": {
+   "level": "NOTE",
+   "value": {
+    "2.0": [
+     8.0,
+     10.0
+    ],
+    "2.5": [
+     10.0,
+     12.0
+    ],
+    "3.0": [
+     13.0,
+     19.0
+    ],
+    "4.0": [
+     18.0,
+     26.0
+    ]
+   },
+   "what": "JLCCNC's minimum flange (single bend / between two bends; cross-check)",
+   "source": "https://rs.jlccnc.com/static/image/help-center/sheet-metal/Bending-Design-Constraints.png"
+  },
+  "relief_w": {
+   "level": "FAIL",
+   "value": 1.0,
+   "what": "where a bend ends inside the sheet: a relief at least T wide beside its end",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Box_Design_Guide_12_Common_DFM_Mistakes_to_Avoid_5323d1ee.html"
+  },
+  "relief_d": {
+   "level": "FAIL",
+   "value": 1.0,
+   "what": "the relief reaches at least T + R past the bend's centre line",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Box_Design_Guide_12_Common_DFM_Mistakes_to_Avoid_5323d1ee.html"
+  },
+  "relief_d_scs": {
+   "level": "NOTE",
+   "value": 0.5,
+   "what": "SendCutSend: T + R + 0.5 mm past the bend line",
+   "source": "https://sendcutsend.com/blog/guide-to-designing-bend-reliefs/"
+  },
+  "hole_bend": {
+   "level": "FAIL",
+   "value": 2.0,
+   "what": "hole or cut-out edge at least 2 T + R from the bend (to its inside); closer holes go oval (bending page table: 1.5 T + R)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "hole_bend_4t": {
+   "level": "NOTE",
+   "value": 4.0,
+   "what": "hole edge at least 4 T from the bend (blogs)",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Box_Design_Guide_12_Common_DFM_Mistakes_to_Avoid_5323d1ee.html"
+  },
+  "cut_in_bend": {
+   "level": "FAIL",
+   "value": 1.0,
+   "what": "no hole or cut-out in a bend zone (a cut-out across a bend needs reliefs 1 T past it on both sides)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/sheet-cutting.html"
+  },
+  "pem_bend": {
+   "level": "FAIL",
+   "value": {
+    "1.0": 6.0,
+    "1.5": 8.0,
+    "2.0": 10.0,
+    "3.0": 13.0
+   },
+   "what": "pressed-in nut's hole centre to the bend line (hardware table, by sheet thickness; read from the bend's inside)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/hardware-insertion.html"
+  },
+  "pem_bend_tl": {
+   "level": "NOTE",
+   "value": "pem_bend",
+   "what": "the same table read from the bend's tangent line, as the page's formula is headed (L_bend >= R + t + margin): PCBWay confirms which",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/hardware-insertion.html"
+  },
+  "csk_bend": {
+   "level": "NOTE",
+   "value": [
+    6.0,
+    2.0
+   ],
+   "what": "countersink rim at least V/2 + 2 T from a fold (V, the die opening, not published: 6 T assumed)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/countersink-counterbore.html"
+  },
+  "z_bend": {
+   "level": "NOTE",
+   "value": 19.0,
+   "what": "two bends the other way round (a joggle) closer than JLCCNC's second-bend minimum: PCBWay asks to confirm the tooling",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Bending_Design_Guide_DFM_Rules_Bend_Radius_Bend_Allowance_and_Ma_cd445f27.html"
+  },
+  "tooling": {
+   "level": "NOTE",
+   "value": 1.0,
+   "what": "metal of the same flange beside a bend reaches past its line (more than 1 mm2): the tools must clear it (die sections under the bend only): PCBWay confirms the tooling",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "relief_w_old": {
+   "level": "NOTE",
+   "value": 1.5,
+   "what": "older PCBWay note: relief (semicircle or narrow hole) at least 1.5 T wide",
+   "source": "https://www.pcbway.com/blog/Sheet_Metal/Design_Points_of_Sheet_Metal_Structure_f90d7ff0.html"
+  },
+  "u_channel": {
+   "level": "NOTE",
+   "value": 2.0,
+   "what": "a U channel (two flanges bent the same way from opposite edges) at least 2 x as wide as it is tall",
+   "source": "https://www.pcbway.com/blog/PCB_Design_Layout/Sheet_Metal_Box_Design_Guide_12_Common_DFM_Mistakes_to_Avoid_5323d1ee.html"
+  },
+  "tap_bend": {
+   "level": "NOTE",
+   "value": [
+    6.0,
+    2.0
+   ],
+   "what": "a tapped hole's centre at least V/2 + 2 T from a bend (V not published: 6 T assumed)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "tap_clear": {
+   "level": "INFO",
+   "value": 20.0,
+   "what": "a cylinder of 20 mm radius clear above each tapped hole for the tapping head (flat parts: always)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "tap_engage": {
+   "level": "INFO",
+   "value": [
+    1.0,
+    1.5
+   ],
+   "what": "thread engagement 1.0-1.5 d (model/screws8.py checks every screw's thread)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/tapping.html"
+  },
+  "tab_slot": {
+   "level": "INFO",
+   "value": [
+    3.0,
+    5.0,
+    0.1,
+    0.15
+   ],
+   "what": "welded tab and slot: tab 3-5 T wide, 0.1-0.15 mm clearance a side (welding guide; our tabs and slots are screwed, cut by the laser rules)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/welding.html"
+  },
+  "locate_holes": {
+   "level": "INFO",
+   "value": [
+    3.0,
+    5.0
+   ],
+   "what": "laser-cut locating holes 3-5 mm for pins (we use screws only)",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/welding.html"
+  },
+  "bd90": {
+   "level": "INFO",
+   "value": 1.85,
+   "what": "90 deg bend deduction \"typical 1.85\" (no unit or thickness given): not used; our flat patterns use K",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  },
+  "quote_rows": {
+   "level": "NOTE",
+   "value": 24,
+   "what": "one quote takes at most 24 files (< 200 MB, no ZIP): the order is split over several quotes",
+   "source": "https://www.pcbway.com/rapid-prototyping/manufacture/?type=3"
+  },
+  "hole_bend_jlc": {
+   "level": "NOTE",
+   "value": {
+    "2.0": [
+     6.0,
+     8.0
+    ],
+    "2.5": [
+     7.5,
+     10.0
+    ],
+    "3.0": [
+     9.0,
+     13.0
+    ],
+    "4.0": [
+     12.0,
+     18.0
+    ]
+   },
+   "what": "JLCCNC: round hole / square cut-out edge to the bend (cross-check)",
+   "source": "https://rs.jlccnc.com/static/image/help-center/sheet-metal/Bending-Design-Constraints.png"
+  },
+  "hole_hole_x": {
+   "level": "NOTE",
+   "value": [
+    6.0,
+    3.0
+   ],
+   "what": "Xometry EU: hole to hole at least min(6 T, 3 mm) (cross-check)",
+   "source": "https://xometry.pro/wp-content/uploads/2023/07/EN-Sheet-Cutting-Design-Guide.pdf"
+  },
+  "adj_scs": {
+   "level": "NOTE",
+   "value": [
+    127.0,
+    76.0
+   ],
+   "what": "SendCutSend: flanges on adjacent edges at most 127 mm long, 76 with pressed-in hardware (cross-check)",
+   "source": "https://sendcutsend.com/services/cnc-bending/"
+  },
+  "jlc_len": {
+   "level": "NOTE",
+   "value": 800.0,
+   "what": "JLCCNC bends parts up to 800 mm long (cross-check)",
+   "source": "https://jlccnc.com/sheet-metal-fabrication"
+  },
+  "tol_bend": {
+   "level": "NOTE",
+   "value": 0.254,
+   "what": "across a bend PCBWay holds +-0.254 mm at best: tighter than that needs a drawing callout",
+   "source": "https://www.pcbway.com/rapid-prototyping/Sheet-metal/bending.html"
+  }
+ },
+ "parts": {
+  "rail_rear": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    493.7,
+    126.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (285, 120) and (285, 140) 14.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (156, 176) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (245, 139) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (285, 120) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (285, 140) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (331, 137) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (359, 137) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (471, 114) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (471, 136) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (530, 135) (guideline 1 T = 10)"
+   ],
+   "confirm": []
+  },
+  "rail_front": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    472.6,
+    104.7
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (590, 115) and (579, 135) 14.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (590, 115) and (599, 130) 9.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (599, 130) and (579, 135) 12.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (607, 113) and (590, 115) 8.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (607, 113) and (599, 130) 10.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (948, 151) and (939, 165) 10.3 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (955, 164) and (939, 165) 7.1 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (955, 164) and (948, 151) 6.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_stack] the hinge's four M8 holes are bolted through four separately cut plates: please confirm you hold their positions to each other within \u00b10.1 mm (one program; at the general \u00b10.2 two \u00d88.4 holes can sit 0.57 mm apart on a 7.97 mm shank)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (800, 135) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (843, 140) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (890, 140) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (939, 165) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (948, 151) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 8.4 wide at (579, 135) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 8.4 wide at (599, 130) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (590, 115) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (607, 113) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.3 wide at (955, 164) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (584, 108)",
+    "metal under 8.0 mm (0.8 t) at (951, 157)"
+   ],
+   "confirm": []
+  },
+  "hinge_leaf_right": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    94.1,
+    77.6
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M8 at (590, 114): axis 13.8 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (607, 113): axis 11.3 mm from the edge (guideline 32.6)",
+    "[csk_web] countersinks at (590, 114) and (607, 113): rims 1.28 mm apart as drawn, 0.42 at \u00b10.3 on the seats and \u00b10.2 on each position (metal is left)",
+    "[hole_hole] cut-outs at (590, 114) and (579, 135) 14.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (590, 114) and (599, 130) 9.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (599, 130) and (579, 135) 12.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (607, 113) and (590, 114) 8.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (607, 113) and (599, 130) 10.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_stack] the hinge's four M8 holes are bolted through four separately cut plates: please confirm you hold their positions to each other within \u00b10.1 mm (one program; at the general \u00b10.2 two \u00d88.4 holes can sit 0.57 mm apart on a 7.97 mm shank)",
+    "[hole_t]/[slot_t] cut-out 8.4 wide at (579, 135) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 8.4 wide at (599, 130) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (590, 114) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (607, 113) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (617, 116)"
+   ],
+   "confirm": []
+  },
+  "hinge_leaf_outer": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    83.0,
+    60.7
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (590, 114) and (599, 130) 9.2 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (607, 113) and (590, 114) 8.6 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (607, 113) and (599, 130) 10.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_stack] the hinge's four M8 holes are bolted through four separately cut plates: please confirm you hold their positions to each other within \u00b10.1 mm (one program; at the general \u00b10.2 two \u00d88.4 holes can sit 0.57 mm apart on a 7.97 mm shank)",
+    "metal under 6.4 mm (0.8 t) at (559, 91)"
+   ],
+   "confirm": []
+  },
+  "hinge_shim": {
+   "kind": "flat",
+   "mat": "al5052",
+   "t": 1.0,
+   "size": [
+    60.4,
+    48.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_stack] the hinge's four M8 holes are bolted through four separately cut plates: please confirm you hold their positions to each other within \u00b10.1 mm (one program; at the general \u00b10.2 two \u00d88.4 holes can sit 0.57 mm apart on a 7.97 mm shank)"
+   ],
+   "confirm": []
+  },
+  "hinge_leaf_left": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    94.1,
+    77.6
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M8 at (590, 114): axis 13.8 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (607, 113): axis 11.3 mm from the edge (guideline 32.6)",
+    "[csk_web] countersinks at (590, 114) and (607, 113): rims 1.28 mm apart as drawn, 0.42 at \u00b10.3 on the seats and \u00b10.2 on each position (metal is left)",
+    "[hole_hole] cut-outs at (590, 114) and (579, 135) 14.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (590, 114) and (599, 130) 9.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (599, 130) and (579, 135) 12.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (607, 113) and (590, 114) 8.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (607, 113) and (599, 130) 10.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_stack] the hinge's four M8 holes are bolted through four separately cut plates: please confirm you hold their positions to each other within \u00b10.1 mm (one program; at the general \u00b10.2 two \u00d88.4 holes can sit 0.57 mm apart on a 7.97 mm shank)",
+    "[hole_t]/[slot_t] cut-out 8.4 wide at (579, 135) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 8.4 wide at (599, 130) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (590, 114) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (607, 113) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (617, 116)"
+   ],
+   "confirm": []
+  },
+  "grip_end_plate_left": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 6.0,
+   "size": [
+    65.4,
+    50.2
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "hinge_lock_strut": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    66.6,
+    67.1
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (536, 114) and (506, 120) 9.3 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (537, 82) (guideline 1 T = 8)",
+    "metal under 6.4 mm (0.8 t) at (550, 115)"
+   ],
+   "confirm": []
+  },
+  "grip_end_plate_right": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 6.0,
+   "size": [
+    65.4,
+    50.2
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "left_plate": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    385.9,
+    135.8
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (-8, 154) and (-0, 189) 13.7 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-8, 154) and (-30, 189) 13.7 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (109, 182) and (125, 180) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (141, 178) and (125, 180) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (176, 162) and (191, 156) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (206, 149) and (191, 156) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (112, 115) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (155, 126) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (231, 108) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (231, 139) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (231, 82) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (266, 138) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (290, 139) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.0 wide at (85, 108) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (-0, 189) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (-30, 189) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (109, 182) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (141, 178) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (176, 162) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (206, 149) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (116, 181)",
+    "metal under 8.0 mm (0.8 t) at (134, 179)",
+    "metal under 8.0 mm (0.8 t) at (183, 159)",
+    "metal under 8.0 mm (0.8 t) at (199, 153)",
+    "metal under 8.0 mm (0.8 t) at (290, 145)",
+    "metal under 8.0 mm (0.8 t) at (296, 140)"
+   ],
+   "confirm": [
+    "[tap_edge] M6 thread at (266, 138): centre 10.0 mm from an edge (PCBWay: 2 d = 12)  -- confirm: the belt guard's front screw: in front of the motor post the plate is 20 mm tall, so no M6 thread has 12 mm to both edges there; if not: a plain 6.6 hole and a nut on the plate's outside",
+    "[tap_edge] M6 thread at (290, 140): centre 9.0 mm from an edge (PCBWay: 2 d = 12)  -- confirm: the motor plate's front spacer: the motor (70 across), the bulkhead 1.5 mm in front of the plate and the plate's top edge leave its thread 9 mm from the front edge; if not: cut only the 5.0 mm pilot hole; the builder taps M6 by hand (a nut outside would touch the left hatch lug's M3 screw)"
+   ]
+  },
+  "spacer_plate": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    121.5,
+    71.5
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (109, 182) and (125, 180) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (141, 178) and (125, 180) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (141, 178) and (156, 176) 3.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (176, 162) and (156, 176) 12.0 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (176, 162) and (191, 156) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (206, 149) and (191, 156) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (109, 182) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (141, 178) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (176, 162) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 7.3 wide at (206, 149) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (102, 183)",
+    "metal under 8.0 mm (0.8 t) at (116, 181)",
+    "metal under 8.0 mm (0.8 t) at (134, 179)",
+    "metal under 8.0 mm (0.8 t) at (148, 177)",
+    "metal under 8.0 mm (0.8 t) at (183, 159)",
+    "metal under 8.0 mm (0.8 t) at (199, 153)",
+    "metal under 8.0 mm (0.8 t) at (212, 147)"
+   ],
+   "confirm": []
+  },
+  "right_plate": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    308.3,
+    124.0
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M10 at (0, 100): axis 18.0 mm from the edge (guideline 40.0)",
+    "[hole_hole] cut-outs at (1, 152) and (-0, 189) 13.7 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (1, 152) and (-30, 189) 13.7 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (109, 182) and (125, 180) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (141, 178) and (125, 180) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (176, 162) and (191, 156) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (206, 149) and (191, 156) 4.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (-0, 189) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (-30, 189) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.5 wide at (109, 182) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.5 wide at (141, 178) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.5 wide at (176, 162) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.5 wide at (206, 149) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (116, 181)",
+    "metal under 8.0 mm (0.8 t) at (134, 179)",
+    "metal under 8.0 mm (0.8 t) at (183, 159)",
+    "metal under 8.0 mm (0.8 t) at (199, 152)",
+    "metal under 8.0 mm (0.8 t) at (213, 145)"
+   ],
+   "confirm": []
+  },
+  "cross_plate_long_full": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    104.9,
+    34.0
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "cross_plate_short": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    39.9,
+    34.0
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "cross_plate_long": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    104.9,
+    34.0
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "motor_plate": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    78.0,
+    74.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (252, 91) and (241, 103) 9.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (253, 131) and (241, 120) 8.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (261, 111) and (241, 103) 4.2 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (261, 111) and (241, 120) 4.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (261, 111) and (252, 91) 7.9 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (261, 111) and (253, 131) 8.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (269, 91) and (252, 91) 6.4 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (269, 91) and (261, 111) 8.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (270, 131) and (253, 131) 6.4 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (270, 131) and (261, 111) 7.9 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (281, 102) and (261, 111) 4.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (281, 102) and (269, 91) 8.5 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (281, 119) and (261, 111) 4.2 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (281, 119) and (270, 131) 9.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (241, 103) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (241, 120) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (252, 91) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (253, 131) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (269, 91) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (270, 131) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (281, 102) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (281, 119) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (231, 139) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (231, 83) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (290, 140) (guideline 1 T = 8)",
+    "metal under 6.4 mm (0.8 t) at (226, 143)",
+    "metal under 6.4 mm (0.8 t) at (226, 79)",
+    "metal under 6.4 mm (0.8 t) at (248, 106)",
+    "metal under 6.4 mm (0.8 t) at (249, 117)",
+    "metal under 6.4 mm (0.8 t) at (273, 105)",
+    "metal under 6.4 mm (0.8 t) at (274, 116)",
+    "metal under 6.4 mm (0.8 t) at (296, 143)"
+   ],
+   "confirm": []
+  },
+  "bay_side_plate": {
+   "kind": "flat",
+   "mat": "al5052",
+   "t": 2.0,
+   "size": [
+    208.0,
+    56.8
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "fork_leg_left": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    121.9,
+    119.4
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M10 at (109, 55): axis 18.0 mm from the edge (guideline 40.0)",
+    "metal under 8.0 mm (0.8 t) at (146, 60)"
+   ],
+   "confirm": []
+  },
+  "fork_leg_right": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    121.9,
+    119.4
+   ],
+   "fails": [],
+   "notes": [
+    "metal under 8.0 mm (0.8 t) at (146, 60)"
+   ],
+   "confirm": []
+  },
+  "fork_crown": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    120.0,
+    102.0
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M8 at (-17, 3): axis 9.7 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (-37, -28): axis 13.6 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (-37, 29): axis 12.0 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (17, 3): axis 9.7 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (37, -28): axis 13.6 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (37, 29): axis 12.0 mm from the edge (guideline 32.6)",
+    "[hole_hole] cut-outs at (-37, -0) and (-17, 3) 10.7 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (-37, -0) and (-49, -20) 11.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (-37, -0) and (-49, 20) 11.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (-37, -28) and (-49, -20) 7.3 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (-49, 20) and (-37, 29) 7.9 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (0, -9) and (-17, 3) 3.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (0, -9) and (17, 3) 3.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (37, -0) and (17, 3) 10.7 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (37, -0) and (49, -20) 11.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (37, -0) and (49, 20) 11.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (37, -28) and (49, -20) 7.3 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (49, 20) and (37, 29) 7.9 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_t]/[slot_t] cut-out 4.2 wide at (-20, -49) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.2 wide at (-49, -20) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.2 wide at (-49, 20) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.2 wide at (20, -49) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.2 wide at (49, -20) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.2 wide at (49, 20) (guideline 1 T = 8)",
+    "metal under 6.4 mm (0.8 t) at (-12, -1)",
+    "metal under 6.4 mm (0.8 t) at (-15, 10)",
+    "metal under 6.4 mm (0.8 t) at (-21, -53)",
+    "metal under 6.4 mm (0.8 t) at (-55, -23)",
+    "metal under 6.4 mm (0.8 t) at (-55, 23)",
+    "metal under 6.4 mm (0.8 t) at (12, -1)",
+    "metal under 6.4 mm (0.8 t) at (15, 10)",
+    "metal under 6.4 mm (0.8 t) at (21, -53)",
+    "metal under 6.4 mm (0.8 t) at (55, -23)",
+    "metal under 6.4 mm (0.8 t) at (55, 23)"
+   ],
+   "confirm": [
+    "[csk_web] countersink M8 at (-17, 3): its rim 0.0 mm from the hole at (0, -8)  -- confirm: the steering pin base's two M8 (DIN 7991 heads, countersinks 16.3 across at the face): the pin base disc's edge and the crown's tyre notch (1.18 d each) and 3 mm of metal to the pin head's \u00d825 hole leave no spot where the rims also keep 0.5 mm from that hole (the best misses by 0.37 mm); here each rim reaches 0.6 mm into the hole's top edge, and the head still bears on all but a sliver of its cone; if not: countersinks 14.2 across (0.5 mm of metal to the hole): the heads then stand 0.9 mm proud, 1.3 mm from the tyre at full lock (the gap check's grown tyre) instead of 2.3",
+    "[csk_web] countersink M8 at (17, 3): its rim 0.0 mm from the hole at (0, -8)  -- confirm: the steering pin base's two M8 (DIN 7991 heads, countersinks 16.3 across at the face): the pin base disc's edge and the crown's tyre notch (1.18 d each) and 3 mm of metal to the pin head's \u00d825 hole leave no spot where the rims also keep 0.5 mm from that hole (the best misses by 0.37 mm); here each rim reaches 0.6 mm into the hole's top edge, and the head still bears on all but a sliver of its cone; if not: countersinks 14.2 across (0.5 mm of metal to the hole): the heads then stand 0.9 mm proud, 1.3 mm from the tyre at full lock (the gap check's grown tyre) instead of 2.3",
+    "[tap_edge] M5 thread at (-20, -49): centre 7.5 mm from an edge (PCBWay: 2 d = 10)  -- confirm: the steering bearing's six M5 sit on its bolt circle (RU85): the crown keeps 7.5 mm round them, its edge set by the fork legs; if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_edge] M5 thread at (-49, -20): centre 7.5 mm from an edge (PCBWay: 2 d = 10)  -- confirm: the steering bearing's six M5 sit on its bolt circle (RU85): the crown keeps 7.5 mm round them, its edge set by the fork legs; if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_edge] M5 thread at (-49, 20): centre 7.5 mm from an edge (PCBWay: 2 d = 10)  -- confirm: the steering bearing's six M5 sit on its bolt circle (RU85): the crown keeps 7.5 mm round them, its edge set by the fork legs; if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_edge] M5 thread at (20, -49): centre 7.5 mm from an edge (PCBWay: 2 d = 10)  -- confirm: the steering bearing's six M5 sit on its bolt circle (RU85): the crown keeps 7.5 mm round them, its edge set by the fork legs; if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_edge] M5 thread at (49, -20): centre 7.5 mm from an edge (PCBWay: 2 d = 10)  -- confirm: the steering bearing's six M5 sit on its bolt circle (RU85): the crown keeps 7.5 mm round them, its edge set by the fork legs; if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_edge] M5 thread at (49, 20): centre 7.5 mm from an edge (PCBWay: 2 d = 10)  -- confirm: the steering bearing's six M5 sit on its bolt circle (RU85): the crown keeps 7.5 mm round them, its edge set by the fork legs; if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_feature] M5 thread at (-49, -20): 7.3 mm to the next cut (PCBWay: 1.5 T = 12.0)  -- confirm: the same six M5: 7.3-7.9 mm from the legs' M8 countersinks (PCBWay 1.5 T = 12); if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_feature] M5 thread at (-49, 20): 7.9 mm to the next cut (PCBWay: 1.5 T = 12.0)  -- confirm: the same six M5: 7.3-7.9 mm from the legs' M8 countersinks (PCBWay 1.5 T = 12); if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_feature] M5 thread at (49, -20): 7.3 mm to the next cut (PCBWay: 1.5 T = 12.0)  -- confirm: the same six M5: 7.3-7.9 mm from the legs' M8 countersinks (PCBWay 1.5 T = 12); if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)",
+    "[tap_feature] M5 thread at (49, 20): 7.9 mm to the next cut (PCBWay: 1.5 T = 12.0)  -- confirm: the same six M5: 7.3-7.9 mm from the legs' M8 countersinks (PCBWay 1.5 T = 12); if not: plain 5.5 holes and nuts under the crown (as before 4 Dec)"
+   ]
+  },
+  "spacer_ring_outer": {
+   "kind": "flat",
+   "mat": "st235",
+   "t": 1.5,
+   "size": [
+    118.0,
+    103.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_edge_x] cut-out at (-20, -49) 2.8 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (-49, -20) 2.8 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (-49, 20) 2.8 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (20, -49) 2.8 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (49, -20) 2.8 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (49, 20) 2.8 mm from the edge (Xometry 3.0)"
+   ],
+   "confirm": []
+  },
+  "spacer_ring_inner": {
+   "kind": "flat",
+   "mat": "st235",
+   "t": 1.5,
+   "size": [
+    76.0,
+    76.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_edge_x] cut-out at (-12, -30) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (-12, 30) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (-30, -12) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (-30, 12) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (12, -30) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (12, 30) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (30, -12) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_edge_x] cut-out at (30, 12) 2.7 mm from the edge (Xometry 3.0)",
+    "[hole_hole] cut-outs at (-0, 0) and (-12, -30) 1.8 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (-12, 30) 1.7 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (-30, -12) 1.7 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (-30, 12) 1.7 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (12, -30) 1.8 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (12, 30) 1.8 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (30, -12) 1.8 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole] cut-outs at (-0, 0) and (30, 12) 1.7 mm apart (guideline 1.5 T = 2.2)",
+    "[hole_hole_x] cut-outs 1.7 mm apart (Xometry 3.0)",
+    "[hole_hole_x] cut-outs 1.8 mm apart (Xometry 3.0)"
+   ],
+   "confirm": []
+  },
+  "steering_pin_base": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    53.0,
+    53.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (0, -8) and (-17, 3) 9.1 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole] cut-outs at (0, -8) and (17, 3) 9.1 mm apart (guideline 1.5 T = 12.0)",
+    "metal under 6.4 mm (0.8 t) at (-23, 4)",
+    "metal under 6.4 mm (0.8 t) at (23, 4)"
+   ],
+   "confirm": []
+  },
+  "carriage_web": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    96.5,
+    150.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_edge_x] cut-out at (268, -48) 2.6 mm from the edge (Xometry 3.0)",
+    "[hole_hole] cut-outs at (245, 72) and (269, 63) 9.9 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (268, -27) and (268, -48) 11.8 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (268, 47) and (269, 63) 9.7 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_t]/[slot_t] cut-out 6.4 wide at (268, -48) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 6.4 wide at (268, 47) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 6.6 wide at (269, 63) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.3 wide at (268, -27) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (231, 75)",
+    "metal under 8.0 mm (0.8 t) at (242, 58)",
+    "metal under 8.0 mm (0.8 t) at (260, -25)",
+    "metal under 8.0 mm (0.8 t) at (263, 44)",
+    "metal under 8.0 mm (0.8 t) at (264, -46)",
+    "metal under 8.0 mm (0.8 t) at (275, 66)",
+    "metal under 8.0 mm (0.8 t) at (321, -6)"
+   ],
+   "confirm": []
+  },
+  "carriage_front_plate": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 10.0,
+   "size": [
+    124.2,
+    108.4
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M8 at (-70, -45): axis 10.1 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (-70, 38): axis 12.3 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (-9, -45): axis 10.1 mm from the edge (guideline 32.6)",
+    "[csk_edge] countersink M8 at (-9, 38): axis 15.9 mm from the edge (guideline 32.6)",
+    "[csk_std] countersink M5 at (-30, -12): \u00d811.5 (PCBWay standard 10.8): the drawing calls out the size",
+    "[hole_hole] cut-outs at (-0, -5) and (-30, -12) 11.0 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-0, -5) and (-30, 12) 14.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-0, -5) and (-9, 21) 7.8 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-0, -5) and (12, -30) 11.0 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-0, -5) and (30, -12) 11.0 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-0, -5) and (30, 12) 14.5 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-70, 21) and (-70, 38) 5.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-9, 21) and (-30, 12) 12.9 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-9, 21) and (-9, 37) 5.6 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_hole] cut-outs at (-9, 21) and (12, 30) 13.2 mm apart (guideline 1.5 T = 15.0)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (-30, -12) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (-30, 12) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (12, -30) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (12, 30) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (30, -12) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (30, 12) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (-70, -45) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (-70, 38) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (-9, -45) (guideline 1 T = 10)",
+    "[hole_t]/[slot_t] cut-out 9.0 wide at (-9, 37) (guideline 1 T = 10)",
+    "metal under 8.0 mm (0.8 t) at (-70, 31)",
+    "metal under 8.0 mm (0.8 t) at (-76, -49)",
+    "metal under 8.0 mm (0.8 t) at (-79, 21)",
+    "metal under 8.0 mm (0.8 t) at (-9, -52)",
+    "metal under 8.0 mm (0.8 t) at (-9, 31)",
+    "metal under 8.0 mm (0.8 t) at (38, -16)",
+    "metal under 8.0 mm (0.8 t) at (38, 16)"
+   ],
+   "confirm": []
+  },
+  "carriage_rib": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    70.4,
+    115.2
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (-39, -16) and (-30, -12) 2.9 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_hole_x] cut-outs 2.9 mm apart (Xometry 3.0)",
+    "[hole_t]/[slot_t] cut-out 6.4 wide at (-39, -16) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 6.5 wide at (-30, -12) (guideline 1 T = 8)",
+    "metal under 6.4 mm (0.8 t) at (-34, -14)"
+   ],
+   "confirm": []
+  },
+  "steering_yoke": {
+   "kind": "flat",
+   "mat": "st235",
+   "t": 4.0,
+   "size": [
+    96.2,
+    42.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_hole] cut-outs at (-0, -6) and (-39, -9) 3.6 mm apart (guideline 1.5 T = 6.0)"
+   ],
+   "confirm": []
+  },
+  "spring_end_plate": {
+   "kind": "flat",
+   "mat": "st235",
+   "t": 4.0,
+   "size": [
+    20.0,
+    32.0
+   ],
+   "fails": [],
+   "notes": [],
+   "confirm": []
+  },
+  "lock_bar": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    195.4,
+    49.7
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M5 at (-34, 27): axis 16.4 mm from the edge (guideline 23.0)",
+    "[csk_edge] countersink M5 at (34, 27): axis 16.4 mm from the edge (guideline 23.0)",
+    "[csk_std] countersink M5 at (-34, 27): \u00d811.5 (PCBWay standard 10.8): the drawing calls out the size",
+    "[csk_std] countersink M5 at (34, 27): \u00d811.5 (PCBWay standard 10.8): the drawing calls out the size",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (-63, 18) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 4.5 wide at (63, 18) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (-33, 27) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (34, 27) (guideline 1 T = 8)",
+    "metal under 6.4 mm (0.8 t) at (-63, 13)",
+    "metal under 6.4 mm (0.8 t) at (-66, 20)",
+    "metal under 6.4 mm (0.8 t) at (63, 13)",
+    "metal under 6.4 mm (0.8 t) at (66, 20)"
+   ],
+   "confirm": []
+  },
+  "latch_key": {
+   "kind": "flat",
+   "mat": "al6061",
+   "t": 8.0,
+   "size": [
+    17.0,
+    41.0
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_edge] countersink M5 at (5, 19): axis 8.5 mm from the edge (guideline 20.6)",
+    "[csk_edge] countersink M5 at (5, 30): axis 7.5 mm from the edge (guideline 20.6)",
+    "[csk_std] countersink M5 at (5, 19): \u00d810.3 (PCBWay standard 10.8): the drawing calls out the size",
+    "[csk_std] countersink M5 at (5, 30): \u00d810.3 (PCBWay standard 10.8): the drawing calls out the size",
+    "[hole_hole] cut-outs at (5, 19) and (5, 31) 6.0 mm apart (guideline 1.5 T = 12.0)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (5, 19) (guideline 1 T = 8)",
+    "[hole_t]/[slot_t] cut-out 5.5 wide at (5, 31) (guideline 1 T = 8)",
+    "metal under 6.4 mm (0.8 t) at (5, 35)"
+   ],
+   "confirm": []
+  },
+  "deck_rear": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 5.0,
+   "size": [
+    497.2,
+    55.0,
+    232.0
+   ],
+   "fails": [],
+   "notes": [
+    "[hole_bend_4t] kick bend 1: the cut-out at (-93, -301) is 15.3 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 1: the cut-out at (93, -301) is 15.3 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 4: the cut-out at (-93, -91) is 15.3 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 4: the cut-out at (93, -91) is 15.3 mm from the bend's inside (blog: 4 T = 20)",
+    "[k_factor] flat pattern at K 0.30, inside R 5"
+   ],
+   "bends": [
+    {
+     "name": "kick bend 1",
+     "deg": 12.0,
+     "up": false,
+     "r": 5.0,
+     "length": 232.0
+    },
+    {
+     "name": "kick bend 2",
+     "deg": 12.0,
+     "up": false,
+     "r": 5.0,
+     "length": 232.0
+    },
+    {
+     "name": "kick bend 3",
+     "deg": 12.0,
+     "up": true,
+     "r": 5.0,
+     "length": 232.0
+    },
+    {
+     "name": "kick bend 4",
+     "deg": 12.0,
+     "up": true,
+     "r": 5.0,
+     "length": 232.0
+    }
+   ],
+   "flat": [
+    -116.0,
+    -559.0,
+    116.0,
+    -53.1
+   ],
+   "confirm": [
+    "[hole_bend] kick bend 1: a countersink's rim (\u00d89.2) at (-108, -248) is 11.1 mm from the bend's inside (2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 1: a countersink's rim (\u00d89.2) at (108, -248) is 11.1 mm from the bend's inside (2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 1: the cut-out (\u00d85.0) at (-108, -248) is 13.2 mm from the bend's inside (PCBWay: 2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 1: the cut-out (\u00d85.0) at (108, -248) is 13.2 mm from the bend's inside (PCBWay: 2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 2: a countersink's rim (\u00d89.2) at (-108, -248) is 4.6 mm from the bend's inside (2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 2: a countersink's rim (\u00d89.2) at (108, -248) is 4.6 mm from the bend's inside (2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 2: the cut-out (\u00d85.0) at (-108, -248) is 6.8 mm from the bend's inside (PCBWay: 2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 2: the cut-out (\u00d85.0) at (108, -248) is 6.8 mm from the bend's inside (PCBWay: 2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 3: a countersink's rim (\u00d89.2) at (-108, -156) is 9.2 mm from the bend's inside (2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 3: a countersink's rim (\u00d89.2) at (108, -156) is 9.2 mm from the bend's inside (2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 3: the cut-out (\u00d85.0) at (-108, -156) is 11.3 mm from the bend's inside (PCBWay: 2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)",
+    "[hole_bend] kick bend 3: the cut-out (\u00d85.0) at (108, -156) is 11.3 mm from the bend's inside (PCBWay: 2 T + R = 15.0)  -- confirm: the two rear deck clips at x 162 and 248 sit on the kick: 248 between its 12-degree bends (25 mm apart), 162 next to one; their nuts and screws are boxed in by the spacer plates' cross-plate slots, the kick's bends and the bulkhead's ears. A 12-degree bend deforms about 1 mm of the sheet; PCBWay's 2 T + R is written for full bends; if not: PCBWay bends first and cuts these two countersunk holes after bending (its countersinks are machined anyway)"
+   ]
+  },
+  "deck_front": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 5.0,
+   "size": [
+    497.2,
+    54.9,
+    232.0
+   ],
+   "fails": [],
+   "notes": [
+    "[flange_r4t] kick bend 1: shortest flange 21.1 mm (blog: R + 4 T = 25)",
+    "[flange_r4t] kick bend 2: shortest flange 21.1 mm (blog: R + 4 T = 25)",
+    "[flange_r4t] kick bend 3: shortest flange 20.0 mm (blog: R + 4 T = 25)",
+    "[flange_r4t] kick bend 4: shortest flange 20.0 mm (blog: R + 4 T = 25)",
+    "[hole_bend_4t] kick bend 1: the cut-out at (-93, 832) is 16.2 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 1: the cut-out at (93, 832) is 16.2 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 3: the cut-out at (-0, 941) is 15.4 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 4: the cut-out at (-93, 1028) is 15.4 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_bend_4t] kick bend 4: the cut-out at (93, 1028) is 15.4 mm from the bend's inside (blog: 4 T = 20)",
+    "[hole_hole] flat pattern: cut-outs at (-0, 941) and (-34, 922) 6.5 mm apart (guideline 1.5 T = 7.5)",
+    "[hole_hole] flat pattern: cut-outs at (34, 922) and (-0, 941) 6.5 mm apart (guideline 1.5 T = 7.5)",
+    "[k_factor] flat pattern at K 0.30, inside R 5"
+   ],
+   "bends": [
+    {
+     "name": "kick bend 1",
+     "deg": 13.0,
+     "up": false,
+     "r": 5.0,
+     "length": 232.0
+    },
+    {
+     "name": "kick bend 2",
+     "deg": 13.0,
+     "up": false,
+     "r": 5.0,
+     "length": 232.0
+    },
+    {
+     "name": "kick bend 3",
+     "deg": 13.0,
+     "up": true,
+     "r": 5.0,
+     "length": 232.0
+    },
+    {
+     "name": "kick bend 4",
+     "deg": 13.0,
+     "up": true,
+     "r": 5.0,
+     "length": 232.0
+    }
+   ],
+   "flat": [
+    -116.0,
+    560.0,
+    116.0,
+    1066.6
+   ],
+   "confirm": []
+  },
+  "bay_bulkhead_rear": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 3.0,
+   "size": [
+    30.0,
+    56.8,
+    176.0
+   ],
+   "fails": [],
+   "notes": [
+    "[csk_bend] ear right: a countersink's rim at (132, 72) 9.2 mm from the fold (V/2 + 2 T with V = 6 T: 15)",
+    "[csk_bend] ear right: a countersink's rim at (142, 72) 9.2 mm from the fold (V/2 + 2 T with V = 6 T: 15)",
+    "[hole_bend_4t] ear left: the cut-out at (132, -74) is 9.6 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear left: the cut-out at (142, -74) is 9.6 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear right: the cut-out at (132, 72) is 10.8 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear right: the cut-out at (142, 72) is 10.8 mm from the bend's inside (blog: 4 T = 12)",
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[tooling] ear left: 28 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)",
+    "[tooling] ear right: 28 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)"
+   ],
+   "bends": [
+    {
+     "name": "ear left",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 36.8
+    },
+    {
+     "name": "ear right",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 36.8
+    }
+   ],
+   "flat": [
+    92.0,
+    -112.1,
+    148.8,
+    112.1
+   ],
+   "confirm": []
+  },
+  "hatch_lug_left": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 3.0,
+   "size": [
+    25.5,
+    55.0,
+    15.8
+   ],
+   "fails": [],
+   "notes": [
+    "[flange_jlc] foot: shortest flange 9.0 mm (JLCCNC 13)",
+    "[flange_r4t] foot: shortest flange 9.0 mm (blog: R + 4 T = 15)",
+    "[hole_bend_4t] foot: the cut-out at (-77, 82) is 10.0 mm from the bend's inside (blog: 4 T = 12)",
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[pem_bend_tl] foot: the pressed-in nut (M5) at (-77, 82), centre 10.2 mm from the bend's tangent line (the table read as its formula is written: 13)"
+   ],
+   "bends": [
+    {
+     "name": "foot",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 14.9
+    }
+   ],
+   "flat": [
+    -84.4,
+    72.4,
+    -68.6,
+    147.0
+   ],
+   "confirm": []
+  },
+  "hatch_lug_right": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 3.0,
+   "size": [
+    25.5,
+    55.0,
+    18.4
+   ],
+   "fails": [],
+   "notes": [
+    "[flange_jlc] foot: shortest flange 10.5 mm (JLCCNC 13)",
+    "[flange_r4t] foot: shortest flange 10.5 mm (blog: R + 4 T = 15)",
+    "[hole_bend_4t] foot: the cut-out at (77, 82) is 10.0 mm from the bend's inside (blog: 4 T = 12)",
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[pem_bend_tl] foot: the pressed-in nut (M5) at (77, 82), centre 10.2 mm from the bend's tangent line (the table read as its formula is written: 13)"
+   ],
+   "bends": [
+    {
+     "name": "foot",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 14.9
+    }
+   ],
+   "flat": [
+    66.0,
+    72.4,
+    84.4,
+    147.0
+   ],
+   "confirm": []
+  },
+  "bay_front_panel": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 3.0,
+   "size": [
+    61.5,
+    56.8,
+    176.0
+   ],
+   "fails": [],
+   "notes": [
+    "[adj_scs] bottom flange: 81 mm long beside a flange on an adjacent edge (SendCutSend 76)",
+    "[hole_bend_4t] bottom flange: the cut-out at (113, -17) is 9.0 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear left: the cut-out at (114, -124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear left: the cut-out at (136, -124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear right: the cut-out at (114, 124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear right: the cut-out at (136, 124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] leg right: the cut-out at (126, 26) is 9.0 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_jlc] bottom flange: the square cut-out at (113, -17) is 9.0 mm from the bend (JLCCNC 13)",
+    "[hole_bend_jlc] leg left: the square cut-out at (139, -40) is 6.2 mm from the bend (JLCCNC 13)",
+    "[hole_bend_jlc] leg right: the square cut-out at (126, 26) is 9.0 mm from the bend (JLCCNC 13)",
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[pem_bend_tl] bottom flange: the pressed-in nut (M5) at (79, -34), centre 12.5 mm from the bend's tangent line (the table read as its formula is written: 13)",
+    "[pem_bend_tl] bottom flange: the pressed-in nut (M5) at (79, 30), centre 12.5 mm from the bend's tangent line (the table read as its formula is written: 13)",
+    "[relief_d_scs] ear left: its relief reaches T + R but not T + R + 0.5 past the bend line (SendCutSend)",
+    "[relief_d_scs] ear right: its relief reaches T + R but not T + R + 0.5 past the bend line (SendCutSend)",
+    "[tooling] ear left: 20 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)",
+    "[tooling] ear right: 20 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)"
+   ],
+   "bends": [
+    {
+     "name": "leg left",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 43.3
+    },
+    {
+     "name": "leg right",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 43.3
+    },
+    {
+     "name": "bottom flange",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 81.0
+    },
+    {
+     "name": "return left",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 56.8
+    },
+    {
+     "name": "ear left",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 47.8
+    },
+    {
+     "name": "return right",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 56.8
+    },
+    {
+     "name": "ear right",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 47.8
+    }
+   ],
+   "flat": [
+    62.9,
+    -137.8,
+    148.8,
+    137.8
+   ],
+   "confirm": [
+    "[hole_bend] leg left: the cut-out (\u00d812.4) at (139, -40) is 6.2 mm from the bend's inside (PCBWay: 2 T + R = 9.0)  -- confirm: the IP67 charge jack's cut-out (Tensility 54-00309 by its data sheet: \u00d812.5 with two flats 11 apart, cut 0.1 bigger all round; 12.4 is its area's diameter), its flat 6.2 mm from the left leg's bend (2 T + R = 9, the bending page's table 7.5): the leg cannot move (the strut pivot's bolt is 1 mm outside it), the jack cannot move right (the button, the charge port and the COMM leads between them), and turned a quarter its round side comes 0.8 mm nearer the bend (4 Dec, design freeze: until the merge the old jack's \u00d811.2 hole, the same 6.2 mm); if not: if it goes slightly oval near the bend the flats still key the jack, its nut still clamps it and its gasket (\u00d815) still covers the cut-out by 1.1 mm or more all round on the panel's flat outer face; else PCBWay cuts this one cut-out after bending (as the rear deck's two clip holes): moving the jack 2.8 mm right would need the button and the charge port moved too (the button's rim is 1 mm from the port's flange)",
+    "[pem_bend] ear left: the pressed-in nut (M5) at (114, -124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch",
+    "[pem_bend] ear left: the pressed-in nut (M5) at (136, -124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch",
+    "[pem_bend] ear right: the pressed-in nut (M5) at (114, 124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch",
+    "[pem_bend] ear right: the pressed-in nut (M5) at (136, 124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch"
+   ]
+  },
+  "belly_pan": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 3.0,
+   "size": [
+    302.7,
+    46.0,
+    174.0
+   ],
+   "fails": [],
+   "notes": [
+    "[flange_jlc] wall behind the motor: shortest flange 8.3 mm (JLCCNC 13)",
+    "[flange_r4t] wall behind the motor: shortest flange 8.3 mm (blog: R + 4 T = 15)",
+    "[hole_bend_4t] floor under the motor: the cut-out at (285, -77) is 9.2 mm from the bend's inside (blog: 4 T = 12)",
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[tooling] ramp: 1296 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)",
+    "[z_bend] ramp and floor under the motor: a joggle, 14.4 mm between the bend lines (JLCCNC second bend 19; PCBWay: confirm the tooling)"
+   ],
+   "bends": [
+    {
+     "name": "ramp",
+     "deg": 70.0,
+     "up": false,
+     "r": 3.0,
+     "length": 122.5
+    },
+    {
+     "name": "floor under the motor",
+     "deg": 70.0,
+     "up": true,
+     "r": 3.0,
+     "length": 122.5
+    },
+    {
+     "name": "wall behind the motor",
+     "deg": 75.0,
+     "up": true,
+     "r": 3.0,
+     "length": 123.5
+    },
+    {
+     "name": "wall beside the motor",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 41.8
+    }
+   ],
+   "flat": [
+    202.8,
+    -118.1,
+    520.0,
+    87.0
+   ],
+   "confirm": [
+    "[relief_w]/[relief_d] ramp: metal beside its end at (303, 86, -56) (7.5 mm2 in a 3 x 6.0 zone): it needs a relief 3 wide, 6.0 past the bend's centre line  -- confirm: the reliefs beside the ramp's two ends (3 mm wide, square ends with R 1 corners) run through the whole bend zone and 1.2 mm past the floor's tangent line: they end under the bulkhead's lower edge, so the seal's bulb is squeezed onto metal all round each relief's end (study/seal8.py: 2.4 mm of metal under it there). PCBWay's blog asks T + R past the bend's centre line, 2.4 mm further: that puts the relief's end under the seal's tail, a way under the squeezed bulb into the battery box. The ramp cannot go back (the motor's gland and its leads are right behind it) and the seal cannot go forward (the bulkhead presses it; the battery is 3.3 mm in front of the bulkhead); if not: PCBWay cuts them to T + R: then the last 4 mm of each relief is filled from below with a 3 x 4 mm piece of the butyl tape, pressed flush with the pan's top, so the bulb is squeezed onto it, and the hose test checks those two places",
+    "[relief_w]/[relief_d] ramp: metal beside its end at (303, 86, 66) (7.5 mm2 in a 3 x 6.0 zone): it needs a relief 3 wide, 6.0 past the bend's centre line  -- confirm: the reliefs beside the ramp's two ends (3 mm wide, square ends with R 1 corners) run through the whole bend zone and 1.2 mm past the floor's tangent line: they end under the bulkhead's lower edge, so the seal's bulb is squeezed onto metal all round each relief's end (study/seal8.py: 2.4 mm of metal under it there). PCBWay's blog asks T + R past the bend's centre line, 2.4 mm further: that puts the relief's end under the seal's tail, a way under the squeezed bulb into the battery box. The ramp cannot go back (the motor's gland and its leads are right behind it) and the seal cannot go forward (the bulkhead presses it; the battery is 3.3 mm in front of the bulkhead); if not: PCBWay cuts them to T + R: then the last 4 mm of each relief is filled from below with a 3 x 4 mm piece of the butyl tape, pressed flush with the pan's top, so the bulb is squeezed onto it, and the hose test checks those two places"
+   ]
+  },
+  "belt_guard": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 2.0,
+   "size": [
+    217.0,
+    101.7,
+    26.0
+   ],
+   "fails": [],
+   "notes": [
+    "[flange_jlc] floor under the belt: shortest flange 5.4 mm (JLCCNC 8)",
+    "[flange_r4t] floor under the belt: shortest flange 5.4 mm (blog: R + 4 T = 10)",
+    "[k_factor] flat pattern at K 0.30, inside R 2",
+    "[relief_w_old] floor under the belt: its relief is narrower than 1.5 T (older PCBWay note)",
+    "[tooling] floor under the belt: 873 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)"
+   ],
+   "bends": [
+    {
+     "name": "floor under the belt",
+     "deg": 90.0,
+     "up": true,
+     "r": 2.0,
+     "length": 164.4
+    }
+   ],
+   "flat": [
+    62.0,
+    27.2,
+    279.0,
+    150.5
+   ],
+   "confirm": []
+  },
+  "latch_lip_plate": {
+   "kind": "bent",
+   "mat": "st235",
+   "t": 3.0,
+   "size": [
+    18.1,
+    34.8,
+    99.0
+   ],
+   "fails": [],
+   "notes": [
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[pem_bend_tl] lip: the pressed-in nut (M5) at (5, 31), centre 10.2 mm from the bend's tangent line (the table read as its formula is written: 13)",
+    "[relief_w_old] lip: its relief is narrower than 1.5 T (older PCBWay note)",
+    "[tooling] lip: 153 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)"
+   ],
+   "bends": [
+    {
+     "name": "lip",
+     "deg": 118.0,
+     "up": true,
+     "r": 3.0,
+     "length": 40.0
+    }
+   ],
+   "flat": [
+    -49.5,
+    11.2,
+    49.5,
+    60.1
+   ],
+   "confirm": []
+  },
+  "bay_front_panel_public": {
+   "kind": "bent",
+   "mat": "al5052",
+   "t": 3.0,
+   "size": [
+    61.5,
+    56.8,
+    176.0
+   ],
+   "fails": [],
+   "notes": [
+    "[adj_scs] bottom flange: 81 mm long beside a flange on an adjacent edge (SendCutSend 76)",
+    "[hole_bend_4t] bottom flange: the cut-out at (113, -17) is 9.0 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear left: the cut-out at (114, -124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear left: the cut-out at (136, -124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear right: the cut-out at (114, 124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] ear right: the cut-out at (136, 124) is 9.3 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_4t] leg right: the cut-out at (126, 26) is 9.0 mm from the bend's inside (blog: 4 T = 12)",
+    "[hole_bend_jlc] bottom flange: the square cut-out at (113, -17) is 9.0 mm from the bend (JLCCNC 13)",
+    "[hole_bend_jlc] leg right: the square cut-out at (126, 26) is 9.0 mm from the bend (JLCCNC 13)",
+    "[k_factor] flat pattern at K 0.30, inside R 3",
+    "[pem_bend_tl] bottom flange: the pressed-in nut (M5) at (79, -34), centre 12.5 mm from the bend's tangent line (the table read as its formula is written: 13)",
+    "[pem_bend_tl] bottom flange: the pressed-in nut (M5) at (79, 30), centre 12.5 mm from the bend's tangent line (the table read as its formula is written: 13)",
+    "[relief_d_scs] ear left: its relief reaches T + R but not T + R + 0.5 past the bend line (SendCutSend)",
+    "[relief_d_scs] ear right: its relief reaches T + R but not T + R + 0.5 past the bend line (SendCutSend)",
+    "[tooling] ear left: 20 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)",
+    "[tooling] ear right: 20 mm2 of its parent flange beside it, past its line: bend it with die sections under the bend only (PCBWay: confirm the tooling)"
+   ],
+   "bends": [
+    {
+     "name": "leg left",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 43.3
+    },
+    {
+     "name": "leg right",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 43.3
+    },
+    {
+     "name": "bottom flange",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 81.0
+    },
+    {
+     "name": "return left",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 56.8
+    },
+    {
+     "name": "ear left",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 47.8
+    },
+    {
+     "name": "return right",
+     "deg": 90.0,
+     "up": true,
+     "r": 3.0,
+     "length": 56.8
+    },
+    {
+     "name": "ear right",
+     "deg": 90.0,
+     "up": false,
+     "r": 3.0,
+     "length": 47.8
+    }
+   ],
+   "flat": [
+    56.9,
+    -137.8,
+    148.8,
+    137.8
+   ],
+   "confirm": [
+    "[pem_bend] ear left: the pressed-in nut (M5) at (114, -124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch",
+    "[pem_bend] ear left: the pressed-in nut (M5) at (136, -124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch",
+    "[pem_bend] ear right: the pressed-in nut (M5) at (114, 124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch",
+    "[pem_bend] ear right: the pressed-in nut (M5) at (136, 124), centre 12.5 mm from the bend's inside (PCBWay table at 3 mm: 13)  -- confirm: the ears' pressed-in M5 nuts (CLS-M5-2, heads 2 mm proud inside), 12.5 mm from the bend's inside where the table asks 13: the antispark switch (the kit) and the public kit's controller end 0.7 mm in front of their heads, and 0.5 mm further back leaves the controller 0.2 mm (it needs 0.3); if not: PCBWay presses them in after bending: the return stands 12.5 mm from their centres, room for the press's punch"
+   ]
+  }
+ }
+}

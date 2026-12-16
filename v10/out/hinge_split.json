@@ -1,0 +1,223 @@
+{
+ "version": 14,
+ "right_share": {
+  "LC1 bump 3 g": 0.4792,
+  "LC2 side load": 0.1223,
+  "LC5 side load, other way": 0.8369,
+  "LC3 curb strike": 0.4825,
+  "LC4 worst stance": 0.4682,
+  "LC6 twist: front foot right, rear foot left": 0.4599,
+  "LC7 twist: front foot left, rear foot right": 0.4937,
+  "LC1 bump 3 g, left side touches first": 0.4293,
+  "LC2 side load, left side touches first": 0.0699,
+  "LC5 side load, other way, left side touches first": 0.7694,
+  "LC4 worst stance, left side touches first": 0.4097,
+  "LC1 bump 3 g, right side touches first": 0.5281,
+  "LC2 side load, right side touches first": 0.1786,
+  "LC5 side load, other way, right side touches first": 0.8991,
+  "LC4 worst stance, right side touches first": 0.524
+ },
+ "turn_mrad": {
+  "LC1 bump 3 g": 1.399,
+  "LC2 side load": -2.116,
+  "LC5 side load, other way": 3.748,
+  "LC3 curb strike": 0.246,
+  "LC4 worst stance": 1.621,
+  "LC6 twist: front foot right, rear foot left": 10.094,
+  "LC7 twist: front foot left, rear foot right": -7.798,
+  "LC1 bump 3 g, left side touches first": 5.924,
+  "LC2 side load, left side touches first": 1.133,
+  "LC5 side load, other way, left side touches first": 7.925,
+  "LC4 worst stance, left side touches first": 6.181,
+  "LC1 bump 3 g, right side touches first": -3.036,
+  "LC2 side load, right side touches first": -5.6,
+  "LC5 side load, other way, right side touches first": -0.106,
+  "LC4 worst stance, right side touches first": -2.733
+ },
+ "solved": [
+  "LC1 bump 3 g",
+  "LC1 bump 3 g, left side touches first",
+  "LC1 bump 3 g, right side touches first",
+  "LC2 side load",
+  "LC2 side load, left side touches first",
+  "LC2 side load, right side touches first",
+  "LC3 curb strike",
+  "LC4 worst stance",
+  "LC4 worst stance, left side touches first",
+  "LC4 worst stance, right side touches first",
+  "LC5 side load, other way",
+  "LC5 side load, other way, left side touches first",
+  "LC5 side load, other way, right side touches first",
+  "LC6 twist: front foot right, rear foot left",
+  "LC7 twist: front foot left, rear foot right"
+ ],
+ "prints": {
+  "deck_f": [
+   531884.2,
+   815.229,
+   165.095,
+   0.055
+  ],
+  "rail_fl": [
+   219108.7,
+   792.293,
+   135.083,
+   -93.0
+  ],
+  "rail_fr": [
+   219108.7,
+   792.293,
+   135.083,
+   93.0
+  ],
+  "leaf_l": [
+   32861.7,
+   575.265,
+   112.282,
+   -83.056
+  ],
+  "leaf_r": [
+   32861.7,
+   575.265,
+   112.282,
+   83.056
+  ],
+  "leafo_l": [
+   27298.6,
+   580.372,
+   115.236,
+   -102.0
+  ],
+  "leafo_r": [
+   27298.6,
+   580.372,
+   115.236,
+   102.0
+  ],
+  "web_l": [
+   53930.6,
+   954.757,
+   132.086,
+   -69.9
+  ],
+  "web_r": [
+   53930.6,
+   954.757,
+   132.086,
+   -8.9
+  ],
+  "P0": [
+   105294.8,
+   980.118,
+   110.069,
+   -27.149
+  ],
+  "rib": [
+   42942.6,
+   951.542,
+   124.422,
+   -39.569
+  ],
+  "crown": [
+   58639.9,
+   999.539,
+   88.968,
+   -0.0
+  ],
+  "leg_l": [
+   62537.9,
+   1059.809,
+   92.546,
+   -36.972
+  ],
+  "leg_r": [
+   63037.9,
+   1060.278,
+   92.605,
+   37.0
+  ],
+  "cbar": [
+   49914.9,
+   953.656,
+   161.973,
+   0.229
+  ],
+  "bar_1": [
+   49880.8,
+   1006.2,
+   179.0,
+   0.0
+  ],
+  "plug:bsh_1l": [
+   2116.6,
+   1006.2,
+   179.0,
+   -86.0
+  ],
+  "plug:bsh_1r": [
+   2116.6,
+   1006.2,
+   179.0,
+   86.0
+  ],
+  "plug:bush_1l": [
+   3110.2,
+   1006.2,
+   179.0,
+   -67.364
+  ],
+  "plug:bush_1r": [
+   3110.2,
+   1006.2,
+   179.0,
+   -13.436
+  ],
+  "bar_2": [
+   49880.8,
+   915.8,
+   138.7,
+   0.0
+  ],
+  "plug:bsh_2l": [
+   2116.6,
+   915.8,
+   138.7,
+   -86.0
+  ],
+  "plug:bsh_2r": [
+   2116.6,
+   915.8,
+   138.7,
+   86.0
+  ],
+  "plug:bush_2l": [
+   3110.2,
+   915.8,
+   138.7,
+   -67.364
+  ],
+  "plug:bush_2r": [
+   3110.2,
+   915.8,
+   138.7,
+   -13.436
+  ],
+  "plug:brg": [
+   134843.0,
+   992.897,
+   103.83,
+   -0.0
+  ],
+  "plug:axf": [
+   12176.8,
+   1118.915,
+   100.0,
+   0.0
+  ]
+ },
+ "mesh": {
+  "h": 8.0,
+  "jref": 3.5
+ },
+ "note": "starting values from V8 manual (r12/r14); every case must be solved again"
+}

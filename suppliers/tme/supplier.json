@@ -1,0 +1,79 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "tme",
+ "name": "TME (Transfer Multisort Elektronik)",
+ "site": "https://www.tme.eu/de/",
+ "kind": "distributor",
+ "based": [],
+ "processes": [],
+ "items": [],
+ "materials": [],
+ "delivery": {
+  "countries": [
+   "DE"
+  ],
+  "note": ""
+ },
+ "buyers": [
+  "individual"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://www.tme.eu/de/katalog/",
+  "steps": "",
+  "driver": null
+ },
+ "fileFormats": [],
+ "designRules": 0,
+ "addons": {
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7347/widerrufsbelehrung/",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7346/verkaufsdokumente-35/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7345/Transportart-und-Transportkosten/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7343/lieferzeit-32/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7343/lieferzeit-32/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7347/widerrufsbelehrung/",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7349/bestellungen-117/",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  },
+  {
+   "url": "https://www.tme.eu/de/how-to-buy/7349/bestellungen-117/",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  },
+  {
+   "url": "https://www.tme.eu/en/how-to-buy/7086/means-and-cost-of-transport/",
+   "reviewed": "2026-12-09",
+   "what": "notes"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}

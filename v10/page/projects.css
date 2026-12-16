@@ -1,0 +1,165 @@
+@font-face{font-family:Gabarito;font-weight:800;src:url('/project-assets/Gabarito-800.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'JetBrains Mono';font-weight:300;src:url('/project-assets/JetBrainsMono-300.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url('/project-assets/JetBrainsMono-500.ttf') format('truetype');font-display:swap}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}          /* (13 Dec) as an app on a phone's home screen: clear of the notch and the home indicator */
+.bar{min-height:48px}
+.bar .divider{height:16px;border-left:1px solid var(--line)}
+.bar:has(#back[hidden]) .divider{display:none}
+#back{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:500}
+#back:hover{text-decoration:underline}
+#theme{margin-left:auto}
+#theme svg,#psetb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.35}
+main{width:100%;max-width:1120px;min-height:0;flex:1;margin:0 auto;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column}
+#library,#project{min-height:0;display:flex;flex-direction:column}
+.heading,.actions,.capture{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.heading{justify-content:space-between;gap:12px;padding-bottom:15px}
+h1{font-size:clamp(20px,2.1vw,30px);line-height:1.2;overflow-wrap:anywhere}
+h2,h3{font-size:15px;line-height:1.35}
+p{margin:6px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);line-height:1.3;min-height:30px}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled,.capture[aria-busy=true]{opacity:.5}
+:focus-visible,.capture label:focus-within{outline:2px solid var(--mark);outline-offset:2px}
+#cards,.sheet{min-height:0;overflow:auto;overscroll-behavior:contain}
+#cards,#create{border-top:1px solid var(--line)}
+.card{display:flex;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.card:hover{background:var(--soft)}
+.first-run{padding:16px 0;max-width:72ch}.first-run p{margin:0 0 8px}          /* (12 Dec) the empty Projects page of a fresh install */
+.card img{width:clamp(85px,15vw,150px);height:60px;object-fit:contain;background:white}
+.card strong{display:block;font:800 16px/1.35 Gabarito,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere}
+.card small,small,#status{display:block;color:var(--muted);font-size:11px}
+.card .arrow{margin-left:auto;padding:0 12px;color:var(--muted);font-size:18px}
+#project-nav{display:flex;flex:none;gap:16px;border-bottom:1px solid var(--line)}
+#project-nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent}
+#project-nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+#pending{color:var(--warn)}
+.sheet{padding:18px 2px}
+.brief-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,48px)}
+.brief-grid:has(#brief-view[hidden]){grid-template-columns:minmax(0,640px)}
+figure{margin:0}
+#brief-view img,.entry img,.entry video{display:block;max-width:100%;max-height:210px;object-fit:contain}
+#brief-view img{width:100%}
+figcaption{font-size:10px;color:var(--muted);margin-top:5px}
+input,textarea,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;font:inherit;padding:7px 8px;max-width:100%}
+textarea{width:100%;display:block;resize:vertical;margin:5px 0 8px}
+form>label{display:block;font-weight:500}
+#create{flex:none;padding:12px 0}
+.capture{border-top:1px solid var(--line);margin:16px 0 6px;padding-top:12px}
+.capture label{position:relative;overflow:hidden}
+.capture input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#qr{width:min(140px,34vw);flex:none;background:white}
+#qr svg{display:block;width:100%}
+.entry,.question{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.entry p{white-space:pre-wrap}
+.entry p,.question:first-child{margin-top:0}
+.entry img,.entry video{margin-bottom:6px}
+.question{max-width:680px}
+.question figure{background:var(--soft);width:min(100%,360px);margin:8px 0 12px}
+.question svg,.photo-guide img{display:block;width:100%;height:auto}
+.photo-guide{position:relative}.photo-guide svg{position:absolute;inset:0;height:100%}
+.question input{width:8em}
+#error{color:var(--bad);border-left:2px solid var(--bad);padding:4px 10px}
+progress{width:100%;accent-color:var(--ink)}
+#model-frame{display:block;width:100%;min-height:0;flex:1;border:0}
+body:has(#model-frame:not([hidden])) main{display:none}
+@media(max-width:700px){
+ main{padding:14px 12px}.bar{min-height:48px}.heading{padding-bottom:10px}.btn,#theme,#psetb,#back{min-height:40px}#theme,#psetb{min-width:40px}
+ #project-nav{gap:12px}#project-nav a{font-size:10px;display:inline-flex;align-items:center;gap:3px;min-height:42px}
+ .brief-grid{display:flex;flex-direction:column;gap:14px}.brief-grid>div{width:100%}#brief-view{max-width:340px}
+ .sheet{padding-top:12px}.card{gap:10px}.card img{height:43px}.card .arrow{padding:0 5px}
+}
+
+/* (15 Dec) the icons are the kit's (ui-kit.js), drawn in 16 x 16: 1.25 here is the line the page's 20 x 20 ones had at 1.55 */
+.pi{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#back,.btn,.project-links a,.camera-picks label,#all-questions{gap:7px}
+body:has(#project:not([hidden])) main,body:has(#library:not([hidden])) main{max-width:1280px;padding:clamp(18px,4.2vw,64px) clamp(18px,5vw,76px);overflow:auto;display:block}
+#project,#library{overflow:visible}
+.project-heading,.project-identity,.project-links,.brief-header,.note-actions,.side-label,.file-drop,.camera-picks,.camera-picks label,#project-nav a,#all-questions{display:flex;align-items:center}
+.project-heading{justify-content:space-between;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+.project-identity{min-width:0;gap:12px}.project-identity>.pi{width:24px;height:24px;color:var(--muted)}
+.project-heading h1,#library h1{font-size:clamp(24px,3vw,42px);line-height:1.05;letter-spacing:.035em}
+.project-links{flex-wrap:wrap;justify-content:flex-end;gap:18px}.project-links a{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}.project-links a.primary{color:var(--bg)}
+.project-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(238px,.88fr);gap:clamp(30px,5vw,76px);align-items:start;padding-top:clamp(24px,4.5vw,62px)}
+.project-main,.project-side{min-width:0}.project-main .sheet{padding:0;overflow:visible}.project-side{display:grid;gap:24px}
+.project-main #project-nav{gap:18px;margin-bottom:25px;flex-wrap:wrap}.project-main #project-nav a{gap:6px;padding:0 0 8px;letter-spacing:.045em;font-size:10px}.project-main #project-nav .pi{width:14px;height:14px}
+.brief-header{justify-content:space-between;gap:10px;margin-bottom:16px}
+.project-main h2{font-size:clamp(19px,2.1vw,30px);letter-spacing:.025em;line-height:1.12}
+#brief[data-empty="true"] h2{font-size:clamp(26px,3.7vw,50px);max-width:15ch;line-height:1.02}
+.note-input{border:1px solid var(--muted);background:var(--bg);border-radius:2px;overflow:hidden}
+.note-input:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#text{border:0;resize:vertical;min-height:110px;max-height:40vh;margin:0;padding:16px 18px;font-size:14px;line-height:1.65;outline:none}
+.note-actions{justify-content:flex-end;gap:6px;padding:0 10px 10px}.btn.primary:disabled{background:var(--soft);border-color:var(--line);color:var(--muted);opacity:1;cursor:default}
+#capture{margin:16px 0}.file-drop{gap:15px;position:relative;padding:17px 18px;border:1px dashed var(--muted);background:var(--bg);cursor:pointer}
+.file-drop>.pi{width:29px;height:29px}.file-drop strong{font:800 16px/1.35 Gabarito,system-ui,sans-serif}.file-drop small{margin-top:3px}
+.file-drop:hover,.file-drop.dragging,.camera-picks label:hover{background:var(--soft);border-color:var(--ink)}
+.file-drop input,.camera-picks input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0}
+.file-drop:focus-within,.camera-picks label:focus-within{outline:2px solid var(--mark);outline-offset:2px}
+.camera-picks{gap:8px;margin-top:8px}.camera-picks label{position:relative;cursor:pointer;min-height:42px;border:1px solid var(--line);justify-content:center;flex:1}
+@media(min-width:701px) and (pointer:fine){body:not(.phone-project) .camera-picks{display:none}}
+#measurement-task{display:block;border:1px solid var(--line);padding:16px 18px 20px}
+.side-label{gap:8px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}.side-label>.pi{width:16px;height:16px}.side-label>span{margin-left:auto;font-variant-numeric:tabular-nums}
+.scan-art{display:grid;place-items:center;margin:15px 0 18px;padding:18px;background-color:var(--soft);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:9px 9px}
+.scan-corners{padding:5px;background:linear-gradient(var(--ink),var(--ink)) left top/13px 2px,linear-gradient(var(--ink),var(--ink)) left top/2px 13px,linear-gradient(var(--ink),var(--ink)) right top/13px 2px,linear-gradient(var(--ink),var(--ink)) right top/2px 13px,linear-gradient(var(--ink),var(--ink)) left bottom/13px 2px,linear-gradient(var(--ink),var(--ink)) left bottom/2px 13px,linear-gradient(var(--ink),var(--ink)) right bottom/13px 2px,linear-gradient(var(--ink),var(--ink)) right bottom/2px 13px;background-repeat:no-repeat}
+#qr{width:clamp(140px,12vw,176px);aspect-ratio:1;display:grid;place-items:center;color:#383a3c;font-size:10px;background:white}
+#measurement-task{border-top:2px solid var(--orange)}#measurement-task .side-label{color:var(--warn)}
+#measurement-task .question{border:0;padding-bottom:0}#measurement-task .question h3{margin-top:5px}
+#all-questions{margin-top:12px;font-weight:500;color:var(--ink);font-size:11px}
+#brief-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:15px;margin:0 0 14px}
+#brief-view{margin:0 0 20px;background:var(--soft)}#brief-view img,#brief-view video{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
+#brief-view figcaption{padding:6px 10px;color:var(--muted);overflow-wrap:anywhere}
+#entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:18px 0}
+#entries article{border:1px solid var(--line);padding:10px;overflow:hidden}#entries img,#entries video{width:100%;height:120px;object-fit:contain;background:var(--soft)}.entry a{color:var(--ink)}
+#questions .question{display:grid;grid-template-columns:minmax(120px,32%) 1fr;column-gap:18px;padding-block:20px;align-content:start}#questions .question figure{grid-area:1/1/5/2;margin:0}#questions .question>*:not(figure){grid-column:2}
+.question h3{font-size:16px;letter-spacing:.025em}.question p{color:var(--muted);font-size:11px;line-height:1.55}.question form{gap:5px;flex-wrap:wrap}.question form input{width:6em;min-width:0}.question figure{padding:4px}.question figure.photo-guide{padding:0}
+.project-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.project-table th{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}.project-table th,.project-table td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.project-table th:first-child,.project-table td:first-child{padding-left:0}.project-table td:last-child,.project-table th:last-child{text-align:right}
+#cards{margin-top:10px;overflow:visible}.project-table .card{border:0;padding:0;gap:12px}.project-table .card img,.lib-icon{width:66px;height:40px;object-fit:contain;background:var(--soft)}.lib-icon{display:grid;place-items:center;color:var(--muted)}.project-table .card strong{font-size:15px}.project-table a{color:var(--ink)}#answered{margin-top:20px}
+@media(max-width:700px){body:has(#project:not([hidden])) main,body:has(#library:not([hidden])) main{padding:19px 16px 40px}.project-heading{padding-bottom:14px;flex-wrap:wrap}.project-links{gap:10px}.project-layout{grid-template-columns:1fr;gap:20px;padding-top:22px}.project-layout:has(#measurement-task:not([hidden])){display:flex;flex-direction:column}.project-layout:has(#measurement-task:not([hidden])) .project-side{display:contents}.project-layout:has(#measurement-task:not([hidden])) #measurement-task{order:-1}.project-main,#measurement-task{width:100%}.project-main #project-nav{gap:10px;margin-bottom:16px}.project-main #project-nav a{min-height:32px}.project-side:empty{display:none}.project-table .card{gap:7px}.project-table .card strong{font-size:12px}.lib-icon,.project-table .card img{width:36px;height:32px}.question form .btn{min-height:36px}#questions .question{display:block}}
+
+.touch-drop{display:none}
+@media(pointer:coarse),(max-width:700px){.touch-drop{display:inline}.desktop-drop{display:none}}
+.phone-project .touch-drop{display:inline}.phone-project .desktop-drop{display:none}
+
+#questions .question.reading-only{grid-template-columns:1fr}#questions .question.reading-only>*{grid-column:1}
+@media(max-width:480px){.bar{gap:6px}.bar .logo{flex:none}.bar #brief-open span{display:none}.bar #back{padding:0 4px;font-size:0;gap:0}.bar #back svg{width:16px;height:16px}.bar>.btn:last-child{padding:0 8px;white-space:nowrap}}
+
+/* (12 Dec, D12) Archive: one icon per row hides a project here; the Archived list at the bottom restores it */
+.lib-active :is(td,th):nth-child(3){text-align:right}
+.project-table :is(td,th):has(.lib-archive,.lib-restore),.project-table th:empty{width:1%;white-space:nowrap}
+.lib-archive{width:30px;height:30px;padding:0;color:var(--muted)}.lib-archive:hover{color:var(--ink);border-color:var(--ink)}.lib-archive .pi{width:16px;height:16px}
+.lib-archived{margin-top:clamp(28px,4vw,48px)}
+.lib-archived h2{font-size:12px;letter-spacing:.08em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lib-archived thead{display:none}.lib-archived .card strong{color:var(--muted)}.lib-archived .card img,.lib-archived .lib-icon{opacity:.55}
+.lib-delete{margin-left:6px;color:var(--bad)}.lib-delete:hover{border-color:var(--bad)}          /* (13 Dec) Delete beside Restore: it asks first */
+@media(max-width:700px){.lib-archive{width:40px;height:40px}.lib-restore,.lib-delete{min-height:40px}}
+
+/* (13 Dec) the Projects page, the platform's home: the projects in the left two thirds, DEVICES (the connected devices and the QR to connect
+   others) in the right third, each scrolling on its own; on a phone one column: the projects, then the devices */
+body:has(#library:not([hidden])) main{max-width:none;padding:0;overflow:hidden;display:flex}
+#library{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.lib-main,#devices{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,4.2vw,64px) clamp(18px,4vw,64px)}
+#devices{border-left:1px solid var(--line);padding-inline:clamp(18px,2.6vw,40px)}
+#devices h2{display:flex;align-items:center;gap:10px;min-height:calc(clamp(24px,3vw,42px)*1.05);margin-bottom:15px;font-size:clamp(17px,1.6vw,22px);letter-spacing:.05em;line-height:1.1}          /* (its line level with the projects' table) */
+#devices h2 .pi{width:20px;height:20px;color:var(--muted)}
+#device-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+#device-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#device-list li>div{min-width:0}#device-list strong{display:block;overflow-wrap:anywhere}#device-list small{margin-top:2px}
+#device-list .device-none{display:block;color:var(--muted)}
+#pairing{margin-top:24px}#pairing .scan-art{margin:0 0 12px}#pair-line{margin:0 0 4px;max-width:40ch}
+#pair-short{margin:12px 0 4px}#pair-code{display:block;margin-top:2px;font-weight:500;font-size:26px;line-height:1.25;letter-spacing:.16em;color:var(--ink);-webkit-user-select:all;user-select:all}          /* (13 Dec) the code to type, in large capitals */
+#install-line{margin:14px 0 0;max-width:40ch;color:var(--muted);font-size:11px}
+#wifi-off{color:var(--warn);margin:10px 0 0;max-width:40ch}
+#device-error{color:var(--bad);border-left:2px solid var(--bad);padding:4px 10px;margin:14px 0 0}
+@media(max-width:700px){
+ body:has(#library:not([hidden])) main{overflow:auto;display:block;padding:19px 16px 40px}
+ #library{display:block}.lib-main,#devices{overflow:visible;padding:0}
+ #devices{display:none}#device-list .btn{min-height:40px}          /* (13 Dec) on a phone the devices are not listed under the projects: they are in Settings, DEVICES */
+}
+
+/* (13 Dec) a restart from the platform itself, not only from a project: the board's item, 'The builder was updated' with RESTART (restart.js),
+   at the top of the projects while the server's code is stale */
+#builder-update .bc{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;border:1px solid var(--warn);border-radius:2px;padding:10px 14px;margin:0 0 clamp(16px,2.4vw,28px)}
+#builder-update .bt{flex:1;font-weight:500}#builder-update .ba{order:3;flex-basis:100%;margin:0}#builder-update .qa{display:flex}
+#builder-update .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}

@@ -1,0 +1,34 @@
+/* turns.css — a turn's live progress in the chat (turns.js). The workbench's tokens; sharp corners; Gabarito labels, JetBrains Mono 300. */
+.tp{margin:4px 0 8px;border:1px solid var(--line);border-radius:2px;padding:4px 8px;font-size:10.5px;line-height:1.45}
+.tp.live{border-color:var(--warn)}
+.tp>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;cursor:pointer;list-style:none;min-height:24px}
+.tp>summary::-webkit-details-marker{display:none}
+.tp-ph{display:inline-flex;gap:2px}
+.tp-c{font:800 8.5px/1 Gabarito,system-ui,sans-serif;letter-spacing:.08em;padding:3px 4px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+.tp-c.was{color:var(--ink);border-color:var(--ink)}
+.tp-c.now{background:var(--warn);border-color:var(--warn);color:#fff;animation:tp-pulse 1.6s ease-in-out infinite}
+@keyframes tp-pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tp-c.now{animation:none}}
+.tp-line{color:var(--muted);font-weight:300}
+.tp-status{margin:6px 0 2px;font-weight:500}
+.tp-ev{list-style:none;margin:2px 0;padding:0}
+.tp-ev li{display:flex;gap:6px;padding:1px 0;color:var(--muted)}
+.tp-ev li time{flex:none}
+.tp-ev li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-ev li.k-revision,.tp-ev li.k-concept,.tp-ev li.k-questions{color:var(--ink)}
+.tp-ev li.k-retry{cursor:help}
+.tp-ev li.k-retry span{opacity:.75}
+.tp-bad{color:var(--bad);font-weight:500}
+.tp-k{margin:6px 0 2px;font:800 9px/1.3 Gabarito,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.tp-r{margin:0;display:flex;gap:6px}.tp-r a{color:var(--link);font-weight:500}
+.tp-tb{width:100%;border-collapse:collapse;font-size:10px}
+.tp-tb th{text-align:left;font-weight:500;color:var(--muted);padding:0 4px 2px 0}
+.tp-tb td{padding:2px 4px 2px 0;border-top:1px solid var(--line);vertical-align:top}
+.tp-tb tr.pick td{font-weight:500}
+.tp-tb tr.nf td{color:var(--muted);text-decoration:line-through}
+.tp-tb a{color:var(--link);text-decoration:none}
+.tp-why,.tp-q{margin:4px 0 0}
+.tp-gate p.tp-gi{margin:1px 0;color:var(--bad)}
+.tp-gate.ok .tp-k{color:var(--ok)}
+.tp-gate p.tp-gi.res{color:var(--muted)}
+@media (max-width:699px){.tp{font-size:12px}.tp-c{font-size:10px;padding:4px 5px}.tp-tb{font-size:11px}}

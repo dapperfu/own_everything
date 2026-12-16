@@ -1,0 +1,215 @@
+{
+ "schema": "own-everything/supplier@1",
+ "id": "jlccnc",
+ "name": "JLCCNC",
+ "site": "https://jlccnc.com/",
+ "kind": "service",
+ "based": [
+  "CN"
+ ],
+ "processes": [
+  "laser",
+  "bend",
+  "cnc"
+ ],
+ "items": [
+  "cnc-machining",
+  "laser-cutting",
+  "bending"
+ ],
+ "materials": [
+  {
+   "process": "laser",
+   "material": "5052 (temper unspecified)",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "Stainless steel 201",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "Stainless steel 304",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "Cold rolled steel (grade unspecified)",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "laser",
+   "material": "Galvanized steel (grade unspecified)",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "5052 (temper unspecified)",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "Stainless steel 201",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "Stainless steel 304",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "Cold rolled steel (grade unspecified)",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "process": "bend",
+   "material": "Galvanized steel (grade unspecified)",
+   "thicknessRangeMm": [
+    0.5,
+    6
+   ]
+  }
+ ],
+ "delivery": {
+  "countries": [
+   "WORLD",
+   "DE"
+  ],
+  "note": "German delivery was offered for the archived V9 basket. Requote the destination, customs and exact basket."
+ },
+ "buyers": [
+  "individual",
+  "business"
+ ],
+ "quote": {
+  "how": "page",
+  "url": "https://jlccnc.com/cnc-machining-quote",
+  "steps": "Use the CNC machining quote or sheet metal quote page: upload a STEP file (plus drawing for threads/tolerances), choose material, finish and quantity; the price appears after upload.",
+  "driver": null
+ },
+ "fileFormats": [
+  "STEP"
+ ],
+ "designRules": 9,
+ "addons": {
+  "provider": "provider.json",
+  "shop": "shop.json"
+ },
+ "sources": [
+  {
+   "url": "https://jlccnc.com/help/article/sheet-metal-fabrication-guidelines",
+   "reviewed": "2026-12-08",
+   "what": "sheet"
+  },
+  {
+   "url": "https://jlccnc.com/capabilities/sheet-metal-fabrication",
+   "reviewed": "2026-12-08",
+   "what": "cutting"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/cnc-machining-design-guideline",
+   "reviewed": "2026-12-08",
+   "what": "milling"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "reviewed": "2026-12-08",
+   "what": "delivery"
+  },
+  {
+   "url": "https://jlccnc.com/sheet-metal-fabrication",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/how-to-place-cnc-orders",
+   "reviewed": "2026-12-09",
+   "what": "items"
+  },
+  {
+   "url": "https://jlcpcb.com/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "madeToOrder"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/us-tariff-policy-faq",
+   "reviewed": "2026-12-09",
+   "what": "shipsFrom"
+  },
+  {
+   "url": "https://jlccnc.com/",
+   "reviewed": "2026-12-09",
+   "what": "shipsTo"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/us-tariff-policy-faq",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "reviewed": "2026-12-09",
+   "what": "buyers"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://jlccnc.com/help/article/eu-customs-reform-faq",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://jlcpcb.com/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "importCharges"
+  },
+  {
+   "url": "https://jlccnc.com/sheet-metal-fabrication",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://jlccnc.com/",
+   "reviewed": "2026-12-09",
+   "what": "leadTime"
+  },
+  {
+   "url": "https://jlcpcb.com/terms-and-conditions",
+   "reviewed": "2026-12-09",
+   "what": "returns"
+  }
+ ],
+ "reviewed": "2026-12-09"
+}
