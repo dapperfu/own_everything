@@ -1,0 +1,7 @@
+{
+ "note": "How the bed planner's material types relate when a printer has no Cura material of a type: base gives a derived type the values of the type it is made from (checked before it slices), aliases are other names of a type, types are planner words beyond its own and Cura's generic materials', needsMaxFlow lists the types that slice only once a max flow is set or confirmed as none.",
+ "base": {"PLA-CF": "PLA", "PETG-CF": "PETG", "PCTG": "PETG", "PA6": "NYLON", "PA12": "NYLON", "PA6-CF": "NYLON", "PA12-CF": "NYLON"},
+ "aliases": {"PET": "PETG", "PA": "NYLON", "TPE": "TPU"},
+ "types": [],
+ "needsMaxFlow": ["TPU", "TPE"]
+}

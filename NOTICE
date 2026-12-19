@@ -25,6 +25,13 @@ JetBrains Mono (v7/study/fonts/JetBrainsMono-300.ttf, v7/study/fonts/JetBrainsMo
 
 The pages the builder writes embed these fonts; the same licence applies to them there.
 
+Cura's generic material profiles (v10/manufacturing/cura_materials.json)
+  The values of the generic_*.xml.fdm_material files of https://github.com/Ultimaker/fdm_materials (tag 5.14.1, commit 6c540a2), read by
+  v10/work/cura_materials.py. Released by UltiMaker under the Creative Commons CC0 1.0 Universal dedication. CC0 waives copyright, not
+  trademarks: UltiMaker, Cura and the product names in the data are their owners' trademarks. The same file keeps six product names with
+  the printer ids UltiMaker Cura's resources/texts/product_to_id.json maps them to, and v10/manufacturing/cura_engine_keys.json lists the
+  setting names of Cura 5.6.0's fdmprinter and fdmextruder definitions (names only); UltiMaker Cura is LGPL-3.0.
+
 Facts about shops and parts (suppliers/, v10/parts/*/listings.json, v10/model/sourcing_exact.json) are short quotes and figures read
 from the shops' and makers' own pages, each with its address and the date it was read. They are not part of the licensed design: the
 CERN-OHL-P covers the example's own design, not the shops' listings, words or pictures.

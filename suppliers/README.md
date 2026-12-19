@@ -1,6 +1,6 @@
 # The builder's built-in supplier fallback
 
-The supplier catalog lives in its own repository, https://github.com/makermate/own_everything_public_suppliers_list (private for now).
+The supplier catalog lives in its own public repository, https://github.com/makermate/own_everything_public_suppliers_list.
 Suppliers add and change themselves there by pull request; its `CONTRIBUTING.md` says how. This folder is **not** the catalog.
 
 The builder reads a copy of that repository kept on this computer, outside the builder (`v10/work/supplier_catalog.py`):
@@ -8,8 +8,8 @@ The builder reads a copy of that repository kept on this computer, outside the b
 - **Where:** macOS `~/Library/Application Support/Own Everything/suppliers`, Windows `%LOCALAPPDATA%\Own Everything\suppliers`, Linux
   `~/.local/share/own-everything/suppliers` (`BOARD_SUPPLIER_CACHE`: another folder).
 - **When:** on first use, on demand (`python3 v10/work/log.py suppliers refresh`), and once a day while the builder reads it.
-- **How:** anonymously first, which is all a public repository needs. While it is private: a token you give the builder
-  (`BOARD_SUPPLIER_CATALOG_TOKEN`), sent only to GitHub's API, or the GitHub CLI's own sign-in (`gh api`), which keeps its token to itself.
+- **How:** anonymously, as the repository is public. Only when GitHub refuses an anonymous request (its rate limit): a token you give the
+  builder (`BOARD_SUPPLIER_CATALOG_TOKEN`), sent only to GitHub's API, or the GitHub CLI's own sign-in (`gh api`), which keeps its token to itself.
 - **Checked:** every entry is validated before use (`python3 v10/work/log.py suppliers check`). A broken entry is refused with its reason,
   and the builder's own copy of it stands in when this folder has one.
 - **Status:** `python3 v10/work/log.py suppliers status` says where the catalog came from, when, and what was refused.
@@ -21,7 +21,7 @@ from the catalog repository on 12 Dec 2026, laid out exactly as there and passin
 
 It is not the whole catalog. Two checks need the repository's: `check_sourcing.py` (at least 60 shops) and `check_supplier_choice.py`.
 They read a throw-away copy of this computer's copy, or fetch the repository into a throw-away folder (`v10/study/catalog_copy.py`),
-so they never write your copy. On a computer with no copy they need the network, and `gh auth login` while the repository is private.
+so they never write your copy. On a computer with no copy they need the network.
 Without both they stop at once with the reason.
 
 - `BOARD_SUPPLIER_CATALOG=fallback` reads only this folder.

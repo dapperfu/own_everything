@@ -1,0 +1,86 @@
+{
+ "note": "Which Cura settings live where, and the data the fold and its checks use (v10/work/cura_settings.py, cura_profile.py). job: the main settings a printer's page edits per project (support and bed adhesion are Cura's Recommended-mode controls); material: a material's main fields (edit: the setting a field changes, shown: the one it shows, drives: the settings that print it and follow an edit unless set themselves); every other setting is the printer's own (Settings > Workshop > the printer). flow: each printed feature's speed with its line widths, layer thickness and flow, as the pinned CuraEngine computes them (times: further flows it multiplies in; factor: the first layer's width factor), used to cap speeds at a material's max flow. gcode: Cura's own start/end G-code tokens that are not settings.",
+ "job": [
+  {"key": "layer_height", "label": "Layer height", "unit": "mm", "step": 0.01},
+  {"key": "line_width", "label": "Line width", "unit": "mm", "step": 0.01},
+  {"key": "wall_line_count", "label": "Walls", "step": 1},
+  {"key": "top_layers", "label": "Top layers", "step": 1},
+  {"key": "bottom_layers", "label": "Bottom layers", "step": 1},
+  {"key": "infill_sparse_density", "label": "Infill", "unit": "%", "step": 1},
+  {"key": "infill_pattern", "label": "Pattern"},
+  {"key": "support", "label": "Supports", "drives": ["support_enable", "support_type"], "choices": [
+    ["off", "Off", {"support_enable": false}],
+    ["buildplate", "Touching the bed", {"support_enable": true, "support_type": "buildplate"}],
+    ["everywhere", "Everywhere", {"support_enable": true, "support_type": "everywhere"}]]},
+  {"key": "adhesion_type", "label": "Bed adhesion", "options": [["skirt", "Skirt"], ["brim", "Brim"], ["raft", "Raft"], ["none", "None"]]}
+ ],
+ "jobFree": ["line_width"],
+ "material": [
+  {"label": "Nozzle", "edit": "default_material_print_temperature", "shown": "material_print_temperature", "unit": "°C",
+   "drives": ["material_print_temperature", "material_print_temperature_layer_0", "material_initial_print_temperature", "material_final_print_temperature"]},
+  {"label": "Bed", "edit": "default_material_bed_temperature", "shown": "material_bed_temperature", "unit": "°C",
+   "drives": ["material_bed_temperature", "material_bed_temperature_layer_0"]},
+  {"label": "Fan", "edit": "cool_fan_speed", "shown": "cool_fan_speed_max", "unit": "%"},
+  {"label": "Retraction", "edit": "retraction_amount", "shown": "retraction_amount", "unit": "mm"},
+  {"label": "Retraction speed", "edit": "retraction_speed", "shown": "retraction_retract_speed", "unit": "mm/s"},
+  {"label": "Max flow", "edit": "material_max_flowrate", "builder": true, "unit": "mm³/s", "min": 0.5, "max": 100}
+ ],
+ "materialKeys": {
+  "categories": ["material"],
+  "keys": ["cool_fan_enabled", "cool_fan_speed", "cool_fan_speed_min", "cool_fan_speed_max", "cool_fan_speed_0", "cool_min_temperature",
+           "retraction_amount", "retraction_speed", "retraction_retract_speed", "retraction_prime_speed", "retraction_extra_prime_amount"],
+  "not": ["material_is_support_material"]
+ },
+ "why": {
+  "job": "Per project, on the printer's page",
+  "material": "Per material, under Materials",
+  "machine": "From its .3mf",
+  "forced": "The slicer sets this on every slice"
+ },
+ "locked": {"machine_settings": "From its .3mf", "command_line_settings": null, "dual": null},
+ "lockedKeys": {"speed_equalize_flow_width_factor": "Kept at Cura's 100 % while a material has a max flow, so its speed limits hold"},
+ "heaters": {
+  "nozzle": ["default_material_print_temperature", "material_print_temperature", "material_print_temperature_layer_0",
+             "material_initial_print_temperature", "material_final_print_temperature", "material_standby_temperature"],
+  "bed": ["default_material_bed_temperature", "material_bed_temperature", "material_bed_temperature_layer_0"]
+ },
+ "flow": [
+  {"speed": "speed_wall_0", "width": ["wall_line_width_0"], "thickness": "layer_height", "flow": "wall_0_material_flow"},
+  {"speed": "speed_wall_x", "width": ["wall_line_width_x"], "thickness": "layer_height", "flow": "wall_x_material_flow"},
+  {"speed": "speed_wall_0_roofing", "width": ["wall_line_width_0"], "thickness": "layer_height", "flow": "wall_0_material_flow_roofing"},
+  {"speed": "speed_wall_x_roofing", "width": ["wall_line_width_x"], "thickness": "layer_height", "flow": "wall_x_material_flow_roofing"},
+  {"speed": "speed_topbottom", "width": ["skin_line_width"], "thickness": "layer_height", "flow": "skin_material_flow"},
+  {"speed": "speed_roofing", "width": ["roofing_line_width", "skin_line_width"], "thickness": "layer_height", "flow": "roofing_material_flow"},
+  {"speed": "speed_infill", "width": ["infill_line_width"], "thickness": "infill_sparse_thickness", "flow": "infill_material_flow"},
+  {"speed": "speed_support_infill", "width": ["support_line_width"], "thickness": "support_infill_sparse_thickness", "flow": "support_material_flow"},
+  {"speed": "speed_support_roof", "width": ["support_roof_line_width"], "thickness": "layer_height", "flow": "support_roof_material_flow"},
+  {"speed": "speed_support_bottom", "width": ["support_bottom_line_width"], "thickness": "layer_height", "flow": "support_bottom_material_flow"},
+  {"speed": "bridge_wall_speed", "width": ["wall_line_width_0", "wall_line_width_x"], "thickness": "layer_height", "flow": "bridge_wall_material_flow"},
+  {"speed": "bridge_skin_speed", "width": ["skin_line_width"], "thickness": "layer_height", "flow": "bridge_skin_material_flow"},
+  {"speed": "bridge_skin_speed_2", "width": ["skin_line_width"], "thickness": "layer_height", "flow": "bridge_skin_material_flow_2"},
+  {"speed": "bridge_skin_speed_3", "width": ["skin_line_width"], "thickness": "layer_height", "flow": "bridge_skin_material_flow_3"},
+  {"speed": "skirt_brim_speed", "width": ["skirt_brim_line_width"], "thickness": "layer_height_0", "flow": "skirt_brim_material_flow",
+   "times": ["material_flow_layer_0"], "factor": "initial_layer_line_width_factor"},
+  {"speed": "speed_print_layer_0", "width": ["wall_line_width_0"], "thickness": "layer_height_0", "flow": "wall_0_material_flow_layer_0",
+   "times": ["wall_0_material_flow"], "factor": "initial_layer_line_width_factor"},
+  {"speed": "speed_print_layer_0", "width": ["wall_line_width_x"], "thickness": "layer_height_0", "flow": "wall_x_material_flow_layer_0",
+   "times": ["wall_x_material_flow"], "factor": "initial_layer_line_width_factor"},
+  {"speed": "speed_print_layer_0", "width": ["skin_line_width"], "thickness": "layer_height_0", "flow": "skin_material_flow_layer_0",
+   "times": ["skin_material_flow"], "factor": "initial_layer_line_width_factor"},
+  {"speed": "speed_print_layer_0", "width": ["infill_line_width"], "thickness": "layer_height_0", "flow": "material_flow_layer_0",
+   "times": ["infill_material_flow"], "factor": "initial_layer_line_width_factor"},
+  {"speed": "speed_print_layer_0", "width": ["support_line_width"], "thickness": "layer_height_0", "flow": "material_flow_layer_0",
+   "times": ["support_material_flow"], "factor": "initial_layer_line_width_factor"},
+  {"speed": "raft_base_speed", "width": ["raft_base_line_width"], "thickness": "raft_base_thickness"},
+  {"speed": "raft_interface_speed", "width": ["raft_interface_line_width"], "thickness": "raft_interface_thickness"},
+  {"speed": "raft_surface_speed", "width": ["raft_surface_line_width"], "thickness": "raft_surface_thickness"}
+ ],
+ "gcode": {
+  "keys": ["machine_start_gcode", "machine_end_gcode", "machine_extruder_start_code", "machine_extruder_end_code"],
+  "aliases": {"print_temperature": "material_print_temperature", "print_bed_temperature": "material_bed_temperature", "travel_speed": "speed_travel"},
+  "material": ["material_id", "material_type", "material_name", "material_brand", "material_guid", "material_density"],
+  "stack": {"quality_name": "quality", "quality_changes_name": "quality_changes"},
+  "fixed": {"initial_extruder_nr": 0, "material_spool_weight": 0, "material_spool_cost": 0.0},
+  "later": ["time", "date", "day", "jobname", "filament_cost", "print_time", "filament_amount", "filament_weight"]
+ }
+}
