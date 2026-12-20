@@ -29,7 +29,7 @@ APPEARANCE_VERSION = hashlib.sha256((ASSETS / 'material_appearance.py').read_byt
 # (13 Dec) blob: for the New project page's own preview of the photo or video it just took
 PAGE_HEADERS = {'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
                 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff'}
-STATIC = {'cura-profile.gif':'image/gif','dialogs.js':'application/javascript','dialogs.css':'text/css','settings.js':'application/javascript','settings.css':'text/css','compute.js':'application/javascript','compute.css':'text/css','project-brief.js':'application/javascript','project-brief.css':'text/css','workshop.js':'application/javascript','workshop.css':'text/css','machine-page.js':'application/javascript','component-progress.js':'application/javascript','measurements.js':'application/javascript','project-tools.js':'application/javascript','workbench8.css':'text/css', 'projects.css':'text/css', 'projects.js':'application/javascript', 'qr8.js':'application/javascript','questions.js':'application/javascript','questions.css':'text/css','turns.js':'application/javascript','turns.css':'text/css','logins.js':'application/javascript','app.js':'application/javascript',
+STATIC = {'cura-profile.gif':'image/gif','dialogs.js':'application/javascript','dialogs.css':'text/css','settings.js':'application/javascript','settings.css':'text/css','compute.js':'application/javascript','compute.css':'text/css','project-brief.js':'application/javascript','project-brief.css':'text/css','workshop.js':'application/javascript','workshop.css':'text/css','machine-page.js':'application/javascript','slicing-panel.js':'application/javascript','component-progress.js':'application/javascript','measurements.js':'application/javascript','project-tools.js':'application/javascript','workbench8.css':'text/css', 'projects.css':'text/css', 'projects.js':'application/javascript', 'qr8.js':'application/javascript','questions.js':'application/javascript','questions.css':'text/css','turns.js':'application/javascript','turns.css':'text/css','logins.js':'application/javascript','app.js':'application/javascript',
           'new-project.js':'application/javascript','new-project.css':'text/css','restart.js':'application/javascript','ui-kit.js':'application/javascript'}
 MAX_UPLOAD = 1024 ** 3
 PROJECT_PATH = re.compile(r'^/p/(folding-board|[0-9a-f]{20})/(.*)$')
@@ -251,8 +251,8 @@ def dispatch(h, url, secret, lan):
         pass
     try:
         return route(h, url, secret, lan)
-    except P.Conflict as exc:
-        return h._send(409, {'error':str(exc)})
+    except P.Conflict as exc:          # (16 Dec) with what the refusal names for the page to ask about (a material a new one would replace)
+        return h._send(409, {**(getattr(exc, 'answer', None) or {}), 'error':str(exc)})
     except LookupError as exc:
         return h._send(404, {'error':str(exc)})
     except (BrokenPipeError, ConnectionResetError):
@@ -363,6 +363,28 @@ def project_view(h, db, pid, query, token):
 
 
 
+EXPORTS = {'history/export.step': 'application/step', 'history/export.stl': 'model/stl', 'history/export.3mf': 'model/3mf',
+           'history/export.glb': 'model/gltf-binary'}
+
+
+def export_file(h, pid, rid, action, query):
+    """A revision's whole model (or one part with &part=) as STEP, STL, 3MF or GLB, with &quality=fine for a finer mesh:
+    made by project_export.py in the CAD Python, once per revision and request, and sent in pieces (a model can be large)."""
+    proc = subprocess.run([CAD.cad_python(), str(Path(__file__).with_name('project_export.py')), pid, str(rid), action.rsplit('.', 1)[1],
+                           query.get('part', [''])[0], query.get('quality', ['standard'])[0]], capture_output=True, timeout=900)
+    if proc.returncode:
+        raise ValueError(proc.stderr.decode(errors='replace').strip().split('\n')[-1][:350])
+    path = Path(proc.stdout.decode().strip().split('\n')[-1])
+    h.send_response(200)
+    for key, val in {'Content-Type': EXPORTS[action], 'Content-Length': str(path.stat().st_size), 'Cache-Control': 'private, no-store',
+                     'X-Content-Type-Options': 'nosniff', 'Content-Disposition': f'attachment; filename="{path.name}"'}.items():
+        h.send_header(key, val)
+    h.end_headers()
+    with path.open('rb') as src:
+        while chunk := src.read(1024 * 1024):
+            h.wfile.write(chunk)
+
+
 def drawing_attachment(pdf, kind):
     """(name, bytes) of the STEP or DXF embedded in a drawing package; a laser profile DXF before a base profile or a pad sketch."""
     from project_inspection import poppler
@@ -412,6 +434,17 @@ def continue_after_answer(db, pid, answer):
     project_queue.enqueue(db, pid, text, f"answer-{answer.get('id')}-{q['revision']}")
     db.commit()
     return True
+
+
+def readings_before_skip(db, pid):
+    """(16 Dec) the owner skipped, or answered in words, a measurement card asked outside a batch: when it was the last one waiting, the readings
+    given since the last turn go to the agent as one follow-up (continue_after_answer), as the last reading would have sent them"""
+    last = db.execute('SELECT max(created) FROM project_message WHERE project=?', (pid,)).fetchone()[0]
+    if last is None:
+        return False
+    row = db.execute("""SELECT q.id FROM question q JOIN brief_input b ON b.project=q.project AND b.kind='measurement' AND b.source LIKE 'measurement:'||q.id||':%'
+                        WHERE q.project=? AND q.value IS NOT NULL AND b.created>? ORDER BY b.created DESC LIMIT 1""", (pid, last)).fetchone()
+    return bool(row) and continue_after_answer(db, pid, {'id': row['id']})
 
 
 def route(h, url, secret, lan):
@@ -546,6 +579,11 @@ def route(h, url, secret, lan):
             return work(h, db, pid, action[5:], query)
         if h.command == 'PATCH':
             return h._send(405, {'error':'Method unavailable.'})
+        if action == 'requirements':          # each requirement in numbers with the check that proves it, its result, margin and freshness (read only)
+            if not can_design: return h._send(403,{'error':'Open this project on a paired design device.'})
+            if post: return h._send(405,{'error':'Method unavailable.'})
+            import project_requirements
+            return h._send(200,project_requirements.table(db,pid,query.get('rev',[None])[0]))
         if action in ('manufacturing','bom') or action.startswith('manufacturing/'):
             if not can_design: return h._send(403,{'error':'Open this project on a paired design device.'})
             import workshop_http
@@ -564,7 +602,7 @@ def route(h, url, secret, lan):
             disposition='inline' if ext=='.pdf' else 'attachment'
             return h._send(200,(folder/name).read_bytes(),kind,{'Content-Disposition':f'{disposition}; filename="{Path(name).stem}{"-r"+str(rid) if rid else ""}{ext}"',
                                                                 'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'"})
-        if action in ('history','history/timeline','history/preview','history/scene','history/analysis','history/fit','history/stress','history/latest','history/state','history/component','history/change','history/move','history/import','history/assembly','history/guide','history/manual.pdf','history/drawing.pdf','history/drawing.step','history/drawing.dxf'):
+        if action in ('history','history/timeline','history/preview','history/scene','history/analysis','history/fit','history/stress','history/latest','history/state','history/component','history/change','history/move','history/import','history/assembly','history/guide','history/manual.pdf','history/drawing.pdf','history/drawing.step','history/drawing.dxf',*EXPORTS):
             if not can_design: return h._send(403, {'error':'Open this project on its design dashboard.'})
             if pid==P.BOARD:
                 pending=CAD.import_board(db)
@@ -723,6 +761,8 @@ def route(h, url, secret, lan):
                 kind='application/step' if name.endswith('.step') else 'application/dxf'
                 stem,dot,ext=name.rpartition('.')
                 return h._send(200,data,kind,{'Content-Disposition':f'attachment; filename="{stem}-r{rid}.{ext}"','X-Content-Type-Options':'nosniff'})
+            if action in EXPORTS and not post:
+                return export_file(h,pid,CAD.rev(db,pid,query.get('rev',[None])[0])[0],action,query)
             if action=='history/move' and post:
                 payload=body(h)
                 revision=CAD.move_history(db,pid,payload.get('base'),payload.get('direction'),'Dashboard')
@@ -812,7 +852,10 @@ def route(h, url, secret, lan):
             raw=message.get('text') or ''
             if not isinstance(raw,str) or len(raw)>20000:raise ValueError('Enter up to 20000 characters.')
             attached=[item['id'] for item in message.get('attachments',[])]
-            mid,_=project_chat.enqueue(db,pid,text,message.get('nonce'),provider,source_text=raw,attachments=attached)
+            mid,new=project_chat.enqueue(db,pid,text,message.get('nonce'),provider,source_text=raw,attachments=attached)
+            if new and message.get('views'):          # (the view the person was looking at when they attached parts: beside the text, for the agent)
+                import chat_views
+                chat_views.save(db,pid,mid,message['views'])
             project_queue.release(pid)          # (15 Dec) the owner's own message: after a STOP the agent works again
             db.commit()
             state=db.execute('SELECT state FROM project_message WHERE project=? AND id=?',(pid,mid)).fetchone()[0]
@@ -833,6 +876,18 @@ def route(h, url, secret, lan):
             answer=body(h)
             import project_questions as Q
             Q.ensure(db)
+            if 'skip' in answer or 'other' in answer:
+                # (16 Dec) the question pop-up's Skip, or an answer in the owner's own words (Other): only these exact shapes (Q.respond), so the
+                # refusals of a typed or measured answer stay as they are
+                key=answer.get('id') if isinstance(answer.get('id'),str) else ''
+                legacy=not db.execute('SELECT 1 FROM ask_item WHERE project=? AND (id=? OR question=?)',(pid,key,key)).fetchone()
+                item=Q.respond(db,pid,answer)
+                project_queue.release(pid)          # (the owner's own answer: after a STOP the agent works again)
+                db.commit()
+                Q.ensure_followup(pid)
+                if legacy and pid != P.BOARD and readings_before_skip(db, pid):
+                    project_queue.wake(pid)
+                return h._send(200,{'item':item})
             try:row=Q.item_row(db,pid,answer.get('id'))
             except LookupError:row=None
             if row is not None and row['kind']!='number':

@@ -16,6 +16,7 @@ from skfem.helpers import sym_grad
 from skfem.models.elasticity import linear_elasticity, linear_stress
 
 import cad_history as cad
+import kernel_log
 import projects
 from feature_cad import make
 from project_analysis import AXES, selected_face
@@ -37,11 +38,13 @@ def volume_mesh(shape, size):
             gmsh.model.add('component')
             gmsh.model.occ.importShapes(str(path))
             gmsh.model.occ.synchronize()
-            if len(gmsh.model.getEntities(3))!=1:raise ValueError('A component study requires one closed solid.')
+            if len(gmsh.model.getEntities(3))!=1:          # (the part comes as one valid solid: a read that changes that is the mesher's)
+                raise kernel_log.attach(kernel_log.geometry_failure('A component study requires one closed solid.','import'),shapes=dict(part=shape))
             gmsh.model.mesh.generate(3)
             tags,xyz,_=gmsh.model.mesh.getNodes()
             _,tet_nodes=gmsh.model.mesh.getElementsByType(4)
-            if not len(tet_nodes):raise ValueError('No linear geometry tetrahedra in the CAD mesh.')
+            if not len(tet_nodes):
+                raise kernel_log.attach(kernel_log.geometry_failure('No linear geometry tetrahedra in the CAD mesh.','meshing','empty'),shapes=dict(part=shape))
             tags=np.asarray(tags)
             ordering=np.argsort(tags)
             iv=ordering[np.searchsorted(tags[ordering],tet_nodes)].reshape(-1,4)
@@ -142,6 +145,14 @@ def material(data):
     return E,nu,source
 
 
+def code_version():
+    """What a study's result depends on besides its inputs: this solver, its section reading and the CAD engine that
+    makes the solid it meshes (another engine solves it again)."""
+    import cad_engine
+    return hashlib.sha256(Path(__file__).read_bytes()+Path(__file__).with_name('stress_section.py').read_bytes()+cad_engine.local_stamp().encode()).hexdigest()
+
+
+@kernel_log.watched('stress study',project='pid',revision='data.revision',part='data.part')
 def study(db,pid,data):
     if type(data.get('revision')) is not int or data['revision']<=0:raise ValueError('Choose a saved CAD revision.')
     rid,doc=cad.rev(db,pid,data['revision'])
@@ -158,14 +169,13 @@ def study(db,pid,data):
     support_basis=projects.clean(data.get('supportBasis'),500,'the physical basis for the fixed face')
     definition=dict(project=pid,revision=rid,mesh=part['mesh'],part=key,name=name,fixedFace=fixed,loadedFace=load['face'],
                     modulusMPa=E,poisson=nu,materialSource=source,supportBasis=support_basis)
-    version=hashlib.sha256(Path(__file__).read_bytes()+Path(__file__).with_name('stress_section.py').read_bytes()).hexdigest()
-    ident=hashlib.sha256(cad.encode([definition,load,version])).hexdigest()
+    ident=hashlib.sha256(cad.encode([definition,load,code_version()])).hexdigest()
     dest=folder(pid,rid)/ident;dest.mkdir(parents=True,exist_ok=True)
     result=dest/'result.json'
     with projects.guide_lock(result):
         if result.is_file():return json.loads(result.read_bytes())
         resolved=cad.resolve(doc['parts'],[key])[key];frame=np.array(resolved['frame'])
-        shape=make(dict(resolved,frame=cad.IDENTITY))
+        shape=make(dict(resolved,frame=cad.IDENTITY),part=key)
         clamp=selected_face(shape,frame,dict(face=fixed,force=[0,0,0]))
         applied=selected_face(shape,frame,load)
         if not clamp or not applied:raise ValueError('Both boundaries must have actual planar faces at the stated local extreme.')

@@ -9,6 +9,7 @@ import numpy as np
 import cadquery as cq
 from project_analysis_cache import load_receipt, preview_path
 import cad_history as cad
+import kernel_log
 import project_positions as positions
 import projects as P
 ROOT=Path(__file__).resolve().parents[1]
@@ -75,7 +76,10 @@ def planar_contact(receiving,bearing,frame,load):
         if normal@candidate.normalAt().toTuple()>-1+1e-8:continue
         if abs(normal@(np.array(candidate.Center().toTuple())-point))>1e-6:continue
         common=face.intersect(candidate)
-        if not common.isValid():return None
+        if not common.isValid():          # (the kernel's common face of two seated faces: the contact is left unmodelled)
+            kernel_log.record(kernel_log.attach(kernel_log.geometry_failure('The common face of two seated faces is not valid.','boolean common'),
+                                                shapes=dict(face=face,candidate=candidate)),during='load preview')
+            return None
         patches.extend(f for f in common.Faces() if f.Area()>1e-8)
     if not patches:return None
     area=sum(f.Area() for f in patches)
@@ -94,6 +98,7 @@ def planar_contact(receiving,bearing,frame,load):
                 contactPart=load['contact']['part'],normal=normal.tolist(),normalForceN=float(-force@normal))
 
 
+@kernel_log.watched('load preview')
 def modeled_loads(doc,pose='riding'):
     cases={};missing={};parts=doc['parts']
     keys={k for k,p in parts.items() if p.get('loads')}
@@ -104,7 +109,7 @@ def modeled_loads(doc,pose='riding'):
         cache=placed if world else local
         if key not in cache:
             m=models.get(key)
-            cache[key]=make(m if world else dict(m,frame=cad.IDENTITY)) if m and m['tip'] else None
+            cache[key]=make(m if world else dict(m,frame=cad.IDENTITY),part=key) if m and m['tip'] else None
         return cache[key]
     for key,c in parts.items():
         if key not in keys:continue
@@ -123,6 +128,7 @@ def modeled_loads(doc,pose='riding'):
     return cases,missing
 
 
+@kernel_log.watched('load preview',project='pid',revision='data.revision')
 def case_result(db,pid,data):
     rid,doc=cad.rev(db,pid,data['revision']);name=data['case']
     pose=data.get('pose','riding');positions.transforms(doc,pose)
@@ -168,6 +174,7 @@ def reviewed_loads(payload, pid, rid, parts):
     return cases
 
 
+@kernel_log.watched('load preview',project='pid',revision='revision')
 def scene(db,pid,revision,pose='riding'):
     rid,doc=cad.rev(db,pid,revision)
     payload=load_receipt(pid,rid) if pose=='riding' else b''
@@ -206,7 +213,7 @@ if __name__=='__main__':
             file.parent.mkdir(parents=True,exist_ok=True)
             with P.guide_lock(file):
                 if not file.exists():
-                    _,missing=modeled_loads(doc)
+                    with kernel_log.watch('load preview',project=pid,revision=rid):_,missing=modeled_loads(doc)
                     result={k:[name for name,ids in missing.items() if any(item.split(' ',1)[0]==k for item in ids)] for k,p in doc['parts'].items() if p.get('loads')}
                     with tempfile.NamedTemporaryFile('w',dir=file.parent,delete=False) as tmp:
                         json.dump(result,tmp);saved=Path(tmp.name)

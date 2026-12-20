@@ -16,6 +16,7 @@ import zlib
 
 import projects as P
 import project_positions as positions
+import joint_model
 import feature_schema as schema
 
 SCHEMA="""
@@ -391,11 +392,13 @@ def cad_python():
     return interpreter
 
 
-def kernel(job, *, surface_clearance=False, cut_topology=False):
+def kernel(job, *, surface_clearance=False, cut_topology=False, project=None, revision=None):
+    """The CAD worker's answer (feature_cad.py). project and revision name the work in its kernel failure log (kernel_log.py)."""
+    import kernel_log
     args=[cad_python(),str(Path(__file__).with_name('feature_cad.py'))]
     if surface_clearance:args.append('--surface-clearance')
     if cut_topology:args.append('--cut-topology')
-    proc=subprocess.run(args,input=encode(job),
+    proc=subprocess.run(args,input=encode(job),env=kernel_log.child_env(project=project,revision=revision),
                         stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=240)
     if proc.returncode:
         raise ValueError('CAD rebuild stopped. '+proc.stderr.decode(errors='replace').strip().split('\n')[-1][:350])
@@ -575,13 +578,36 @@ def remove_components(db,pid,head,doc,payload,actor):
         for move in p.get('moves',[]):refs.update(move.get('targets',[]))
         required=sorted(remove&refs)
         if required:blockers.append(key+' → '+', '.join(required))
-    for axis in doc.get('adjustments',[]):
+    for axis in joint_model.axes(doc):
         roots=sorted(remove.intersection(axis['roots']))
         if roots:blockers.append('Operating adjustment '+axis['label']+' → '+', '.join(roots))
+    for joint in doc.get('joints',[]):          # (a saved joint also names the component it hangs from)
+        if joint.get('parent') in remove:blockers.append('Operating adjustment '+joint['name']+' → '+joint['parent'])
     if blockers:raise ValueError('Update these references first, or include their dependent occurrences: '+'; '.join(blockers))
     for key in selected:del parts[key]
     doc['working']=True
     return append(db,pid,head,doc,actor,payload['message'],remove)
+
+
+def save_joints(db,pid,head,doc,payload,actor):
+    """(18 Dec) the moving joints and their named positions, as their own revision (joint_model.py). The earlier station axes
+    ('adjustments') are still taken, checked as before, and saved as the same joints. A save stores doc['joints'] and, beside them,
+    their station records as doc['adjustments'], the field a server still running the earlier code reads until its restart (the same
+    poses and signatures). Every reader of this code takes the joints whenever the field exists (joint_model.axes), so an empty list
+    retires them all."""
+    old='adjustments' in payload
+    if old and 'joints' in payload:raise ValueError('Save joints, or the earlier adjustments, not both.')
+    if set(payload)-{'base','message'}-({'adjustments'} if old else {'joints','positions'}):
+        raise ValueError('Save operating adjustments separately from a component edit.' if old else 'Save joints and their positions separately from a component edit.')
+    raw=[joint_model.from_adjustment(a,doc['parts']) for a in positions.validate(payload['adjustments'],doc['parts'])] if old else payload['joints']
+    joints,named=joint_model.validate_document(raw,doc['parts'],payload.get('positions'),joint_model.positions_of(doc))
+    if joints==joint_model.of(doc) and named==joint_model.positions_of(doc):
+        raise ValueError('These operating adjustments are already saved.' if old else 'These joints and positions are already saved.')
+    doc['joints']=joints;doc['adjustments']=[joint_model.station(r) for r in joints]
+    if named:doc['positions']=named
+    else:doc.pop('positions',None)
+    doc['working']=True
+    return append(db,pid,head,doc,actor,payload['message'],[])
 
 
 def commit(db,pid,payload,actor):
@@ -598,14 +624,7 @@ def commit(db,pid,payload,actor):
         changed=[k for k in set(doc['parts'])|set(saved['parts']) if doc['parts'].get(k)!=saved['parts'].get(k)]
         return append(db,pid,head,saved,actor,payload['message'],changed)
     if 'removeComponents' in payload:return remove_components(db,pid,head,doc,payload,actor)
-    if 'adjustments' in payload:
-        if set(payload)-{'base','message','adjustments'}:
-            raise ValueError('Save operating adjustments separately from a component edit.')
-        axes=positions.validate(payload['adjustments'],doc['parts'])
-        if axes==doc.get('adjustments',[]):raise ValueError('These operating adjustments are already saved.')
-        doc['adjustments']=axes
-        doc['working']=True
-        return append(db,pid,head,doc,actor,payload['message'],[])
+    if 'joints' in payload or 'adjustments' in payload:return save_joints(db,pid,head,doc,payload,actor)
     if 'guide' in payload:
         # (10 Dec) the assembly guide the project agent authors: its order, step text, fasteners, tools, torques and hold notes
         if set(payload)-{'base','message','guide'}:
@@ -787,7 +806,7 @@ def commit(db,pid,payload,actor):
         schema.check_rings(parts[k]['features'][:parts[k]['tip']],solids[k]['features'],edited)
     for k,data in solids.items():
         if parts[k].get('loads'):data['loads']=parts[k]['loads']
-    geom=kernel(solids)
+    geom=kernel(solids,project=pid,revision=head)
     neighbors=assembly_neighbors(parts)
     reviewed=(review_folder(pid,head)/'assembly_steps.json').is_file()
     for k,item in parts.items():
@@ -847,7 +866,8 @@ def assembly_cache(pid,rid):
     dependencies.append(work.parent/'page'/'wiring_guide.py')
     solve=review_folder(pid,rid)/'wiring'/'result.json'          # (9 Dec) a wiring solve adds the wiring chapter
     wiring=solve.read_bytes() if solve.is_file() else b''
-    stamp=hashlib.sha256(payload+electrical+wiring+b''.join(f.read_bytes() for f in dependencies)).hexdigest()[:16]
+    import cad_engine          # (the guide's sweeps and clearances come from the kernel: another engine builds it again)
+    stamp=hashlib.sha256(payload+electrical+wiring+b''.join(f.read_bytes() for f in dependencies)+cad_engine.stamp().encode()).hexdigest()[:16]
     return P.ROOT/'guides'/pid/str(rid)/stamp,payload
 
 
@@ -856,7 +876,7 @@ def design_review(pid, rid, doc=None):
     path = folder / 'drafter.json'
     drafter = json.loads(path.read_text()) if path.is_file() else None
     poses = ['riding', 'folded'] if (folder / 'folded.json.gz').is_file() else ['riding']
-    axes=(doc or {}).get('adjustments',[])
+    axes=joint_model.axes(doc)
     return dict(drafter=drafter, poses=poses+[key for key in positions.stations(axes) if key not in poses], adjustments=axes)
 
 

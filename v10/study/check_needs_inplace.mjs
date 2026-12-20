@@ -56,7 +56,7 @@ const failed = await runTests(page, [          // (11 Dec: its failures decide t
     assert.equal(shown, act.length, 'Activity shows ' + shown + ' issues; the owner can act on ' + act.length + ' of ' + open.length + ' open');
     assert.ok(!(await js(`[...document.querySelectorAll('#activity-needs a')].some(a=>/Review all/.test(a.textContent))`)), 'no "Review all ... in the BOM" link out');
   }],
-  // (11 Dec evening: too much text above the BOM's component list) above the list only what needs the owner (nothing when nothing does) and one
+  // (11 Dec) above the list only what needs the owner (nothing when nothing does) and one
   // delivery line; the automatic status items folded under one 'Status' line below the list, with the resolved records
   ['BOM: above the list only what needs the owner and one delivery line; the automatic status folded below it; opening one stays on the page; a source opens over the page', async () => {
     await js(`BoardViewer.setWs('manufacturing')`); await toBom();          // (12 Dec: the BOM is merged into Manufacturing: All components)

@@ -278,6 +278,16 @@ def printers(pid):
             assert C.records(db, pid)['k1']['status'] == C.records(db, pid)['k2']['status'] == 'made', C.records(db, pid)['k1']
         finally:
             server.shutdown()
+        # a scratch dashboard never asks a printer on the network for a job's progress (component_progress skips what may_read refuses)
+        asked, real_telemetry, real_find = [], dev.telemetry, W.find_machine
+        dev.telemetry = lambda machine, **kw: asked.append(machine['url'])
+        W.find_machine = lambda db_, mid_: dict(id=mid_, url='192.0.2.10:4408', driver='moonraker')
+        try:
+            os.environ['BOARD_PRINTER_DISCOVERY'] = '127.0.0.1'
+            C._ask_printers(pid, [('job-net', mid)])
+            assert not asked, 'a scratch dashboard asked a printer on the network: %s' % asked
+        finally:
+            dev.telemetry, W.find_machine = real_telemetry, real_find
         # its slicer profile from a .3mf: OrcaSlicer or Creality Print (Metadata/project_settings.config) and Cura (Cura/ stacks)
         orca = threemf({'Metadata/project_settings.config': json.dumps(dict(printable_area=['0x0', '220x0', '220x215', '0x215'], printable_height='245',
                         nozzle_diameter=['0.4'], layer_height='0.2', filament_type=['PLA', 'PETG'], print_settings_id='0.20mm Standard @Creality K2 SE')),

@@ -17,11 +17,9 @@ export const hasMachinePage = method => MACHINE_PAGES.includes(method);
 // how the 3D view moves: ui-kit.js, the one source Design takes too (the project page inlines it)
 if (!globalThis.UIKit) await import('/project-assets/ui-kit.js');
 const K = globalThis.UIKit;
+// (19 Dec) its Slicing: Filament, Detail, Strength, the last slice's figures, More settings (slicing-panel.js)
+const { slicingPanel } = await import('/project-assets/slicing-panel.js');
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
-// (14 Dec) the slicing settings the curaengine-slicer-api takes per slice, editable like a slicer's; the rest is the printer's .3mf profile
-const FIELDS = [['layer_height', 'Layer height', 'mm', .01, .04, 1], ['line_width', 'Line width', 'mm', .01, .1, 2], ['wall_line_count', 'Walls', '', 1, 1, 20],
-  ['top_layers', 'Top layers', '', 1, 0, 50], ['bottom_layers', 'Bottom layers', '', 1, 0, 50], ['infill_sparse_density', 'Infill', '%', 1, 0, 100]];
-const PATTERNS = ['gyroid', 'grid', 'lines', 'cubic', 'triangles', 'zigzag', 'concentric'];
 const FACES = [['auto', 'Auto'], ['-Z', 'Bottom'], ['+Z', 'Top'], ['-Y', 'Front'], ['+Y', 'Back'], ['-X', 'Left'], ['+X', 'Right']];
 
 function iconButton(label, icon, cls = 'ib') {
@@ -41,51 +39,50 @@ export function openMachinePage(ctx) {
   let closed = false, shown = 0, busy = '', note = '', last = null, poll = 0, stamp = '';
   const printer = () => (ctx.state().printers || []).find(p => p.id === ctx.printer);
 
-  // ---- the left panel: the back arrow and the printer's name, then the slicing settings its slicer uses ----
+  // ---- the left panel: the back arrow and Slicing, the slicing settings its slicer uses, its beds; the printer at the bottom ----
+  // (20 Dec: one title, each thing said once: its build size is the 3D view's) the slicing settings of this project over every bed (workshop.py
+  // change: settings; the reset beside the title puts the design's back); its beds; at the bottom, the printer by its name, its own values and
+  // materials in Settings at this printer (its settings icon). Its Slicing: the bed's Filament, Detail and Strength (each several settings at
+  // once), More settings (slicing-panel.js)
   const panel = el('section', null, 'mfg-machine'); panel.id = 'machine-panel'; panel.setAttribute('aria-labelledby', 'machine-title');
-  const head = el('header', null, 'mm-head'), back = iconButton('Back to the methods', 'back', 'ib mm-back'), name = el('h3', '', 'mm-name');
-  name.id = 'machine-title'; head.append(back, name);
-  // (14 Dec: the printer's information at the top, its slicing settings editable as in a slicer, the preset print beds at the bottom) its facts;
-  // the slicing settings of this project over every bed (workshop.py change: settings; its reset puts the design's back); what its .3mf profile
-  // sets; its beds
-  const facts = el('p', '', 'mm-facts');
+  const head = el('header', null, 'mm-head'), back = iconButton('Back to the methods', 'back', 'ib mm-back'), heading = el('h3', 'Slicing', 'mm-title');
+  heading.id = 'machine-title';
   const reset = iconButton('The design\'s settings again', 'reset', 'ib mm-reset');
-  const form = el('form', null, 'mm-settings'); form.setAttribute('aria-label', 'Slicing settings'); form.noValidate = true;
-  const inputs = {};
-  for (const [k, label, unit, step, min, max] of FIELDS) {
-    const row = el('label', null, 'mm-set'), input = el('input');
-    Object.assign(input, { type: 'number', name: k, step, min, max, inputMode: 'decimal' });
-    row.append(el('span', label), input, el('small', unit)); form.append(row); inputs[k] = input;
-  }
-  { const row = el('label', null, 'mm-set'), pick = el('select'); pick.name = 'infill_pattern';
-    for (const p of PATTERNS) pick.add(new Option(p[0].toUpperCase() + p.slice(1), p));
-    row.append(el('span', 'Pattern'), pick, el('small', '')); form.append(row); inputs.infill_pattern = pick; }
-  // (14 Dec: off by default, one of the slicing options) the bed's self-calibration (G29, BED_MESH_CALIBRATE) before the print: off unless turned
-  // on here (workshop.slice_fields)
-  { const row = el('label', null, 'mm-set mm-checkrow'), box = el('input'); box.type = 'checkbox'; box.name = 'bed_calibration';
-    row.append(el('span', 'Bed calibration'), box, el('small', '')); form.append(row); inputs.bed_calibration = box; }
-  // (15 Dec) the left panel holds the print settings only; a picked part's Move, Rotate and Scale are the bed's tools, their exact values in the
-  // fly-out beside each tool, as Design's
-  const slicing = el('dl', null, 'mm-slicing'); slicing.setAttribute('aria-label', 'From its profile');
+  head.append(back, heading, reset);
+  const card = el('footer', null, 'mm-printer'), name = el('b', '', 'mm-name');
+  const more = iconButton('Settings of this printer', 'settings', 'ib mm-more');
+  card.innerHTML = K.icon('print'); card.append(name, more);
+  // (16 Dec: two settings changed in a row, the second was made on the settings read before the first was saved, and took it away) a change is
+  // what it does to the project's settings, made on them as they are when its turn comes, one after another (queue), and again on a 409
+  const sp = slicingPanel({
+    saveSettings: change => queue(() => saveSettings(change)),
+    // (19 Dec) the bed's Filament: every part on it prints in that material (workshop.py change: filament); (20 Dec, the review) on the bed it
+    // was chosen on (its stamp), and, when those parts have copies on other beds, those beds change too: asked first
+    filament: async (m, b0) => {
+      const beds = ctx.state().beds || [], ids = new Set((b0?.placed || []).map(q => q.id));
+      const also = beds.map((x, i) => x.stamp !== b0?.stamp && x.placed.some(q => ids.has(q.id)) ? i + 1 : 0).filter(Boolean);
+      if (also.length && !(await ctx.ask('Bed ' + also.join(', ') + ' too?', 'Change'))) { update(); return; }
+      return queue(async () => {
+        await fresh(() => {
+          const now = ctx.state().beds || [], i = now.findIndex(x => x.stamp === b0?.stamp);
+          if (i < 0) throw Object.assign(Error('The plan changed: choose again.'), { status: 0 });
+          return ctx.api('filament', { bed: i, stamp: b0.stamp, material: m, partVersion: ctx.state().partVersion });
+        });
+        await ctx.refresh();
+      });
+    },
+    addFilament: (origin, done) => ctx.settings?.(origin, 'add-material', () => done((printer()?.materials || []).slice())),
+    warned: (k, material) => (material && warned.get(material + '|' + k)) || warned.get(k) || '',
+    run: (b, fn) => run(b, fn),
+  });
   const bedsBox = el('ol', null, 'mm-beds'); bedsBox.setAttribute('aria-label', 'Print beds');
-  const subhead = (text, ...tools) => { const h = el('h4', text, 'mm-sub'); h.append(...tools); return h; };
-  panel.append(head, facts, subhead('Slicing', reset), form, slicing, subhead('Beds'), bedsBox);
+  const subhead = (text, ...tools) => { const h = el('h4', text, 'mm-sub'); if (tools.length) { const t = el('span', null, 'mm-tools'); t.append(...tools); h.append(t); } return h; };
+  panel.append(head, sp.el, subhead('Beds'), bedsBox, card);
   left.prepend(panel); left.classList.add('mm-on');
   back.onclick = () => close(true);
-  form.onsubmit = e => e.preventDefault();
-  form.addEventListener('change', e => { const k = e.target.name; if (k) run(e.target, () => saveSetting(k, e.target)); });
-  reset.onclick = () => run(reset, () => saveSettings({}));
-  async function saveSetting(k, input) {
-    const own = { ...(ctx.state().settings || {}) };
-    if (k === 'bed_calibration') { if (input.checked) own[k] = true; else delete own[k]; }
-    else if (k === 'infill_pattern') own[k] = input.value;
-    else {
-      const v = input.valueAsNumber, word = input.closest('label').firstChild.textContent;
-      if (!Number.isFinite(v) || v < +input.min || v > +input.max) { update(); throw Error(word + ': from ' + input.min + ' to ' + input.max + '.'); }
-      own[k] = input.step === '1' ? Math.round(v) : v;
-    }
-    await saveSettings(own);
-  }
+  more.hidden = !ctx.settings;
+  more.onclick = () => ctx.settings?.(more);
+  reset.onclick = () => run(reset, () => queue(() => saveSettings(own => { for (const x of Object.keys(own)) delete own[x]; })));
   // the part picked on the bed: its controls (choose: workshop.py change: part keeps what a change leaves out)
   let picked = '', saving = Promise.resolve();
   const pickedRow = () => (ctx.state().rows || []).find(r => r.id === picked);
@@ -126,7 +123,15 @@ export function openMachinePage(ctx) {
     if (picked && ['Delete', 'Backspace'].includes(e.key)) { e.preventDefault(); run(null, takeOff); }
   };
   document.addEventListener('keydown', onKey);
-  async function saveSettings(own) { await fresh(() => ctx.api('settings', { version: ctx.state().version, settings: own })); await ctx.refresh(); }
+  // (16 Dec) what the workshop said of a value saved (outside Cura's usual range for this printer), under its field until it is changed again;
+  // (20 Dec, the fourth review) every save answers for every value saved, a material's own on that material's rows only ('PETG|key')
+  const warned = new Map();
+  async function saveSettings(change) {
+    const res = await fresh(() => { const own = { ...(ctx.state().settings || {}) }; change(own); return ctx.api('settings', { version: ctx.state().version, settings: own }); });
+    warned.clear();
+    for (const w of res?.warnings || []) warned.set((w.material ? w.material + '|' : '') + w.key, w.text);
+    await ctx.refresh();
+  }
 
   // ---- the 3D view: the printer's bed, real size, the chosen components on it ----
   const stage = el('div', null, 'mm-bed'); stage.id = 'machine-bed';
@@ -363,10 +368,14 @@ export function openMachinePage(ctx) {
   const step = el('button', null, 'btn primary mm-step'); step.type = 'button';
   const hold = iconButton('Pause', 'pause', 'ib mm-hold'), stop = iconButton('Stop the print', 'stop', 'ib mm-stop');
   acts.append(step, hold, stop);
-  step.onclick = () => run(step, () => (step.dataset.step === 'print' ? printBed() : sliceBed()));
+  // (20 Dec) a slicer older than the builder needs: the step opens Settings at the slicer, where its Update is
+  step.onclick = () => run(step, () => (step.dataset.step === 'print' ? printBed() : step.dataset.step === 'update' ? ctx.slicer?.(step) : sliceBed()));
   hold.onclick = () => run(hold, () => command(hold.dataset.cmd));
   stop.onclick = () => run(stop, async () => { if (await ctx.ask('Stop this print?', 'Stop the print')) await command('cancel'); });
-  control.append(statusRow('Slicer', slicer), waitBar, statusRow('Printer', conn), doing, bar, when, acts, say);
+  // (20 Dec: slicing needs no printer) the printer's row only once there is something to print or a print of this project runs; the slicer's
+  // only when it has something to say (slicing, sliced, failed)
+  const slicerRow = statusRow('Slicer', slicer), printerRow = statusRow('Printer', conn);
+  control.append(slicerRow, waitBar, printerRow, doing, bar, when, acts, say);
   halves.append(partsBox, control);
   dock.append(halves); dock.classList.add('mm-on');
   if (title) title.textContent = 'Components';
@@ -394,7 +403,11 @@ export function openMachinePage(ctx) {
     if (!b) return;
     startingSlice = true; paint(last);
     let job;
+    const was = !!ctx.state().sliceUpdate;
+    // (20 Dec) a slice refused at once is read again with the plan, so the step says what now; refused by this computer's own slicer as older
+    // than the builder needs, the step itself says Update the slicer: no message besides it
     try { job = jobOf(b) || { id: (await ctx.api('slice', { bed: shown, stamp: b.stamp })).id, state: 'starting' }; }
+    catch (e) { await ctx.refresh().catch(() => {}); if (!was && ctx.state().sliceUpdate) return; throw e; }
     finally { startingSlice = false; }
     gaveUp.delete(job.id);
     await ctx.refresh();
@@ -430,16 +443,18 @@ export function openMachinePage(ctx) {
       : slicing ? ['busy', 'Slicing · ' + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), '']
       : bj ? ['done', 'Sliced' + (bj.printTime ? ' · ' + K.duration(bj.printTime) + ' print' + (bj.grams ? ' · ' + Math.round(bj.grams) + ' g' : '')
         : bj.state === 'ready' && bj.message ? ' · ' + bj.message + ' print' : ''), '']          // (15 Dec: the file's own time and filament, kept once sent)
-      : newest?.state === 'failed' ? ['bad', 'Failed', newest.message || '']
+      : newest?.state === 'failed' && !(newest.oldSlicer && !data.sliceOutdated) ? ['bad', 'Failed', newest.message || '']          // (an old slicer's refusal, once it is updated: history)
       : ['idle', 'Ready', ''];
     slicer.dataset.state = state; slicerWord.textContent = word; slicer.title = why; waitBar.hidden = state !== 'busy';
+    slicerRow.hidden = state === 'idle' || state === 'off';
   }
   const ticker = setInterval(paintSlicer, 1000);
   // Print: the sliced bed uploaded and started (dispatch_print checks it again first); a bed printed before: the same checked file again
   async function printBed() {
     const b = (ctx.state().beds || [])[shown], p = printer(), job = jobOf(b);
     if (!b || !p || !job) return;
-    if (!(await ctx.ask('Start bed ' + (shown + 1) + ' on ' + p.name + ' with ' + b.material + ' loaded and the bed clear?', 'Start'))) return;
+    const name = b.filament?.name, loaded = name && name !== b.material ? b.material + ' (' + name + ')' : b.material;          // (16 Dec: the material it was sliced with, by its name)
+    if (!(await ctx.ask('Start bed ' + (shown + 1) + ' on ' + p.name + ' with ' + loaded + ' loaded and the bed clear?', 'Start'))) return;
     busy = 'Sending to the printer…'; paint(last);
     try { await ctx.api('printer', { id: job.id, command: job.state === 'sent' ? 'repeat' : 'print' }); }
     finally { busy = ''; }
@@ -467,13 +482,20 @@ export function openMachinePage(ctx) {
     const jobBed = job ? (data.beds || []).findIndex(b => b.stamp === job.stamp) : -1;
     doing.textContent = busy || (!st ? '' : !on ? st.reason || '' : (DOING[state] || state || 'Ready') + (/print|paus/.test(state) && !job ? ' · a file this project did not send'
       : /print|paus/.test(state) && job ? (jobBed >= 0 ? ' · bed ' + (jobBed + 1) : ' · a bed of this project') : '') + (pct != null ? ' · ' + pct + ' %' : ''));
-    bar.hidden = pct == null; fill.style.width = (pct || 0) + '%'; bar.setAttribute('aria-valuenow', String(pct || 0));
-    when.textContent = !busy && on && /print|paus/.test(state) ? K.printTimes(st) : ''; when.hidden = !when.textContent;
     // the step: while this project's print runs, Pause or Resume and Stop; else Slice the bed shown, then Print it
     const b = (data.beds || [])[shown], mine = job && ['printing', 'paused'].includes(state), bedJob = jobOf(b);
+    const free = !!b && !!data.canSlice && !b.sliceBlock;          // (16 Dec: a bed that cannot slice yet says why: its material to check, its Cura project to add)
+    // (20 Dec: slicing needs no printer) the printer's row, what it does, its progress and times: only once there is something to print
+    const toPrint = !!busy || !!mine || (!!job && /print|paus/.test(state)) || (!!bedJob && !['starting', 'slicing'].includes(bedJob.state));
+    printerRow.hidden = !toPrint; doing.hidden = !toPrint;
+    bar.hidden = pct == null || !toPrint; fill.style.width = (pct || 0) + '%'; bar.setAttribute('aria-valuenow', String(pct || 0));
+    when.textContent = !busy && on && /print|paus/.test(state) ? K.printTimes(st) : ''; when.hidden = !when.textContent || !toPrint;
+    // (20 Dec) this computer's own slicer needs its Update (a bed sliced with a profile the builder makes: a profile set by hand still slices)
+    const old = !!data.sliceUpdate && !!data.canSlice && !!b?.cura && (!bedJob || gaveUp.has(bedJob.id));
     const [label, icon, kind, ready] = mine ? [] : busy ? [busy, 'print', '', false] : startingSlice ? ['Slicing…', 'slice', '', false]
-      : !bedJob ? ['Slice', 'slice', 'slice', !!b && !!data.canSlice]
-      : ['starting', 'slicing'].includes(bedJob.state) ? (gaveUp.has(bedJob.id) ? ['Slice', 'slice', 'slice', !!data.canSlice] : ['Slicing…', 'slice', '', false])
+      : old ? ['Update the slicer', 'again', 'update', !!ctx.slicer]
+      : !bedJob ? ['Slice', 'slice', 'slice', free]
+      : ['starting', 'slicing'].includes(bedJob.state) ? (gaveUp.has(bedJob.id) ? ['Slice', 'slice', 'slice', free] : ['Slicing…', 'slice', '', false])
       : bedJob.state === 'ready' ? ['Print', 'print', 'print', on && IDLE.has(state)]
       : bedJob.state === 'sent' ? ['Print again', 'print', 'print', on && IDLE.has(state)]
       : ['Check the printer', 'print', '', false];
@@ -488,7 +510,11 @@ export function openMachinePage(ctx) {
       // (as the Clarvis app: the layers shown follow the print's progress; the owner's own slider position wins)
       if (!touchedLayer && !pathBar.hidden && pct != null && job.stamp === b?.stamp) { const n = Math.max(1, Math.round(+layer.max * pct / 100)); layer.value = String(n); bed.show({ layer: n }); layerText.textContent = 'Layer ' + n + ' / ' + layer.max; }
     }
-    note = !b ? '' : !data.canSlice ? 'Turn on the slicer in Settings > Workshop to slice.' : bedJob?.state === 'ready' && !on ? 'Sliced. The printer is offline: turn it on to print.'
+    // (20 Dec: a failed slice says why on the page, not in a tooltip; an old slicer: its button says it)
+    const newest = b ? (data.jobs || []).find(j => j.stamp === b.stamp) : null;
+    note = !b || old ? '' : !data.canSlice ? 'Turn on the slicer in Settings > Workshop to slice.' : (!bedJob || gaveUp.has(bedJob.id)) && b.sliceBlock ? b.sliceBlock
+      : !bedJob && newest?.state === 'failed' && !(newest.oldSlicer && !data.sliceOutdated) ? newest.message || ''          // (an old slicer's refusal, once it takes slices again: history)
+      : bedJob?.state === 'ready' && !on ? 'Sliced. The printer is offline: turn it on to print.'
       : bedJob && ['sending', 'check printer'].includes(bedJob.state) ? 'The last send was not confirmed: check the printer.' : '';
     if (!say.classList.contains('mm-bad')) say.textContent = note;
     paintSlicer();
@@ -513,24 +539,12 @@ export function openMachinePage(ctx) {
     if (picked && !(beds[shown]?.placed || []).some(q => q.id === picked)) { const i = beds.findIndex(x => x.placed.some(q => q.id === picked)); if (i >= 0) shown = i; }
     shown = Math.max(0, Math.min(shown, beds.length - 1));
     stage.dataset.version = String(data.partVersion ?? '');          // (the plan the bed shows, for the checks: check_ux_printer_page.mjs)
-    const b = beds[shown], r = b?.recipe || {}, sp = p.slicerProfile, own = data.settings || {};
-    facts.textContent = [p.model, p.volume.join(' × ') + ' mm', p.nozzle + ' mm nozzle'].filter(Boolean).join(' · ');
-    // the settings as the bed shown is sliced (the design's recipe, the owner's own over it: bold); none shown before a bed exists
-    for (const [k, input] of Object.entries(inputs)) {
-      const v = r[k] ?? (k === 'layer_height' ? sp?.layerHeight : k === 'line_width' ? p.nozzle : null);
-      if (k === 'bed_calibration') { input.checked = !!own.bed_calibration; input.disabled = !b; continue; }
-      if (document.activeElement !== input) input.value = v ?? '';
-      input.disabled = !b; input.closest('label').classList.toggle('mm-own', k in own);
-    }
+    const b = beds[shown], own = data.settings || {};
+    more.title = 'Settings of ' + p.name; more.setAttribute('aria-label', more.title);
+    // (19 Dec) the Slicing of the bed shown: its filament, its levels, its values as it prints (the owner's own: bold); its last slice's
+    // figures are the slicer row's (20 Dec, the review: shown once)
+    sp.update({ panel: data.slicing || {}, settings: own, printer: p, bed: b });
     reset.hidden = !Object.keys(own).length;
-    const rows = [['Profile', sp ? [sp.app, sp.name].filter(Boolean).join(' · ') || 'Imported' : 'None yet'],
-      ['Material', b ? b.material + (b.prototype ? ' · prototype' : '') : (p.materials || []).join(', ') || '—'],
-      ['Supports', sp?.supports === true ? 'On' : sp?.supports === false ? 'Off' : sp ? 'Not read: import its profile again' : '—']];
-    slicing.replaceChildren(...rows.map(([k, v]) => { const d = el('div'); d.dataset.k = k; d.append(el('dt', k), el('dd', v)); return d; }));
-    if (b?.filamentColor) {          // (its filament's colour, as the bed cards show it: a swatch, no code)
-      const sw = el('span', null, 'filament-swatch'); sw.style.backgroundColor = b.filamentColor; sw.setAttribute('aria-hidden', 'true');
-      slicing.querySelector('[data-k=Material] dd').append(sw);
-    }
     // its beds: each a card with its parts' footprints at the bed's scale (print_beds.nest: x, y, w, h in mm from the lower-left corner)
     bedsBox.replaceChildren(...beds.map((bed, i) => {
       const li = el('li'), card = el('button', null, 'mm-bedcard'); card.type = 'button'; card.setAttribute('aria-pressed', String(i === shown));
@@ -555,8 +569,9 @@ export function openMachinePage(ctx) {
     const items = [...here].map(([id, copies]) => {
       const row = rowOf.get(id), li = el('li', null, 'mm-part'); li.dataset.part = id;
       if (!row) return li;
-      const words = el('span');
-      words.append(el('b', row.name), el('small', [row.prototype ? 'Prototype · ' + row.material : row.material, copies > 1 ? '×' + copies : ''].filter(Boolean).join(' · ')));
+      // (20 Dec: said once) its material is the bed's Filament, above: a row names only a prototype and its copies
+      const words = el('span'), tag = [row.prototype ? 'Prototype' : '', copies > 1 ? '×' + copies : ''].filter(Boolean).join(' · ');
+      words.append(el('b', row.name)); if (tag) words.append(el('small', tag));
       const lies = el('select', null, 'mm-face'); lies.setAttribute('aria-label', 'How ' + row.name + ' lies on the bed');
       for (const [v, t] of FACES) lies.add(new Option(t === 'Auto' ? 'Auto' : 'On its ' + t.toLowerCase(), v));
       lies.value = row.face; lies.title = row.buildReason || 'The face it lies on';
@@ -663,7 +678,7 @@ export function openMachinePage(ctx) {
   }
   function close(focusBack) {
     if (closed) return;
-    closed = true; poll++; clearInterval(ticker); document.removeEventListener('keydown', onKey);
+    closed = true; poll++; clearInterval(ticker); document.removeEventListener('keydown', onKey); sp.close();
     for (const [t, f] of gzEars) window.removeEventListener(t, f);
     panel.remove(); left.classList.remove('mm-on');
     stage.remove(); bed.dispose(); document.body.classList.remove('in-machine');

@@ -14,6 +14,7 @@
 import json
 import math
 import re
+import sqlite3
 
 PROCESSES = {
     'fdm': ('3D printing (FDM)', r'\bfdm\b|\bfff\b|3d[- ]?print|\bprint(ed|ing)?\b|\bpla\b|\bpetg\b|\basa\b|\btpu\b|filament'),
@@ -182,14 +183,20 @@ def grant(db, pid, process, source):
             pass
 
 
-def allowed(db, pid, mid=None):
-    """{known, processes {key: why}}: the brief's processes (the owner's words), the workshop's printers and tools, the owner's choices"""
+def allowed(db, pid, mid=None, *, owner_tools=True, pinned=True):
+    """{known, processes {key: why}}: the brief's processes (the owner's words), the workshop's printers and tools, the owner's choices.
+    (16 Dec) owner_tools=False leaves out the workshop's general tool list (the same for every project, so it says nothing about this one);
+    pinned=False reads the newest brief that has its processes as it is stored, without snapshot() (which may write a new brief version): for
+    a reader that must never write or wait on the write lock (manufacturers.sourcing_needed runs on page reads)"""
     out = {}
     try:
-        import project_brief
-        version = project_brief.turn_version(db, pid, mid) if mid is not None else (project_brief.snapshot(db, pid) or {'version': 0})['version']
-        row = db.execute('SELECT synthesis FROM brief_version WHERE project=? AND version<=? AND synthesis IS NOT NULL ORDER BY version DESC LIMIT 1',
-                         (pid, version or 0)).fetchone()
+        if pinned:
+            import project_brief
+            version = project_brief.turn_version(db, pid, mid) if mid is not None else (project_brief.snapshot(db, pid) or {'version': 0})['version']
+            row = db.execute('SELECT synthesis FROM brief_version WHERE project=? AND version<=? AND synthesis IS NOT NULL ORDER BY version DESC LIMIT 1',
+                             (pid, version or 0)).fetchone()
+        else:
+            row = db.execute('SELECT synthesis FROM brief_version WHERE project=? AND synthesis IS NOT NULL ORDER BY version DESC LIMIT 1', (pid,)).fetchone()
         for item in (json.loads(row['synthesis']).get('processes') or []) if row else []:
             if item.get('process') in PROCESSES:
                 out.setdefault(item['process'], 'the brief: ' + str(item.get('text') or item['process'])[:120])
@@ -197,16 +204,24 @@ def allowed(db, pid, mid=None):
         pass
     try:
         import workshop
-        workshop.schema(db)
+        if pinned:
+            workshop.schema(db)
         if workshop.machines(db):
             out.setdefault('fdm', 'the workshop has a printer')
-        for line in workshop.owner_tools(db):
+        for line in workshop.owner_tools(db) if owner_tools else ():
             for key in canonical(line):
                 out.setdefault(key, 'the workshop: ' + str(line)[:80])
     except Exception:
         pass
-    ensure(db)
-    for r in db.execute('SELECT process,source FROM allowed_process WHERE project=?', (pid,)):
+    if pinned:
+        ensure(db)
+        chosen = db.execute('SELECT process,source FROM allowed_process WHERE project=?', (pid,)).fetchall()
+    else:
+        try:
+            chosen = db.execute('SELECT process,source FROM allowed_process WHERE project=?', (pid,)).fetchall()
+        except sqlite3.OperationalError:          # (no choice recorded yet in this database: its table comes with the first)
+            chosen = []
+    for r in chosen:
         out.setdefault(r['process'], r['source'])
     known = bool(out)          # (the owner said which processes they have: with all of them switched off, a made part fails, never 'ask them')
     off = set()

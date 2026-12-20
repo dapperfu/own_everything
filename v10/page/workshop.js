@@ -130,9 +130,8 @@ export async function mountWorkshopSettings(panel, { focus = '', dialog = null }
 }
 
 // (12 Dec) what a project's Manufacturing keeps while the page is open: the method open (the panel mounted again, after a saved delivery, a kit or
-// another workspace, opens on it) and the filaments its beds use (a printer added in Settings > Workshop, which has no project, starts with them)
+// another workspace, opens on it)
 const openMethod = new Map();
-let projectFilaments = [];
 // (13 Dec: every setting, the providers too, goes in Settings, organized) Settings > Workshop has a tab per method, each with its PROVIDERS and YOUR
 // MACHINES. A project's Manufacturing that opened it from a settings icon draws its own list there: { methods: [[key, name, part]], draw(key, el) }
 // (part: 'providers', a method made by suppliers; 'machines', a method of its own made on its machines; 3D printing's machines are your printers)
@@ -150,7 +149,6 @@ export function mountWorkshop(host, options) {
   let data,
     version = 0,
     timer,
-    profiles = [],
     locked = false,
     notice = '',
     connectResult = null;                                             // (11 Dec) the last Connect's result, shown in that printer's settings once they are drawn again
@@ -201,7 +199,7 @@ export function mountWorkshop(host, options) {
           },
     );
     const d = await res.json().catch(() => ({ error: res.ok ? 'The workshop sent an unreadable reply.' : 'Pair this device with the workshop to open it.' }));
-    if (!res.ok) throw Object.assign(Error(d.error || 'Request failed.'), { status: res.status });          // (14 Dec: 409, a save over an older version, retried by its caller)
+    if (!res.ok) throw Object.assign(Error(d.error || 'Request failed.'), { status: res.status, body: d });          // (14 Dec: 409, a save over an older version, retried by its caller; its answer kept: a material file's 409 names what it would replace)
     return d;
   }
   function action(parent, label, fn, primary = false) {
@@ -358,9 +356,9 @@ export function mountWorkshop(host, options) {
       r.querySelector('small').textContent = !st ? (p?.waiting ? 'Waiting for its first connection' : 'Checking…')
         : on ? 'Connected · ' + ({ standby: 'ready', printing: 'printing', paused: 'paused', complete: 'done', cancelled: 'stopped', error: 'error' }[state] || state || 'ready')
         : p?.waiting ? 'Waiting for its first connection' : 'Offline' + (st.reason ? ' · ' + st.reason : '');
-      const check = r.querySelector('[data-check]'), enter = r.querySelector('[data-enter]');
+      const check = r.querySelector('[data-check]');
       if (check) { check.textContent = on ? 'Check' : 'Connect'; check.setAttribute('aria-label', (on ? 'Check ' : 'Connect ') + (p?.name || 'the printer')); }
-      if (enter) enter.hidden = !on;
+      // (20 Dec: slicing needs no printer) Enter whether it answers or not: its page slices offline, and asks for the printer only to print
     }
   }
   async function readStatus(id) {          // the printer read now (GET /workshop/status: paired devices only)
@@ -393,20 +391,24 @@ export function mountWorkshop(host, options) {
     if (!t.token) throw Error(t.error || 'Pair this device with the workshop to connect its printers.');
     const r = await fetch('/workshop/connect', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Project-Token': t.token },
       body: JSON.stringify({ id: rec.id, version: rec.version, name: rec.name, url: rec.url, key: null, driver: rec.driver, volume: rec.volume, nozzle: rec.nozzle,
-        clearance: rec.clearance, origin: rec.origin, profiles: rec.profiles, series: rec.series, model: rec.model }) });
+        clearance: rec.clearance, origin: rec.origin, series: rec.series, model: rec.model }) });
     const d = await r.json();
     if (!r.ok) throw Error(d.error || 'The printer could not be connected.');
     if (!d.result?.ok) printerStatus.set(p.id, { connected: false, reason: d.result?.reason || 'No answer.' });
     await readStatus(p.id);
     await refresh();          // (its first connection names it and fills its bed)
   }
-  // (13 Dec) Enter, on a connected printer, opens its page: the beds are planned on it from now on (the printer this project plans with), its
+  // (13 Dec) Enter opens a printer's page (20 Dec: connected or not): the beds are planned on it from now on (the printer this project plans with), its
   // slicing settings, its bed, its controller (machine-page.js)
   async function enterMachine(p) {
     if (machinePage || disposed) return;
     if (!data.enabled || data.planningOnly || data.printer !== p.id || methodsOff.has('printing')) await prefs(true, p.id);          // (14 Dec: 3D printing's switch on again too: workshop.change)
     if (disposed || machinePage) return;
     machinePage = openMachinePage({ printer: p.id, state: () => data, api, refresh, ask, partDialog, status: readStatus,
+      // (16 Dec) its every other setting and its materials: Settings > Workshop at this printer; (19 Dec) at one part of it (its Add a material),
+      // closed: told once the plan is read again
+      settings: (origin, part, closed) => openWorkshop(part ? p.id + '/' + part : p.id, origin, closed),
+      slicer: origin => openWorkshop('cura', origin),          // (20 Dec) a slicer older than the builder needs: Settings at the slicer, its Update
       stl: stamp => base + '/bed.stl' + qs() + '&stamp=' + encodeURIComponent(stamp), gcode: id => base + '/gcode' + qs() + '&id=' + encodeURIComponent(id),          // (14 Dec: the sliced bed's G-code, drawn on it)
       onBack: focus => {
         machinePage = null;
@@ -431,13 +433,13 @@ export function mountWorkshop(host, options) {
     if (root) root.replaceChildren();
     return root;
   }
-  function openWorkshop(focus, origin) {                              // Settings > Workshop (settings.js); this panel reads the printers again when it closes
+  function openWorkshop(focus, origin, closed) {                      // Settings > Workshop (settings.js); this panel reads the printers again when it closes
     // (11 Dec) the panel is drawn again when it closes: focusBack gives the focus to the control drawn in the opener's place
     openSettings('workshop', { origin, focus, onClose: () => {
       attached.project = null;
       sheetBody = null; sheetMethod = '';
       if (selected && !disposed) { selected = ''; loadSources().catch(say); }          // (a component's prices show in Settings only: its tag lets go)
-      if (!disposed) refresh().catch(say);
+      if (!disposed) refresh().then(() => closed?.()).catch(say);
       focusBack(origin);
     } });
   }
@@ -565,9 +567,14 @@ export function mountWorkshop(host, options) {
       put('small', words, p.waiting ? 'Waiting for its first connection' : [p.model, p.volume.join(' × ') + ' mm'].filter(Boolean).join(' · '));
       d.dataset.focus = p.id;
       if (p.id === openRow) d.open = true;
+      d.ontoggle = () => { if (d.open) openRow = p.id; else if (openRow === p.id) openRow = ''; };          // (16 Dec: it stays open while its settings are changed)
       printerFacts(d, p);
       if (p.waiting) reach(d, p);
-      action(put('div', d, null, 'shop-tools'), 'Remove printer', async () => {
+      if (p.cura) { materials(d, p); printerSettings(d, p); }          // (16 Dec: a printer with its Cura project: its materials and its every setting)
+      const alert = put('p', d, null, 'shop-bad'), tools = put('div', d, null, 'shop-tools');
+      alert.setAttribute('role', 'alert'); alert.hidden = true;
+      replaceProject(tools, p, alert);
+      action(tools, 'Remove printer', async () => {
         if (await ask('Remove ' + p.name + ' from this workshop?', 'Remove')) { await api('remove', { id: p.id, version: p.version }); await refresh(); }
       }).prepend(icon('remove'));
     }
@@ -588,7 +595,8 @@ export function mountWorkshop(host, options) {
       if (!words) throw Error('Name the printer.');
       if (!f) throw Error('Choose its slicer project (.3mf).');
       out.replaceChildren(node('div', 'Reading its .3mf…', 'shop-mini'));
-      const made = (await api('machine', { version: 0, name: words, driver: 'moonraker', volume: [220, 220, 250], nozzle: 0.4, clearance: 5, origin: 'corner', profiles: { PLA: '' }, series: '', model: '' }))
+      // (16 Dec) saved first with no material: its .3mf gives it the ones it has
+      const made = (await api('machine', { version: 0, name: words, driver: 'moonraker', volume: [220, 220, 250], nozzle: 0.4, clearance: 5, origin: 'corner', series: '', model: '' }))
         .printers.find(p => !before.has(p.id));
       if (!made) throw Error('The printer was not saved: try again.');
       const im = await api('import-printer-profile?' + new URLSearchParams({ id: made.id, version: made.version }), f, true), pr = im.result.profile;
@@ -598,7 +606,7 @@ export function mountWorkshop(host, options) {
       // button of its own, never a step of Add
       looked = null; connectResult = null; openRow = p.id;
       out.replaceChildren();
-      message(words + ' added from its .3mf: type its IP to connect it.');
+      message(words + ' added from its .3mf: type its IP to connect it.' + (im.result.refused ? ' ' + im.result.refused : ''));          // (a material it could not take, said)
       await refresh();
     }
   }
@@ -616,9 +624,10 @@ export function mountWorkshop(host, options) {
     action(g, 'Connect', () => join({ ...p, series }, at.value), true).prepend(icon('connect'));
     action(g, 'Find on my network', async () => { looked = { id: p.id, series, ...(await api('discover', { series })) }; openRow = p.id; render(); }).prepend(icon('again'));
   }
-  // a saved printer as the workshop takes it back (machine, connect): what it holds, with what changes
+  // a saved printer as the workshop takes it back (machine, connect): what it holds, with what changes (16 Dec: never its materials, which have
+  // their own place, below: the workshop keeps them as they are)
   const record = (p, change = {}) => ({ id: p.id, version: p.version, name: p.name, url: p.url || '', key: null, driver: p.driver || 'moonraker', volume: p.volume, nozzle: p.nozzle,
-    clearance: p.clearance, origin: p.origin, profiles: p.profiles, series: p.series || '', model: p.model || '', ...change });
+    clearance: p.clearance, origin: p.origin, series: p.series || '', model: p.model || '', ...change });
   async function join(p, url) {                                       // the printer at that address: saved there and read (its model, its bed and its heaters, on its first connection)
     if (!String(url || '').trim()) throw Error('Type its address, like 192.168.1.25:4408.');
     const r = (await api('connect', record(p, { url }))).result;
@@ -653,6 +662,9 @@ export function mountWorkshop(host, options) {
         Object.assign(link(acts, 'Get Docker', l.getDocker), { target: '_blank', rel: 'noopener noreferrer' });
         action(acts, 'Check again', local('check'), true).prepend(icon('again'));
       } else if (phase === 'error') action(acts, 'Try again', local('enable'), true).prepend(icon('again'));
+      // (19 Dec) a slicer older than the builder's pin (a slice found it): removed and set up again from the pin (its profiles stay)
+      // (20 Dec, the review) only while the workshop slices with this computer's own slicer (another server is updated where it runs)
+      else if (phase === 'on' && e.outdated && l.url && e.url === l.url) action(acts, 'Update', async () => { await api('local-disable', {}); await api('local-enable', {}); await refresh(); }, true).prepend(icon('again'));
       if (phase !== 'on' && phase !== 'off' && l.steps?.length) {          // (setting up: its steps, each with its state)
         const ol = put('ol', box, null, 'slicer-steps'), words = { done: 'done', active: 'in progress', failed: 'failed', waiting: 'waiting for you', todo: 'to do' };
         for (const st of l.steps) { const li = put('li', ol, st.label); li.dataset.state = st.state; li.setAttribute('aria-label', st.label + ': ' + words[st.state]); }
@@ -694,23 +706,31 @@ export function mountWorkshop(host, options) {
     const target = !focused && options.focus && root.querySelector('[data-focus="' + CSS.escape(options.focus) + '"]');
     if (target) {                                                     // (11 Dec) opened from a printer's row or an Add button: that part of the settings, open
       focused = true;
-      if (target.tagName === 'DETAILS') target.open = true;
+      // (19 Dec) a field itself asked for (a printer's Add a material, from the printer page's +): its printer's row opened round it
+      for (let d = target.tagName === 'DETAILS' ? target : target.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
       // (12 Dec) the focus at once (a frame later it came up to 2.7 s late while the 3D view was busy: check_ux_manufacturing M4), on the first
       // VISIBLE field, else the first visible button (Cura slicing's first input sits in its folded 'Another Cura server', so the focus fell back
       // to the theme button); the scroll in the next frame
       const shown = e => !e.disabled && (e.checkVisibility ? e.checkVisibility() : !!e.offsetParent);
-      ([...target.querySelectorAll('input:not([type=checkbox]),select')].find(shown) || [...target.querySelectorAll('button')].find(shown))?.focus({ preventScroll: true });
+      (target.matches('input,select') ? target : [...target.querySelectorAll('input:not([type=checkbox]),select')].find(shown) || [...target.querySelectorAll('button')].find(shown))?.focus({ preventScroll: true });
       // (14 Dec) the scroll only when its top is out of sight: a method's part sits right under its tabs, and scrolling it to the top hid the tabs
       // and moved its list under the pointer up to a second later (check_ux_bom_status B4, check_ux_manufacturing M6: the next supplier opened)
       requestAnimationFrame(() => { if (!topInView(target)) target.scrollIntoView({ block: 'start' }); });
     }
   }
-  // (14 Dec) everything a printer's slicer project says: its main settings in a short grid, whether the slicer has made its profile from it
-  // (workshop.pending_profiles), and every setting it holds on demand
+  // (14 Dec) everything a printer's slicer project says: its main settings in a short grid and every setting it holds on demand. (16 Dec) A Cura
+  // project shows only what it fixes for the printer (its layer height, the filament it takes): its settings are changed under Its settings, its
+  // materials under Materials, its bed, nozzle and G-code by replacing its .3mf
   function profileFacts(parent, sp) {
     const s = sp.settings || {}, pick = (...keys) => keys.map(k => s[k]).find(v => v != null && v !== '');
     const box = put('div', parent, null, 'shop-3mf'), head = put('div', box, null, 'shop-3mf-head');
     put('strong', head, 'From its .3mf'); put('span', head, [sp.app, sp.name].filter(Boolean).join(' · '));
+    if (sp.app === 'Cura') {
+      const dia = sp.diameter ?? pick('material_diameter'), dl = put('dl', box, null, 'shop-3mf-main');
+      for (const [k, v] of [['Layer height', sp.layerHeight ? sp.layerHeight + ' mm' : ''], ['Filament', dia ? dia + ' mm' : '']].filter(([, v]) => v)) { const d = put('div', dl); put('dt', d, k); put('dd', d, v); }
+      if (sp.extruders > 1) put('div', box, 'Only its first extruder is used.', 'shop-mini');
+      return;
+    }
     const infill = pick('infill_sparse_density', 'sparse_infill_density'), pattern = pick('infill_pattern', 'sparse_infill_pattern'), dia = pick('material_diameter', 'filament_diameter');
     const rows = [['Layer height', sp.layerHeight ? sp.layerHeight + ' mm' : ''], ['Filaments', (sp.materials || []).join(', ') + (dia ? ' · ' + dia + ' mm' : '')],
       ['Infill', infill ? String(infill).replace(/%$/, '') + ' %' + (pattern ? ' ' + pattern : '') : ''], ['Walls', pick('wall_line_count', 'wall_loops') || ''],
@@ -718,7 +738,6 @@ export function mountWorkshop(host, options) {
       ['Speed', pick('speed_print', 'outer_wall_speed') ? pick('speed_print', 'outer_wall_speed') + ' mm/s' : '']].filter(([, v]) => v);
     const dl = put('dl', box, null, 'shop-3mf-main');
     for (const [k, v] of rows) { const d = put('div', dl); put('dt', d, k); put('dd', d, v); }
-    if (sp.app === 'Cura') put('div', box, sp.engineProfile ? 'Slicer profile ready' : 'Its slicer profile is made once the slicer is on', 'shop-3mf-slicer' + (sp.engineProfile ? ' ok' : ''));
     const all = Object.entries(s);
     if (all.length) {
       const more = put('details', box, null, 'shop-3mf-more');
@@ -740,14 +759,306 @@ export function mountWorkshop(host, options) {
     if (sp) profileFacts(box, sp);
     if (p.maker?.source) Object.assign(put('a', put('p', box, null, 'shop-mini'), p.model + ' · its maker\'s page, read ' + p.maker.source.read), { href: p.maker.source.url, target: '_blank', rel: 'noopener noreferrer' });
   }
-  function printerCaps(p) {                                            // build volume, nozzle, the heaters' limits, the materials its maker lists
+  function printerCaps(p) {                                            // build volume, nozzle, the heaters' limits (16 Dec: its materials are its own, below)
     const f = p.found || {}, mk = p.maker || {}, out = [];
     out.push('Build volume · ' + p.volume.join(' × ') + ' mm');
     out.push('Nozzle · ' + p.nozzle + ' mm');
     const nz = f.maxNozzleC || mk.maxNozzleC, bd = f.maxBedC || mk.maxBedC;
     if (nz || bd) out.push([nz ? 'nozzle up to ' + nz + ' °C' : '', bd ? 'bed up to ' + bd + ' °C' : ''].filter(Boolean).join(' · ').replace(/^./, c => c.toUpperCase()));
-    if (mk.materials) out.push('Materials · ' + mk.materials.join(', ') + (mk.withCfs ? ' · with the CFS: ' + mk.withCfs.join(', ') : ''));
     return out;
+  }
+  // (16 Dec) A printer's materials and its every setting, in its row of Settings > Workshop > 3D printing (a printer with its Cura project). Each
+  // change is saved at once, one after another, each made on the printer as the workshop has it when its turn comes (changed meanwhile by the agent
+  // or another device, 409: sent once more on the printer read again); a refusal is said on its own line, where the person looks
+  const openMaterials = new Set(), openMore = new Set(), warned = new Map(), finds = new Map();          // (kept while Settings shows: drawn again after each change)
+  let saving = Promise.resolve();
+  function inTurn(fn) { const next = saving.then(fn, fn); saving = next.catch(() => {}); return next; }
+  // (a 409 that is a material of that type already there, the one it would replace named, is a question for the person, never sent again)
+  const replacing = e => e.status !== 409 ? '' : e.body?.replaces || (/^It replaces (.+?)\.?$/.exec(e.message || '') || [])[1] || '';
+  async function saveTo(p, send) {
+    const at = () => { const now = data.printers.find(x => x.id === p.id); if (!now) throw Error('This printer is no longer set up.'); return send(now.version); };
+    try { return await at(); }
+    catch (e) { if (e.status !== 409 || replacing(e)) throw e; await refresh(); return at(); }
+  }
+  async function change(p, action, body, keys = []) {          // a material's change (setup 'material') or the printer's (setup 'printer-settings'), then all drawn again
+    const res = await saveTo(p, v => api(action, { id: p.id, version: v, ...body }));
+    heard(p, body.material || res.result?.material || '', res, keys);
+    if (body.op === 'add' && res.result?.material) openMaterials.add(p.id + '/' + res.result.material);
+    await refresh();
+    return res;
+  }
+  function heard(p, mid, res, keys) {          // what the workshop said of the values saved: above Cura's usual range for this printer, shown on their rows
+    for (const k of keys) warned.delete(p.id + '|' + mid + '|' + k);
+    for (const w of res?.result?.warnings || []) warned.set(p.id + '|' + mid + '|' + w.key, w.text);
+  }
+  function guarded(alert, b, fn) {          // a change made with a button or a choice, in its turn; refused, its section's line says why
+    if (b) b.disabled = true;
+    if (alert) alert.hidden = true;
+    return inTurn(fn).catch(e => { if (alert?.isConnected) { alert.textContent = e.message; alert.hidden = false; } else say(e); })
+      .finally(() => { if (b?.isConnected) b.disabled = false; });
+  }
+  function button(parent, label, alert, fn, primary = false) {
+    const b = put('button', parent, label, 'btn' + (primary ? ' primary' : ''));
+    b.type = 'button'; b.onclick = () => guarded(alert, b, fn);
+    return b;
+  }
+  // a setting's row: its name, its control, its unit (the person's own value in bold); its notes and its refusal on lines of their own under it
+  function setRow(parent, label, control, unit = '', own = false) {
+    const row = put('div', parent, null, 'shop-set' + (own ? ' shop-own' : '')), lab = put('label', row);
+    put('span', lab, label); lab.append(control); put('small', lab, unit, 'shop-unit');
+    return row;
+  }
+  function refused(row, x, e) {          // its own line says why; the field shows what is saved again
+    const line = row.querySelector(':scope>.shop-bad') || put('p', row, null, 'shop-bad');
+    line.setAttribute('role', 'alert'); line.textContent = e.message; line.hidden = false;
+    if (x.type === 'checkbox') x.checked = x.defaultChecked; else if (x.tagName === 'SELECT') x.value = x.dataset.was ?? x.value; else x.value = x.defaultValue;
+    delete x.dataset.saving;
+  }
+  function fieldSave(p, m, x, row, body) {          // a value changed in place, a material's or the printer's
+    x.dataset.saving = '1';
+    const line = row.querySelector(':scope>.shop-bad');
+    if (line) line.hidden = true;
+    return inTurn(() => change(p, m ? 'material' : 'printer-settings', m ? { op: 'set', material: m.id, ...body } : body, Object.keys(body.changes || {})))
+      .catch(e => { if (row.isConnected) refused(row, x, e); else say(e); });
+  }
+  function notes(row, p, mid, r) {          // under a setting: what else its change changes, Cura's usual range it is out of
+    if (r.also?.length) put('small', row, 'Also changes: ' + r.also.join(', '), 'shop-note');
+    const w = r.warning || warned.get(p.id + '|' + (mid || '') + '|' + r.key);
+    if (w) put('small', row, w, 'shop-note shop-warning');
+  }
+  const sourceName = m => m.sourceName || String(m.sourceLabel || '').replace(/^From (Cura's )?/, '') || 'its source';
+  // a material in words: its type and its name (one made from another material's values has no name of its own: from that one), or the profile
+  // set by hand it slices with
+  const titleOf = m => [m.type, m.hand ? 'profile ' + m.hand : m.name ? (m.name.toUpperCase() === m.type ? '' : m.name)          // (a name that is its type: said once)
+    : m.derivedFrom ? 'from ' + m.derivedFrom : String(m.sourceLabel || '').replace(/^From /, 'from ')].filter(Boolean).join(' · ');
+  // (16 Dec) Materials: each a Cura material profile with its values, one per material type (a bed of PETG parts prints with this printer's
+  // PETG). Opened: its name, its main values (emptied, the value it came with again), every other value of it on demand, where its values come
+  // from. One the workshop chose itself is checked by the person before it slices (its reason, Use these values). (19 Dec) What a print is
+  // printed in is chosen where it prints: the printer page's Filament, per bed (no prototype material here any more)
+  function materials(parent, p) {
+    const sec = put('section', parent, null, 'shop-sec shop-materials'), rows = p.materialRows || [];
+    put('h4', sec, 'Materials');
+    const alert = node('p', null, 'shop-bad');
+    alert.setAttribute('role', 'alert'); alert.hidden = true;
+    if (!rows.length) put('p', sec, 'None yet: add the one it prints with.', 'shop-mini');
+    for (const m of rows) material(sec, p, m, rows.length, alert);
+    addMaterial(sec, p, alert);
+    sec.append(alert);
+  }
+  function material(parent, p, m, count, alert) {
+    const d = put('details', parent, null, 'shop-material'), sum = put('summary', d), at = p.id + '/' + m.id, main = m.main || [];
+    d.dataset.material = m.id;
+    d.open = openMaterials.has(at);
+    d.ontoggle = () => { if (d.open) openMaterials.add(at); else openMaterials.delete(at); };
+    const temps = main.filter(f => f.unit === '°C').map(f => f.value ?? '—');
+    put('strong', sum, [titleOf(m), !m.hand && temps.length ? temps.join(' / ') + ' °C' : ''].filter(Boolean).join(' · '));
+    if (m.check || m.why) put('small', sum, m.check || m.why, 'shop-warning');
+    if (m.hand) put('p', d, 'Sliced with the slicer profile ' + m.hand + ', as it is.', 'shop-mini');          // (set by hand: none of its values made here)
+    else {
+      const name = node('input', null, 'shop-wide');
+      Object.assign(name, { type: 'text', name: 'name', maxLength: 60, autocomplete: 'off' });
+      name.defaultValue = m.name;
+      const row = setRow(d, 'Name', name);
+      name.onchange = () => { const v = name.value.trim(); if (!v) { name.value = name.defaultValue; return; } fieldSave(p, m, name, row, { name: v }); };
+      for (const f of main) mainField(d, p, m, f);
+      more(d, p, m);
+    }
+    if (m.sourceLabel) put('p', d, m.sourceLabel, 'shop-mini shop-source');
+    const tools = put('div', d, null, 'shop-tools'), changed = Array.isArray(m.changed) ? m.changed.length : m.changed;
+    if (m.check) button(tools, 'Use these values', alert, () => change(p, 'material', { op: 'set', material: m.id, checked: true }), true);
+    if (!m.hand && (changed ?? main.some(f => f.own))) button(tools, 'Back to ' + sourceName(m) + '\'s values', alert, () => change(p, 'material', { op: 'reset', material: m.id }));
+    if (count > 1) button(tools, 'Remove material', alert, async () => {          // (never its last: it would have nothing to print with)
+      if (await ask('Remove ' + titleOf(m) + ' from ' + p.name + '?', 'Remove')) await change(p, 'material', { op: 'remove', material: m.id });
+    }).prepend(icon('remove'));
+  }
+  function mainField(parent, p, m, f) {          // one of a material's main values (Cura's material editor's, and Max flow: empty is no limit)
+    const x = node('input'), flow = f.builder || f.unit === 'mm³/s', peak = f.peak ?? (flow ? m.peakFlow : null);          // (the builder's own max volumetric flow)
+    Object.assign(x, { type: 'number', name: f.key, step: f.step ?? 'any', inputMode: 'decimal' });
+    if (f.min != null) x.min = f.min;
+    if (f.max != null) x.max = f.max;
+    if (flow) x.placeholder = 'No limit';
+    x.defaultValue = f.value == null ? '' : String(f.value);
+    const row = setRow(parent, f.label, x, f.unit || '', !!f.own);
+    notes(row, p, m.id, f);
+    if (peak != null) put('small', row, 'This printer\'s speeds reach ' + (Math.round(peak * 10) / 10) + ' ' + (f.unit || ''), 'shop-note');          // (what a max flow would cap)
+    x.onchange = () => {
+      const empty = x.value.trim() === '';
+      if (!empty && !Number.isFinite(x.valueAsNumber)) { refused(row, x, Error(f.label + ': a number.')); return; }
+      fieldSave(p, m, x, row, { changes: { [f.key]: empty ? null : x.valueAsNumber } });
+    };
+  }
+  function more(parent, p, m) {          // a material's every other value, found by its name (Cura's words), the ones changed for it listed first
+    const d = put('details', parent, null, 'shop-more'), at = p.id + '/' + m.id;
+    put('summary', d, 'More settings');
+    d.open = openMore.has(at);
+    const go = search(d, p, m, null);
+    d.ontoggle = () => { if (d.open) { openMore.add(at); go(); } else openMore.delete(at); };
+    if (d.open) go();
+  }
+  function addMaterial(sec, p, alert) {          // one more: one of Cura's own this printer takes, one made from another, or a Cura material file
+    const add = node('select', null, 'shop-addmat'), file = node('input'), list = p.addable || [];
+    add.name = 'add-material'; add.setAttribute('aria-label', 'Add a material to ' + p.name);
+    add.dataset.focus = p.id + '/add-material';          // (19 Dec: the printer page's + beside its Filament opens Settings here)
+    add.add(new Option('Add a material', ''));
+    list.forEach((a, i) => add.add(new Option(a.label + (a.replaces ? ' · replaces ' + a.replaces : ''), String(i))));
+    add.add(new Option('From a Cura material file…', 'file'));
+    Object.assign(file, { type: 'file', accept: '.fdm_material,.xml', hidden: true });
+    file.setAttribute('aria-label', 'A Cura material file');
+    sec.append(add, file);
+    const from = a => { const v = String(a.value ?? ''); return /^[a-z0-9_.-]+$/.test(v) ? { from: v } : { type: v }; };          // (a Cura material's id is lower case, a material type upper case)
+    add.onchange = async () => {
+      const v = add.value, a = v === '' || v === 'file' ? null : list[+v];
+      add.value = '';
+      if (v === 'file') { file.click(); return; }
+      if (!a || (a.replaces && !(await ask('Replace ' + a.replaces + ' on ' + p.name + '?', 'Replace')))) return;
+      guarded(alert, add, () => change(p, 'material', { op: 'add', ...from(a), ...(a.replaces ? { replace: true } : {}) }));
+    };
+    file.onchange = () => {
+      const f = file.files[0];
+      file.value = '';
+      if (f) guarded(alert, add, () => importMaterial(p, f, false));
+    };
+  }
+  async function importMaterial(p, f, replace) {          // a Cura material file, read by the workshop; one of a type the printer has: asked first
+    try {
+      const res = await saveTo(p, v => api('import-material?' + new URLSearchParams({ id: p.id, version: v, replace: replace ? '1' : '0', file: f.name }), f, true));          // (its name: where its values come from)
+      heard(p, res.result?.material || '', res, []);
+      if (res.result?.material) openMaterials.add(p.id + '/' + res.result.material);
+      await refresh();
+    } catch (e) {
+      const old = replacing(e);
+      if (!old || replace) throw e;
+      if (await ask('Replace ' + old + ' on ' + p.name + ' with the material in ' + f.name + '?', 'Replace')) await importMaterial(p, f, true);
+    }
+  }
+  // (16 Dec) Its settings: every other setting of the printer, found by its name (Cura's own words); the ones changed for this printer listed
+  // first, each with its reset; one that lives elsewhere (per project on the printer's page, per material, from its .3mf) says where
+  function printerSettings(parent, p) {
+    const sec = put('section', parent, null, 'shop-sec shop-settings');
+    put('h4', sec, 'Its settings');
+    search(sec, p, null, p.changed || []);
+  }
+  function search(box, p, m, changed) {          // -> a function that reads its rows again (the material's: when it opens)
+    const at = p.id + '/' + (m ? m.id : ''), f = finds.get(at) || { q: '', rows: null, changed: null, seq: 0 };
+    finds.set(at, f);
+    const find = put('input', box, null, 'shop-find'), mine = put('div', box, null, 'shop-setlist'), found = put('div', box, null, 'shop-setlist');
+    Object.assign(find, { type: 'search', name: 'find', placeholder: 'Find a setting', autocomplete: 'off', spellcheck: false });
+    find.defaultValue = f.q;
+    find.dataset.dialogInstant = '';          // (a search, nothing to save: Settings closes without asking)
+    find.setAttribute('aria-label', 'Find a setting of ' + (m ? m.type : p.name));
+    f.draw = () => {
+      if (!mine.isConnected) return;
+      const own = m ? f.changed || [] : changed, keys = new Set(own.map(r => r.key));
+      mine.replaceChildren(); found.replaceChildren();
+      for (const r of own) settingRow(mine, p, m, r);
+      if (f.error) put('p', found, f.error, 'shop-bad').setAttribute('role', 'alert');
+      else if (f.q && f.rows) {
+        const rows = f.rows.filter(r => !keys.has(r.key));
+        if (!rows.length && !f.rows.length) put('p', found, 'No setting found.', 'shop-mini');
+        for (const r of rows) settingRow(found, p, m, r);
+      }
+    };
+    const go = async () => {
+      const seq = ++f.seq;
+      if (!f.q && !m) { f.rows = null; f.error = ''; f.draw(); return; }
+      let res;
+      try { res = await api('settings?' + new URLSearchParams({ id: p.id, level: m ? 'material' : 'printer', ...(m ? { material: m.id } : {}), q: f.q })); }
+      catch (e) { res = { error: e.message }; }
+      if (seq !== f.seq || disposed) return;
+      f.rows = res.results || []; f.error = res.error || '';
+      if (m) f.changed = res.changed || f.changed || [];
+      f.draw();
+    };
+    find.oninput = () => { f.q = find.value.trim(); clearTimeout(f.timer); f.timer = setTimeout(go, 250); };
+    f.draw();
+    if (f.q && !m) go();          // (drawn again after a change: the rows read again, a value may have followed it)
+    return go;
+  }
+  function settingRow(parent, p, m, r) {          // one setting: Cura's label, a control by its type, its unit; a locked one says where it lives
+    const x = r.locked ? node('span', shown(r), 'shop-value') : control(r);
+    const row = setRow(parent, r.label, x, r.unit || '', !!r.own && !r.locked);
+    row.classList.add('shop-setting'); row.dataset.key = r.key;
+    if (r.enabled === false) put('small', row.querySelector('label>span'), 'not used now', 'shop-off');
+    if (r.locked) { put('small', row, r.locked, 'shop-note'); return row; }
+    if (r.own) {
+      const b = put('button', row, null, 'ib shop-reset'), word = 'Reset ' + r.label;
+      b.type = 'button'; b.title = word; b.setAttribute('aria-label', word); b.append(icon('reset'));
+      b.onclick = () => fieldSave(p, m, x, row, { changes: { [r.key]: null } });
+    }
+    notes(row, p, m?.id, r);
+    x.onchange = () => {
+      const v = typed(r, x);
+      if (v === undefined) { refused(row, x, Error(r.label + ': a number.')); return; }
+      fieldSave(p, m, x, row, { changes: { [r.key]: v } });
+    };
+    return row;
+  }
+  const choicesOf = r => { const o = Array.isArray(r.options) ? r.options.map(x => Array.isArray(x) ? x : [x, x]) : r.options ? Object.entries(r.options) : []; return o.length ? o : null; };
+  function shown(r) {          // a locked setting's value, in words
+    const o = choicesOf(r)?.find(([v]) => String(v) === String(r.value));
+    return r.value == null ? '—' : o ? o[1] : typeof r.value === 'boolean' ? (r.value ? 'On' : 'Off') : String(r.value);
+  }
+  function control(r) {          // by the setting's type: a box (on or off), a choice of Cura's options, a number, a short text
+    const opts = choicesOf(r);
+    let x;
+    if (r.type === 'bool') { x = node('input'); x.type = 'checkbox'; x.defaultChecked = !!r.value; }
+    else if (opts) { x = node('select'); for (const [v, l] of opts) x.add(new Option(l, v)); x.value = x.dataset.was = String(r.value ?? ''); }
+    else {
+      x = node('input');
+      if (r.type === 'int' || r.type === 'float') Object.assign(x, { type: 'number', step: r.type === 'int' ? 1 : 'any', inputMode: 'decimal' });
+      else Object.assign(x, { type: 'text', maxLength: 200 });
+      if (r.min != null) x.min = r.min;
+      if (r.max != null) x.max = r.max;
+      x.defaultValue = r.value == null ? '' : String(r.value);
+    }
+    x.name = r.key; x.autocomplete = 'off';
+    return x;
+  }
+  function typed(r, x) {          // the value to save: emptied, the value it came with again (null); not a number where one is needed: undefined
+    if (x.type === 'checkbox') return x.checked;
+    if (x.tagName === 'SELECT' || x.type === 'text') return x.value;
+    if (x.value.trim() === '') return null;
+    return Number.isFinite(x.valueAsNumber) ? x.valueAsNumber : undefined;
+  }
+  // (16 Dec) a printer's slicer project replaced (its bed, nozzle, filament size and G-code come only from it): its materials keep what was changed
+  // in them; a setting changed for it that its new project no longer has is named
+  function replaceProject(tools, p, alert) {
+    const file = put('input', tools), b = put('button', tools, 'Replace its .3mf', 'btn');
+    Object.assign(file, { type: 'file', accept: '.3mf', hidden: true });
+    file.setAttribute('aria-label', 'Its new slicer project (.3mf)');
+    b.type = 'button'; b.prepend(icon('upload'));
+    b.onclick = () => file.click();
+    file.onchange = () => {
+      const f = file.files[0];
+      file.value = '';
+      if (f) guarded(alert, b, async () => {
+        const res = await saveTo(p, v => api('import-printer-profile?' + new URLSearchParams({ id: p.id, version: v }), f, true)), gone = res.result?.dropped || [];
+        openRow = p.id;
+        message(p.name + ': its .3mf replaced.' + (gone.length ? ' Not in the new .3mf, so no longer set: ' + gone.join(', ') + '.' : '')
+          + (res.result?.refused ? ' ' + res.result.refused : ''));
+        await refresh();
+      });
+    };
+  }
+  // (16 Dec) Settings drawn again (a change saved, the slicer's setup moving on) keeps the person where they were: the field they were in, found
+  // again by its printer, material, setting and name, with what they had typed there and not saved yet
+  function holdFocus(root) {
+    const a = document.activeElement;
+    if (!a || a === document.body || !root.contains(a)) return () => {};
+    const self = a.name ? a.tagName.toLowerCase() + '[name="' + CSS.escape(a.name) + '"]' : a.getAttribute('aria-label') ? '[aria-label="' + CSS.escape(a.getAttribute('aria-label')) + '"]'
+      : a.tagName === 'SUMMARY' && a.parentElement.classList[0] ? '.' + a.parentElement.classList[0] + '>summary' : '';
+    if (!self) return () => {};
+    const text = a.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea');
+    const kept = text && !a.dataset.saving && a.value !== a.defaultValue ? a.value : null, caret = text ? [a.selectionStart, a.selectionEnd] : null;
+    const path = n => { const h = []; for (let e = n.parentElement; e && e !== root; e = e.parentElement) for (const k of ['focus', 'material', 'key']) if (e.dataset[k] != null) h.push(k + '=' + e.dataset[k]); return h.join('|'); };
+    const where = path(a);          // (the same printer, material and setting: a material's own Find is not the printer's)
+    return () => {
+      const n = [...root.querySelectorAll(self)].find(x => path(x) === where && x.getClientRects().length);
+      if (!n || n === document.activeElement) return;
+      if (kept != null) n.value = kept;
+      n.focus({ preventScroll: true });
+      if (caret?.[0] != null) try { n.setSelectionRange(caret[0], caret[1]); } catch { /* a number field has no caret */ }
+    };
   }
   function bedDimensions(profile){
     return profile.volume.some(Number.isFinite)?profile.volume.map(x=>x ?? '—').join(' × ')+' mm':'Size unspecified';
@@ -791,7 +1102,7 @@ export function mountWorkshop(host, options) {
       const r = rowOf.get(id);
       if (!r) return '';
       const material = r.prototype ? 'Prototype · ' + (r.material || 'filament unspecified') : r.specified || 'Material unspecified', process = r.process && r.process !== r.specified ? r.process : '';
-      return [process.includes(material) ? '' : material, process, '×' + r.qty, r.reason && r.reason !== r.process ? r.reason : ''].filter(Boolean).join(' · ');
+      return [process.includes(material) ? '' : material, process, r.reason && r.reason !== r.process ? r.reason : ''].filter(Boolean).join(' · ');          // (20 Dec: how many: its row's ×n, said once)
     }, (item, id) => { const r = rowOf.get(id); if (r) tool(item, 'Print settings of ' + r.name, 'gear', b => partDialog(r, b)); }, () => 'printed');
     if (!root) return;
     madeHead(root, 'Printers', printers.length, data.manage ? [['Add or connect a printer', 'add', b => openWorkshop('add', b), 'Add'],
@@ -812,7 +1123,7 @@ export function mountWorkshop(host, options) {
         const f = p.found || {}, mk = p.maker || {}, heat = [f.maxNozzleC || mk.maxNozzleC, f.maxBedC || mk.maxBedC];          // (11 Dec) its capabilities, or that it waits
         put('small', text, p.waiting ? ['Waiting for its first connection', p.seriesName, (p.id === planned ? 'planned on ' : '') + p.volume.join(' × ') + ' mm'].filter(Boolean).join(' · ')
           : [p.model, p.volume.join(' × ') + ' mm', p.nozzle + ' mm nozzle', heat[0] ? '≤ ' + heat[0] + ' °C nozzle' : '', heat[1] ? '≤ ' + heat[1] + ' °C bed' : '',
-            (mk.materials || p.materials).join(', ')].filter(Boolean).join(' · '));
+            (p.materials || []).join(', ')].filter(Boolean).join(' · '));          // (16 Dec: its own materials, in the order set in its settings; never its maker's list)
         if (data.planningOnly) action(row, 'Use workshop printer', () => prefs(true, p.id));          // (the beds are on the planning bed below)
         if (data.manage) tool(row, 'Settings of ' + p.name, 'gear', b => openWorkshop(p.id, b));
       }
@@ -852,19 +1163,9 @@ export function mountWorkshop(host, options) {
     pick.focus();
   }
   function partForm(parent, row, dialog) {
-    const machine = selectedLayoutMachine(),
-      g = put('div', parent, null, 'shop-grid');
-    const sel = field(g, 'Include on bed', 'checkbox', row.selected),
-      proto = field(g, 'Prototype in filament', 'checkbox', row.prototype);
-    const ms = machine?.materials || [];
-    const mat = field(
-      g,
-      'Prototype filament',
-      '',
-      ms.includes(row.material) ? row.material : ms[0] || '',
-      ms,
-    );
-    mat.disabled = !proto.checked;
+    // (19 Dec) what it prints in is chosen on the printer page, its bed's Filament: kept here as it is
+    const g = put('div', parent, null, 'shop-grid');
+    const sel = field(g, 'Include on bed', 'checkbox', row.selected);
     const qty = field(g, 'Copies', 'number', row.qty);
     qty.min = 1;
     qty.max = 100;
@@ -878,15 +1179,14 @@ export function mountWorkshop(host, options) {
       '-X',
       '+X',
     ]);
-    function designSetupApplies() {
-      return !proto.checked || (row.fdm && mat.value === row.specified);
-    }
-    function updateFace() {
-      mat.disabled = !proto.checked;
-      face.value = designSetupApplies() ? row.designFace || '-Z' : 'auto';
-    }
-    proto.onchange = updateFace;
-    mat.onchange = updateFace;
+    // (19 Dec) a component that is not 3D printed as designed (another process, on hold, its filament not on this printer) prints as a
+    // prototype, at first in the printer's first material (its bed's Filament changes it); one that prints as designed keeps what its bed's
+    // Filament chose. (20 Dec, the final review) a layout that names no materials (a planning bed with its filaments unspecified) plans each
+    // part in its own: as designed there, and never a prototype without a material to print it in
+    const ms = selectedLayoutMachine()?.materials || [], stock = ms[0] || '';
+    const asDesigned = !!row.fdm && !row.hold && (!ms.length || ms.includes(row.specified));
+    const kept = !!row.prototype && !!row.material && (!ms.length || ms.includes(row.material));          // (one saved in no material: as designed again)
+    const proto = kept || (!asDesigned && !!stock), mat = kept ? row.material : proto ? stock : '';
     put(
       'p',
       parent,
@@ -908,11 +1208,11 @@ export function mountWorkshop(host, options) {
           part: row.id,
           choice: {
             selected: sel.checked,
-            prototype: proto.checked,
+            prototype: proto,
             qty: +qty.value,
             face: face.value,
             preset: preset.value,
-            material: mat.value,
+            material: mat,
           },
         });
         await refresh();
@@ -1624,7 +1924,7 @@ export function mountWorkshop(host, options) {
   function render() {
     if (disposed) return;          // (a closed panel never draws again: the page holds the panel that replaced it)
     const root = by('workspace');
-    if (mode === 'settings') { root.replaceChildren(); settings(root); }
+    if (mode === 'settings') { const back = holdFocus(root); root.replaceChildren(); settings(root); back(); }
     else if (mode === 'bom') { root.replaceChildren(); bom(root); }
     else {          // (13 Dec) the cards with who makes the chosen one, the method's list; its printers or suppliers' pop-up while it is open
       if (machinePage) { machinePage.update(); return; }          // (13 Dec: a printer's own page is open: it draws the plan as it is now)
@@ -1673,8 +1973,10 @@ export function mountWorkshop(host, options) {
     }
     const st = p ? printerStatus.get(p.id) : null, state = String(st?.state || '').toLowerCase(), busy = !!st?.connected && /^(printing|paused|pausing)$/.test(state);
     const job = busy ? (data?.jobs || []).find(j => 'oe-' + j.id + '.gcode' === st.file) : null, bedNo = job ? (data?.beds || []).findIndex(b => b.stamp === job.stamp) : -1;
+    // (20 Dec: slicing needs no printer) choosing what to print, the printer's state shows only while it prints (its page says it once there is
+    // something to print)
     const doing = !st ? '' : busy ? (state === 'printing' ? 'Printing' : 'Paused') + (job ? (bedNo >= 0 ? ' bed ' + (bedNo + 1) : ' a bed of this project') : ' a file from elsewhere') + ' · ' + Math.round(st.progress || 0) + ' %'
-      : st.connected ? 'Ready' : 'Offline';
+      : '';
     who.hidden = !(p && (n || busy));
     go.hidden = !(p && n) || busy;
     buy.hidden = !buyable; count.hidden = !sel.length;
@@ -1769,10 +2071,6 @@ export function mountWorkshop(host, options) {
     if (embedded && pid && mode !== 'bom' && mode !== 'settings' && attached.project?.pid === pid && attached.project.panel !== ui && window.BoardSettings?.dialog()) {
       adopt();          // (13 Dec) mounted again while Settings shows its project's lists (a delivery saved there): this panel draws them, with what changed,
       setTimeout(() => document.getElementById('set-panel-workshop')?.__redraw?.());          // once it has drawn itself (below)
-    }
-    if (pid && mode === 'printing') {                                 // (12 Dec) the filaments its beds use: a new printer starts with them
-      const used = [...new Set((d.rows || []).filter(r => isPrintPart(r) && (r.fdm || r.prototype) && r.material).map(r => r.material))];
-      projectFilaments = used.length ? used : d.planningPrinter?.materials || [];
     }
     if (pid && d.revision != null) rev = String(d.revision);
     if (options.onState) options.onState(d, methodList);          // (12 Dec: the methods too, for the BOM's model)

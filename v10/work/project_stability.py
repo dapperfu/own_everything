@@ -12,6 +12,8 @@ import numpy as np
 from OCP.gp import gp_Trsf
 import cad_history as cad
 from feature_cad import make
+import joint_model
+import kernel_log
 import project_positions
 import projects
 
@@ -91,7 +93,7 @@ def native_model(db,pid,revision):
     if not parts or any(not v.get('tip') for v in parts.values()) or (cad.review_folder(pid,rid)/'riding.json.gz').is_file():
         raise ValueError('The support check requires native solids in the selected operating position.')
     frames=cad.resolve(parts,list(parts))
-    return rid,doc,frames,{k:make(v) for k,v in frames.items()}
+    return rid,doc,frames,{k:make(v,part=k) for k,v in frames.items()}
 
 
 def solve(db,pid,data,model=None):
@@ -155,12 +157,13 @@ def solve(db,pid,data,model=None):
     return result
 
 
+@kernel_log.watched('stability check',project='pid',revision='data.revision')
 def run_checks(db,pid,data):
     model=native_model(db,pid,data.get('revision'))
     if 'poses' in data:
         if data['poses']!='all' or 'pose' in data:raise ValueError('Choose a single pose or poses="all".')
         rid,doc,_,_=model
-        poses=list(project_positions.stations(doc.get('adjustments',[]))) or ['riding']
+        poses=list(project_positions.stations(joint_model.axes(doc))) or ['riding']
     else:poses=[data.get('pose','riding')]
     # All checks are completed before receipts are published. A failing input never
     # returns a partial set of apparently verified operating positions.

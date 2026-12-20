@@ -25,7 +25,10 @@ AGENT_CHECKS = {"generator_queue", "project_workspace", "hook_tags", "hook_waiti
                 "pwa",          # (13 Dec: the builder installs as an app on a phone, a PWA; an installed app pairs with the code under the QR)
                 "new_project",          # (13 Dec: a new project from what is sent, named by the brief agent, renamed by the owner; Delete)
                 "quit_stops_agents",          # (15 Dec: quitting the builder stops its agents)
-                "start_lock"}          # (16 Dec: a start or RESTART during an agent's CAD step reads only, never waits on its write lock)
+                "start_lock",          # (16 Dec: a start or RESTART during an agent's CAD step reads only, never waits on its write lock)
+                "questions_skip", "owner_place",          # (16 Dec: Skip and answers in words from the question pop-up; where the owner is, only when it matters)
+                "joint_model",          # (18 Dec: joints read the earlier station axes alike, refuse what projects cannot take yet, pose as worked by hand)
+                "cura_settings"}          # (16 Dec: a Cura project's settings read, resolved and folded as Cura does; its materials from Cura's own data)
 CAD_CHECKS = [
     "project_brief", "project_import", "operating_positions", "field_of_view", "support_stability", "feature_timeline", "profile_dimensions", "sketch_pad", "component_instances", "component_removal",
     "dashboard_document", "project_cad", "cad_undo", "part_drawing", "conical_relief", "drawing_notes", "perimeter_dimensions", "closed_channels",
@@ -35,6 +38,21 @@ CAD_CHECKS = [
     "feature_3d", "cad_script", "drawing_3d", "project_render", "part_roles", "authored_guide", "quote_scope",
     "wiring_cad_ids",          # (12 Dec, NEXT 5.1: a kit's wiring parts are its CAD parts)
     "example_edition",          # (12 Dec, the release: the published edition holds only the public kit)
+    "playbook",          # the project agent's playbook: its modules load and stay true (check_playbook.py says what it proves)
+    "printer_materials", "print_tool_materials",          # (16 Dec: a printer's materials and settings, each slice from a profile made for it; the agent's same actions)
+    "board_joints",          # (18 Dec: the board's joints give its frames, and a person reaches only poses the clash check ran)
+    "project_joints",          # (18 Dec: projects save and serve joints; the earlier adjustments still save, as the same stations and signatures)
+    "requirements",          # (18 Dec: each requirement in numbers with the check that proves it; a stale or missing check never shows as met)
+    "stress_assembly",          # (18 Dec: a stress study of several touching parts, bonded where they touch, one material per part)
+    "stress_study",          # (18 Dec: the study form through the agent's static_study tool, its record and page fields; the old form still taken)
+    "stress_known_answers",          # (18 Dec: the stress study against textbook answers: beams, a bar, a plate with a hole, a thick tube, bonded blocks, self-weight)
+    "process_rules",          # manufacturing rules for 3D printing and CNC milling: known parts give known verdicts, and nothing unmeasured passes
+    "process_measuring",          # undercuts a side cutter reaches warn and closed-in surfaces fail; the milling size by material; one slow part holds up no other
+    "cad_engine",          # (every cache of what the kernel makes names the CadQuery and OCP versions: another engine never gets its shapes)
+    "exports",          # (a project's whole model and one part as STEP, STL, 3MF and GLB, read back by other readers)
+    "chat_view",          # (parts put on a message carry the view they were seen in, to the agent; its render draws that view as the page did)
+    "chat_view_words",          # (that render puts no words of its own on the screen, and names what it could not draw)
+    "kernel_log", "kernel_log_store", "kernel_log_hooks",          # (every CAD kernel failure is logged in this copy only, with its input; nothing is sent)
 ]
 BOARD_CHECKS = ["analysis_geometry", "assembly_sections", "assembly", "board_draft"]          # (10 Dec: board_draft needs the local CAD bundle and the published page of the same design)
 NOT_HERE = {          # (12 Dec) the Python checks this runner leaves out, and why; any other check_*.py in no list is named at the end of a run

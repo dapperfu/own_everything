@@ -11,6 +11,17 @@ from OCP.gp import gp_Vec
 # tessellation), not a collision: below a 0.1 mm cube. Real interference in these guides is orders of magnitude larger.
 GRAZE = 1e-3  # mm³
 
+
+def _kernel_log():
+    """The builder's local log of kernel failures (v10/work/kernel_log.py) where it can be imported: a wrong answer of the kernel that
+    leaves a proof unverified is recorded there. The proofs also run without it."""
+    try:
+        import kernel_log
+    except Exception:
+        return None
+    return kernel_log
+
+
 def cylinder_patches(face, direction, length):
     """Split at both silhouette generators before sweeping a cylindrical side."""
     surface=BRepAdaptor_Surface(face.wrapped)
@@ -31,9 +42,20 @@ def cylinder_patches(face, direction, length):
     origin=cq.Vector(cylinder.Location().XYZ())
     cutter=cq.Face.makePlane(basePnt=origin,dir=crosswise)
     try:patches=face.split(cutter).Faces()
-    except Exception:return None
-    if (not patches or any(not patch.isValid() or patch.geomType()!='CYLINDER' or changes_sign(patch) for patch in patches)
-            or not math.isclose(math.fsum(p.Area() for p in patches),face.Area(),rel_tol=1e-8,abs_tol=1e-8)):
+    except Exception as exc:
+        log=_kernel_log()
+        if log:log.record(exc,operation='other',kernel=True,shapes=dict(face=face,cutter=cutter))
+        return None
+    # A plane through the axis splits the face into whole faces of the same cylinder: no piece, a broken piece or lost area is the
+    # kernel's failure; a piece of another surface type, or one the split left uncut, is a face this sweep does not take.
+    problem=None if patches else 'null'
+    if not problem and any(not patch.isValid() for patch in patches):problem='invalid'
+    if not problem and any(patch.geomType()!='CYLINDER' or changes_sign(patch) for patch in patches):return None
+    if not problem and not math.isclose(math.fsum(p.Area() for p in patches),face.Area(),rel_tol=1e-8,abs_tol=1e-8):problem='invalid'
+    if problem:
+        log=_kernel_log()
+        if log:log.record(log.attach(log.geometry_failure('A face split by a plane gave no piece, a broken piece or another area.','other',problem),
+                                     shapes=dict(face=face,cutter=cutter)))
         return None
     return patches
 
@@ -64,6 +86,11 @@ def boundary_sweep(shape, offset):
         prism=cq.Shape.cast(BRepPrimAPI_MakePrism(face.wrapped,gp_Vec(*offset)).Shape())
         volume=prism.Volume()
         if not math.isfinite(volume) or abs(volume)<1e-9 or not prism.isValid():
+            if not math.isfinite(volume) or not prism.isValid():          # (a face moved across itself: a broken prism is the kernel's)
+                log=_kernel_log()
+                if log:log.record(log.attach(log.geometry_failure('The prism of a moved face is not a valid solid.','extrude',
+                                                                  'not finite' if not math.isfinite(volume) else 'invalid'),
+                                             shapes=dict(face=face),inputs=dict(offset=list(offset))))
             return None
         if volume<0:
             prism=cq.Shape.cast(prism.wrapped.Reversed())
@@ -88,15 +115,25 @@ def distance_proof(a, b, offset, max_intervals=512):
         moved=a.translate(tuple(center*x for x in offset))
         distance=BRepExtrema_DistShapeShape(moved.wrapped,b.wrapped)
         distance.Perform()
-        if not distance.IsDone() or not distance.NbSolution():return {'status':'unverified'}
+        given=dict(shapes=dict(moving=moved,obstacle=b),inputs=dict(offset=list(offset),atFraction=center))
+        if not distance.IsDone() or not distance.NbSolution():          # (two solids always have a distance: none is the kernel's failure)
+            log=_kernel_log()
+            if log:log.record(log.attach(log.geometry_failure('The distance between two solids was not found.','other','not done'),**given))
+            return {'status':'unverified'}
         gap=distance.Value()
-        if not math.isfinite(gap):return {'status':'unverified'}
+        if not math.isfinite(gap):
+            log=_kernel_log()
+            if log:log.record(log.attach(log.geometry_failure('The distance between two solids is not a finite number.','other','not finite'),**given))
+            return {'status':'unverified'}
         radius=(hi-lo)*length/2
         if gap>radius+1e-6:continue
         if gap<=1e-6:
             common=moved.intersect(b)
             volume=sum(s.Volume() for s in common.Solids())
-            if not math.isfinite(volume):return {'status':'unverified'}
+            if not math.isfinite(volume):
+                log=_kernel_log()
+                if log:log.record(log.attach(log.geometry_failure('The common of two placed solids has no finite volume.','boolean common','not finite'),**given))
+                return {'status':'unverified'}
             if volume>1e-7:return dict(status='interference',atFraction=center,volumeMm3=volume)          # (distance proofs: any overlap; grazing is judged on the swept prisms)
         if radius<=1e-5:return {'status':'unverified'}
         pending.extend(((center,hi),(lo,center)))
@@ -132,7 +169,11 @@ def path_proof(a, b, offset, cache, a_key, b_key):
                    getattr(box,d+'max')+1e-7<getattr(bounds,d+'min') for d in 'xyz'):
                 continue
             volume=prism.intersect(other).Volume()
-            if not math.isfinite(volume):return {'status':'unverified'}
+            if not math.isfinite(volume):
+                log=_kernel_log()
+                if log:log.record(log.attach(log.geometry_failure('The common of two placed solids has no finite volume.','boolean common','not finite'),
+                                             shapes=dict(prism=prism,obstacle=other),inputs=dict(offset=list(delta))))
+                return {'status':'unverified'}
             if abs(volume)>GRAZE:return {'status':'interference'}
         return {'status':'clear'}
     return distance_proof(a,b,offset)

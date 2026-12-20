@@ -436,7 +436,7 @@ const tests = [
     await page.until(`!document.querySelector('dialog.mfg-dialog[open]')`, 'applied and closed', 30000);
     const after = await fetchJSON(api(TRAY) + 'state');
     assert.equal(after.rows.find(r => r.id === 'slim-fc').qty, 2, 'two copies saved');
-    assert.ok(await js(`/×2/.test(document.querySelector('#print-parts tr.mfg-row:has(button[data-part="slim-fc"]) .mfg-meta').textContent)`), 'the row says ×2');
+    await page.until(`document.querySelector('#print-parts tr.mfg-row:has(button[data-part="slim-fc"]) .mfg-qty')?.textContent==='2'`, 'the row says ×2 (20 Dec: its ×n, once)', 15000);
     const back = await post(TRAY, 'part', { version: after.partVersion, part: 'slim-fc', choice: { selected: row.selected, prototype: row.prototype, qty: row.qty, face: row.face, preset: row.preset, material: row.material || '' } });
     assert.equal(back.status, 200, 'put back: ' + JSON.stringify(back.body));
   }],

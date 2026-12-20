@@ -3,6 +3,8 @@ import itertools
 import math
 import re
 
+import joint_model
+
 ID = re.compile(r'^[a-z][a-z0-9_-]{0,39}$')
 REF = 'riding'  # The existing URL for the authored assembly.
 IDENTITY = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
@@ -85,7 +87,7 @@ def movement(axis,value):
 
 def transforms(doc,pose):
     if pose==REF:return {}
-    axes=doc.get('adjustments',[])
+    axes=joint_model.axes(doc)          # (a revision's joints, or its earlier adjustments: the same station records)
     values=stations(axes).get(pose)
     if values is None:raise ValueError('This revision has no requested operating position.')
     parts=doc['parts'];parents={k:(p.get('placement') or {}).get('parent') for k,p in parts.items()};result={}

@@ -21,7 +21,7 @@ const seed = JSON.parse(await readFile(seedFile, 'utf8'));
 const chrome = chromeBin();          // (12 Dec: ux_cdp.chromeBin, Chromium on Linux too)          // (12 Dec: as the other checks: google-chrome elsewhere)
 const shots = process.env.UI_SCREENSHOTS; if (shots) await mkdir(shots, { recursive: true });
 const profile = await mkdtemp(join(tmpdir(), 'questions-ui-'));
-const child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check',
+const child = spawn(chrome, ['--headless=new', '--mute-audio', '--disable-audio-output', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check',
   '--disable-background-networking', '--disable-component-update', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const errors = [], passed = [];

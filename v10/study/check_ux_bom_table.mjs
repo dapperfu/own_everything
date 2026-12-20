@@ -59,6 +59,15 @@
 //    (marked), the dock's title names it and its list is that method's.
 // T22 The overview: what one unit costs is the table's total (for All components and for a method, and still the whole unit while Find hides rows);
 //    the delivery line and what is still needed agree with the rows; no paragraph.
+// (20 Dec) One calm line per component: its name, how many (×n), how it is had (an icon),
+// its price where it has one (≈ an estimate), its status (a dot; its words on hover and for screen readers). Its spec or maker, who makes or sells it
+// and from where (every shop of its line), what it costs and why, its files: under its name when its row is open (the one row chosen, or a click on
+// a line with no part of its own). The headings are for screen readers only; no groups by default (Group by None, then Section, Method, Region with
+// their subtotals behind the sliders icon); the total once, the overview's (the foot shows for the rows Find or the status filter shows, or under
+// groups); the conversion said only when a price was converted; by name when there are no groups; the same line from a desk to a phone (its name
+// whole on the first line there). So: T2 (one line per row, the details closed, no blocks, no foot), T3 and T13 (what an open row says), T4, T7, T11,
+// T19, T20 (Group by None by default and put back), T5 and T22 (the foot for the rows shown), T8 (a method's foot), T9 (the phone's rows), T10 (the
+// columns that show).
 import assert from 'node:assert/strict';
 import { inflateRawSync } from 'node:zlib';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -102,12 +111,14 @@ const table = () => js(`(()=>{const rows=[...document.querySelectorAll('#print-p
     rows:rows.map(r=>({key:r.dataset.key,ids:JSON.parse(r.querySelector('button[data-members]')?.dataset.members||'[]'),name:r.querySelector('.mfg-name')?.textContent,
       total:r.dataset.total==null?null:+r.dataset.total,shown:!r.hidden && !r.classList.contains('pg-out'),how:r.querySelector('.mfg-how')?.textContent,chip:r.querySelector('.pg-chip')?.textContent,
       cells:[...r.children].map(c=>c.textContent.replace(/\\s+/g,' ').trim())})),
-    groups:[...document.querySelectorAll('#print-parts tbody')].filter(b=>!b.hidden).map(b=>({name:b.querySelector('.mfg-gname')?.textContent,sub:num(b.querySelector('.mfg-grouprow .mfg-sub')?.textContent),
+    groups:[...document.querySelectorAll('#print-parts tbody')].filter(b=>!b.hidden && b.querySelector('.mfg-grouprow')).map(b=>({name:b.querySelector('.mfg-gname')?.textContent,sub:num(b.querySelector('.mfg-grouprow .mfg-sub')?.textContent),
       subText:b.querySelector('.mfg-grouprow .mfg-sub')?.textContent,priced:[...b.querySelectorAll('tr.mfg-row')].some(r=>!r.hidden && !r.classList.contains('pg-out') && r.dataset.priced==='1'),
       rows:[...b.querySelectorAll('tr.mfg-row')].filter(r=>!r.hidden && !r.classList.contains('pg-out')).map(r=>r.dataset.total==null?0:+r.dataset.total),
       toPrice:[...b.querySelectorAll('tr.mfg-row')].filter(r=>!r.hidden && !r.classList.contains('pg-out') && r.dataset.priced!=='1').length})),
     footText:document.querySelector('#print-parts tfoot .mfg-sub')?.textContent,estimated:[...document.querySelectorAll('#print-parts tr.mfg-row[data-estimate]')].filter(r=>r.dataset.total!=null).length,
     foot:document.querySelector('#print-parts tfoot .mfg-gname')?.textContent,footSum:num(document.querySelector('#print-parts tfoot .mfg-sub')?.textContent),
+    footShown:!!document.querySelector('#print-parts tfoot')?.getClientRects().length,blocks:document.querySelectorAll('#print-parts .mfg-grouprow').length,
+    rowSum:rows.filter(r=>!r.hidden && !r.classList.contains('pg-out')).reduce((s,r)=>s+(+r.dataset.total||0),0),
     big:num(document.querySelector('#ws-manufacturing .mfg-ov [data-k=cost] b')?.textContent),bigText:document.querySelector('#ws-manufacturing .mfg-ov [data-k=cost] b')?.textContent,note:document.querySelector('#print-parts .mfg-cur')?.textContent,
     currency:document.getElementById('print-parts').dataset.currency,count:document.querySelector('#ws-manufacturing .mfg-card[aria-selected=true]')?.dataset.count};})()`);
 const near = (a, b, what) => assert.ok(Math.abs(a - b) <= 0.011, what + ': ' + a + ' vs ' + b);
@@ -159,12 +170,13 @@ const tests = [
     await js(`location.hash='ws=bom'`);
     await page.until(`document.getElementById('manufacturing-panel').dataset.method==='all' && ${BOM}`, 'a hash change to #ws=bom: All components', 60000);
   }],
-  ['T2 All components is one table with the BOM\'s columns; every component once; section rows with subtotals; the foot = the rows = the number above', async () => {
+  ['T2 All components is one calm list: a line per component (its name, ×n, an icon, its price, a dot), every component once, by name, no blocks; the total once, the overview\'s', async () => {
     await desk();
     for (const id of [BOARD, CAM, KART]) {
       await open(id);
+      if (await grouped() !== 'none') await viewSet('group', 'none');
       const t = await table();
-      assert.deepEqual(t.heads, ['Component', 'Qty', 'Source', 'Unit', 'Total', 'Status'], id + ': the columns');
+      assert.deepEqual(t.heads, ['Component', 'Qty', 'Source', 'Unit', 'Total', 'Status'], id + ': the columns (their headings for screen readers)');
       // (13 Dec: the components in the split screen) one table, the dock's; none on the left
       assert.deepEqual(await js(`[document.querySelectorAll('#mfg-dock table').length,document.querySelectorAll('#ws-manufacturing table').length]`), [1, 0], id + ': one table, in the COMPONENTS dock');
       const ids = t.rows.flatMap(r => r.ids);
@@ -172,31 +184,40 @@ const tests = [
       const want = await js(`(()=>{const vp=BoardViewer.viewpoint();return BoardViewer.parts.filter(p=>p.role!=='reference' && !p.reviewSource && !(p.kit && vp.kit && p.kit!==vp.kit) && !(p.rear && vp.rear && p.rear!==vp.rear)).map(p=>p.id);})()`);
       assert.deepEqual([...ids].sort(), [...want].sort(), id + ': the rows hold every component shown, made or bought (' + ids.length + ')');
       assert.equal(t.count, String(t.rows.length), id + ': All components\' card counts the rows');
+      // (20 Dec) no blocks: no group rows, the rows by name; no foot under the list: the total is the overview's, once
+      assert.equal(t.blocks, 0, id + ': no blocks');
+      assert.equal(t.footShown, false, id + ': no foot under the list');
+      const names = t.rows.map(r => r.name), byName = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+      assert.deepEqual(names, [...names].sort((a, b) => byName.compare(a || '', b || '')), id + ': the rows by name');
       const nothing = (rows, toPrice) => !rows.some(v => v > 0) && (toPrice > 0 || !rows.length);          // (the page's one rule: mfg-table.js, bom_xlsx.py)
-      for (const g of t.groups) {
-        if (nothing(g.rows, g.toPrice)) assert.equal(g.subText, '—', id + ' ' + g.name + ': nothing costs and ' + g.toPrice + ' to price: "—", never a total of nothing');
-        else near(g.sub, g.rows.reduce((s, v) => s + v, 0), id + ' ' + g.name + ' subtotal');
-        if (!g.priced) assert.equal(g.subText, '—', id + ' ' + g.name + ': nothing priced in it reads "—", never a total of nothing');
-      }
-      const sum = t.rows.reduce((s, r) => s + (r.total || 0), 0), toPrice = t.groups.reduce((s, g) => s + g.toPrice, 0);
-      if (nothing(t.rows.map(r => r.total || 0), toPrice)) {
-        assert.equal(t.footText, '—', id + ': the foot of a unit with nothing priced reads "—"');
-        assert.equal(t.bigText, 'No prices yet', id + ': and the overview\'s cost says so');
-      } else {
-        near(t.footSum, sum, id + ': the foot');
-        assert.notEqual(t.bigText, 'No prices yet', id + ': priced lines: their total in the overview');
-        near(t.big, sum, id + ': the overview\'s cost');
-      }
-      assert.equal(t.foot, 'Total · one unit');
-      assert.ok(t.groups.length >= 1 && t.groups.every(g => g.name), id + ': a header row per section');
-      assert.ok(/^Prices in [A-Z]{3}\./.test(t.note), id + ': the currency said: ' + t.note);
+      const toPrice = await js(`[...document.querySelectorAll('#print-parts tr.mfg-row')].filter(r=>r.dataset.priced!=='1').length`);
+      if (nothing(t.rows.map(r => r.total || 0), toPrice)) assert.equal(t.bigText, 'No prices yet', id + ': nothing priced: the overview\'s cost says so');
+      else { assert.notEqual(t.bigText, 'No prices yet', id + ': priced lines: their total in the overview'); near(t.big, t.rowSum, id + ': the overview\'s cost is the rows\''); }
+      // a calm line: the headings for screen readers only; each closed row one line, nothing open before a row is chosen; beside the name only
+      // numbers and an icon (×n, its price where it has one) and the status's dot (its words hidden)
+      const look = await js(`(()=>{const rows=[...document.querySelectorAll('#print-parts tr.mfg-row')].filter(r=>!r.hidden).slice(0,80),thin=e=>e.getBoundingClientRect().width<=1;
+        return {heads:[...document.querySelectorAll('#print-parts thead th .mfg-vh')].length===6 && [...document.querySelectorAll('#print-parts thead th .mfg-vh')].every(thin),
+          tall:rows.filter(r=>r.getBoundingClientRect().height>40).map(r=>r.querySelector('.mfg-name').textContent).slice(0,3),
+          open:rows.filter(r=>r.querySelector('.mfg-more')?.getClientRects().length).length,
+          words:rows.map(r=>[r.querySelector('.mfg-qty').innerText,r.querySelector('.mfg-total').innerText].join(' ')).filter(s=>/[A-Za-z]{2,}/.test(s.replace(/\\b[A-Z]{3}\\b/,''))).slice(0,3),
+          how:rows.every(r=>r.querySelector('.mfg-src svg') && thin(r.querySelector('.mfg-src .mfg-vh'))),
+          dots:rows.filter(r=>r.querySelector('.pg-chip')).every(r=>parseFloat(getComputedStyle(r.querySelector('.pg-chip')).fontSize)===0)};})()`);
+      assert.ok(look.heads, id + ': the headings for screen readers only');
+      assert.deepEqual(look.tall, [], id + ': each closed row one line');
+      assert.equal(look.open, 0, id + ': nothing open before a row is chosen');
+      assert.deepEqual(look.words, [], id + ': beside the names, numbers only');
+      assert.ok(look.how, id + ': how each is had, an icon (its words for screen readers)');
+      assert.ok(look.dots, id + ': each status a dot (its words on hover and for screen readers)');
+      assert.ok(!t.note || /^Prices in [A-Z]{3}\. .* converted at /.test(t.note), id + ': the conversion said only when a price was converted: ' + t.note);
       const bought = t.rows.filter(r => r.how === 'Bought').length;
       if (id === CAM) assert.ok(bought >= 5, 'the camera mount\'s bought parts are in the table: ' + bought);
-      console.log('  ' + id + ': ' + t.rows.length + ' lines, ' + t.groups.length + ' sections, ' + t.bigText + ' (' + bought + ' bought)');
+      console.log('  ' + id + ': ' + t.rows.length + ' lines, ' + t.bigText + ' (' + bought + ' bought)');
       await page.shot('t2-' + id);
       const plan = `[...document.querySelectorAll('#print-parts .mfg-files button')].find(b=>/^(Cut plan|Cut list)$/.test(b.textContent))`;
-      if (await js(`!!(${plan})`)) {          // (a sheet's cutting diagrams open from its row in Materials to buy: the panel keeps one list)
-        await js(`(${plan}).id='uxplan'`); await press('#uxplan', 'the cut plan');
+      if (await js(`!!(${plan})`)) {          // (a sheet's cutting diagrams open from its row in Materials to buy: the panel keeps one list; 20 Dec: its row open)
+        await js(`(${plan}).id='uxplan';(${plan}).closest('tr').querySelector('.mfg-qty').id='uxplanrow'`); await press('#uxplanrow', 'its row');
+        await page.until(`document.getElementById('uxplan').getClientRects().length`, 'its row open, its cut plan in it', 10000);
+        await press('#uxplan', 'the cut plan');
         await page.until(`document.querySelector('dialog.mfg-dialog[open] :is(svg,p)')`, 'the cut plan in a pop-up', 15000);
         assert.ok(await js(`document.querySelector('dialog.mfg-dialog[open]').matches(':modal')`), 'modal');
         await key('Escape'); await page.until(`!document.querySelector('dialog.mfg-dialog[open]') && document.activeElement?.id==='uxplan'`, 'closed, the focus back on its button', 15000);
@@ -228,8 +249,15 @@ const tests = [
       .map(r=>({name:r.querySelector('.mfg-name').textContent,from:r.querySelector('.mfg-from')?.textContent,est:r.dataset.estimate}))`);
     assert.ok(other.length > 0 && other.every(r => r.from === 'PCBWay quote' && r.est === '1'), 'rows priced by PCBWay\'s quote under another supplier say so: ' + JSON.stringify(other.slice(0, 3)));
     assert.ok(t.estimated > 0, 'those rows are marked as estimated (' + t.estimated + ')');          // (13 Dec: no count line above the table: the least text possible)
-    const inLine = await js(`[...document.querySelectorAll('#print-parts tr.mfg-row')].filter(r=>/^IN LINE\\b/.test(r.querySelector('.mfg-meta')?.textContent||'')).map(r=>r.querySelector('.mfg-total').textContent)`);
-    assert.ok(inLine.length > 0 && inLine.every(x => x === 'in line'), 'an order line bought in another line reads "in line", never 0.00: ' + JSON.stringify(inLine));
+    // (20 Dec) on its line its price with ≈; open, whose quote it is
+    const est = await js(`(()=>{const r=[...document.querySelectorAll('#print-parts tr.mfg-row')].find(r=>r.querySelector('.mfg-from') && r.querySelector('button[data-members]'));r.scrollIntoView({block:'center'});
+      r.querySelector('.mfg-qty').id='uxestrow';return {mark:getComputedStyle(r.querySelector('.mfg-total'),'::before').content,name:r.querySelector('.mfg-name').textContent};})()`);
+    assert.ok(/≈/.test(est.mark), 'an estimate\'s price reads ≈: ' + JSON.stringify(est));
+    await press('#uxestrow', est.name);
+    await page.until(`document.querySelector('#print-parts tr.mfg-row.is-open .mfg-from')?.getClientRects().length`, 'its row open: whose quote it is', 10000);
+    await key('Escape');
+    const inLine = await js(`[...document.querySelectorAll('#print-parts tr.mfg-row')].filter(r=>/^IN LINE\\b/.test(r.querySelector('.mfg-meta')?.textContent||'')).map(r=>[r.querySelector('.mfg-total').textContent,r.querySelector('.mfg-more .mfg-word')?.textContent].join('|'))`);
+    assert.ok(inLine.length > 0 && inLine.every(x => x === '|in line'), 'an order line bought in another line: no price of 0.00 on its line, "in line" when open: ' + JSON.stringify(inLine));
     console.log('  the board: ' + t.bigText + ' = €' + R.eur.toFixed(2) + ' bought + $' + R.usd.toFixed(2) + ' made at ' + d.rates.perEUR.USD + (quoted.length ? ' + €' + quotedEUR.toFixed(2) + ' quoted (' + quoted.length + ' rows)' : '') +
       '; ' + other.length + ' rows priced by PCBWay under another supplier, ' + t.estimated + ' estimated; ' + inLine.length + ' in line');
     const charger = t.rows.find(r => r.name === 'Personal battery charger (10S)');
@@ -280,25 +308,36 @@ const tests = [
     await viewSet('group', 'section');
     back = await table();
     assert.deepEqual(back.groups.map(x => x.name), before.groups.map(x => x.name), 'Section after a reload');
+    // (20 Dec) None again: one list, no blocks, the same total in the overview
+    await viewSet('group', 'none');
+    back = await table();
+    assert.ok(back.blocks === 0 && !back.footShown, 'Group by None: no blocks, no foot');
+    near(back.big, before.footSum, 'None: the overview\'s total is the same');
   }],
-  ['T5 Find and the status filter: the subtotals and the foot count the rows shown; cleared, the unit\'s total again', async () => {
+  ['T5 Find and the status filter: a foot for the rows shown, their total (and each subtotal under groups); cleared, no foot: the unit\'s total is the overview\'s', async () => {
     await open(BOARD);
     const all = await table();
+    assert.ok(!all.footShown && all.blocks === 0, 'one list, no foot before Find');
     await press('#q', 'Find'); await page.type('screw'); await W(1500);
     let t = await table();
     const shown = t.rows.filter(r => r.shown);
     assert.ok(shown.length > 0 && shown.length < t.rows.length, 'Find shows some rows: ' + shown.length);
-    assert.equal(t.foot, 'Total · shown');
+    assert.ok(t.footShown, 'Find: the foot shows'); assert.equal(t.foot, 'Total · shown');
     near(t.footSum, shown.reduce((s, r) => s + (r.total || 0), 0), 'the foot: the rows shown');
+    near(t.big, all.big, 'the overview keeps the whole unit\'s');
+    await viewSet('group', 'section');          // (under groups each subtotal counts the rows shown too)
+    t = await table();
+    assert.ok(t.groups.length > 0, 'Find under Section: its groups');
     for (const g of t.groups) near(g.sub, g.rows.reduce((s, v) => s + v, 0), 'Find: ' + g.name);
+    await viewSet('group', 'none');
     await js(`(()=>{const q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));})()`); await W(1200);
-    t = await table(); near(t.footSum, all.footSum, 'Find cleared'); assert.equal(t.foot, 'Total · one unit');
+    t = await table(); assert.ok(!t.footShown, 'Find cleared: no foot'); near(t.rowSum, all.rowSum, 'Find cleared: every row');
     await viewSet('status', 'stock');          // (13 Dec: the sliders' Status dropdown)
     t = await table();
     assert.ok(t.rows.filter(r => r.shown).length > 0 && t.rows.filter(r => r.shown).every(r => r.chip === 'In stock'), 'In stock rows only');
-    assert.equal(t.foot, 'Total · shown');
+    assert.ok(t.footShown, 'the status filter: the foot shows'); assert.equal(t.foot, 'Total · shown');
     await viewSet('status', '');
-    t = await table(); near(t.footSum, all.footSum, 'all rows again'); assert.equal(t.foot, 'Total · one unit');
+    t = await table(); assert.ok(!t.footShown, 'all rows again: no foot'); near(t.rowSum, all.rowSum, 'all rows again');
   }],
   ['T6 a click on a row\'s Total chooses its parts, Cmd adds a row; right-click is the component menu; a bought part chosen shows solid among the ghosts', async () => {
     await open(CAM);
@@ -350,6 +389,7 @@ const tests = [
     for (const id of ['laser', 'printing']) { await press('#method-tab-' + id, id); await page.until(`document.getElementById('manufacturing-panel').dataset.method===${JSON.stringify(id)}`, id, 30000);
       assert.ok(await js(`!!document.querySelector('#mfg-dock #mfg-xlsx[href][download]')`), id + ': Download is there too'); }
     await page.shot('t7-download-in-the-title');
+    await viewSet('group', 'none');          // (20 Dec: the default again)
   }],
   ['T8 a method card: its components in the same table, one row per CAD instance, its chip and tool; the method\'s Subtotal; its suppliers under its card, their settings in Settings at Workshop', async () => {
     await open(BOARD); await press('#method-tab-laser', 'Laser cutting');
@@ -361,6 +401,8 @@ const tests = [
     assert.ok(t.rows.every(r => r.ids.length === 1), 'one row per CAD instance');
     assert.equal(t.foot, 'Subtotal');
     near(t.footSum, t.rows.reduce((s, r) => s + (r.total || 0), 0), 'the method\'s subtotal');
+    assert.ok(!t.footShown && t.blocks === 0, 'one list, its subtotal the overview\'s (no foot, no blocks)');
+    near(t.big, t.rowSum, 'the overview: the method\'s subtotal');
     assert.ok(await js(`[...document.querySelectorAll('#print-parts tr.mfg-row')].every(r=>r.querySelector('.pg-cell .pg-chip') && r.querySelector('.mfg-tools .mfg-tool'))`), 'a chip and a tool on each row');
     assert.equal(await js(`document.getElementById('print-title').textContent`), 'Components · Laser cutting', 'the dock\'s title names the method');
     // (13 Dec: every setting in Settings) the Suppliers title's settings icon opens Settings at Workshop, Laser cutting
@@ -374,9 +416,9 @@ const tests = [
     await desk(); await open(BOARD, 'ws=manufacturing', 'dark');
     const lum = `s=>{const m=s.match(/\\d+(\\.\\d+)?/g).map(Number);return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;}`;
     const c = await js(`(()=>{const lum=${lum},g=s=>getComputedStyle(document.querySelector(s));return {bg:lum(g('#print-parts tr.mfg-row>td').backgroundColor),name:lum(g('#print-parts .mfg-name').color),
-      head:lum(g('#print-parts thead th').color),total:lum(g('#ws-manufacturing .mfg-ov [data-k=cost] b').color),group:lum(g('#print-parts .mfg-grouprow .mfg-gname').color),
-      dock:lum(g('#mfg-dock').backgroundColor),title:lum(g('#print-title').color),card:lum(g('#ws-manufacturing .mfg-card').color)};})()`);
-    assert.ok(c.bg < 0.1 && c.dock < 0.1 && c.name > 0.6 && c.total > 0.6 && c.group > 0.6 && c.title > 0.6 && c.card > 0.6 && c.head > 0.35, 'light on dark: ' + JSON.stringify(c));
+      head:lum(g('#print-parts thead th').color),total:lum(g('#ws-manufacturing .mfg-ov [data-k=cost] b').color),price:lum(g('#print-parts tr.mfg-row .mfg-total').color),
+      how:lum(g('#print-parts tr.mfg-row .mfg-how').color),dock:lum(g('#mfg-dock').backgroundColor),title:lum(g('#print-title').color),card:lum(g('#ws-manufacturing .mfg-card').color)};})()`);
+    assert.ok(c.bg < 0.1 && c.dock < 0.1 && c.name > 0.6 && c.total > 0.6 && c.price > 0.6 && c.how > 0.35 && c.title > 0.6 && c.card > 0.6 && c.head > 0.35, 'light on dark: ' + JSON.stringify(c));
     await page.shot('t9-board-dark');
     // (13 Dec, the layout on a phone: the methods, the overview, then the components, stacked in the panel; no sideways scroll)
     await desk(390, 844);
@@ -387,13 +429,19 @@ const tests = [
       const m = await js(`(()=>{const p=document.getElementById('tree'),r=document.querySelector('#print-parts tr.mfg-row'),pr=p.getBoundingClientRect();
         const over=[...p.querySelectorAll('*')].filter(e=>e.getClientRects().length && e.getBoundingClientRect().width && e.getBoundingClientRect().right>pr.right+1).map(e=>e.tagName+'.'+e.className).slice(0,5);
         const top=s=>document.querySelector(s).getBoundingClientRect().top;
-        return {page:document.documentElement.scrollWidth-innerWidth,panel:p.scrollWidth-p.clientWidth,over,card:getComputedStyle(r).display,head:getComputedStyle(document.querySelector('#print-parts thead')).display,
+        const b=s=>r.querySelector(s).getBoundingClientRect(),list=document.getElementById('print-parts').getBoundingClientRect();
+        return {page:document.documentElement.scrollWidth-innerWidth,panel:p.scrollWidth-p.clientWidth,over,card:getComputedStyle(r).display,
+          heads:[...document.querySelectorAll('#print-parts thead th')].filter(t=>t.getClientRects().length).length,wide:list.width>=pr.width-40,
+          name:b('th').width/list.width,under:b('.mfg-qty').top>=b('.mfg-name').bottom-1 && b('.mfg-total').top>=b('.mfg-name').bottom-1,
           order:top('#ws-manufacturing .mfg-methods')<top('#manufacturing-panel') && top('#manufacturing-panel')<top('#mfg-dock'),download:document.getElementById('mfg-xlsx').getBoundingClientRect().right<=pr.right+1};})()`);
       assert.ok(m.order, id + ': the methods, the overview, then the components');
       assert.ok(m.page <= 0 && m.panel <= 1, id + ': no sideways scroll ' + JSON.stringify(m));
       assert.deepEqual(m.over, [], id + ': nothing sticks out');
       assert.ok(m.download, id + ': Download in view at the right of the COMPONENTS title');
-      assert.equal(m.card, 'grid', id + ': each row a card'); assert.equal(m.head, 'none');
+      // (20 Dec) the list the panel's width; each row its name on the first line, whole width, its numbers under it; the header its box only
+      assert.ok(m.wide, id + ': the list the panel\'s width ' + JSON.stringify(m));
+      assert.equal(m.card, 'grid', id + ': each row two short lines'); assert.ok(m.name > 0.8 && m.under, id + ': its name the whole width, its numbers under it ' + JSON.stringify(m));
+      assert.equal(m.heads, 1, id + ': the header row: the box that selects them all');
       await page.shot('t9-phone-' + id);
       await js(`document.getElementById('tree').scrollTop=document.getElementById('mfg-dock').offsetTop`); await W(300); await page.shot('t9-phone-' + id + '-components');
     }
@@ -410,7 +458,8 @@ const tests = [
       return {thead:getComputedStyle(t.tHead).display,row:getComputedStyle(t.querySelector('tbody tr.mfg-row')).display,heads,rows,panel:document.getElementById('tree').getBoundingClientRect().width,
         view:document.getElementById('cv').getBoundingClientRect().width};})()`);
     const under = (l, what) => {          // every visible cell starts at its heading's left edge (a heading per column; the name's column holds the status)
-      const by = { 'num mfg-qty': 'Qty', 'mfg-src': 'Source', 'num mfg-unit': 'Unit', 'num mfg-total': 'Total', 'pg-cell': 'Status', 'mfg-tools': 'Actions' };
+      const BY = { 'mfg-qty': 'Qty', 'mfg-src': 'Source', 'mfg-unit': 'Unit', 'mfg-total': 'Total', 'pg-cell': 'Status', 'mfg-tools': 'Actions' };
+      const by = Object.fromEntries(l.rows.flatMap(r => r.cells).map(c => [c.cls, BY[c.cls.split(/\s+/).find(k => BY[k])]]));          // (a cell's class: 'num mfg-total mfg-est' too)
       for (const r of l.rows) for (const c of r.cells) {
         const h = l.heads.find(x => x.name === (by[c.cls] || 'Component') || (by[c.cls] === 'Actions' && /mfg-toolcol/.test(x.cls)));
         if (c.cls === 'pg-cell' && !l.heads.some(x => x.name === 'Status')) {          // (the status under the name: in the Component column, below the name)
@@ -421,7 +470,8 @@ const tests = [
         assert.ok(h && Math.abs(c.left - h.left) <= 1.5, what + ': ' + c.cls + ' under its heading ' + JSON.stringify({ c, h }));
       }
     };
-    const six = ['Component', 'Qty', 'Source', 'Unit', 'Total', 'Status'], widths = [[1280, 800, six], [1366, 768, six], [1440, 900, six], [1920, 1080, six]];
+    // (20 Dec: the unit price in the open row) the columns that show: the name, ×n, how it is had, its price, its status
+    const six = ['Component', 'Qty', 'Source', 'Total', 'Status'], widths = [[1280, 800, six], [1366, 768, six], [1440, 900, six], [1920, 1080, six]];
     for (const [w, h, cols] of widths) {
       await desk(w, h); await open(BOARD);
       if (!(await js(`document.getElementById('side').classList.contains('folded')`))) await press('#sfold', 'the right panel folded (its default)');
@@ -437,13 +487,13 @@ const tests = [
     await desk(1280, 800); await open(BOARD); await press('#method-tab-laser', 'Laser cutting');
     await page.until(`document.getElementById('manufacturing-panel').dataset.method==='laser' && document.querySelector('#print-parts tr.mfg-row .mfg-tool')`, 'the laser rows', 90000);
     const m = await layout();
-    assert.notEqual(m.thead, 'none'); assert.deepEqual(m.heads.map(x => x.name), [...six, 'Actions'], 'a method at 1280 px: its headings');
+    assert.notEqual(m.thead, 'none'); assert.deepEqual(m.heads.map(x => x.name), ['Component', 'Qty', 'Total', 'Status', 'Actions'], 'a method at 1280 px: its headings (its method is the title\'s)');
     assert.ok(m.heads[0].width >= 160, 'a method at 1280 px: the Component column ' + Math.round(m.heads[0].width) + ' px');
     under(m, 'a method at 1280 px');
     await page.shot('t10-1280-laser');
     await desk();
   }],
-  ['T11 the page opened from a file: All components from its own rows, in euros at the rates in the page, grouped and totalled; no Status column, no Excel file', async () => {
+  ['T11 the page opened from a file: All components from its own rows, in euros at the rates in the page, totalled, grouped on demand; no Status column, no Excel file', async () => {
     // (12 Dec, the checker: build8.py's one offline file lost its BOM) the board's page as the dashboard serves it, saved and opened from the disk
     const dir = await mkdtemp(join(tmpdir(), 'ux-bom-file-')), file = join(dir, 'board.html');
     try {
@@ -465,7 +515,8 @@ const tests = [
         const free=R.lines.filter((l,i)=>l.qty>0 && !Object.values(pi).some(e=>e.l===i)).reduce((s,l)=>s+(+l.cost||0),0);
         return {usd,eur:[...lines].reduce((s,i)=>s+(+R.lines[i].cost||0),0)+free};})()`);
       near(t.big, R.eur + R.usd / rate, 'the unit total from the file: its bought lines and its USD quote converted');
-      near(t.footSum, t.rows.reduce((s, x) => s + (x.total || 0), 0), 'the foot');
+      near(t.big, t.rowSum, 'the overview: the rows\' total');
+      assert.ok(t.blocks === 0 && !t.footShown, 'one list, no blocks, no foot (20 Dec)');
       // (13 Dec: no explanations) no sentence about the live project; nothing that cannot work there: no Download, no Status
       assert.equal(await js(`document.querySelector('#ws-manufacturing [data-shop=workspace]').textContent.trim()`), '', 'no explanation in the overview');
       assert.ok(await js(`document.getElementById('mfg-xlsx').hidden && !document.querySelector('#mfg-xlsx[href]')`), 'no Download that cannot work');
@@ -474,9 +525,9 @@ const tests = [
       await viewSet('group', 'method');
       const g = await table();
       assert.ok(g.groups.some(x => x.name === 'Laser cutting') && g.groups.some(x => x.name === 'Bought'), 'the methods by name: ' + g.groups.map(x => x.name));
-      near(g.footSum, t.footSum, 'the same total by method');
+      near(g.footSum, t.rowSum, 'the same total by method');
       await page.shot('t11-file');
-      await viewSet('group', 'section');
+      await viewSet('group', 'none');
       console.log('  from a file: ' + t.rows.length + ' lines, ' + t.bigText + ' (' + t.note + ')');
     } finally { await rm(dir, { recursive: true, force: true }); }
   }],
@@ -515,11 +566,17 @@ const tests = [
       for(const r of document.querySelectorAll('#print-parts tr.mfg-row')){
         const b=r.querySelector('button[data-members]'),id=b?JSON.parse(b.dataset.members)[0]:null,e=id?R.pi[id]:null,name=r.querySelector('.mfg-name').textContent;
         const line=e?(e.m?null:e.l!==undefined?R.lines[e.l]:null):R.lines.find(l=>l.what===name)||null;
-        if(line)out.push({name:name.slice(0,40),want:named(line),got:r.querySelectorAll('.mfg-src .mfg-vendor').length,links:r.querySelectorAll('.mfg-src a.mfg-vendor[target=_blank]').length});}
+        if(line)out.push({name:name.slice(0,40),want:named(line),got:r.querySelectorAll('.mfg-more .mfg-vendor').length,links:r.querySelectorAll('.mfg-more a.mfg-vendor[target=_blank]').length});}
       return out;})()`);
     const two = shops.filter(s => s.want >= 2);
     assert.ok(two.length >= 20, 'the board\'s lines with two shops or more: ' + two.length);
-    assert.deepEqual(shops.filter(s => s.got !== s.want), [], 'every shop of each line, as main listed them');
+    assert.deepEqual(shops.filter(s => s.got !== s.want), [], 'every shop of each line, as main listed them (20 Dec: in its open row)');
+    // (20 Dec) a line with two shops chosen: its row open, every shop in view
+    const twoShops = await js(`(()=>{const r=[...document.querySelectorAll('#print-parts tr.mfg-row')].find(r=>r.querySelector('button[data-members]') && r.querySelectorAll('.mfg-more .mfg-vendor').length>=2);
+      r.scrollIntoView({block:'center'});r.querySelector('.mfg-qty').id='uxshops';return r.querySelectorAll('.mfg-more .mfg-vendor').length;})()`);
+    await press('#uxshops', 'a line with ' + twoShops + ' shops');
+    await page.until(`document.querySelector('#print-parts tr.mfg-row.is-open') && [...document.querySelectorAll('#print-parts tr.mfg-row.is-open .mfg-more .mfg-vendor')].filter(a=>a.getClientRects().length).length===${twoShops}`, 'its row open, its shops in view', 10000);
+    await key('Escape');
     console.log('  the board: ' + shops.length + ' bought rows, ' + two.length + ' with two shops or more, every shop listed');
     await page.shot('t13-board-shops');
     // a project: the camera mount's indexing plunger, bought from JW Winco: its part number links to the maker's page; its drawing and its STEP
@@ -527,7 +584,7 @@ const tests = [
     const plunger = await js(`(()=>{const r=[...document.querySelectorAll('#print-parts tr.mfg-row')].find(r=>/^Indexing plunger/.test(r.querySelector('.mfg-name')?.textContent||''));if(!r)return null;
       const p=BoardViewer.parts.find(p=>p.id===JSON.parse(r.querySelector('button[data-members]').dataset.members)[0]),m=p.manufacturing||{};
       const a=r.querySelector('.mfg-maker a');return {maker:a?{text:a.textContent,href:a.href,target:a.target,inButton:!!a.closest('button')}:null,want:{mpn:m.purchase?.mpn,catalog:m.purchase?.catalog,order:m.orderSource?.url},
-        vendor:r.querySelector('.mfg-src a.mfg-vendor')?.href,files:[...r.querySelectorAll('.mfg-files a')].map(a=>a.textContent)};})()`);
+        vendor:r.querySelector('.mfg-more a.mfg-vendor')?.href,files:[...r.querySelectorAll('.mfg-files a')].map(a=>a.textContent)};})()`);
     assert.ok(plunger, 'the indexing plunger\'s row');
     assert.ok(plunger.maker && plunger.maker.text === plunger.want.mpn && plunger.maker.href === new URL(plunger.want.catalog).href && plunger.maker.target === '_blank' && !plunger.maker.inButton,
       'its part number links to its maker\'s page: ' + JSON.stringify(plunger));
@@ -535,11 +592,16 @@ const tests = [
     assert.deepEqual(plunger.files, ['PDF', 'STEP'], 'its drawing and its 3D file (a bought part is never cut: no DXF)');
     const files = await js(`[...document.querySelectorAll('#print-parts tr.mfg-row')].filter(r=>r.querySelector('button[data-members]')).map(r=>[...r.querySelectorAll('.mfg-files a')].map(a=>a.textContent).join(' '))`);
     assert.ok(files.length && files.every(f => /^PDF STEP( DXF)?$/.test(f)), 'every component, made or bought, has its drawing files: ' + JSON.stringify(files.slice(0, 6)));
-    // a click on the maker's link opens it, never chooses the row
-    await js(`document.querySelector('#print-parts .mfg-maker a').addEventListener('click',e=>e.preventDefault(),{once:true})`);
-    await press('#print-parts .mfg-maker a', 'the maker\'s link');
-    assert.deepEqual(await js('BoardViewer.selection()'), [], 'the maker\'s link chooses nothing');
+    // (20 Dec) its row chosen: open, its maker, its shop and its files in view; a click on the maker's link opens it, never changes what is chosen
+    await js(`(()=>{const r=[...document.querySelectorAll('#print-parts tr.mfg-row')].find(r=>/^Indexing plunger/.test(r.querySelector('.mfg-name')?.textContent||''));r.querySelector('.mfg-qty').id='uxplunger';})()`);
+    await press('#uxplunger', 'the plunger\'s row');
+    await page.until(`(()=>{const r=document.querySelector('#print-parts tr.mfg-row.is-open');return r && ['.mfg-maker a','.mfg-more a.mfg-vendor','.mfg-files a'].every(s=>r.querySelector(s)?.getClientRects().length);})()`, 'its row open: its maker, its shop, its files', 10000);
+    const chosen = await js('BoardViewer.selection()');
+    await js(`document.querySelector('#print-parts tr.mfg-row.is-open .mfg-maker a').addEventListener('click',e=>e.preventDefault(),{once:true})`);
+    await press('#print-parts tr.mfg-row.is-open .mfg-maker a', 'the maker\'s link');
+    assert.deepEqual(await js('BoardViewer.selection()'), chosen, 'the maker\'s link chooses nothing else');
     await page.shot('t13-camera-maker');
+    await key('Escape');
   }],
   ['T14 dragging the panel edge as far as it goes: Activity and Chat keep their width, the 3D view its minimum', async () => {
     for (const [w, h] of [[1440, 900], [1280, 800]]) {
@@ -680,7 +742,7 @@ const tests = [
     await page.until(`!document.getElementById('mfg-viewmenu').hidden`, 'its menu', 5000);
     const m = await js(`(()=>{const m=document.getElementById('mfg-viewmenu'),b=document.getElementById('mfg-view');return {selects:[...m.querySelectorAll('select')].map(s=>[s.closest('label').querySelector('span').textContent,[...s.options].map(o=>o.textContent)]),
       expanded:b.getAttribute('aria-expanded'),focus:document.activeElement?.id,near:Math.abs(m.getBoundingClientRect().right-b.getBoundingClientRect().right)<=24};})()`);
-    assert.deepEqual(m.selects, [['Group by', ['Section', 'Method', 'Region']], ['Status', ['All', 'Needed', 'In stock']]], 'the two dropdowns');
+    assert.deepEqual(m.selects, [['Group by', ['None', 'Section', 'Method', 'Region']], ['Status', ['All', 'Needed', 'In stock']]], 'the two dropdowns (20 Dec: no groups by default)');
     assert.ok(m.expanded === 'true' && m.focus === 'mfg-group' && m.near, 'open beside its button, the first dropdown focused: ' + JSON.stringify(m));
     await page.shot('t19-sliders-menu');
     await key('Escape');
@@ -693,6 +755,7 @@ const tests = [
     await viewSet('group', 'region'); const regions = await names();
     assert.ok(regions.includes('China') && regions.join() !== methods.join(), 'Group by Region: the countries: ' + regions);
     await viewSet('group', 'section'); assert.deepEqual(await names(), sections, 'Group by Section again');
+    await viewSet('group', 'none'); assert.deepEqual(await names(), [], 'Group by None: one list again');
     const shown = () => js(`[...document.querySelectorAll('#print-parts tr.mfg-row')].filter(r=>r.getClientRects().length).map(r=>r.querySelector('.pg-chip')?.textContent)`);
     const all = await shown();
     await viewSet('status', 'needed'); const needed = await shown();
@@ -717,6 +780,7 @@ const tests = [
       const sections = [...new Set((await table()).groups.map(g => g.name))];
       assert.deepEqual(names, ['Summary', 'All components', ...sections.map(s => s.replace(/[\[\]:*?/\\]/g, '-').slice(0, 31))], 'its tabs: ' + names.join(', '));
       console.log('  downloaded ' + file + ': ' + names.length + ' tabs');
+      await viewSet('group', 'none');          // (20 Dec: the default again)
     } finally { await send('Page.setDownloadBehavior', { behavior: 'default' }).catch(() => {}); await rm(dir, { recursive: true, force: true }); }
   }],
   ['T21 the methods\' cards: All components first, then each method, each with its icon and count; a click chooses one, marked, its list in the dock', async () => {
@@ -751,7 +815,7 @@ const tests = [
       const read = () => js(`(()=>{const num=s=>{const v=parseFloat(String(s).replace(/[^0-9.\\-]/g,''));return isNaN(v)?null:v;},o=[...document.querySelectorAll('#ws-manufacturing .mfg-ov>div')];
         return {keys:o.map(d=>d.dataset.k),cost:num(o.find(d=>d.dataset.k==='cost')?.querySelector('b').textContent),costText:o.find(d=>d.dataset.k==='cost')?.querySelector('b').textContent,
           delivery:o.find(d=>d.dataset.k==='delivery')?.querySelector('b').textContent,needed:o.find(d=>d.dataset.k==='needed')?.textContent||'',
-          foot:num(document.querySelector('#print-parts tfoot .mfg-sub')?.textContent),footText:document.querySelector('#print-parts tfoot .mfg-sub')?.textContent,
+          foot:[...document.querySelectorAll('#print-parts tr.mfg-row')].reduce((s,r)=>s+(+r.dataset.total||0),0),footText:document.querySelector('#print-parts tfoot .mfg-sub')?.textContent,
           rows:document.querySelectorAll('#print-parts tr.mfg-row').length,needRows:document.querySelectorAll('#print-parts tr.mfg-row .pg-status[data-status=needed]').length,
           paragraphs:[...document.querySelectorAll('#manufacturing-panel p')].filter(p=>p.getClientRects().length).map(p=>p.textContent)};})()`);
       const all = await read();
@@ -773,7 +837,7 @@ const tests = [
     await page.until(`document.getElementById('manufacturing-panel').dataset.method==='laser' && [...document.querySelectorAll('#print-parts tr.mfg-row .mfg-how')].every(e=>e.textContent==='Laser cutting') && document.querySelector('#ws-manufacturing .mfg-ov [data-k=cost]')`, 'the laser list', 90000);
     await W(800);
     const m = await js(`(()=>{const num=s=>{const v=parseFloat(String(s).replace(/[^0-9.\\-]/g,''));return isNaN(v)?null:v;};return {cost:num(document.querySelector('#ws-manufacturing .mfg-ov [data-k=cost] b').textContent),
-      foot:num(document.querySelector('#print-parts tfoot .mfg-sub').textContent),keys:[...document.querySelectorAll('#ws-manufacturing .mfg-ov>div')].map(d=>d.dataset.k),
+      foot:[...document.querySelectorAll('#print-parts tr.mfg-row')].reduce((s,r)=>s+(+r.dataset.total||0),0),keys:[...document.querySelectorAll('#ws-manufacturing .mfg-ov>div')].map(d=>d.dataset.k),
       line:!!document.querySelector('#manufacturing-panel .mfg-chosen,#manufacturing-panel .mfg-makers')};})()`);
     near(m.cost, m.foot, 'a method: the overview\'s cost is its subtotal');
     // (13 Dec, later: who makes it sits under the method's card; the overview keeps only cost, delivery and needed)

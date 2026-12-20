@@ -45,6 +45,10 @@ t5 = W.task_start('Find a cheaper fuse holder', 'bom', 'Comparing two shops', ['
 t6 = W.task_start('Update the fuse prices', 'bom', 'Reading 3 shop listings', []); bind(t6['id'], 'd4e5f607', 'general-purpose', 'Prices')
 # builder work: kind=builder, no tab
 W.job_create('Build: tasks lane', kind='agent', tags='kind=builder', owner_pid=None, id='agent_qa_builder', agent='bd11bd11bd11bd11', step='Bash: Seed the scratch dashboard')
+# (20 Dec) RUNNING shows only live work: a task with no sign of life for 3 h (IDLE: grey, last, not counted) and one waiting on the owner (NEEDS YOU)
+t8 = W.task_start('Tidy the old exports', 'builder', 'Last step three hours ago', [])
+W._write_json(W.task_path(t8['id']), dict(W.task_load(t8['id']), created=round(now - 4 * 3600, 1), updated=round(now - 3 * 3600, 1)))
+t9 = W.task_start('Publish the release', 'builder', 'Waits on your OK to publish', [], None, 'blocked')
 # a Workflow run: its stress-campaign agent has its own TAGS line (the run's own line is never a task). It ran the FRONT half this morning (finished: DONE,
 # its results kept in Analysis) and runs the REAR half with the plain plates now: with the agent, one task of 6 of 44 cases, one solving
 wdir = pics / 'wf_qa-stress'; wdir.mkdir(parents=True, exist_ok=True)
@@ -125,7 +129,7 @@ try:
 except Exception as e:  # (a board without its project record: the check says the question is missing)
     question = 'error: %s' % e
 issue = W.new_issue('Thread locker on the belt guard screws', 'From your note: the M6 screws need medium thread locker.', 'claude', ['deck_r'], status='open', work=dict(by='qa', sid='a1b2c3d4'))
-out.update(design=design, tasks=dict(two_a=t1['id'], two_b=t2['id'], same_a=t3['id'], same_b=t4['id'], bom_part=t5['id'], bom_partless=t6['id'], assembly=t7['id']),
+out.update(design=design, tasks=dict(two_a=t1['id'], two_b=t2['id'], same_a=t3['id'], same_b=t4['id'], bom_part=t5['id'], bom_partless=t6['id'], assembly=t7['id'], idle=t8['id'], wait=t9['id']),
            stress=dict(job=waiter['id'], run='stress_qa1', agent=agent['id'], workflow=run['id'], pic=str(pic), front='stress_qa_front', front_run='stress_qa0'), builder='agent_qa_builder',
            project=proj, asm_part=asm_part,
            approvals={k: v['id'] for k, v in ap.items()}, question=question, issue=issue['id'])

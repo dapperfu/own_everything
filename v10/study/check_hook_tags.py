@@ -371,5 +371,18 @@ assert not asyncio.run(tools[1].handler({"json": "{}"})).get("isError"), "RESUME
 # MESSAGE: the tasks' context goes before the owner's words whatever the sender line says (main's 'From the coordinator' change keeps it)
 m = dict(id="m1", to=dict(sid="", actor="claude", main=True, label="Coordinator: VS Code"), text="Add LC2.", tasks=[dict(id=ta, title="Stress test the front half", ws="analysis")], src="x")
 assert hook.said(m, "main").startswith('Message from ' + LS.owner() + ' for Coordinator: VS Code (it has ended; you are the main session) about the task "Stress test the front half" (task %s; Analysis tab' % ta) and hook.said(m, "main").endswith(": Add LC2."), hook.said(m, "main")
+# T11 (20 Dec): RUNNING shows only live work. An open task with no running job, no step of an agent serving it and no update for 2 h is idle (its last sign
+# of life); the main session's steps keep none alive (it serves every task it declared); a task waiting on the owner (blocked) is never idle
+t0 = time.time()
+def dt(i, state="working", age=3 * 3600, by=(), jobs=()):
+    return dict(id=i, title="Task " + i, ws="design", parts=[], now="x", state=state, created=t0 - age - 60, updated=t0 - age, by=list(by), jobs=list(jobs))
+MAIN, SUB = dict(sid="c0c0c0c0", actor="claude", main=True, label=""), dict(sid="f1f1f1f1", actor="general-purpose", main=False, label="Seal")
+live_job = dict(id="script_qa_idle", kind="script", state="running", title="Long run", tags={}, created=t0 - 4 * 3600, updated=t0 - 3 * 3600)
+I = {t["id"]: t for t in W.task_view([live_job], [dt("t_old", by=[MAIN]), dt("t_served", by=[MAIN, SUB]), dt("t_job", jobs=["script_qa_idle"]), dt("t_fresh", age=600),
+                                                   dt("t_wait", state="blocked"), dt("t_end", state="done")],
+                                     events=[dict(t=t0 - 30, kind="run", sid="c0c0c0c0", actor="claude"), dict(t=t0 - 60, kind="run", sid="f1f1f1f1", actor="general-purpose")])}
+assert I["t_old"].get("idle") == round(t0 - 3 * 3600, 1), I["t_old"]
+assert not any(I[k].get("idle") for k in ("t_served", "t_job", "t_fresh", "t_wait", "t_end")), {k: I[k].get("idle") for k in I}
 print("hook tags: TAGS line only; plain words never part tags (prompts and edits); workflow runs and resumed agents are registered and followed; server hours read from wait logs without phantom days; "
+      "idle tasks (no sign of life for 2 h; the main session's steps keep none alive; never a blocked one); "
       "tasks: the standard's refusals, declared tasks bound to their agent, focus as a task, fallbacks per workflow agent, one stress campaign, builder work off the tabs, pictures, PAUSE, MESSAGE context")

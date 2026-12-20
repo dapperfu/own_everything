@@ -217,6 +217,8 @@
   function taskOpen(t) { return !!t && t.state !== 'done' && t.state !== 'failed'; }
   function taskBy(id) { for (var i = 0; i < TASKS.length; i++) if (TASKS[i].id === id) return TASKS[i]; return null; }
   function taskLive() { return TASKS.filter(function (t) { return taskOpen(t) && (!project || t.revision == null || t.revision === project.revision); }); }
+  // (20 Dec) what RUNNING counts: an open task neither paused, idle (no sign of life for 2 h: common.TASK_IDLE) nor waiting on the owner (blocked: NEEDS YOU)
+  function taskRuns(t) { return !t.paused && !t.idle && t.state !== 'blocked'; }
   function tabTasks(ws) { return taskLive().filter(function (t) { return !t.builder && t.ws === ws; }); }
   var TABN = { design: 'Design', analysis: 'Analysis', manufacturing: 'Manufacturing', assembly: 'Assembly' };
   // (12 Dec: the BOM is in Manufacturing) a task opened on the BOM tab (ws=bom: log.py, an agent's TAGS) shows in Manufacturing: its circle, its tab, its heartbeat
@@ -988,21 +990,21 @@
     }catch(er){$('compose-status').textContent='Couldn’t send. '+er.message;}
     finally{sending=false;controls.forEach(function(b){b.disabled=false;});ta.disabled=false;snapChips();if(!PH.matches)ta.focus();}
   }
-  async function sendProject(text,attachments=[],provider=generator){
+  async function sendProject(text,attachments=[],provider=generator,views=[]){          // views: where attached parts were seen (chipViews), beside the text
     if(generatorRequest)await generatorRequest;
     if(!projectToken)await connectGenerator();
     const signature=JSON.stringify([provider,text,attachments.map(a=>a.id)]);
     if(signature!==projectMessage){projectMessage=signature;projectNonce=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');}
-    const response=await projectWrite(base+'chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,attachments,nonce:projectNonce,provider})});
+    const response=await projectWrite(base+'chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,attachments,nonce:projectNonce,provider,...(views.length?{views}:{})})});
     const result=await response.json();if(!response.ok)throw Error(result.error);
     projectMessage=projectNonce=null;chatPoll();return result;
   }
   function sendText(txt,snaps,media,mode,tasks){                     // (10 Dec) tasks: the chips attached; their hidden context goes with the message to the coordinator
     if(!TOKEN || !/^https?:$/.test(location.protocol))return Promise.reject(new Error('Open the live dashboard to send.'));
     tasks=tasks||[];var withTasks=txt+(tasks.length?'\n\n'+chipText(tasks):'');
-    if(project || (mode||CHAT.mode)==='codex'){CHAT.end=true;return sendProject(withTasks,media,(mode||CHAT.mode)==='codex'?'codex':'claude');}          // (as the console's CON.at: a message sent shows, and what follows it)
+    if(project || (mode||CHAT.mode)==='codex'){CHAT.end=true;return sendProject(withTasks,media,(mode||CHAT.mode)==='codex'?'codex':'claude',chipViews(tasks));}          // (as the console's CON.at: a message sent shows, and what follows it)
     if((mode||CHAT.mode)==='console'){CON.at=true;return post('/api/console/send',{text:withTasks,snaps:snaps||[],attachments:media||[]});}
-    return post('/api/inbox',{to:mainTarget(),parts:[],text:txt,attachments:media||[],tasks:tasks}).then(function(j){INBOX.push(j);CHAT.sig='';chatRender();var el=$('chl');el.scrollTop=el.scrollHeight;return j;});
+    return post('/api/inbox',{to:mainTarget(),parts:[],text:txt,attachments:media||[],tasks:tasks.map(chipContext)}).then(function(j){INBOX.push(j);CHAT.sig='';chatRender();var el=$('chl');el.scrollTop=el.scrollHeight;return j;});
   }
   var SNAPS=[];
   function snapInit(){
@@ -1091,7 +1093,7 @@
   function activity() {                                               // (10 Dec) each tab's running tasks (its icon's heartbeat; hovering it lists them): builder work is on no tab
     var active = {};
     if (CONN !== 'on') return active;
-    taskLive().forEach(function (t) { if (!t.builder && TABN[t.ws]) (active[t.ws] = active[t.ws] || []).push({ id: t.id, title: t.title, now: t.now, paused: !!t.paused, prog: t.progress }); });
+    taskLive().forEach(function (t) { if (!t.builder && TABN[t.ws] && !t.idle && t.state !== 'blocked') (active[t.ws] = active[t.ws] || []).push({ id: t.id, title: t.title, now: t.now, paused: !!t.paused, prog: t.progress }); });
     return active;
   }
   function steerIn(s) { if (s.control) CTRL = s.control; if (s.inbox) INBOX = s.inbox; if (s.plan) PLAN = s.plan; if (s.titles) TITLES = s.titles; }
@@ -1106,7 +1108,7 @@
   }
   function pulse() {                                                  // (10 Dec) the heartbeat comes from the task circles shown: each task's parts glow in the task's colour (the newest task on a part wins)
     var by = {}, cols = {}, off = $('view').classList.contains('nomk');
-    if (!off) MKS.forEach(function (m) { if (m.kind !== 'task' || m.task.paused) return; m.parts.forEach(function (i) { if (!by[i] || by[i].since < m.since) { by[i] = m; cols[i] = rgb(m.jc); } }); });
+    if (!off) MKS.forEach(function (m) { if (m.kind !== 'task' || m.task.paused || m.task.idle) return; m.parts.forEach(function (i) { if (!by[i] || by[i].since < m.since) { by[i] = m; cols[i] = rgb(m.jc); } }); });
     PULSEBY = by;
     var L = Object.keys(by).sort(), k = L.map(function (i) { return i + cols[i]; }).join(' ');
     if (k !== PULSED) { PULSED = k; V.pulse(L, cols); }               // (redraw only when the list changes)
@@ -1177,8 +1179,10 @@
   function who(e) { return esc(e.con ? 'console' : e.actor || '?') + (e.sid ? ' <span class="muted small">' + esc(nick(e.sid)) + '</span>' : ''); }
   // ---------------- (10 Dec) ACTIVITY: exactly three groups and one History row, the same on every page.
   //   NEEDS YOU   what waits for the owner's decision or answer: pending approvals and questions (approvals.js, questions.js, the #approvals section), a session
-  //               waiting in VS Code, a blocked plan step; then the issues to approve or review (agents' issues, the engineering issues: review8.js #activity-needs).
+  //               waiting in VS Code, a blocked plan step, a task waiting on the owner (blocked); then the issues to approve or review (agents' issues, the
+  //               engineering issues: review8.js #activity-needs).
   //   RUNNING     the tasks (the same as the 3D circles: a click goes to its tab, its card and its parts in X-ray), the approvals running, the open issues.
+  //               (20 Dec) Counted only while running: a paused or idle task (no sign of life for 2 h) stays, grey and last, never counted.
   //   DONE        the results of the last 12 hours, folded: ended tasks, finished approvals, the parts changed since the owner's review, the checks.
   //   History     (the last row) everything older: withdrawn and declined approvals, closed issues, the timeline of steps and pictures. Never another page ----------------
   var MEASUREMENTS=[], activityOpen=Object.create(null), SEEND = 0;
@@ -1277,14 +1281,17 @@
   }
   function taskRow(t, done) {                                         // one task: its ring, what is being done, what happens now, its tab
     var m = taskModel(t.id), tab = t.builder ? 'BUILDER' : (TABN[t.ws] || '').toUpperCase(), pct = m.prog != null ? Math.round(m.prog * 100) + '%' : '';
-    return '<button type="button" class="atk' + (done ? ' done' : '') + (t.paused ? ' paused' : '') + '" data-task="' + esc(t.id) + '" title="' + esc(t.title + (t.now ? ' · ' + t.now : '')) + '">' +
+    var quiet = !done && (t.paused || t.idle);          // (20 Dec) paused or idle: grey, said first
+    return '<button type="button" class="atk' + (done ? ' done' : '') + (quiet ? ' paused' : '') + '" data-task="' + esc(t.id) + '" title="' + esc(t.title + (t.now ? ' · ' + t.now : '')) + '">' +
       '<span class="rg wmb ' + m.col + (m.auto ? ' spin' : '') + '">' + (done ? '<b>' + (t.state === 'done' ? '✓' : '✕') + '</b>' : ringSVG(m, 8)) + '</span>' +
-      '<span class="atk-t"><b>' + esc(t.title) + '</b><small>' + esc((t.paused ? 'PAUSED · ' : '') + (done ? t.result || t.now || t.state : t.now || STATEW[t.state] || '')) + '</small></span>' +
+      '<span class="atk-t"><b>' + esc(t.title) + '</b><small>' + esc((quiet ? (t.paused ? 'PAUSED · ' : 'IDLE · ') : '') + (done ?t.result || t.now || t.state : t.now || STATEW[t.state] || '')) + '</small></span>' +
       '<span class="atk-w">' + (pct ? '<i>' + pct + '</i>' : '') + (tab ? '<em' + (t.builder ? ' class="bld"' : '') + '>' + esc(tab) + '</em>' : '') + (done ? '<time>' + hhmm(t.ended || t.updated) + '</time>' : '') + '</span></button>';
   }
   var STATEW = { queued: 'queued', working: 'working', testing: 'testing', blocked: 'blocked', done: 'done', failed: 'failed' }, TABO = ['design', 'analysis', 'manufacturing', 'assembly'];          // (11 Dec) the rail's order
   function runningHTML() {                                            // RUNNING: the tasks (the circles' rows), the open issues, the coordinator's plan; (13 Dec, NEXT 5.8) each row with its key
-    var L = taskLive().sort(function (a, b) { var x = a.builder ? 9 : TABO.indexOf(a.ws), y = b.builder ? 9 : TABO.indexOf(b.ws); return x - y || (b.since || 0) - (a.since || 0); }), R = L.map(function (t) { return { k: 't:' + t.id, h: taskRow(t) }; }), n = L.length;
+    // (20 Dec) a task waiting on the owner is in NEEDS YOU; a paused or idle one stays here, grey and last, and is not counted
+    var L = taskLive().filter(function (t) { return t.state !== 'blocked'; }).sort(function (a, b) { var q = (taskRuns(a) ? 0 : 1) - (taskRuns(b) ? 0 : 1), x = a.builder ? 9 : TABO.indexOf(a.ws), y = b.builder ? 9 : TABO.indexOf(b.ws); return q || x - y || (b.since || 0) - (a.since || 0); }),
+      R = L.map(function (t) { return { k: 't:' + t.id, h: taskRow(t) }; }), n = L.filter(taskRuns).length;
     Object.keys(ISSUES).forEach(function (id) { var q = ISSUES[id], T = q.topic; if (T.approved !== null && ['open', 'reopened', 'in progress'].indexOf(T.status) >= 0) { R.push({ k: 'i:' + id, h: issueCard(q, 'work') }); n++; } });
     var P = (PLAN && PLAN.steps) || [], S = P.filter(function (x) { return x.state === 'running' || x.state === 'next'; });
     if (S.length) R.push({ k: 'plan', h: disclosure('plan', activityIcon('work') + '<strong>' + esc((PLAN && PLAN.title) || 'Plan') + '</strong><span class="agn">' + S.length + '</span>', planHTML(), 'compact-job plan-row', false) });
@@ -1318,6 +1325,7 @@
       out.push('<div class="bc need"><div class="bk"><span>' + (a.s === 'need' ? 'WAITING FOR YOUR OK IN VS CODE' : 'FAILING ' + a.f + ' TIMES IN A ROW') + '</span><time>' + hhmm(a.last.t) + '</time></div><div class="bt">' + esc(k ? k.title : 'A session') + '</div><div class="ba">' + esc(String(a.plain || a.d.text || '').replace(/^Bash: /, '').slice(0, 160)) + '</div></div>');
     });
     P.forEach(function (x) { if (x.state === 'blocked') out.push(planCard(x, 'need')); });
+    taskLive().forEach(function (t) { if (t.state === 'blocked') out.push(taskRow(t)); });          // (20 Dec) a task waiting on the owner: its row, its line says what for
     return out;
   }
   function needMoreHTML() { var L = needMore(); return { h: L.join(''), n: L.length }; }
@@ -1332,12 +1340,17 @@
   // (12 Dec, demo audit MF12) one count per item: a number question that NEEDS YOU counts as a question (questions.js: a measurement card, or an open item of an
   // open batch) is also the BOM task 'Provide measurement' (bom_tasks.py). Activity shows and counts it once, as the question: its issue row is hidden here (it
   // stays in the list; the BOM tab keeps it). An answered one stays hidden until the list drops it, so nothing flashes; an ASSUMED one, or one left open in a
-  // batch already sent, is no longer counted as a question, so its issue row shows and counts it.
+  // batch already sent, is no longer counted as a question, so its issue row shows and counts it. (16 Dec) Except one the owner skipped or answered in
+  // words (the questions' pop-up): that was their answer, so its row stays hidden here too (the BOM tab keeps it) and NEEDS YOU does not ask it again.
   var ASKED = {};
+  // (only the owner's Skip sets skipped and only their words set note; both stay when the agent later records a value, which is then by the agent)
+  function ownerSaid(x) { var a = x && x.assumed; return !!a && (a.skipped === true || !!a.note); }
   function askedHere() {
     var A = window.BoardApprovals ? BoardApprovals.state() : null, qs = A && A.questions, wait = {}; if (!qs) return ASKED;
     (qs.legacy || []).forEach(function (q) { wait[q.id] = 1; });          // (the same set as project_questions' counts.waiting)
     (qs.batches || []).forEach(function (b) { if (b.state === 'open') (b.items || []).forEach(function (x) { if (x.state === 'open') wait[x.id] = 1; }); });
+    (qs.batches || []).forEach(function (b) { (b.items || []).forEach(function (x) { if (ownerSaid(x)) wait[x.id] = 1; }); });
+    (qs.assumptions || []).forEach(function (x) { if (ownerSaid(x)) wait[x.id] = 1; });
     (qs.batches || []).forEach(function (b) { (b.items || []).forEach(function (x) { if (!wait[x.id] && x.state !== 'answered') delete ASKED[x.id]; }); });
     (qs.assumptions || []).forEach(function (x) { if (!wait[x.id]) delete ASKED[x.id]; });
     Object.keys(wait).forEach(function (id) { ASKED[id] = 1; });
@@ -1599,7 +1612,7 @@
   function counts() {                                                 // (10 Dec) needs you, issues, running, new results: the same numbers as the Activity groups
     var A = window.BoardApprovals ? BoardApprovals.state() : null, q = window.BoardQuestions && A ? BoardQuestions.waiting(A.questions) : 0, ac = window.BoardApprovals ? BoardApprovals.counts() : { run: 0 };
     var iss = Object.keys(ISSUES).filter(function (id) { var T = ISSUES[id].topic; return T.approved !== null && ['open', 'reopened', 'in progress'].indexOf(T.status) >= 0; }).length;
-    return { need: (window.BoardApprovals ? BoardApprovals.pending() : 0) + q + needMore().length, issues: needIssues().length + engIssues(), run: taskLive().length + ac.run + iss, 'new': newResults() };
+    return { need: (window.BoardApprovals ? BoardApprovals.pending() : 0) + q + needMore().length, issues: needIssues().length + engIssues(), run: taskLive().filter(taskRuns).length + ac.run + iss, 'new': newResults() };
   }
   // (10 Dec) what matters, as icons in the ACTIVITY header and stacked on the folded panel's strip: one per kind, with its count, only when there is one; a click
   // opens the panel at that group
@@ -2018,7 +2031,7 @@
     // (12 Dec, NEXT 5.8) each item is kept and updated in place: rebuilt from HTML on every update, the button under a press was replaced before
     // its release, and the click was lost
     var rows = L.slice(0, 4).map(function (t) { var m = taskModel(t.id); return { id: t.id, cls: 'wti' + (CARDS[m.key] ? ' on' : ''), title: t.title + (t.now ? ' · ' + t.now : ''),
-      rg: 'rg wmb ' + m.col + (m.auto ? ' spin' : ''), ring: ringSVG(m, 6), b: t.title, s: t.paused ? 'paused' : t.now || '' }; });
+      rg: 'rg wmb ' + m.col + (m.auto ? ' spin' : ''), ring: ringSVG(m, 6), b: t.title, s: t.paused ? 'paused' : t.idle ? 'idle' : t.now || '' }; });
     var more = L.length > 4 ? '+' + (L.length - 4) + ' more in Activity' : '', order = w + '|' + rows.map(function (r) { return r.id; }).join(',') + '|' + more, have = {};
     [].forEach.call(el.querySelectorAll('[data-task]'), function (b) { have[b.getAttribute('data-task')] = b; });
     rows.forEach(function (r) { if (have[r.id]) wtlFill(have[r.id], r); });
@@ -2093,8 +2106,9 @@
   function taskModel(id) {                                            // a task as a circle or a card (also one with no circle: no parts in the model, builder work, another tab)
     var t = taskBy(id); if (!t) return null;
     var ps = (t.parts || []).filter(V.known), pz = taskOpen(t) ? t.paused : null, prog = t.progress != null ? Math.min(1, +t.progress) : null, tt = t.title || 'Task';
+    var idle = taskOpen(t) && !pz && !!t.idle && t.state !== 'blocked';          // (20 Dec) no sign of life for 2 h: grey, still
     return { key: 'k:' + t.id, kind: 'task', task: t, jc: jobCol(t.id), parts: ps, part: ps[0] || null, title: tt, label: tt, tag: tt.length > 34 ? tt.slice(0, 33) + '…' : tt, what: t.now || '', line: t.now || '',
-      state: pz ? 'paused' : t.state, col: pz ? 'z' : t.state === 'blocked' || t.state === 'failed' ? 'r' : t.state === 'done' ? 'g' : 'a', prog: prog, auto: prog == null && !pz && taskOpen(t), since: t.since || now(), ws: t.ws, pause: pz,
+      state: pz ? 'paused' : idle ? 'idle' : t.state, col: pz || idle ? 'z' : t.state === 'blocked' || t.state === 'failed' ? 'r' : t.state === 'done' ? 'g' : 'a', prog: prog, auto: prog == null && !pz && !idle && taskOpen(t), since: t.since || now(), ws: t.ws, pause: pz,
       glyph: prog != null ? Math.round(prog * 100) + '%' : pz ? 'II' : '' };
   }
   function cardModel(k) { return mkBy(k) || (String(k).slice(0, 2) === 'k:' ? taskModel(String(k).slice(2)) : null); }
@@ -2246,13 +2260,19 @@
   // attached and each removed; on send its hidden context (the task, its tab and parts, the agents and jobs serving it) goes with the message ----------------
   var TCHIPS = [];
   function chipId(m) { return m.kind === 'task' ? m.task.id : String(m.key).replace(/[^A-Za-z0-9_.-]+/g, '.').slice(0, 90); }
-  function attachParts(ids, label, group) {                           // (11 Dec) right click > Chat about this: the component(s) as a chip on the message being written
-    ids = (ids || []).filter(Boolean); if (!ids.length) return;
+  function attachParts(ids, label, group, seen) {                     // (11 Dec) right click > Chat about this: the component(s) as a chip on the message being written
+    ids = (ids || []).filter(Boolean); if (!ids.length) return;          // seen: the view they were attached from, sent beside a project message (chipViews), never shown
     var id = 'part.' + ids.slice(0, 3).join('.').replace(/[^A-Za-z0-9_.-]+/g, '.').slice(0, 80) + (ids.length > 3 ? '.' + ids.length : '');
-    if (!TCHIPS.some(function (c) { return c.id === id; })) TCHIPS.push({ kind: 'part', id: id, title: label || V.label(ids[0]), ws: V.ws ? V.ws() : '', parts: ids.slice(0, 40), count: ids.length, by: [], jobs: [], group: group || '',
-      names: ids.length > 1 ? nameList(ids.filter(V.known), 3) : [] });
+    var had = TCHIPS.filter(function (c) { return c.id === id; })[0];
+    if (had) { if (seen) had.seen = seen; }          // (attached again from another view: the newest view goes)
+    else TCHIPS.push({ kind: 'part', id: id, title: label || V.label(ids[0]), ws: V.ws ? V.ws() : '', parts: ids.slice(0, 40), count: ids.length, by: [], jobs: [], group: group || '',
+      names: ids.length > 1 ? nameList(ids.filter(V.known), 3) : [], seen: seen || undefined });
     snapChips(); chatOpen();
   }
+  function chipViews(T) {                                             // the views the attached parts were seen in: beside the message for the agent, never in its words
+    return T.filter(function (c) { return c.kind === 'part' && c.seen; }).map(function (c) { return Object.assign({ parts: c.parts, count: c.count, title: c.title }, c.seen); });
+  }
+  function chipContext(c) { var o = Object.assign({}, c); delete o.seen; return o; }          // (a chip's context for the coordinator, as it always was)
   function attachChip(m) {
     var id = chipId(m), t = m.task || {};
     if (!TCHIPS.some(function (c) { return c.id === id; })) TCHIPS.push({ id: id, title: m.title, ws: t.builder ? 'builder' : t.ws || m.ws || '', parts: (t.parts || m.parts || []).slice(0, 20), by: (t.by || []).slice(0, 6), jobs: (t.jobs || []).slice(0, 6),

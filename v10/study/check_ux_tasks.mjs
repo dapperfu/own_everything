@@ -206,8 +206,20 @@ const failed = await runTests(page, [
     await until(`+document.getElementById('need-iss-n').textContent === document.querySelectorAll('#need-issues > *').length + [...document.querySelectorAll('#activity-needs > details')].filter(d=>!d.hidden).length`, 'the Issues row counts the rows it shows', 10000);
     assert.ok(await js(`document.getElementById('need-none').hidden`), 'something waits: no "Nothing waits" line');
     const rows = await js(`[...document.querySelectorAll('#ag-run-b .atk')].map(r=>r.innerText.replace(/\\s+/g,' '))`);
-    assert.equal(rows.length, 9, 'RUNNING: the tasks: ' + rows.join(' / '));
+    assert.equal(rows.length, T.idle ? 10 : 9, 'RUNNING: the tasks: ' + rows.join(' / '));
     assert.ok(rows.some(r => /Tasks .*BUILDER/.test(r)), 'the builder work, marked: ' + rows.join(' / '));
+    // (20 Dec) RUNNING shows only live work: a task with no sign of life for 3 h stays, grey and last, said IDLE and never counted; one waiting on the
+    // owner (blocked) is in NEEDS YOU with its line, not in RUNNING (seed_tasks_ui.py makes both; the gate runs main's seed, so the branch that added
+    // them was checked with its own seed)
+    if (T.idle) {
+    const q = await js(`(()=>{const L=[...document.querySelectorAll('#ag-run-b .atk')],i=document.querySelector('#ag-run-b .atk[data-task="${T.idle}"]'),w=document.querySelector('#need-more .atk[data-task="${T.wait}"]');
+      return {last:L[L.length-1]===i,grey:!!i&&i.classList.contains('paused'),say:i?i.querySelector('small').textContent:'',ring:i?i.querySelector('.rg').className:'',
+        n:+document.getElementById('ag-run-n').textContent,live:L.filter(r=>!r.classList.contains('paused')).length,apv:window.BoardApprovals?BoardApprovals.counts().run:0,
+        wait:w?w.innerText.replace(/\\s+/g,' '):'',waitRun:!!document.querySelector('#ag-run-b [data-task="${T.wait}"]')}})()`);
+    assert.ok(q.last && q.grey && /^IDLE · Last step three hours ago/.test(q.say) && /\bz\b/.test(q.ring) && !/spin/.test(q.ring), 'the idle task: last, grey, IDLE: ' + JSON.stringify(q));
+    assert.equal(q.n, q.live + q.apv, 'RUNNING counts only live work (the idle row not counted): ' + JSON.stringify(q));
+    assert.ok(/Publish the release.*Waits on your OK to publish/.test(q.wait) && !q.waitRun, 'the task waiting on the owner: in NEEDS YOU, not RUNNING: ' + JSON.stringify(q));
+    }
     assert.ok(!(await js(`/withdrawn/i.test(document.getElementById('approvals').innerText)`)), 'nothing withdrawn in NEEDS YOU');
     if (!(await js(`document.getElementById('ag-done').open`))) await clickSel('#ag-done > summary');
     await until(`!!document.querySelector('#ag-done-b .atk[data-task="${frontId}"]')`, 'the finished front campaign in DONE');

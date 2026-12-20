@@ -16,6 +16,12 @@ also its options) is never asked again (a batch, a measurement card, the console
 twice takes that one answer (settle: at every read, at the deadline and with each answer) instead of waiting or becoming ASSUMED, and an
 ASSUMED value recorded twice counts once. Only the owner changes a confirmed value (Edit). The agent reads them in turn.questions.confirmed
 and in {"list": true}.
+(16 Dec) The owner can also Skip a question or answer it in their own words (respond, from the question pop-up); a batch is READY once none of
+its questions is open. Where the owner is (a location question) is asked only when something in the project is bought or made by a supplier
+(manufacturers.sourcing_needed), once for every project (manufacturers.person), and never again after the owner declined it (place_declined).
+(17 Dec) A question that became ASSUMED without the owner (its deadline, the agent's value) stays in the pop-up's queue until the owner answers
+it, gives words or presses Skip, which keeps the value in use (dealt; SEND counts too). Words given for where the owner is reach the agent once,
+in its news, and are then removed: only the country and region are kept.
 Tables (projects index.sqlite): ask_batch, ask_item, ask_same (a card that took the owner's answer to its twin). Settings:
 workspaces/<project>/work/questions.json {deadlineMin}."""
 from contextlib import contextmanager
@@ -55,6 +61,7 @@ CREATE TABLE IF NOT EXISTS ask_same(id TEXT PRIMARY KEY, project TEXT NOT NULL, 
 LOCATION_TITLE = 'Where will you buy and use this?'
 LOCATION_TEXT = ('Your country, and your region if prices or shipping differ there. Only these are stored: they pick the shops '
                  'and the delivered prices.')
+PLACE_IN_WORDS = 'answered in words'          # (17 Dec) what a location answered in words shows: the words themselves are not kept
 EU = set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split())
 
 
@@ -323,9 +330,9 @@ def display(kind, value, unit=None):
     return str(value)
 
 
-def destination_needed(db, pid):
-    """True while the project's delivery country is unknown: the regional sourcing's manufacturers.destination_needed(dest) on the
-    destination saved for this project (None once the country is known, else what to ask)"""
+def place_unknown(db, pid):
+    """True while the project's delivery country is unknown: the regional sourcing's manufacturers.destination_needed(dest) on the project's
+    place (16 Dec: the person's when the project has none of its own; None once the country is known, else what to ask)"""
     if pid == P.BOARD:
         return False
     try:
@@ -335,6 +342,74 @@ def destination_needed(db, pid):
         return False
     signal = getattr(manufacturers, 'destination_needed', None)
     return bool(signal(dest)) if callable(signal) else not (dest or {}).get('country')
+
+
+def place_declined(db, pid):
+    """(16 Dec) the owner chose not to say where they are in this project: its newest location question that the owner closed was skipped
+    ('skipped') or answered in their own words ('words'; 17 Dec: never the words themselves, which are not kept), or None"""
+    for r in db.execute("SELECT answer,assumed FROM ask_item WHERE project=? AND kind='location' ORDER BY created DESC,rowid DESC", (pid,)).fetchall():
+        answer = json.loads(r['answer']) if r['answer'] else None
+        if isinstance(answer, dict):
+            return 'words' if 'other' in answer else None
+        assumed = json.loads(r['assumed']) if r['assumed'] else None
+        if isinstance(assumed, dict) and assumed.get('skipped'):
+            return 'skipped'
+    return None
+
+
+def declined_text(how):
+    """why where the owner is is not asked again in this project (place_declined). (17 Dec) Words given instead of a country reach the agent once,
+    in its news, and are not kept: the place they name is saved with the destination tool, its country and region only"""
+    if how == 'words':
+        return ('The owner answered where they are in their own words instead of a country; only the country and region are kept, so you read '
+                'those words once, in your news. Never ask it again here: when they named a place, save its country and region with the '
+                'destination tool; otherwise specify bought parts by standard, size and material.')
+    return 'The owner chose not to give where they are. Never ask it again here; specify bought parts by standard, size and material.'
+
+
+def dealt(assumed):
+    """(17 Dec) the owner dealt with this ASSUMED value: Skip or words in the question pop-up, SEND, or Skip on the value in use (acknowledged).
+    One the deadline or the agent set alone stays in the pop-up's queue until then, though it no longer waits (counts.waiting)"""
+    a = assumed if isinstance(assumed, dict) else {}
+    return bool(a.get('acknowledged') or a.get('by') == 'owner' or a.get('skipped') or a.get('note'))
+
+
+def sourcing_needed(db, pid):
+    """(16 Dec) manufacturers.sourcing_needed: is anything in this project bought or made by a supplier (True when that cannot be read)"""
+    try:
+        import manufacturers
+        return bool(manufacturers.sourcing_needed(db, pid))
+    except Exception:
+        return True
+
+
+def destination_needed(db, pid):
+    """True when the location question is to be asked: (16 Dec) the country is unknown (place_unknown), the owner did not decline it in this
+    project, and something here is bought or made by a supplier. The country is read first: the rest only while it is unknown"""
+    return place_unknown(db, pid) and place_declined(db, pid) is None and sourcing_needed(db, pid)
+
+
+def place_refusal(db, pid, kind):
+    """(16 Dec) why an agent's location question or sourcing aim is not asked now (None when it may be): where the owner is matters only
+    when something is bought or made by a supplier, is asked once, and never again after the owner declined it"""
+    if kind == 'location':
+        if not place_unknown(db, pid):
+            import manufacturers
+            _, dest = manufacturers.location(db, pid)
+            place = (dest.get('country') or '') + (' · ' + dest['subdivision'] if dest.get('subdivision') else '')
+            return ('Known: the owner is in %s (turn.questions.destination). Use it and never ask it again; the owner changes it in Settings > '
+                    'Delivery.' % (place or 'a known place'))
+        how = place_declined(db, pid)
+        if how is not None:
+            return declined_text(how)
+        if not sourcing_needed(db, pid):
+            return ('Not asked: nothing in this project is bought or made by a supplier, so where the owner is does not matter. Ask it when a part '
+                    'to buy or order is in the design.')
+        return None
+    if not sourcing_needed(db, pid):
+        return ('Not asked: sourcing aims rank suppliers, and nothing in this project is bought or made by a supplier. Ask a plain question if the '
+                'answer changes the design (such as how many to print).')
+    return None
 
 
 # ---------------------------------------------------------------- (12 Dec) a confirmed value is final
@@ -371,11 +446,15 @@ def confirmed(db, pid):
     for r in db.execute("SELECT * FROM ask_item WHERE project=? AND kind<>'number' AND answer IS NOT NULL AND answered IS NOT NULL", (pid,)):
         if r['id'] not in copies:
             answer = json.loads(r['answer'])
+            if r['kind'] == 'location' and not answer.get('country'):
+                continue          # (16 Dec) the owner's own words instead of a place: no place is confirmed (place_declined notes that)
             key = ident(r['kind'], r['title'], json.loads(r['options']) if r['options'] else None)
             keep(key, dict(id=r['id'], kind=r['kind'], title=r['title'], answer=answer, display=answer.get('display'), at=r['answered']))
             if r['kind'] == 'location':
                 place.append(key)
-    if place and destination_needed(db, pid):          # (the delivery country, changed later: unknown again, so it is asked again)
+    # (the delivery country, changed later: unknown again, so it is asked again when it matters. 16 Dec: the country is read first; destination_needed
+    # also decides it, as before, so the checks that mock it keep working)
+    if place and (place_unknown(db, pid) or destination_needed(db, pid)):
         for key in place:
             found.pop(key, None)
     return found
@@ -402,6 +481,8 @@ def refuse_again(db, pid, kind, title, options=None, final=None):
         for r in db.execute('SELECT * FROM ask_item WHERE project=? AND kind=? AND answered IS NULL', (pid, kind)).fetchall():
             if ident(r['kind'], r['title'], json.loads(r['options']) if r['options'] else None) != key:
                 continue
+            if r['assumed'] and kind == 'location' and json.loads(r['assumed']).get('skipped'):
+                raise ValueError(declined_text('skipped'))          # (16 Dec) never again where the owner skipped it
             if r['assumed']:
                 raise ValueError('Already ASSUMED: %s [id %s]. It counts once and stays answerable until the owner confirms it: record a better '
                                  'value with {"assume":[{"id":"%s", ...}]} instead of asking again.' % (r['title'], r['id'], r['id']))
@@ -449,7 +530,7 @@ def settle(db, pid=None):
             if row:
                 revision = db.execute('SELECT revision FROM question WHERE id=?', (q['id'],)).fetchone()[0]
                 db.execute('UPDATE ask_item SET answered=?,delivered=? WHERE id=?', (now(), revision, row['id']))
-                mark_ready(db, row['batch'])
+                mark_ready(db, row['batch'], 'agent')
             done.append(q['id'])
         for r in db.execute("SELECT * FROM ask_item WHERE project=? AND kind<>'number' AND answered IS NULL", (p,)).fetchall():
             c = final.get(ident(r['kind'], r['title'], json.loads(r['options']) if r['options'] else None))
@@ -459,7 +540,7 @@ def settle(db, pid=None):
             db.execute('UPDATE ask_item SET answer=?,revision=?,answered=?,delivered=? WHERE id=? AND answered IS NULL',
                        (json.dumps(dict(c['answer'], sameAs=c['id']), ensure_ascii=False), revision, now(), revision, r['id']))
             db.execute('INSERT OR REPLACE INTO ask_same(id,project,same_as,at) VALUES(?,?,?,?)', (r['id'], p, c['id'], now()))
-            mark_ready(db, r['batch'])
+            mark_ready(db, r['batch'], 'agent')
             done.append(r['id'])
         done += follow(db, p, final)
         if len(done) > mine:
@@ -515,6 +596,11 @@ def ask(db, pid, mid, items, deadline_min=None, why='', blocking=True):
             raise ValueError('Asked twice in this batch: ' + spec['title'] + '.')
         seen.add(key)
         refuse_again(db, pid, spec['kind'], spec['title'], spec.get('options'), final)
+    for spec in specs:          # (16 Dec) where the owner is, and the sourcing aims, only when something here is bought or made by a supplier
+        if spec['kind'] == 'location' or (spec.get('purpose') or '').startswith('aim:'):
+            refusal = place_refusal(db, pid, spec['kind'])          # (its own name: why is the batch's reason line, written below)
+            if refusal:
+                raise ValueError(refusal)
     batch = db.execute("SELECT * FROM ask_batch WHERE project=? AND message IS ? AND state='open'", (pid, mid)).fetchone()
     present = [] if not batch else [dict(r) for r in db.execute('SELECT kind,title,purpose FROM ask_item WHERE batch=?', (batch['id'],))]
     open_titles = {x['title'].casefold() for x in (public_item(db, r) for r in db.execute(          # (a measurement card's answer is its question's value)
@@ -582,6 +668,8 @@ def assume(db, pid, mid, entries):
             if not raw.get('id'):
                 # (12 Dec) never over a confirmed value; the same question already open or ASSUMED takes this value (it counts once)
                 spec = clean_item(db, pid, {k: v for k, v in raw.items() if k not in ('value', 'unit', 'source', 'basis')})
+                if spec['kind'] == 'location' and place_declined(db, pid) is not None:
+                    raise ValueError(declined_text(place_declined(db, pid)))          # (16 Dec) nor a place the owner declined to give
                 twin = same_open(db, pid, spec)
                 if twin is None:
                     refuse_again(db, pid, spec['kind'], spec['title'], spec.get('options'), final)
@@ -591,12 +679,26 @@ def assume(db, pid, mid, entries):
                 row = item_row(db, pid, raw['id'])
                 if public_item(db, row)['state'] == 'answered':
                     raise ValueError(row['title'] + ' is answered by the owner: confirmed and final. Use the answer; never record it as ASSUMED.')
+                if row['kind'] == 'location' and place_declined(db, pid) is not None:
+                    raise ValueError(declined_text(place_declined(db, pid)))
                 spec = dict(kind=row['kind'], options=json.loads(row['options']) if row['options'] else None)
                 if row['kind'] == 'number':
                     q = db.execute('SELECT guide,unit FROM question WHERE id=?', (row['question'],)).fetchone()
                     spec.update(guide=q['guide'], unit=q['unit'])
                 value = check_fallback(row['kind'], fallback, spec)
-                db.execute('UPDATE ask_item SET assumed=? WHERE id=?', (json.dumps(dict(value, at=round(now(), 1), by='agent', message=mid)), row['id']))
+                # (16 Dec) a value for a question the owner skipped, or answered in words, keeps that mark: the register and the news still say so
+                before = json.loads(row['assumed']) if row['assumed'] else {}
+                kept = {k: before[k] for k in ('skipped', 'note', 'acknowledged') if before.get(k)}
+                # (17 Dec) and that the owner dealt with it, so this value never brings it back to the pop-up: their SEND gave it its fallback, or
+                # left it with none (a batch is sent with a question left open only by SEND)
+                if not dealt(kept):
+                    if dealt(before):
+                        kept['acknowledged'] = dict(at=before.get('at'), by='owner')
+                    elif not before and row['batch']:
+                        sent = db.execute("SELECT ready FROM ask_batch WHERE id=? AND state='sent'", (row['batch'],)).fetchone()
+                        if sent is not None:
+                            kept['acknowledged'] = dict(at=sent['ready'], by='owner')
+                db.execute('UPDATE ask_item SET assumed=? WHERE id=?', (json.dumps(dict(value, at=round(now(), 1), by='agent', message=mid, **kept), ensure_ascii=False), row['id']))
                 apply_aim(db, pid, row, value['value'], 'assumed', value.get('basis', ''))
                 done.append(dict(id=raw['id'], title=row['title'], assumed=value['display']))
                 continue
@@ -780,6 +882,90 @@ def answer(db, pid, data):
     return public_item(db, item_row(db, pid, row['id']))
 
 
+def respond(db, pid, data):
+    """(16 Dec) the owner closes a question without a value of its kind -> the item. Exactly {id, revision, skip: true} (Skip) or
+    {id, revision, other: words} (an answer in their own words, up to 500 characters): any other shape is refused, so answer()'s refusals stay.
+    Words for a typed question answer it: confirmed and final like any answer, an owner input, never applied as a destination, an aim or a
+    concept's choice. Skip, or words for a measurement (it holds a number), make an open question ASSUMED: the agent's fallback when there is
+    one (an aim takes it, as SEND does), else no value (the next turn researches one); words stay with it as a note and an owner input. A
+    question that became ASSUMED (its deadline, the agent) keeps its value: (17 Dec) Skip records that the owner keeps it (acknowledged: it
+    leaves the pop-up for good), words still answer a typed one or join a measurement's note. Words for where the owner is answer it too, but
+    only the country and region are kept: they wait in the answer until the agent's news reads them once (deliver), are no owner input, and
+    the answer shows PLACE_IN_WORDS. A measurement card asked outside a batch (the console, the CLI) gets its item now: it leaves the waiting
+    list and stays answerable."""
+    ensure(db)
+    keys = set(data) if isinstance(data, dict) else set()
+    if keys == {'id', 'revision', 'skip'} and data['skip'] is True:
+        words = None
+    elif keys == {'id', 'revision', 'other'} and isinstance(data['other'], str):
+        words = P.clean(data['other'], 500, 'your answer')
+    else:
+        raise ValueError('Send skip: true, or other: your answer in words.')
+    if not isinstance(data['id'], str):
+        raise LookupError('No such question in this project.')
+    try:
+        row = item_row(db, pid, data['id'])
+        item = public_item(db, row)
+    except LookupError:
+        card = db.execute('SELECT * FROM question WHERE project=? AND id=?', (pid, data['id'])).fetchone()
+        if card is None:
+            raise
+        row, item = None, dict(state='answered' if card['value'] is not None else 'open', revision=card['revision'])
+    if item['state'] == 'answered':
+        raise P.Conflict('This question was answered meanwhile.')
+    if type(data['revision']) is not int or data['revision'] != item['revision']:
+        raise P.Conflict('This question changed. Review the saved answer and try again.')
+    if row is None:
+        row = card_item(db, pid, card)
+    t = now()
+    import project_brief
+    if words is not None and row['kind'] != 'number':
+        place = row['kind'] == 'location'
+        stored = dict(other=words, display=PLACE_IN_WORDS if place else words)
+        revision = row['revision'] + 1
+        updated = db.execute('UPDATE ask_item SET answer=?,revision=?,answered=? WHERE id=? AND revision=? AND answered IS NULL',
+                             (json.dumps(stored, ensure_ascii=False), revision, t, row['id'], row['revision']))
+        if not updated.rowcount:
+            raise P.Conflict('This question changed. Review the saved answer and try again.')
+        if not place:
+            project_brief.remember(db, pid, 'answer', f"answer:{row['id']}:{revision}",
+                                   dict(question=row['id'], title=row['title'], kind=row['kind'], answer=stored, text=f"{row['title']}: {words}"))
+        mark_ready(db, row['batch'])
+        settle(db, pid)          # (the same question asked again elsewhere takes these words, as any answer)
+    else:
+        if item['state'] == 'open':
+            fallback = json.loads(row['fallback']) if row['fallback'] else None
+            record = dict(fallback) if fallback else dict(value=None, display='skipped' if words is None else words, source='', basis='')
+            record.update(at=round(t, 1), by='owner', **({'skipped': True} if words is None else {'note': words}))
+            db.execute('UPDATE ask_item SET assumed=? WHERE id=? AND answered IS NULL', (json.dumps(record, ensure_ascii=False), row['id']))
+            if fallback:
+                apply_aim(db, pid, row, fallback.get('value'), 'assumed', fallback.get('basis', ''))
+        elif words is not None:          # (an ASSUMED measurement: its value stays, the words join it)
+            record = dict(json.loads(row['assumed']), note=words)
+            db.execute('UPDATE ask_item SET assumed=? WHERE id=?', (json.dumps(record, ensure_ascii=False), row['id']))
+        elif not dealt(item['assumed']):          # (17 Dec) Skip on the value in use: the owner keeps it, and it leaves the pop-up for good
+            record = dict(item['assumed'], acknowledged=dict(at=round(t, 1), by='owner'))
+            db.execute('UPDATE ask_item SET assumed=? WHERE id=?', (json.dumps(record, ensure_ascii=False), row['id']))
+        if words is not None:          # (a measurement's own revision is its card's: the item's counter only numbers these inputs)
+            number = row['revision'] + 1
+            db.execute('UPDATE ask_item SET revision=? WHERE id=?', (number, row['id']))
+            project_brief.remember(db, pid, 'answer', f"other:{row['id']}:{number}",
+                                   dict(question=row['question'] or row['id'], title=row['title'], kind=row['kind'], answer=dict(other=words),
+                                        text=f"{row['title']}: {words}"))
+        mark_ready(db, row['batch'])
+    touch(pid)
+    return public_item(db, item_row(db, pid, row['id']))
+
+
+def card_item(db, pid, card):
+    """(16 Dec) the item of a measurement card asked outside a batch (the console, the CLI, an older project), made when the owner skips it or
+    answers it in words: with it, the card leaves the waiting list and its value stays answerable (P.answer, the register)"""
+    iid = P.uid()
+    db.execute('''INSERT INTO ask_item(id,project,batch,kind,title,instructions,photo,question,created)
+                  VALUES(?,?,NULL,'number',?,?,?,?,?)''', (iid, pid, card['title'], card['instructions'], card['photo'], card['id'], card['created']))
+    return item_row(db, pid, iid)
+
+
 def apply_aim(db, pid, row, value, source, basis=''):
     """(11 Dec 22:10) a card tied to a sourcing aim: its answer (or the value assumed at its deadline) becomes the project's aim"""
     if (row['purpose'] or '').startswith('aim:'):
@@ -788,13 +974,18 @@ def apply_aim(db, pid, row, value, source, basis=''):
 
 
 def apply_destination(db, pid, value):
-    """the owner's country and region become the project's delivery destination (no postcode: it is not asked)"""
+    """the owner's country and region become the project's delivery destination (no postcode: it is not asked) and (16 Dec) where the person
+    is, for every project with no place of its own: asked once"""
     try:
         import manufacturers
-        version, saved = manufacturers.location(db, pid)
-        if saved.get('country') == value['country'] and saved.get('subdivision', '') == value['region']:
+        import workshop
+        workshop.schema(db)
+        version, own = workshop.config(db, 'ship-to/' + pid, None)
+        _, person = workshop.config(db, manufacturers.PERSON, None)
+        same = lambda d: isinstance(d, dict) and d.get('country') == value['country'] and (d.get('subdivision') or '') == value['region']  # noqa: E731
+        if same(own) and same(person):
             return
-        manufacturers.save_destination(db, pid, dict(version=version, country=value['country'], subdivision=value['region']))
+        manufacturers.save_destination(db, pid, dict(version=version, country=value['country'], subdivision=value['region'], profile=True))
     except (ImportError, ValueError, P.Conflict):
         pass
 
@@ -811,14 +1002,19 @@ def after_number_answer(db, pid, qid):
     return True
 
 
-def mark_ready(db, bid):
+def mark_ready(db, bid, by='owner'):
+    """(16 Dec) a batch is READY once none of its questions is open: 'answered' when every one is answered, else 'sent' (some were skipped or
+    ASSUMED); by: who closed its last open question (the owner's answer, Skip or words; 'agent' for a card that took an earlier answer)"""
     if not bid:
         return
     b = db.execute('SELECT * FROM ask_batch WHERE id=?', (bid,)).fetchone()
     if b is None or b['state'] != 'open':
         return
-    if all(x['state'] == 'answered' for x in batch_items(db, bid)):
+    items = batch_items(db, bid)
+    if all(x['state'] == 'answered' for x in items):
         db.execute("UPDATE ask_batch SET state='answered',ready=? WHERE id=?", (now(), bid))
+    elif not any(x['state'] == 'open' for x in items):
+        db.execute("UPDATE ask_batch SET state='sent',ready=?,sent_by=? WHERE id=?", (now(), by, bid))
 
 
 def send_now(db, pid, bid, by='owner'):
@@ -831,6 +1027,11 @@ def send_now(db, pid, bid, by='owner'):
         return dict(state=b['state'])
     db.execute("UPDATE ask_batch SET state='sent',ready=?,sent_by=? WHERE id=?", (now(), W._line(by, 80), bid))
     assume_fallbacks(db, bid, 'owner')
+    # (17 Dec) SEND is the owner's own click on the rest: a value the agent recorded in this batch before it is dealt with too (no pop-up again)
+    for r in db.execute('SELECT id,assumed FROM ask_item WHERE batch=? AND answered IS NULL AND assumed IS NOT NULL', (bid,)).fetchall():
+        a = json.loads(r['assumed'])
+        if not dealt(a):
+            db.execute('UPDATE ask_item SET assumed=? WHERE id=?', (json.dumps(dict(a, acknowledged=dict(at=round(now(), 1), by='owner')), ensure_ascii=False), r['id']))
     touch(pid)
     return dict(state='sent')
 
@@ -889,26 +1090,53 @@ def pending_news(db, pid, running):
     return answers, batches
 
 
+def in_words(answer):
+    """(16 Dec) an answer the owner gave in their own words (the question pop-up's Other)"""
+    return isinstance(answer, dict) and 'other' in answer
+
+
 def news_text(db, answers, batches, *, running):
     lines = []
     if answers:
         parts = []
         for a in answers:
-            was = a['assumed'] or a['fallback']
-            parts.append(f"{a['title']} = {a['display']}" + (f" (replaces ASSUMED {was['display']})" if a['assumed'] else ''))
+            # (16 Dec) words instead of a value say so; a skipped question had no value to replace
+            was = a['assumed'] if a['assumed'] and a['assumed'].get('value') is not None else None
+            # (17 Dec) words for where the owner is are read here once: only the country and region are kept (deliver removes the words)
+            place = a['kind'] == 'location' and in_words(a['answer'])
+            words = '' if not in_words(a['answer']) else (
+                " (the owner's own words instead of a country from the list; only the country and region are kept, so this is the only time you "
+                "read them: when they name a place, save its country and region with the destination tool, nothing more; otherwise never ask "
+                "where they are again in this project, and specify bought parts by standard, size and material)" if place else " (in the owner's own words)")
+            shown = '"%s"' % (a['answer'].get('other') or '') if place else a['display']
+            parts.append(f"{a['title']} = {shown}" + words + (f" (replaces ASSUMED {was['display']})" if was else ''))
         lines.append('OWNER ANSWERS: ' + '; '.join(parts) + '.')
     for b in batches:
         items = batch_items(db, b['id'])
-        how = {'answered': 'all answered', 'sent': 'the owner sent the answers so far', 'expired': 'the deadline passed'}[b['state']]
+        how = {'answered': 'all answered', 'sent': 'every question is answered or ASSUMED' if b.get('sent_by') == 'agent' else 'the owner sent the answers so far',
+               'expired': 'the deadline passed'}[b['state']]
         assumed = [x for x in items if x['state'] == 'assumed']
-        missing = [x for x in items if x['state'] == 'open']
+        # (16 Dec) what the owner skipped or answered in words: a skipped place is never asked again; a skipped question with no value is researched
+        place = [x for x in assumed if x['kind'] == 'location' and x['assumed'].get('skipped')]
+        valued = [x for x in assumed if x['assumed'].get('value') is not None and x not in place]
+        worded = [x for x in assumed if x['assumed'].get('value') is None and x['assumed'].get('note') and x not in place]
+        missing = [x for x in items if x['state'] == 'open'] + [x for x in assumed if x['assumed'].get('value') is None and x not in place + worded]
         text = f"QUESTION BATCH {b['id']}: {how}."
-        if assumed:
+        if valued:
             text += ' Now ASSUMED (the owner can still answer): ' + '; '.join(
-                f"{x['title']} = {x['assumed']['display']} ({x['assumed'].get('source') or x['assumed'].get('basis')})" for x in assumed) + '.'
+                f"{x['title']} = {x['assumed']['display']} ({x['assumed'].get('source') or x['assumed'].get('basis')})" +
+                (' (skipped by the owner)' if x['assumed'].get('skipped') else '') +
+                (' (answered in words: "%s"; record a value from them with questions assume)' % x['assumed']['note'] if x['assumed'].get('note') else '')
+                for x in valued) + '.'
+        if worded:
+            text += (' Answered in the owner\'s own words, no value yet: ' + '; '.join('%s [id %s]: "%s"' % (x['title'], x['id'], x['assumed']['note']) for x in worded) +
+                     '. Record a value from them with questions {"assume":[{id, value, unit, source, basis}]}.')
         if missing:
-            text += (' No answer and no fallback: ' + '; '.join(x['title'] + ' [id ' + x['id'] + ']' for x in missing) +
+            text += (' No answer and no fallback: ' + '; '.join(x['title'] + ' [id ' + x['id'] + ']' + (' (skipped by the owner)' if x['state'] == 'assumed' else '')
+                                                                for x in missing) +
                      '. Research a value for each and record it with questions {"assume":[{id, value, unit, source, basis}]}.')
+        if place:
+            text += ' Skipped by the owner: where they are. Never ask it again here; specify bought parts by standard, size and material.'
         lines.append(text)
     if lines:
         lines.append('Replace the matching ASSUMED values, recheck everything that depends on them' +
@@ -921,6 +1149,9 @@ def news_text(db, answers, batches, *, running):
 def deliver(db, pid, mid, answers, batches):
     for a in answers:
         db.execute('UPDATE ask_item SET delivered=? WHERE id=?', (a['revision'], a['item']))
+        if a['kind'] == 'location' and in_words(a['answer']) and a['answer'].get('other'):
+            # (17 Dec) only the country and region are kept: words for where the owner is go once the agent's news has carried them
+            db.execute('UPDATE ask_item SET answer=? WHERE id=?', (json.dumps(dict(a['answer'], other=''), ensure_ascii=False), a['item']))
     for b in batches:
         db.execute("UPDATE ask_batch SET delivered=? WHERE id=?", (mid, b['id']))
     if answers and mid is not None:
@@ -954,6 +1185,24 @@ def news(pid, mid):
         return ''
 
 
+def place_status(db, pid):
+    """(16 Dec) where the owner is, as the agent reads it in turn.questions.destination: the place when known; else 'unknown' (ask it) only when
+    something here is bought or made by a supplier; 'declined' after the owner skipped it or gave words; else 'not needed'"""
+    import manufacturers
+    _, dest = manufacturers.location(db, pid)
+    if dest.get('country'):
+        return {k: dest.get(k) for k in ('country', 'subdivision')}
+    how = place_declined(db, pid)
+    if how == 'words':          # (17 Dec: the words themselves are not kept; the agent read them once in its news)
+        return ('declined: the owner answered in words instead of a country (read once in your news, not kept); never ask it again here: when '
+                'they named a place, save its country and region with the destination tool, otherwise specify bought parts by standard, size and material')
+    if how is not None:
+        return 'declined: the owner chose not to say where they are; never ask it again here, and specify bought parts by standard, size and material'
+    if sourcing_needed(db, pid):
+        return 'unknown: ask the owner (a location question) before choosing any shop or link'
+    return 'not needed: nothing here is bought or ordered, so never ask where the owner is'
+
+
 def turn_context(db, pid, mid):
     """the questions part of a turn's prompt (marks what it tells as delivered): new answers, READY batches, what is still open,
     the assumptions register, the destination and the default deadline"""
@@ -966,14 +1215,15 @@ def turn_context(db, pid, mid):
     waiting = [dict(batch=b['id'], deadline=time.strftime('%H:%M', time.localtime(b['deadline'])), items=[x['title'] for x in b['items'] if x['state'] == 'open'])
                for b in state['batches'] if b['state'] == 'open' and b['open']]
     try:
-        import manufacturers
-        _, dest = manufacturers.location(db, pid)
-        destination = {k: dest.get(k) for k in ('country', 'subdivision')} if dest.get('country') else 'unknown: ask for it (location) in your first batch'
+        destination = place_status(db, pid)
     except Exception:
         destination = None
     waiting += [dict(batch=None, deadline=None, items=[q['title']]) for q in state['legacy']]          # (measurement cards asked before batches: no deadline)
     return dict(news=text or None, waitingForOwner=waiting,
-                assumptions=[dict(id=x['id'], title=x['title'], value=x['assumed']['display'], source=x['assumed'].get('source') or x['assumed'].get('basis'))
+                # (16 Dec) a value the owner skipped, or answered in words, says so (no value: the agent researches one)
+                assumptions=[dict(id=x['id'], title=x['title'], value=x['assumed']['display'] if x['assumed'].get('value') is not None else None,
+                                  source=x['assumed'].get('source') or x['assumed'].get('basis'))
+                             | ({'skippedByOwner': True} if x['assumed'].get('skipped') else {}) | ({'ownerWords': x['assumed']['note']} if x['assumed'].get('note') else {})
                              for x in state['assumptions']],
                 # (12 Dec) the owner's answers: confirmed and final, never asked again or ASSUMED over
                 confirmed=state['confirmed'],
@@ -1011,7 +1261,9 @@ def ensure_followup(pid, wake=True):
             return None
         parts = []
         if answers:
-            parts.append('Answers to your questions: ' + '; '.join(f"{a['title']} = {a['display']}" for a in answers) + '.')
+            # (a place answered in words shows PLACE_IN_WORDS: the words reach the agent once, in this turn's news)
+            parts.append('Answers to your questions: ' + '; '.join(f"{a['title']} = {a['display']}" + (" (in the owner's own words)" if in_words(a['answer']) and a['kind'] != 'location' else '')
+                                                                   for a in answers) + '.')
         for b in batches:
             how = {'answered': 'all answered', 'sent': 'sent with the answers so far', 'expired': 'deadline passed'}[b['state']]
             parts.append(f"Question batch {how}.")

@@ -59,11 +59,13 @@ PART_RE = re.compile(r'^[A-Za-z0-9_@-]{1,80}$'); SID_RE = re.compile(r'^[A-Za-z0
 def now_iso(): return datetime.datetime.now().astimezone().isoformat(timespec='seconds')
 
 
-PLAYBOOK_MODULES = ('fdm', 'wood', 'sheet_metal', 'mechanisms', 'electrical', 'folding_board')          # (9 Dec: docs/playbook/<name>.md)
+PLAYBOOK_MODULES = ('fdm', 'wood', 'sheet_metal', 'cnc', 'stress', 'joints', 'electrical', 'folding_board')          # (9 Dec: docs/playbook/<name>.md)
+PLAYBOOK_OLD_NAMES = {'mechanisms': 'joints'}          # (18 Dec: a module's earlier name still reads it)
 
 
 def playbook_module(name):
     """One domain module of the CAD playbook (docs/playbook/<name>.md)."""
+    name = PLAYBOOK_OLD_NAMES.get(name, name)
     if name not in PLAYBOOK_MODULES: raise ValueError('a playbook module: %s' % ', '.join(PLAYBOOK_MODULES))
     with open(os.path.join(REPO, 'docs', 'playbook', name + '.md'), encoding='utf-8') as f:
         return f.read().strip()
@@ -85,7 +87,7 @@ def cad_playbook(modules=None):
     (None: all of them, for the board console and agents that change the builder; a list: only those)."""
     with open(os.path.join(REPO, 'docs', 'CAD_PLAYBOOK.md'), encoding='utf-8') as f:
         core = f.read().strip()
-    chosen = PLAYBOOK_MODULES if modules is None else [m for m in PLAYBOOK_MODULES if m in set(modules)]
+    chosen = PLAYBOOK_MODULES if modules is None else [m for m in PLAYBOOK_MODULES if m in {PLAYBOOK_OLD_NAMES.get(x, x) for x in modules}]
     return '\n\n'.join([core] + [re.sub(r'<!-- summary: .*? -->\n*', '', playbook_module(m)) for m in chosen])
 
 
@@ -785,6 +787,10 @@ def changed_parts():
 TASKS_DIR = os.environ.get('BOARD_TASK_DIRECTORY') or os.path.join(DATA, 'tasks')
 TASK_TABS = ('design', 'analysis', 'bom', 'assembly', 'manufacturing'); TASK_BUILDER = 'builder'          # (builder: work on the platform itself, never on a project's tab)
 TASK_STATES = ('queued', 'working', 'testing', 'blocked', 'done', 'failed'); TASK_END = ('done', 'failed'); TASK_RECENT = 12 * 3600
+# (20 Dec) an open task counts as running only while it shows life: a job of it running, a step of an agent serving it (not the main session's: it
+# serves every task it declared), or its own update in the last TASK_IDLE. Past that it is IDLE (the page: grey, never counted as running). blocked
+# means it waits on the owner: NEEDS YOU, never RUNNING
+TASK_IDLE = 2 * 3600
 TASK_PART = re.compile(r'^[A-Za-z0-9_@:.-]{1,80}$')
 JARGON = {'agent', 'agents', 'subagent', 'subagents', 'workflow', 'workflows', 'lane', 'lanes', 'job', 'jobs', 'tag', 'tags', 'returned', 'hook', 'hooks', 'toolu',
           'sid', 'pid', 'todo', 'wip', 'tbd', 'harness', 'worktree', 'worktrees'}
@@ -1097,7 +1103,8 @@ def _ws_of(tg):
 
 def task_view(jobs, tasks, pauses=(), events=(), images=(), names=None, now=None):
     """the tasks the dashboard shows (its circles, Activity's RUNNING and DONE), each {id, title, ws, parts, now, progress, state, since, updated, ended,
-    by: the agents serving it, jobs, pic: its newest picture (a feed entry), builder, src, paused?, half?, cases?, design?}:
+    by: the agents serving it, jobs, pic: its newest picture (a feed entry), builder, src, paused?, idle? (its last sign of life, none for TASK_IDLE), half?,
+    cases?, design?}:
     1 the declared tasks (open, or ended in the last 12 h);
     2 the fallback tasks, from the job registry, for the work no declared task covers. ONE REAL PIECE OF WORK IS ONE TASK: a job and the jobs under it (a
       stress run under its campaign's waiter) are one; the jobs an agent started are grouped by what they do (their task title: the wait for a campaign's
@@ -1258,7 +1265,11 @@ def task_view(jobs, tasks, pauses=(), events=(), images=(), names=None, now=None
                         by=[dict(sid=sid, actor=L[-1].get('actor') or 'claude', main=(L[-1].get('actor') or 'claude') == 'claude', label='')], jobs=[], pics=[], builder=b, src='edits'))
     feed = [im for im in images or [] if isinstance(im, dict) and isinstance(im.get('img'), dict) and im['img'].get('p')]
     PZ = [p for p in pauses or [] if isinstance(p, dict) and float(p.get('until') or 0) > now]
-    for x in out:                                                             # its newest picture; paused?
+    STEP = {}                                                                 # (20 Dec) each session's newest step: an agent serving a task keeps it running
+    for e in events or []:
+        s = str(e.get('sid') or '')[:8]
+        if s: STEP[s] = max(STEP.get(s, 0), float(e.get('t') or 0))
+    for x in out:                                                             # its newest picture; paused? idle?
         x['pic'] = None
         for p in reversed(x.pop('pics', None) or []):
             e = next((im for im in reversed(feed) if str(p.get('file') or '').endswith('/' + im['img']['p'])), None)
@@ -1270,4 +1281,7 @@ def task_view(jobs, tasks, pauses=(), events=(), images=(), names=None, now=None
         sids = {b.get('sid') for b in x['by'] if b.get('sid')}; acts = {b.get('actor') for b in x['by'] if not b.get('sid') and b.get('actor')}
         pz = next((p for p in PZ if p.get('task') == x['id'] or (p.get('sid') and p['sid'] in sids) or (not p.get('sid') and p.get('actor') in acts)), None) if x['state'] not in TASK_END else None
         if pz: x['paused'] = dict(id=pz.get('id'), until=pz.get('until'), task=pz.get('task') or '')
+        elif x['state'] not in TASK_END and x['state'] != 'blocked' and not any(live(J[i]) for i in x['jobs'] if i in J):
+            seen = max([float(x.get('updated') or 0)] + [STEP.get(str(b.get('sid'))[:8], 0) for b in x['by'] if b.get('sid') and not b.get('main')])
+            if now - seen > TASK_IDLE: x['idle'] = round(seen, 1)          # (its last sign of life)
     return out

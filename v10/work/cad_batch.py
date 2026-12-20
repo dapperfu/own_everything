@@ -1,6 +1,7 @@
 """One revision per design step (9 Dec 2026): a project agent saves every component a step changes in ONE revision.
 
-  {base, message, changes: [ {component, definition} | {component, edit} | {removeComponents: [...]} | {adjustments: [...]} ]}
+  {base, message, changes: [ {component, definition} | {component, edit} | {removeComponents: [...]} | {joints: [...], positions: [...]} ]}
+  (the earlier {adjustments: [...]} is still taken and saved as joints: cad_history.save_joints)
 
 Each change goes through cad_history.commit (the same validation, kernel rebuild and dependants as a single edit), in order, inside
 one write transaction; the intermediate revisions are then folded into a single one (its parent: the head the step started from,
@@ -25,6 +26,9 @@ def touched(change):
     for axis in change.get('adjustments') or []:
         if isinstance(axis, dict):
             keys.update(k for k in axis.get('roots') or [] if isinstance(k, str))
+    for joint in change.get('joints') or []:          # (a joint's moving roots, as the earlier axes' roots)
+        if isinstance(joint, dict) and isinstance(joint.get('child'), list):
+            keys.update(k for k in joint['child'] if isinstance(k, str))
     return keys
 
 
@@ -59,7 +63,8 @@ def commit_batch(db, pid, payload, actor):
     start = db.execute('SELECT max(id) FROM cad_revision').fetchone()[0] or 0
     current = head
     for i, change in enumerate(changes, 1):
-        label = change.get('component') or ('remove ' + ', '.join(change.get('removeComponents') or [])[:60] if change.get('removeComponents') else 'adjustments')
+        label = change.get('component') or ('remove ' + ', '.join(change.get('removeComponents') or [])[:60] if change.get('removeComponents') else
+                                            'joints' if 'joints' in change else 'adjustments')
         try:
             current = cad.commit(db, pid, dict(change, base=current, message=message), actor)
         except P.Conflict as exc:

@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import cad_history as cad
+import joint_model
 import project_positions as positions
 
 
@@ -52,7 +53,7 @@ def surface_clearance(db,pid,revision,first,second,minimum,pose='riding'):
     if any(not doc['parts'][key].get('tip') for key in keys):
         raise ValueError('The selected parts need native CAD solids for an exact clearance check.')
     components=positions.resolved(cad,doc,keys,pose)
-    measurement=cad.kernel([components[key] for key in keys],surface_clearance=True)
+    measurement=cad.kernel([components[key] for key in keys],surface_clearance=True,project=pid,revision=revision)
     gap=measurement['distanceMm']
     if measurement['overlapMm3']>0: status='interference'
     elif gap<1e-7: status='contact'
@@ -83,7 +84,7 @@ def geometry_signature(parts,selected=None):
 def pose_signature(doc,selected,pose):
     parts=doc['parts'];geometry=geometry_signature(parts,selected)
     if pose=='riding':return geometry
-    axes=doc.get('adjustments',[])
+    axes=joint_model.axes(doc)          # (the same station records from joints or earlier adjustments: saved signatures stay valid)
     if pose not in positions.stations(axes):return None
     parents={k:(p.get('placement') or {}).get('parent') for k,p in parts.items()}
     return 'p1:'+hashlib.sha256(cad.encode([geometry,axes,parents,pose])).hexdigest()
@@ -185,11 +186,11 @@ def motion_identity(result):
 def adjustment_signature(doc):
     geometry=geometry_signature(doc['parts'])
     parents={k:(p.get('placement') or {}).get('parent') for k,p in doc['parts'].items()}
-    return 'a1:'+hashlib.sha256(cad.encode([geometry,doc.get('adjustments',[]),parents])).hexdigest()
+    return 'a1:'+hashlib.sha256(cad.encode([geometry,joint_model.axes(doc),parents])).hexdigest()
 
 
 def adjustment_tasks(db,pid,rid,doc):
-    axes=[a for a in doc.get('adjustments',[]) if a['kind']=='slide']
+    axes=[a for a in joint_model.axes(doc) if a['kind']=='slide']
     if not axes:return
     rows=db.execute(
         'WITH RECURSIVE history(id,parent) AS (SELECT id,parent FROM cad_revision WHERE project=? AND id=? '

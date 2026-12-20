@@ -537,12 +537,19 @@
 /* ---------------- (13 Dec) a printer's own page, a sub page of Manufacturing (machine-page.js): the left panel's back arrow, its name and its
    slicing settings; its bed in the 3D view; the dock in two halves, the components on the left, the printer's controls on the right ---------------- */
 #ws-manufacturing.mm-on>:is(.mfg-methods,.mfg-overview){display:none}
-#ws-manufacturing .mfg-machine{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 14px 14px}
-#ws-manufacturing .mm-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
-#ws-manufacturing .mm-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
-#ws-manufacturing .mm-back:hover{border-color:var(--ink)}
-#ws-manufacturing .mm-back svg,.mm-bednav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-#ws-manufacturing .mm-name{flex:1 1 auto;min-width:0;margin:0;font:800 13px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ws-manufacturing .mfg-machine{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 14px 0;display:flex;flex-direction:column;scroll-padding-bottom:64px}          /* (a row scrolled to stays above the printer at the bottom) */
+#ws-manufacturing .mfg-machine>*{flex:none}
+#ws-manufacturing .mm-head{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+/* (20 Dec) every icon button on the printer's page one size: 28 px, its icon 15 px (workbench8.css .ib) */
+#ws-manufacturing :is(.mm-back,.mm-reset,.mm-more){flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
+#ws-manufacturing :is(.mm-back,.mm-reset,.mm-more):hover{border-color:var(--ink)}
+#ws-manufacturing :is(.mm-reset,.mm-more)[hidden]{display:none}
+#ws-manufacturing :is(.mm-back,.mm-reset,.mm-more) svg,.mm-bednav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#ws-manufacturing .mm-title{flex:1 1 auto;min-width:0;margin:0;font:800 13px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* (20 Dec) the printer at the bottom of the panel: its icon, its name, its settings */
+#ws-manufacturing .mm-printer{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;margin:auto 0 0;padding:12px 0 14px;background:var(--bg)}
+#ws-manufacturing .mm-printer>svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#ws-manufacturing .mm-name{flex:1 1 auto;min-width:0;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ws-manufacturing .mm-sub{margin:0 0 8px;color:var(--muted);font:500 9.5px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 .mm-slicing{display:flex;flex-direction:column;gap:9px;margin:0}
 .mm-slicing>div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline;column-gap:10px}
@@ -553,7 +560,7 @@
 .mm-bed canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
 .mm-bed canvas:active{cursor:grabbing}
 .mm-bednav{position:absolute;left:52px;top:13px;display:flex;align-items:center;gap:6px;color:var(--muted);font:500 10.5px/1.2 'JetBrains Mono',ui-monospace,monospace}
-.mm-bednav .ib{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
+.mm-bednav .ib{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
 .mm-bednav .ib[hidden]{display:none}
 .mm-bednav span{padding:3px 5px;background:var(--bg)}
 .mm-bednav .ib:disabled{opacity:.4;cursor:default}
@@ -563,7 +570,7 @@
 body.in-machine .view>:is(.vt,.camera-head,.vc,#triad,#hidn,#tip,#fly,#flys,#flyp,#gz){visibility:hidden}
 /* the dock in two halves: the components it can print (each checked one on the bed), its controller */
 #mfg-dock.mm-on :is(.mfg-scroll,#mfg-view,#mfg-xlsx){display:none}
-#mfg-dock .mm-dock{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,34%)}
+#mfg-dock .mm-dock{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,30%)}          /* (20 Dec: the parts' names read whole; the controller mostly one button) */
 #mfg-dock.folded .mm-dock{display:none}
 #mfg-dock .mm-parts{min-width:0;overflow:auto;overscroll-behavior:contain;padding:4px 12px 10px 14px;border-right:1px solid var(--line)}
 .mm-list{list-style:none;margin:0;padding:0}
@@ -571,7 +578,7 @@ body.in-machine .view>:is(.vt,.camera-head,.vc,#triad,#hidn,#tip,#fly,#flys,#fly
 .mm-part>label{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 0}
 .mm-part input[type=checkbox]{flex:none;width:15px;height:15px;margin:0;accent-color:var(--ink)}
 .mm-part span{min-width:0;display:flex;flex-direction:column;line-height:1.3}
-.mm-part b{font-weight:500;font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-part b{font-weight:500;font-size:12px;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .mm-part small{color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mm-part.mm-cannot{padding:4px 0 4px 25px;color:var(--muted)}
 .mm-part.mm-cannot b{font-weight:300;color:var(--muted)}
@@ -587,6 +594,7 @@ body.in-machine .view>:is(.vt,.camera-head,.vc,#triad,#hidn,#tip,#fly,#flys,#fly
 .mm-row:has(.mm-conn[data-state=off])+.mm-doing{color:var(--muted);font-weight:300;font-size:11px}
 /* (15 Dec) the slicer and the printer, each its own named row; while slicing a moving bar (the slicer reports no percentage) */
 .mm-row{display:flex;align-items:center;gap:10px;min-width:0}
+.mm-row[hidden],.mm-doing[hidden]{display:none}
 .mm-lab{flex:none;width:58px;color:var(--muted);font:500 10px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 .mm-slicer{display:flex;align-items:center;gap:8px;margin:0;min-width:0;font:800 12px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .mm-slicer svg{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -609,10 +617,9 @@ body.in-machine .view>:is(.vt,.camera-head,.vc,#triad,#hidn,#tip,#fly,#flys,#fly
 .mm-msg:empty{display:none}
 .mm-msg.mm-bad{color:var(--bad)}
 /* (14 Dec) the printer's page: its facts, its slicing settings to edit, its beds as cards; the dock: how each part lies, ONE step button */
-.mm-facts{margin:-2px 0 4px;color:var(--muted);font-size:10.5px;line-height:1.4}
 #ws-manufacturing .mm-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
 .mm-sub .ib,.mm-acts .ib{display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
-.mm-sub .ib{width:24px;height:24px}
+.mm-sub .ib{width:28px;height:28px}
 .mm-sub .ib:hover,.mm-acts .ib:hover{border-color:var(--ink)}
 :is(.mm-sub,.mm-acts) .ib[hidden],.mm-step[hidden]{display:none}
 :is(.mm-sub,.mm-acts) .ib svg,.mm-step svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -680,6 +687,7 @@ dialog.mfg-buy{width:min(780px,calc(100vw - 32px))}
   .mfg-printside .mm-step{width:auto;margin-left:auto}
 }
 @media(max-width:820px){
+  #ws-manufacturing .mfg-machine{overflow:visible}          /* (20 Dec) on a phone the panel itself scrolls: the printer stays at its bottom */
   #mfg-dock .mm-dock{display:block}
   #mfg-dock .mm-parts{border-right:0;overflow:visible}
   #mfg-dock .mm-control{border-top:1px solid var(--line);overflow:visible}
@@ -748,8 +756,6 @@ dialog.mfg-buy{width:min(780px,calc(100vw - 32px))}
 .shop-3mf-main>div,.shop-3mf-all>div{display:flex;justify-content:space-between;gap:8px;min-width:0;border-bottom:1px dotted var(--line);padding:2px 0}
 .shop-3mf dt{color:var(--muted);font-size:11px}
 .shop-3mf dd{margin:0;font-size:11.5px;font-weight:500;text-align:right;overflow-wrap:anywhere}
-.shop-3mf-slicer{margin:6px 0 0;font-size:11px;color:var(--muted)}
-.shop-3mf-slicer.ok{color:var(--ok,#1f7a3a)}
 .shop-3mf-more{margin:6px 0 0}.shop-3mf-more>summary{cursor:pointer;font-size:11px}
 .shop-3mf-all{margin:6px 0 0;max-height:260px;overflow:auto}
 @media (max-width:520px){.shop-3mf-main,.shop-3mf-all{grid-template-columns:minmax(0,1fr)}}
@@ -797,3 +803,175 @@ dialog.mfg-buy{width:min(780px,calc(100vw - 32px))}
 .mm-bed[data-using=move] canvas,.mm-bed[data-using=scale] canvas{cursor:crosshair}
 /* (15 Dec) the bed's tools are Design's own (.vt, .fly, .gz: review8.html; ui-kit.js): its column top left as Design's, the bed's name and size beside it (the sliced paths' bar at the bottom: 15 Dec, the review: in the middle it covered Next bed); the face it lies on in Rotate's fly-out */
 .fly select{font:inherit;font-size:11px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:2px 4px}.fly select:focus{outline:none;border-color:var(--ink)}
+/* (16 Dec) a printer's materials and its every setting, in its row of Settings > Workshop > 3D printing (workshop.js materials, printerSettings): a
+   titled part each; a material a row that opens (its type, name and temperatures, what to check first); a setting a row (its name, its control, its
+   unit, its reset), its notes and a refusal on lines of their own under it; the person's own value in bold, as on the printer's page */
+.shop-sec{margin:10px 0 0;padding:8px 0 2px;border-top:1px solid var(--line)}
+.shop-sec>h4{margin:0 0 6px}
+.shop-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,96px) 44px 24px;align-items:center;column-gap:8px;row-gap:2px;min-height:30px;padding:1px 0}
+.shop-set>label{display:contents}
+.shop-set>label>span{min-width:0;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.shop-set>label>:is(input,select){grid-column:2;box-sizing:border-box;width:100%;min-width:0;min-height:28px}
+.shop-set>label>input[type=checkbox]{justify-self:start;width:auto;min-height:0}
+.shop-set>label>.shop-wide{grid-column:2/-1;max-width:none}
+.shop-set>label>.shop-wide+.shop-unit{display:none}
+.shop-set .shop-unit{color:var(--muted);font-size:10.5px;white-space:nowrap}
+.shop-set.shop-own>label>:is(input,select){font-weight:500;border-color:var(--ink)}
+.shop-set .shop-value{grid-column:2;font-weight:500;font-size:12px;overflow-wrap:anywhere}
+.shop-set .shop-off{margin-left:6px;color:var(--muted);font-size:10px;white-space:nowrap}
+.shop-set>:is(.shop-note,.shop-bad){grid-column:1/-1;margin:0;font-size:10.5px;line-height:1.35}
+.shop-set>.shop-note{color:var(--muted)}
+.shop-set>.shop-note.shop-warning{color:var(--warn)}
+.shop-bad{margin:4px 0;color:var(--bad);font-size:11px;overflow-wrap:anywhere}
+.shop-bad[hidden]{display:none}
+.shop-reset{grid-column:4;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
+.shop-reset:hover{border-color:var(--ink)}
+.shop-reset svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+details.shop-material{border-top:1px solid var(--line)}
+details.shop-material>summary{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:34px;padding:5px 0;list-style:none;cursor:pointer}
+details.shop-material>summary::-webkit-details-marker{display:none}
+details.shop-material>summary strong{font-weight:500;font-size:12px;overflow-wrap:anywhere}
+details.shop-material>summary small{font-size:10.5px;line-height:1.35}
+details.shop-material[open]{padding-bottom:4px}
+details.shop-more{margin:4px 0}
+details.shop-more>summary{font-size:11px}
+.shop-find,.shop-addmat{display:block;box-sizing:border-box;width:100%;margin:6px 0 4px}
+.shop-setlist:empty{display:none}
+.shop-source{margin:6px 0 0}
+@media (max-width:700px){
+  .shop-set{grid-template-columns:minmax(0,1fr) minmax(0,110px) 44px 34px}
+  .shop-set>label>:is(input,select){min-height:40px}
+  .shop-reset{width:34px;height:34px}
+}
+/* (16 Dec) the printer's page: the Slicing title's tools (its reset, its settings in Settings), where the bed's material is chosen, a value out of
+   the printer's usual range */
+.mm-sub .mm-tools{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.mm-slicing dd small{display:block;margin-top:1px;color:var(--muted);font-size:10.5px;font-weight:300}
+.mm-set>.mm-warn{grid-column:1/-1;color:var(--warn);font-size:10.5px;line-height:1.35}
+/* (a choice that cannot be changed here, as 'From its profile': its words in full, no arrow) */
+.mm-set select:disabled{appearance:none;-webkit-appearance:none}
+/* (19 Dec) the printer page's Slicing (slicing-panel.js): three rows (icon, word, control, value): Filament, Detail, Strength; the last slice's
+   figures; More settings: groups (icon, word) of rows (plain name, control, unit, reset), a picture per option where one says it; the pop-ups */
+.sp{display:flex;flex-direction:column;gap:4px;margin:0 0 6px}
+.sp svg[data-icon]{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sp svg[data-pic],.sp-pop svg[data-pic]{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+:is(.sp,.sp-pop) svg[data-pic] .sup{stroke-dasharray:1.4 1.3;stroke-width:1.1}
+:is(.sp,.sp-pop) svg[data-pic] .bead{stroke-width:2.2}
+:is(.sp,.sp-pop) svg[data-pic] .acc{stroke-width:1.7}
+/* (20 Dec) icon, word, control: the control the rest of the width (Filament: its list and its + side by side; Detail and Strength: the
+   slider over its scale); a narrow panel keeps the icons and drops the words */
+.sp{container-type:inline-size}
+.sp-row{display:grid;grid-template-columns:16px 62px minmax(0,1fr);align-items:center;gap:8px;min-height:36px}
+.sp-row[hidden]{display:none}
+@container (max-width:210px){.sp-row{grid-template-columns:16px minmax(0,1fr)}.sp-word{display:none}}
+.sp-ic{display:inline-flex;color:var(--ink)}
+.sp-word{font-size:12px;white-space:nowrap}
+.sp-mat{display:flex;align-items:center;gap:4px;min-width:0}
+.sp-sel{position:relative;display:flex;flex:1 1 auto;min-width:0}
+.sp-mat .ib{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sp-mat .ib:hover{border-color:var(--ink)}
+.sp-mat .ib[hidden]{display:none}
+.sp .sp-mat .ib svg[data-icon]{width:15px;height:15px}
+.sp-mat select,.sp-f{box-sizing:border-box;width:100%;min-width:0;min-height:28px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:300 12px/1.2 'JetBrains Mono',ui-monospace,monospace}
+.sp-mat select{font-weight:500}
+.sp-mat.col select{padding-left:22px}
+.sp-mat select.own{border-color:var(--ink)}
+:is(.sp-mat select,.sp-f):focus{outline:none;border-color:var(--ink)}
+:is(.sp-mat select,.sp-f):disabled{opacity:.45}
+.sp-swatch{position:absolute;left:7px;top:50%;width:9px;height:9px;margin-top:-5px;border:1px solid var(--ink);border-radius:50%;pointer-events:none}
+.sp-swatch[hidden]{display:none}
+.sp-lev{display:flex;flex-direction:column;min-width:0;padding:2px 0 0}
+.sp-slider{position:relative;height:24px}
+.sp-slider input{position:absolute;inset:0;width:100%;height:24px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sp-slider input:focus{outline:none}
+.sp-slider input:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
+.sp-slider input:disabled{cursor:default;opacity:.45}
+.sp-slider input::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:1px}
+.sp-slider input::-moz-range-track{height:2px;background:var(--line);border-radius:1px}
+.sp-slider input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:12px;height:18px;margin-top:-8px;border:1.5px solid var(--ink);border-radius:2px;background:var(--ink)}
+.sp-slider input::-moz-range-thumb{box-sizing:border-box;width:12px;height:18px;border:1.5px solid var(--ink);border-radius:2px;background:var(--ink)}
+.sp-slider[data-state=unset] input::-webkit-slider-thumb{border-color:var(--muted);background:var(--muted)}
+.sp-slider[data-state=unset] input::-moz-range-thumb{border-color:var(--muted);background:var(--muted)}
+.sp-slider[data-state=custom] input::-webkit-slider-thumb{background:var(--bg)}
+.sp-slider[data-state=custom] input::-moz-range-thumb{background:var(--bg)}
+.sp-ticks{position:absolute;inset:0;pointer-events:none}
+.sp-ticks i{position:absolute;top:8px;width:1px;height:8px;margin-left:-.5px;background:var(--muted);opacity:.55}
+.sp-floor{position:absolute;left:6px;top:9px;height:6px;background:repeating-linear-gradient(135deg,var(--muted) 0 1px,transparent 1px 3px);opacity:.7}
+.sp-floor[hidden]{display:none}
+.sp-scale{position:relative;height:12px;pointer-events:none}
+.sp-scale span{position:absolute;top:0;display:inline-flex;align-items:center;transform:translateX(-50%);color:var(--muted);font:300 9.5px/12px 'JetBrains Mono',ui-monospace,monospace}
+.sp-scale span.on{color:var(--ink);font-weight:500}
+.sp-scale span.under{opacity:.45}
+.sp .sp-scale svg[data-icon]{width:10px;height:10px}
+.sp-moreb{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;margin:6px 0 0;padding:0 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:300 12px/1.2 'JetBrains Mono',ui-monospace,monospace;cursor:pointer}
+.sp-moreb[hidden]{display:none}
+.sp-moreb:hover{border-color:var(--ink)}
+.sp-moreb .sp-chev{margin-left:auto;width:13px;height:13px;transition:transform .15s}
+.sp-moreb[aria-expanded=true] .sp-chev,.sp-group[open]>summary .sp-chev{transform:rotate(180deg)}
+.sp-count{min-width:16px;height:16px;padding:0 4px;border-radius:2px;background:var(--ink);color:var(--bg);font:500 10px/16px 'JetBrains Mono',ui-monospace,monospace;text-align:center}
+.sp-count[hidden]{display:none}
+.sp-more[hidden]{display:none}
+.sp-more{padding-top:6px}
+.sp-find{position:relative;display:block;margin:0 0 4px}
+.sp-find>svg[data-icon]{position:absolute;left:8px;top:7px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+.sp-find input{box-sizing:border-box;width:100%;min-height:28px;padding:3px 6px 3px 28px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:300 12px/1.2 'JetBrains Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.sp-find input:focus{outline:none;border-color:var(--ink)}
+.sp-group{border-top:1px solid var(--line)}
+.sp-group[hidden]{display:none}
+.sp-group>summary{display:flex;align-items:center;gap:8px;min-height:32px;list-style:none;cursor:pointer;color:var(--ink);font:500 10px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.sp-group>summary::-webkit-details-marker{display:none}
+.sp-group>summary svg[data-icon]{width:14px;height:14px}
+.sp-group>summary .sp-chev{margin-left:auto;width:12px;height:12px;color:var(--muted)}
+.sp-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.sp-dot[hidden]{display:none}
+.sp-rows{display:flex;flex-direction:column;gap:4px;padding:0 0 10px}
+.sp-r{display:grid;grid-template-columns:minmax(0,1fr) 62px 34px 18px;align-items:center;gap:6px;min-height:28px}
+.sp-r[hidden]{display:none}
+.sp-lab{min-width:0;font-size:11px;line-height:1.3}
+.sp-r.own .sp-lab{font-weight:500}
+.sp-r.own .sp-f{font-weight:500;border-color:var(--ink)}
+.sp-r .sp-f[type=number]{text-align:right;-moz-appearance:textfield;appearance:textfield}
+.sp-r .sp-f[type=number]::-webkit-inner-spin-button,.sp-r .sp-f[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sp-r .sp-f.bad{border-color:var(--bad)}
+.sp-u{color:var(--muted);font-size:10px;white-space:nowrap}
+.sp-c{grid-column:2/4;justify-self:end;display:flex;align-items:center;min-width:0}
+.sp-c select.sp-f{width:auto;max-width:150px}
+.sp-c input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--ink);cursor:pointer}
+.sp-pics{flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.sp-pics label{position:relative;display:inline-flex;cursor:pointer}
+.sp-pics input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.sp-pics svg[data-pic]{width:32px;height:24px;padding:1px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--muted)}
+.sp-pics svg[data-pic][data-sq]{width:26px;height:26px}
+.sp-pics label:hover svg[data-pic]{border-color:var(--ink)}
+.sp-pics input:checked+svg[data-pic]{border-color:var(--ink);color:var(--ink)}
+.sp-r.own .sp-pics input:checked+svg[data-pic]{box-shadow:inset 0 0 0 1px var(--ink);background:var(--soft)}
+.sp-pics input:focus-visible+svg[data-pic]{outline:2px solid var(--sel-edge,var(--ink));outline-offset:1px}
+.sp-pics input:disabled+svg[data-pic]{opacity:.4}
+.sp-opt{padding:2px 6px;border:1px solid var(--line);border-radius:2px;font-size:10.5px}
+.sp-pics input:checked+.sp-opt{border-color:var(--ink)}
+.sp-patb{display:inline-flex;align-items:center;gap:6px;padding:2px 6px 2px 2px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sp-patb:hover{border-color:var(--ink)}
+.sp-patb:disabled{opacity:.45;cursor:default}
+.sp-patb svg[data-pic]{width:26px;height:26px}
+.sp-patb svg[data-icon]{width:12px;height:12px;color:var(--muted)}
+.sp-r.own .sp-patb{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sp-tools{display:inline-flex;align-items:center;justify-content:flex-end;min-width:18px}
+.sp-warn{display:inline-flex;color:var(--warn);cursor:help}
+.sp-warn.sp-cap{color:var(--muted)}
+.sp-warn[hidden]{display:none}
+.sp-warn svg[data-icon],.sp-x svg[data-icon]{width:13px;height:13px}
+.sp-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:22px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+.sp-x:hover{color:var(--ink)}
+.sp-x[hidden]{display:none}
+.sp-pop{position:fixed;z-index:60;padding:10px;border:1px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink);box-shadow:0 8px 22px rgba(18,23,28,.2);font:300 10px/1.25 'JetBrains Mono',ui-monospace,monospace}
+.sp-pop:focus{outline:none}
+.sp-pop svg[data-icon]{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sp-grid{display:grid;grid-template-columns:repeat(7,34px);gap:5px}
+.sp-grid button{padding:0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--muted);cursor:pointer}
+.sp-grid button:hover{border-color:var(--ink);color:var(--ink)}
+.sp-grid button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sp-grid svg[data-pic]{width:32px;height:32px}
+.sp-lock{display:inline-flex;color:var(--muted);cursor:help}
+.sp-lock[hidden]{display:none}
+.sp-lock svg[data-icon]{width:13px;height:13px}
+.sp-warn:focus-visible,.sp-lock:focus-visible{outline:1px solid var(--ink);outline-offset:1px;border-radius:2px}

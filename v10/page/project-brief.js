@@ -1,5 +1,5 @@
-/* The project brief: ONE pop-up on the project page (10 Dec, layout lane). The header shows the project's title and the brief's one-line summary;
-   a click on that summary opens this dialog, which holds everything the retired brief page had: the owner's description and notes, the pictures and
+/* The project brief: ONE pop-up on the project page (10 Dec, layout lane). The header shows the project's title and, beside it, Brief with its icon
+   (20 Dec: no summary line); a click opens this dialog, which holds everything the retired brief page had: the owner's description and notes, the pictures and
    videos (open them large, add more from this computer, the phone's camera or a paired phone), the measurements, the AI working brief with its
    versions, and every original input. /p/<id>/brief, a paired phone and the chat's 'Brief vN' links all land here. */
 (() => {
@@ -16,7 +16,6 @@
   const iconButton=(name,label,fn,cls='ib')=>{const b=button('',fn,cls);b.append(svg(name));b.title=b.ariaLabel=label;b.setAttribute('aria-label',label);return b;};
   const when=t=>t?new Date(t*1000).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
   const mediaURL=eid=>base+'media/'+encodeURIComponent(eid);
-  const firstLine=text=>{const t=String(text||'').trim().split(/\n+/)[0];const m=t.match(/^(.{20,160}?[.!?])(\s|$)/);return (m?m[1]:t).slice(0,180);};
   const touch=matchMedia('(pointer: coarse)').matches;
   const names={note:'Note',media:'Picture or video',file:'File',prompt:'Message',measurement:'Measurement',answer:'Answer',import:'Description'};
   const labelOf={note:'Description',media:'Reference',file:'File',prompt:'Prompt',measurement:'Measurement',answer:'Answer',import:'Description'};
@@ -49,35 +48,27 @@
     const r=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json','X-Project-Token':token},body:JSON.stringify(data)});
     const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed. Try again.');return d;
   }
-  // The owner's description: the first note (later notes add to it). The header shows its first sentence.
+  // The owner's description: the first note (later notes add to it).
   const description=()=>(detail?.entries||[]).filter(e=>e.kind==='note').at(-1)||null;
   // (10 Dec, layout round 2) A brief is ANY of the owner's inputs the agents read (a note, a picture or video, a chat message, a measurement), not only a
-  // typed description: a brief spoken into a video is a brief. Its one line: the owner's description, else their first message, else the AI working
-  // brief's first requirement, else what the pictures and videos are.
+  // typed description: a brief spoken into a video is a brief. (20 Dec) The header says Brief and its icon, nothing more: one click opens it.
   const firstMessage=()=>(record?.sources||[]).find(s=>s.kind==='prompt' && String(s.text||'').trim())||null;
   const hasBrief=()=>!!((detail?.entries||[]).length || (record?.sources||[]).length);
   function mediaWords(){
     const m=media(),v=m.filter(x=>String(x.mime||'').startsWith('video/')).length,p=m.length-v;
     return [v?v+(v===1?' video':' videos'):'',p?p+(p===1?' picture':' pictures'):''].filter(Boolean).join(' · ');
   }
-  function briefLine(){
-    const d=description();if(d)return {text:firstLine(d.content),full:d.content};
-    const said=firstMessage();if(said)return {text:firstLine(said.text),full:said.text};
-    const req=record?.requirements?.requirements?.[0]?.text;if(req)return {text:firstLine(req),full:req};
-    const m=mediaWords();return m?{text:m,full:'The brief is in '+m}:null;
-  }
   // (13 Dec) a preparation was started and has not ended (project_brief.state): the page says so until the brief is ready, and reads again meanwhile
   const preparing=()=>record?.state==='preparing' && record.version===record.current;
   let watch=0,named=window.BOARD?.project?.name||'';
   function summary(){
-    const b=briefLine(),has=hasBrief(),busy=preparing(),text=busy?'Preparing the brief…':b?.text||'',line=document.getElementById('brief-line');
+    const has=hasBrief(),busy=preparing(),line=document.getElementById('brief-line');
     if(busy && !dialog.open && !watch)watch=setInterval(()=>{if(!document.hidden && !dialog.open)refresh(false);},4000);
     else if(!busy && watch){clearInterval(watch);watch=0;}
     // the project's name as the server has it now: a new project's placeholder gives way to the name the brief agent wrote (review8.js shows it)
     if(detail?.name && id!=='folding-board' && detail.name!==named){named=detail.name;document.dispatchEvent(new CustomEvent('project-named',{detail:{name:named}}));}
-    if(text+'|'+has===lastSummary && line?.dataset.ready)return;lastSummary=text+'|'+has;
-    if(line){line.textContent=text||(has?'Brief':'Add the brief');line.dataset.ready='1';}
-    launch.title=(b?b.full.slice(0,400):'What are you building? Add a description, pictures or videos')+'\n\nOpen the brief';
+    if(busy+'|'+has===lastSummary && line?.dataset.ready)return;lastSummary=busy+'|'+has;
+    if(line){line.textContent='Brief';line.dataset.ready='1';}          // (empty: its dashed border; being prepared: its icon pulses)
     launch.classList.toggle('empty',!has);launch.classList.toggle('preparing',busy);
   }
   function counts(){

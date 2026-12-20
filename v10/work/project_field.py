@@ -7,6 +7,8 @@ import cadquery as cq
 import numpy as np
 
 import cad_history
+import joint_model
+import kernel_log
 import project_positions
 import projects
 from feature_cad import make,placed_solid
@@ -43,7 +45,10 @@ def field_geometry(origin,direction,right,angles,plane_point,normal):
     faces=[face(corners)]+[face([origin,corners[(i+1)%4],corners[i]]) for i in range(4)]
     solid=cq.Solid.makeSolid(cq.Shell.makeShell(faces))
     if solid.Volume()<0:solid=cq.Solid(solid.wrapped.Reversed())
-    if not solid.isValid() or solid.Volume()<=1e-7:raise ValueError('The optical field did not form a valid finite volume.')
+    if not solid.isValid() or solid.Volume()<=1e-7:
+        message='The optical field did not form a valid finite volume.'
+        if solid.isValid():raise ValueError(message)          # (no volume: the field asked for is flat)
+        raise kernel_log.attach(kernel_log.geometry_failure(message,'validity check'),shapes=dict(field=solid))
     return solid,corners,depth
 
 
@@ -87,11 +92,13 @@ def check(db,pid,request,local_shapes=None):
     for key in keys:
         model=resolved[key];features=model['features'][:model['tip']]
         signature=cad_history.encode(features)
-        if signature not in local_shapes:local_shapes[signature]=make(dict(model,frame=project_positions.IDENTITY))
+        if signature not in local_shapes:local_shapes[signature]=make(dict(model,frame=project_positions.IDENTITY),part=key)
         shape=placed_solid(local_shapes[signature],model['frame']);b=shape.BoundingBox()
         if any(getattr(b,a+'max')<getattr(envelope,a+'min')-1e-7 or getattr(b,a+'min')>getattr(envelope,a+'max')+1e-7 for a in 'xyz'):continue
         common=shape.intersect(field)
-        if not common.isValid():raise ValueError('The intersection could not be verified for '+key+'.')
+        if not common.isValid():
+            raise kernel_log.attach(kernel_log.geometry_failure('The intersection could not be verified for '+key+'.','boolean common','invalid',
+                                                               'The intersection could not be verified.'),part=key,shapes=dict(part=shape,field=field))
         volume=abs(common.Volume())
         if volume>1e-7:hits.append(dict(part=key,volumeMm3=volume,centerMm=list(common.Center().toTuple())))
     return dict(kind='field-of-view',title=title,revision=rid,pose=pose,sensor=sensor,parts=list(dict.fromkeys([sensor]+[h['part'] for h in hits])),
@@ -101,13 +108,14 @@ def check(db,pid,request,local_shapes=None):
                 depthMm=float(depth),checkedParts=len(keys),excluded=excluded,obstructions=hits)
 
 
+@kernel_log.watched('field of view',project='pid',revision='request.revision')
 def evaluate(db,pid,request):
     if 'poses' not in request:return check(db,pid,request)
     rid=request.get('revision')
     if type(rid) is not int or rid<1:raise ValueError('Choose a saved project revision.')
     if 'pose' in request:raise ValueError('Choose one pose or a set of poses.')
     _,doc=cad_history.rev(db,pid,rid)
-    supported=list(project_positions.stations(doc.get('adjustments',[]))) or ['riding']
+    supported=list(project_positions.stations(joint_model.axes(doc))) or ['riding']
     poses=supported if request['poses']=='all' else request['poses']
     if not isinstance(poses,list) or not poses or any(p not in supported for p in poses) or len(poses)!=len(set(poses)):
         raise ValueError('Choose distinct saved operating positions, or all.')

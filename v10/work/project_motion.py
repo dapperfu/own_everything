@@ -6,6 +6,8 @@ import sys
 
 import numpy as np
 import cad_history as cad
+import joint_model
+import kernel_log
 import project_positions as positions
 import projects
 from feature_cad import make
@@ -43,6 +45,7 @@ def leg_obstruction(moving,fixed,delta,cache,moving_id,fixed_id):
     return dict(reason='Swept solid intersects' if proof['status']=='interference' else 'Continuous clearance unverified')
 
 
+@kernel_log.watched('motion clash check',project='pid',revision='data.revision')
 def sweep(db,pid,data):
     if type(data.get('revision')) is not int or data['revision']<1:raise ValueError('Choose a saved revision.')
     rid,doc=cad.rev(db,pid,data['revision'])
@@ -65,7 +68,7 @@ def sweep(db,pid,data):
         raise ValueError('A continuous service check needs native solids in their saved CAD placements.')
     pose=data.get('pose','riding')
     resolved=positions.resolved(cad,doc,keys,pose)
-    shapes={k:make(resolved[k]) for k in keys}
+    shapes={k:make(resolved[k],part=k) for k in keys}
     result=measure(shapes,moving,fixed,path,rid,pose,purpose,removed,reason)
     result['name']=projects.clean(data.get('name'),100,'a name for this service operation')
     if result['name'].startswith(':adjustment:'):raise ValueError('Choose a different service motion name.')
@@ -125,7 +128,7 @@ def save(db,rid,doc,result):
 
 
 def station_paths(doc,axis_id,release):
-    axes=doc.get('adjustments',[])
+    axes=joint_model.axes(doc)
     index=next((i for i,a in enumerate(axes) if a['id']==axis_id),None)
     if index is None or axes[index]['kind']!='slide':
         raise ValueError('Choose a declared slide. This operation proves translational paths only.')
@@ -171,6 +174,7 @@ def station_paths(doc,axis_id,release):
         yield pose,target,moving,fixed,travel_path({'waypointsMm':[v.tolist() for v in path]}),matrices
 
 
+@kernel_log.watched('motion clash check',project='pid',revision='data.revision')
 def adjustment_travel(db,pid,data):
     import cadquery as cq
     from OCP.gp import gp_Trsf
@@ -181,12 +185,12 @@ def adjustment_travel(db,pid,data):
     axis=data.get('axis');release=data.get('releaseOffsetsMm',[])
     paths=list(station_paths(doc,axis,release))
     resolved=cad.resolve(doc['parts'],list(doc['parts']))
-    originals={k:make(v) for k,v in resolved.items()}
+    originals={k:make(v,part=k) for k,v in resolved.items()}
     located={};memo={};proofs=[]
-    station_values=positions.stations(doc['adjustments'])
+    axes=joint_model.axes(doc);station_values=positions.stations(axes)
     def station_label(pose):
         return ', '.join(a['label']+' '+format(v,'g')+('°' if a['kind']=='pivot' else ' mm')
-                         for a,v in zip(doc['adjustments'],station_values[pose]))
+                         for a,v in zip(axes,station_values[pose]))
     for pose,target,moving,fixed,path,matrices in paths:
         shapes={}
         for key,matrix in matrices.items():

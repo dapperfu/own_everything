@@ -14,7 +14,7 @@ for(const page of pages)assert.ok(['localhost','127.0.0.1','[::1]'].includes(pag
 const chrome = chromeBin();          // (12 Dec: ux_cdp.chromeBin, Chromium on Linux too)
 
 const profile = await mkdtemp(join(tmpdir(), 'analysis-browser-'));
-const child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir='+profile,
+const child = spawn(chrome, ['--headless=new', '--mute-audio', '--disable-audio-output', '--remote-debugging-port=0', '--user-data-dir='+profile,
   '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
   '--disable-component-update', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'], {stdio:'ignore'});
 const exited = once(child, 'exit');

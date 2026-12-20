@@ -14,6 +14,7 @@ from assembly_pdf import build_guides
 from assembly_sweep import path_proof
 from feature_cad import make
 from native_fastening import Fastening, kind, holds, primary
+import kernel_log
 import numpy as np
 
 
@@ -31,7 +32,7 @@ class ReviewedMotion:
     def shape(self, key):
         if key not in self.solids:
             part = self.parts[key]
-            self.solids[key] = make(resolve(self.parts, [key])[key]) if part.get('tip') else None
+            self.solids[key] = make(resolve(self.parts, [key])[key], part=key) if part.get('tip') else None
         return self.solids[key]
 
     def mesh_solid(self, key):
@@ -91,6 +92,9 @@ class ReviewedMotion:
                     return None          # (the declared snap or press fit: seated in its squeeze, pushed in over the last stroke)
             volume, centre = measure(end)
             if not np.isfinite(volume):
+                if native:          # (the kernel's common of two placed solids: the step is shown as unverified)
+                    kernel_log.record(kernel_log.attach(kernel_log.geometry_failure('The common of two placed solids has no finite volume.', 'boolean common',
+                                                                                   'not finite'), shapes=dict(moving=a, obstacle=b)), part=moving)
                 return dict(moving=moving, obstacle=fixed, reason='Could not measure the solid intersection.')
             if volume > 1e-4:
                 return dict(moving=moving, obstacle=fixed, volume=volume, waypoint=n, centre=centre,
@@ -319,7 +323,7 @@ def compile_chapters(db,pid,rid,parts,payload,progress=None,authored=None):
         resolved=resolve(parts,keys);joints={};cache={}
         for k in keys:
             c=parts[k];meshes[k]=saved_mesh(db,c)
-            shapes[k]=make(resolved[k]);joints[k]=next((m for m in c.get('mates',[]) if m['part']==parents[k]),{})
+            shapes[k]=make(resolved[k],part=k);joints[k]=next((m for m in c.get('mates',[]) if m['part']==parents[k]),{})
             description.append(dict(id=k,name=c['name'],bom=hashlib.sha256(encode(c['features'])).hexdigest()))
         space=ToolSpace({k:shapes[k] for k in keys})
         fastening=Fastening(parts,resolved,shapes,joints)
@@ -491,6 +495,7 @@ def checked_chapters(db,pid,rid,parts,payload,cache,authored=None):
         return chapters,description,meshes
 
 
+@kernel_log.watched('assembly guide',project='pid',revision='revision')
 def generate(db,pid,revision,folder,pdf,*,viewer=False,posed=False,payload=None,cache=None):
     if pid==BOARD:raise ValueError('Open the published board Assembly workspace.')
     rid,doc=rev(db,pid,revision);parts=doc['parts']

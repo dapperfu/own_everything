@@ -630,11 +630,13 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     assert.equal(row.more, 'All 6 settings', 'every setting it holds, on demand');
     assert.ok(!/Not found|Looking/.test(row.text), 'nothing looked for on the network');
     assert.deepEqual(row.fields, ['Its IP address'], 'one field: its IP');
-    assert.deepEqual(row.buttons, ['Connect', 'Find on my network', 'Remove printer'], 'Connect, Find on my network (a button of its own), Remove');
+    // (16 Dec: a printer's bed, nozzle and G-code come only from its .3mf) Replace its .3mf beside Remove: a printer set up from a Creality Print
+    // project gets its Cura project this way, with nothing else to set up again
+    assert.deepEqual(row.buttons, ['Connect', 'Find on my network', 'Replace its .3mf', 'Remove printer'], 'Connect, Find on my network (a button of its own), Replace its .3mf, Remove');
     await page.shot('b9-printer-waiting');
     await closeSettings();
   }],
-  ['B9 it comes online: its address and Connect: named K2 SE from its bed size, its heaters and its maker\'s materials; under 3D printing\'s Your machines', async () => {
+  ['B9 it comes online: its address and Connect: named K2 SE from its bed size, its heaters, its maker\'s page (no maker\'s material list); under 3D printing\'s Your machines', async () => {
     if (PRINTER.where !== '127.0.0.1/32') return;
     assert.ok(PRINTER.id, 'the printer of the test before');
     PRINTER.mock = spawn('python3', [MOCK, '--port', String(PRINTER.port)], { stdio: ['ignore', 'pipe', 'ignore'] });
@@ -650,8 +652,10 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     const f = await js(`(()=>{const d=document.querySelector('dialog.setp[open] details[data-focus="${PRINTER.id}"]');return {summary:d.querySelector('summary').textContent,facts:d.querySelector('.mfg-facts').textContent,
       link:d.querySelector('.mfg-facts a')?.href,asks:!!d.querySelector('.mfg-connect')};})()`);
     assert.ok(f.summary.includes('K2 SE · 220 × 215 × 245 mm'), 'named from its bed size: ' + f.summary);
-    for (const t of ['Connected now · K2 SE · k2-mock · Klipper v0.12.0-mock · ready', 'Build volume · 220 × 215 × 245 mm', 'Nozzle · 0.4 mm', 'Nozzle up to 300 °C · bed up to 100 °C', 'Materials · PLA, PETG, TPU 95A, PLA-CF'])
+    for (const t of ['Connected now · K2 SE · k2-mock · Klipper v0.12.0-mock · ready', 'Build volume · 220 × 215 × 245 mm', 'Nozzle · 0.4 mm', 'Nozzle up to 300 °C · bed up to 100 °C'])
       assert.ok(f.facts.includes(t), 'what it reported and what its maker publishes: ' + t + ' in ' + f.facts);
+    // (16 Dec: generic for any printer) a printer's materials are its own (Settings, its Materials), never its maker's list nor a brand's add-on
+    assert.ok(!/Materials ·|CFS/.test(f.facts), 'no maker\'s material list among its facts: ' + f.facts);
     assert.ok(/^https:\/\/www\.creality\.com\//.test(f.link) && !f.asks, 'the maker\'s page; no address asked any more');
     await page.shot('b9-printer-connected');
     await closeSettings();

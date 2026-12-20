@@ -9,14 +9,17 @@ today. Each entry says:
              and request(action) (enable, consent, disable, check): workshop_cura.py for Cura. Settings reaches it through adapter()
   api        the HTTP interface the workshop speaks to it (workshop.py: profiles from a .3mf, slice start, status, result)
   profile    how a person brings their own printer's profile: the file it reads, short steps for the page, and the full guide
-To add a slicer: one entry here, its adapter module with the same two functions, and its API in workshop.py's slicing calls. Docs:
-docs/SLICERS.md."""
+  settings   what its engine takes as settings: the file naming every setting the pinned engine reads (others are hidden from editing:
+             it would ignore them), the values its image forces on every slice (shown locked: an edit would never reach a print), and the
+             fields a slice request still carries; every other setting reaches it in a profile made for the job (workshop.ensure_profile)
+To add a slicer: one entry here, its adapter module with the same two functions, and its API in workshop.py's slicing calls. A new pin of the
+engine changes its commit, its settings file and its forced values here, nothing else. Docs: docs/SLICERS.md."""
 
 CURA_SOURCE = "https://github.com/makermate/curaengine-slicer-api"
 
 REGISTRY = (
     dict(id="cura", name="Cura (CuraEngine 5.6.0)",
-         install=dict(kind="docker", source=CURA_SOURCE, commit="341951b7243cb69698ac0e014d786ec227a35d73",          # (its main on 12 Dec 2026)
+         install=dict(kind="docker", source=CURA_SOURCE, commit="b03f63751a101cb41b211dc4df6cb904989b3cec",          # (19 Dec 2026: its safe_profile option)
                       platform="linux/amd64", downloadMB=400, diskMB=1000, port=8000, health="/version"),
          adapter="workshop_cura",
          api="curaengine-slicer-api",
@@ -24,7 +27,13 @@ REGISTRY = (
                       steps=("In UltiMaker Cura, add your printer and pick its nozzle, material and quality.",
                              "File > Save Project… saves them in one .3mf.",
                              "Import that .3mf in the printer's settings here."),
-                      guide=CURA_SOURCE + "#profile-management-workflow")),
+                      guide=CURA_SOURCE + "#profile-management-workflow"),
+         # (19 Dec) a slice sent with safe_profile=false (workshop.profile_fields) gets only the structural settings of the image's
+         # resources/quality/claw3d/safe_normal.inst.cfg over the profile, the others only where the profile has none (a newer Cura's
+         # project lacks two the engine reads): every setting a person changes is the profile's own (before b03f637 it forced six more)
+         settings=dict(engineKeys="cura_engine_keys.json",
+                       forced=dict(center_object=True, machine_extruder_count=1),
+                       perSlice=("run_bed_autocalibration", "safe_profile"))),
 )
 
 

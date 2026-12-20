@@ -8,7 +8,7 @@ import struct
 import zlib
 from pathlib import Path
 
-from fdm_recipe import PRESETS, fields as recipe_fields, process_checks
+from fdm_recipe import PRESETS, fields as recipe_fields, floor_source, leveled, process_checks
 
 import cad_history as CAD
 import projects as P
@@ -29,28 +29,76 @@ def order_list(release=""):
         "~/.venvs/boardcad/bin/python v10/study/order_pack8.py --review for this design's review package, or the same without --review "
         "for the order once the design has no open hold."
     )
-MATERIALS = (
-    "PLA",
-    "PETG",
-    "ABS",
-    "ASA",
-    "TPU",
-    "PA6",
-    "PA12",
-    "PC",
-    "PCTG",
-    "PP",
-    "PLA-CF",
-    "PETG-CF",
-    "PA6-CF",
-    "PA12-CF",
-)
+MANUFACTURING = Path(__file__).resolve().parents[1] / "manufacturing"
+# the bed planner's own words for a filament, in this order first
+PLANNER_WORDS = ("PLA", "PETG", "ABS", "ASA", "TPU", "PA6", "PA12", "PC", "PCTG", "PP", "PLA-CF", "PETG-CF", "PA6-CF", "PA12-CF")
+
+
+def _shipped(name):
+    """one of the tracked data files of v10/manufacturing; {} while a checkout has none yet (the planner then keeps its own words)"""
+    try:
+        return json.loads((MANUFACTURING / name).read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+# materials.json: the base a derived type takes its values from, other names of a type ('PET' is PETG), extra planner words, and the types
+# that need a max flow before they slice
+MATERIAL_RULES = _shipped("materials.json")
+
+
+def _named(text, words):
+    """the longest of `words` the text names as a word ('TPU 95A' is TPU), else the part before a hyphen ('PLA-Wood' is PLA); '' when none"""
+    up = " ".join(str(text or "").upper().split())
+    for candidate in (up, re.sub(r"(?<=[A-Z0-9+])-[A-Z0-9+]*", "", up)):
+        found = next((m for m in sorted(words, key=len, reverse=True)
+                      if re.search(r"(?<![\w-])" + re.escape(m) + r"(?![\w-])", candidate)), "")
+        if found:
+            return found
+    return ""
+
+
+def _aliased(text):
+    """another name of a type in the planner's words (materials.json aliases: 'PET' is PETG), for the whole text or the part before a hyphen,
+    as cura_materials.normalise reads it: a first word alone would make 'PET CF' (a filled material of its own) plain PETG; '' when none"""
+    up = " ".join(str(text or "").upper().split())
+    aliases = MATERIAL_RULES.get("aliases") or {}
+    return next((aliases[c] for c in (up, up.split("-")[0].strip()) if c in aliases), "")
+
+
+def _vocabulary():
+    """the planner's words: its own, then every non-support type of Cura's generic materials (cura_materials.json), then the extra words of
+    materials.json. Support materials stay out: a brief that mentions breakaway support would otherwise read as a printer's filament."""
+    words = list(PLANNER_WORDS)
+    library = _shipped("cura_materials.json")
+    for entry in (library.get("materials") or []) if isinstance(library, dict) else library:
+        if not isinstance(entry, dict) or entry.get("support"):
+            continue
+        text = entry.get("type") or entry.get("material") or ""
+        word = _named(text, PLANNER_WORDS) or _aliased(text) or " ".join(str(text).upper().split())
+        if word and word not in words:
+            words.append(word)
+    for word in MATERIAL_RULES.get("types") or []:
+        word = " ".join(str(word).upper().split())
+        if word and word not in words:
+            words.append(word)
+    return tuple(words)
+
+
+MATERIALS = _vocabulary()
 
 
 def material_named(text):
-    """The filament a text names, in the bed planner's words: the longest of MATERIALS written as a word ('TPU 95A' is TPU); '' when none."""
-    return next((m for m in sorted(MATERIALS, key=len, reverse=True)
-                 if re.search(r"(?<![\w-])" + re.escape(m) + r"(?![\w-])", (text or "").upper())), "")
+    """The filament a text names, in the bed planner's words: the longest of MATERIALS written as a word ('TPU 95A' is TPU), else the part
+    before a hyphen ('PLA-Wood' is PLA); '' when none."""
+    return _named(text, MATERIALS)
+
+
+def material_type(text):
+    """the planner's word for a material's own type (Cura's <material> text, a slicer project's filament): what it names, else another name of
+    one (materials.json aliases: 'PET' is PETG); '' when the planner knows no such type (the caller refuses it with that reason)"""
+    word = material_named(text) or _aliased(text)
+    return word if word in MATERIALS else ""
 
 
 def is_additive(process):
@@ -445,11 +493,17 @@ def owned(choice):
 
 
 def plan(db, items, settings, printer):
+    """(19 Dec) settings: parts (each part's choices), overrides (the project's own recipe values), levels (the project's Detail and
+    Strength: slicer_settings.json panel; fdm_recipe.leveled, with a load-bearing part's floor)"""
     from manufacturers import route
     rows = []
     groups = {}
+    floors = {}
+    holders = {}
     count = 0
     choices = settings.get("parts", {})
+    levels = {k: v for k, v in (settings.get("levels") or {}).items() if v}
+    panel = _shipped("slicer_settings.json").get("panel") or {}          # (its floor holds with no level set too: the owner's own values)
     for k, item in items.items():
         choice = choices.get(k, {})
         prototype = bool(choice.get("prototype"))
@@ -457,13 +511,17 @@ def plan(db, items, settings, printer):
         use_design_setup = not prototype or (item["fdm"] and material == item["material"])
         color = item.get("filamentColor", "") if use_design_setup else ""
         preset = choice.get("preset") or item["preset"]
-        overrides=dict(item.get("overrides",{}) if use_design_setup and preset==item["preset"] else {},
-                       **(settings.get("overrides") or {}))          # (14 Dec) the owner's slicing settings over the design's (a design note they break keeps the part off its bed)
+        design=dict(item.get("overrides",{})) if use_design_setup and preset==item["preset"] else {}
+        own=dict(settings.get("overrides") or {})
+        overrides=dict(design,**own)          # (14 Dec) the owner's slicing settings over the design's (a design note they break keeps the part off its bed)
         face = choice.get("face",item.get("designFace","-Z") if use_design_setup else "auto")
         qty = choice.get("qty", item["qty"])
         if type(qty) != int or not 1 <= qty <= 100 or preset not in PRESETS:
             raise ValueError("Check the quantity and print preset.")
-        recipe=recipe_fields(preset,(printer or {}).get("nozzle"),overrides,(printer or {}).get("slicerProfile"))
+        # (19 Dec) at the project's Detail and Strength, a load-bearing part never under its own recipe (fdm_recipe.leveled); (20 Dec) its
+        # design's own preset holds, with its own values while it prints in its designed material, whatever preset is chosen for the print
+        recipe,floor=leveled(preset,(printer or {}).get("nozzle"),design,own,levels,panel,(printer or {}).get("slicerProfile"),item["preset"],
+                             dict(item.get("overrides") or {}) if use_design_setup else {})
         checks=process_checks(item.get("processNotes",[]),recipe) if item["fdm"] and use_design_setup else []
         selected = choice.get("selected", True)
         reason = ""
@@ -475,8 +533,8 @@ def plan(db, items, settings, printer):
             reason = "Choose a workshop printer"
         elif checks:
             reason = "Review design print requirement: "+checks[0]
-        elif material not in printer["profiles"]:
-            reason = "Filament unavailable"
+        elif material not in printer["profiles"]:          # (a printer with none yet, as one whose Cura definition takes no material file)
+            reason = "Filament unavailable" if printer["profiles"] else "Add a material to this printer in Settings > Workshop"
         if not reason and printer:
             mesh = read_mesh(db, item)
             placed_face = build_face(mesh, printer) if face == "auto" else face
@@ -497,7 +555,14 @@ def plan(db, items, settings, printer):
                 if count > 300:
                     raise ValueError("Plan up to 300 copies at once.")
                 # Only identical effective recipes may occupy a single slicer request.
-                group = groups.setdefault((material,preset,prototype,color,tuple(recipe.items())), [])
+                gkey = (material,preset,prototype,color,tuple(recipe.items()))
+                group = groups.setdefault(gkey, [])
+                least = floors.setdefault(gkey, {})
+                for fk, fv in floor.items():          # (a bed's floor: the highest of its parts')
+                    least[fk] = max(fv, least.get(fk, fv))
+                held = floor_source(preset, item["preset"], panel)          # (20 Dec, the review: the preset it holds, named on the page)
+                if floor and held:
+                    holders.setdefault(gkey, set()).add(held)
                 group.extend(
                     dict(id=k, copy=i + 1, size=size, face=placed_face, turn=turn, tilt=tilt, scale=scale, fixed=fixed, quarter=quarter(i), **({"pin": pins[i + 1]} if i + 1 in pins else {}))
                     for pins in [copy_pins(choice.get("at"), qty)] for i in range(qty)
@@ -513,12 +578,13 @@ def plan(db, items, settings, printer):
                 additive=item["additive"],fdm=item["fdm"],
                 material=material,
                 filamentColor=color,overrides=overrides,
-                recipe=recipe,processChecks=checks,
+                recipe=recipe,processChecks=checks,floor=floor,
                 qty=qty,
                 face=face, turn=choice.get("turn", 0), tilt=choice.get("tilt"), scale=choice.get("scale", 1), at=choice.get("at"),          # (14 Dec: as the owner turned and scaled it)
                 fixed=owned(choice),          # (15 Dec: set by the owner: the packer gives it no quarter turn)
                 preset=preset,
                 recommended=item["preset"],designFace=item.get("designFace","-Z"),
+                hold=bool(item["hold"]),          # (20 Dec, the last review: a design on hold, as its prototype's row says no reason for it)
                 buildReason=item.get("buildReason",""),localAxes=bool(item.get("printFrame")),
                 prototype=prototype,
                 selected=selected,
@@ -528,7 +594,10 @@ def plan(db, items, settings, printer):
     beds = []
     for (mat,preset,proto,color,recipe), group in groups.items():
         for placed in nest(group, printer):
-            bed=dict(material=mat,preset=preset,prototype=proto,placed=placed,recipe=dict(recipe))
+            bed=dict(material=mat,preset=preset,prototype=proto,placed=placed,recipe=dict(recipe),
+                     floor=dict(floors.get((mat,preset,proto,color,recipe)) or {}))          # (19 Dec: what Strength never goes under on it)
+            held = sorted(holders.get((mat,preset,proto,color,recipe)) or ())
+            if held:bed["floorPreset"]=", ".join(held)          # (20 Dec: the load-bearing preset its floor holds, as its parts' designs give it)
             if color:bed["filamentColor"]=color
             beds.append(bed)
     return rows, beds

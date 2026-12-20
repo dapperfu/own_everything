@@ -12,11 +12,15 @@
 // R3 Enter opens the printer's page: the back arrow and its name, its slicing settings (its profile from the .3mf), its bed at its real size in the 3D
 //    view, the dock in two halves (the components it can print, its controller: Connected in green, Send to print, Pause, Resume, Stop and no other
 //    button); the back arrow returns to the methods as they were. (14 Dec) 3D printing switched off (as the agent does) is on again once a printer's
-//    page was entered, on its card too.
+//    page was entered, on its card too. (16 Dec: a printer's material and any slicer setting chosen per printer and material) its main settings
+//    are the workshop's list (Supports and Bed adhesion added: on a bed sliced with a profile set by hand they are that profile's, 'From its
+//    profile'); 'From its profile' shows the profile and the bed's material with where it is chosen (no Supports row: Supports is in the form); the
+//    settings icon beside Slicing opens the printer's every other setting.
 // R4 Choosing a component puts it on the bed (the plan's bed and the bed drawn), taking it off takes it away.
 // R5 Send to print reaches the mock printer (the checked G-code uploaded and started) and the controller shows it printing.
 // R6 Pause, Resume and Stop reach the mock printer and the controller follows.
-// R7 The mock printer stops: the dot turns grey and says Offline, on the page and under the card (where Connect replaces Check).
+// R7 The mock printer stops: the dot turns grey and says Offline, on the page and under the card (where Connect replaces Check); slicing
+//    needs no printer: Slice stays ready and Enter still opens its page.
 // R8 Pictures: 1440 and 1280 wide, light and dark, and a 390 px phone.
 // R9 The sliced bed's G-code; a click picks a part (the left panel stays the print settings); Rotate's fly-out takes its Z typed, Scale's its size
 //    typed; the Delete key takes it off the bed.
@@ -99,7 +103,9 @@ async function untilMock(test, what, ms = 30000) { for (let t = 0; t < ms; t += 
 const control = () => js(`(()=>{const c=document.querySelector('#mfg-dock .mm-control');if(!c)return null;
   const b=s=>{const e=c.querySelector(s);return e&&{label:e.getAttribute('aria-label')||e.textContent,off:e.disabled,hidden:e.hidden};};
   return {conn:c.querySelector('.mm-conn').textContent,state:c.querySelector('.mm-conn').dataset.state,dot:getComputedStyle(c.querySelector('.mm-dot')).backgroundColor,
-    doing:c.querySelector('.mm-doing').textContent,msg:c.querySelector('.mm-msg').textContent,step:b('.mm-step'),hold:b('.mm-hold'),stop:b('.mm-stop')};})()`);
+    doing:c.querySelector('.mm-doing').textContent,msg:c.querySelector('.mm-msg').textContent,step:b('.mm-step'),hold:b('.mm-hold'),stop:b('.mm-stop'),
+    printerShown:!!c.querySelector('.mm-conn').closest('.mm-row').getClientRects().length,doingShown:!!c.querySelector('.mm-doing').getClientRects().length,
+    slicerShown:!!c.querySelector('.mm-slicer').closest('.mm-row').getClientRects().length};})()`);
 // (14 Dec) ONE step button, Slice then Print; Pause/Resume and Stop as icons while this project's print runs
 async function enter() {
   await press(`${ROW()} [data-enter]`, 'Enter');
@@ -209,9 +215,13 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     const v = await js(`(()=>{const r=e=>{const b=e.getBoundingClientRect();return {l:b.left,r:b.right,t:b.top,b:b.bottom,w:b.width,h:b.height};},panel=document.getElementById('machine-panel');
       return {first:document.getElementById('ws-manufacturing').firstElementChild===panel,back:panel.querySelector('.mm-head').firstElementChild.getAttribute('aria-label'),
         methods:document.querySelector('#ws-manufacturing .mfg-methods').getClientRects().length,overview:document.getElementById('manufacturing-panel').getClientRects().length,
-        facts:panel.querySelector('.mm-facts').textContent,
-        inputs:Object.fromEntries([...panel.querySelectorAll('.mm-settings :is(input,select)')].filter(i=>i.type!=='checkbox').map(i=>[i.name,i.value])),calib:panel.querySelector('.mm-settings input[name=bed_calibration]')?.checked,
-        slicing:Object.fromEntries([...panel.querySelectorAll('.mm-slicing>div')].map(d=>[d.querySelector('dt').textContent,d.querySelector('dd').textContent])),
+        facts:!!panel.querySelector('.mm-facts'),title:panel.querySelector('.mm-head h3').textContent,
+        rows:[...panel.querySelectorAll('.sp-row')].filter(x=>!x.hidden).map(x=>x.querySelector('.sp-word').textContent),
+        inputs:Object.fromEntries([...panel.querySelectorAll('.sp-r input.sp-f')].map(i=>[i.name,i.value])),
+        pattern:panel.querySelector('.sp-r[data-k=infill_pattern] .sp-patb')?.title,calib:panel.querySelector('.sp-r[data-k=bed_calibration] input')?.checked,
+        fromProfile:[...panel.querySelectorAll('.sp-r')].filter(x=>x.querySelector('input,select,button.sp-patb')?.disabled).map(x=>x.dataset.k),
+        filament:panel.querySelector('.sp select[name=filament]').value,moreOpen:!panel.querySelector('.sp-more').hidden,
+        more:panel.querySelector('.mm-printer .mm-more:not([hidden])')?.getAttribute('aria-label'),
         beds:panel.querySelectorAll('.mm-bedcard').length,pressed:panel.querySelector('.mm-bedcard[aria-pressed=true] b')?.textContent,
         bed:r(document.getElementById('machine-bed')),view:r(document.getElementById('view')),dock:r(document.getElementById('mfg-dock')),nav:document.querySelector('.mm-bednav').textContent,
         parts:r(document.querySelector('#mfg-dock .mm-parts')),control:r(document.querySelector('#mfg-dock .mm-control')),table:document.querySelector('#mfg-dock .mfg-scroll').getClientRects().length,
@@ -220,11 +230,20 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     assert.ok(v.first && v.back === 'Back to the methods', 'the back arrow at the top left, then its name');
     assert.equal(v.methods + v.overview, 0, 'the methods and the overview step aside');
     const me = (await fetchJSON(api(TRAY) + 'state')).printers.find(p => p.id === P.id);
-    assert.ok(v.facts.includes(me.volume.join(' × ') + ' mm') && v.facts.includes(me.nozzle + ' mm nozzle'), 'its facts: ' + v.facts);
-    const plan = await fetchJSON(api(TRAY) + 'state'), r = plan.beds[0].recipe;          // (the bed's recipe: the printer's profile and the parts' preset, fdm_recipe.py)
-    assert.deepEqual(v.inputs, { layer_height: String(r.layer_height), line_width: String(r.line_width), wall_line_count: String(r.wall_line_count), top_layers: String(r.top_layers),
-      bottom_layers: String(r.bottom_layers), infill_sparse_density: String(r.infill_sparse_density), infill_pattern: r.infill_pattern }, 'its slicing settings, as the bed is sliced: ' + JSON.stringify(v.inputs));
-    assert.deepEqual(v.slicing, { Profile: 'Creality Print · 0.20mm Standard', Material: plan.beds[0].material + (plan.beds[0].prototype ? ' · prototype' : ''), Supports: 'Off' }, 'what its profile sets: ' + JSON.stringify(v.slicing));
+    // (20 Dec: each thing said once) the head says Slicing; the build size is the 3D view's (nav, below), no facts line repeats it
+    assert.ok(v.title === 'Slicing' && !v.facts && me.volume.length === 3, 'Slicing, no facts line: ' + JSON.stringify([v.title, v.facts]));
+    const plan = await fetchJSON(api(TRAY) + 'state'), r = plan.beds[0].recipe, b0 = plan.beds[0];          // (the bed's recipe: the printer's profile and the parts' preset, fdm_recipe.py)
+    // (19 Dec) its Slicing: three rows (Filament: the bed's; Detail; Strength), More settings folded; there, the recipe's values as the bed is
+    // sliced, and Supports and Bed adhesion, which a bed sliced with a profile set by hand takes from that profile (its Creality Print printer's
+    // beds here): not changed here
+    assert.deepEqual(v.rows, ['Filament', 'Detail', 'Strength'], 'three rows: ' + JSON.stringify(v.rows));
+    assert.ok(v.filament === b0.material && !v.moreOpen, 'the bed\'s filament, More settings folded: ' + v.filament);
+    const n = x => String(+(+x).toFixed(2));
+    assert.deepEqual(Object.fromEntries(Object.entries(v.inputs).map(([k, x]) => [k, n(x)])), { layer_height: n(r.layer_height), line_width: n(r.line_width), wall_line_count: n(r.wall_line_count),
+      top_layers: n(r.top_layers), bottom_layers: n(r.bottom_layers), infill_sparse_density: n(r.infill_sparse_density) }, 'its recipe, as the bed is sliced: ' + JSON.stringify(v.inputs));
+    assert.ok(v.pattern && v.pattern.toLowerCase().replace(/\s+/g, '') === r.infill_pattern.replace(/_/g, ''), 'its infill pattern as a picture: ' + v.pattern);
+    assert.deepEqual(v.fromProfile.sort(), ['adhesion_type', 'support'], 'Supports and Bed adhesion are its profile\'s: ' + JSON.stringify(v.fromProfile));
+    assert.equal(v.more, 'Settings of ' + P.name, 'its own values and materials: the settings icon on the printer at the bottom');
     assert.ok(v.beds === plan.beds.length && v.pressed === 'Bed 1', 'its beds as cards, the first shown: ' + v.beds);
     assert.equal(v.calib, !!plan.settings.bed_calibration, 'the bed self-calibration as saved (off unless turned on: 14 Dec)');
     assert.ok(Math.abs(v.bed.t - v.view.t) <= 1 && Math.abs(v.bed.b - v.dock.t) <= 2 && v.bed.w >= v.view.w - 1, 'the bed fills the 3D view down to the dock');
@@ -234,11 +253,21 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     const c = await control();
     assert.ok(c.conn === 'Connected' && c.state === 'on' && c.dot === await okColor(), 'Connected, green: ' + JSON.stringify(c));
     assert.ok(c.step && !c.step.hidden && ['Slice', 'Print', 'Print again'].includes(c.step.label) && c.hold.hidden && c.stop.hidden, 'ONE step button, no pause or stop: ' + JSON.stringify(c));
-    assert.ok(/Ready/.test(c.doing), 'what it does: ' + c.doing);
-    // a setting changed like in a slicer: saved for this project, every bed sliced with it, shown bold; its reset puts the design's back
-    await js(`(()=>{const i=document.querySelector('#machine-panel .mm-settings input[name=infill_sparse_density]');i.focus();i.value='15';i.dispatchEvent(new Event('change',{bubbles:true}));i.blur();})()`);
-    await page.until(`fetch('${api(TRAY)}state',{cache:'no-store'}).then(r=>r.json()).then(s=>s.settings.infill_sparse_density===15 && s.beds.every(b=>b.recipe.infill_sparse_density===15))`, 'infill 15 % saved, every bed', 20000);
-    await page.until(`document.querySelector('#machine-panel input[name=infill_sparse_density]').closest('label').classList.contains('mm-own') && !document.querySelector('#machine-panel .mm-reset').hidden`, 'shown as its own, with the reset', 15000);
+    // (20 Dec: slicing needs no printer) at Slice the controller shows the button only (no printer row, no slicer row while it is ready);
+    // once there is something to print, the printer's row and what it does
+    if (c.step.label === 'Slice') assert.ok(!c.printerShown && !c.doingShown && !c.slicerShown, 'Slice: the button only: ' + JSON.stringify(c));
+    else assert.ok(c.printerShown && /Ready/.test(c.doing), 'Print: the printer\'s row, what it does: ' + JSON.stringify(c));
+    // a setting changed like in a slicer (More settings opened): saved for this project, every bed sliced with it, shown bold; its reset puts the
+    // design's back
+    await press('#machine-panel .sp-moreb', 'More settings');
+    await js(`(()=>{const d=document.querySelector('#machine-panel .sp-group[data-group=infill]');d.open=true;const i=d.querySelector('input[name=infill_sparse_density]');i.focus();i.value='15';i.dispatchEvent(new Event('change',{bubbles:true}));i.blur();})()`);
+    // (19 Dec) every bed with it, a load-bearing one (Functional) never under its own recipe
+    await page.until(`fetch('${api(TRAY)}state',{cache:'no-store'}).then(r=>r.json()).then(s=>s.settings.infill_sparse_density===15 && s.beds.every(b=>b.recipe.infill_sparse_density===Math.max(15,(b.floor||{}).infill_sparse_density||0)))`, 'infill 15 % saved, every bed (a load-bearing one at its own)', 20000);
+    await page.until(`document.querySelector('#machine-panel .sp-r[data-k=infill_sparse_density]').classList.contains('own') && !document.querySelector('#machine-panel .mm-reset').hidden && document.querySelector('#machine-panel .sp-count').textContent==='1'`, 'shown as its own, counted, with the reset', 15000);
+    // (19 Dec) Strength: one move sets several settings at once (walls, infill, top and bottom), the value it names; the reset again after
+    await js(`(()=>{const i=document.querySelector('#machine-panel .sp-row[data-row=strength] input');i.value='5';i.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await page.until(`fetch('${api(TRAY)}state',{cache:'no-store'}).then(r=>r.json()).then(s=>s.settings.strength===5 && !('infill_sparse_density' in s.settings) && s.beds.every(b=>b.recipe.wall_line_count>=5 && b.recipe.infill_sparse_density>=50))`, 'Strength Max: 5 walls, 50 %, every bed', 20000);
+    await page.until(`document.querySelector('#machine-panel .sp-row[data-row=strength] input').getAttribute('aria-valuetext')==='Max' && document.querySelector('#machine-panel .sp-row[data-row=strength] .sp-slider').dataset.state==='set'`, 'named Max', 15000);
     await press('#machine-panel .mm-reset', 'the reset');
     await page.until(`fetch('${api(TRAY)}state',{cache:'no-store'}).then(r=>r.json()).then(s=>!Object.keys(s.settings).length && s.beds[0].recipe.infill_sparse_density===${r.infill_sparse_density})`, 'the design\'s settings again', 20000);
     await page.until(`+document.getElementById('machine-bed').dataset.triangles>0`, 'the bed drawn with its parts', 20000);
@@ -328,7 +357,7 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     // (15 Dec: the print time in the printer's row) under the bar: the time left, when it ends, the layer, from what the printer says (a K2's
     // record: 1200 s printed of the file's 4000 s at 30 %: 47 min left)
     await fetch('http://127.0.0.1:' + P.port + '/mock/state?print=printing&progress=0.3&printed=1200&layer=20&layers=305&estimate=4000');
-    await page.until(`/^47 min left · ends \\d\\d:\\d\\d · layer 20 \\/ 305$/.test(document.querySelector('#mfg-dock .mm-when')?.textContent||'')`, 'the printer row: 47 min left, its end, the layer', 30000)
+    await page.until(`/^47 min left · ends (?:[A-Z][a-z]{2} )?\\d\\d:\\d\\d · layer 20 \\/ 305$/.test(document.querySelector('#mfg-dock .mm-when')?.textContent||'')`, 'the printer row: 47 min left, its end, the layer', 30000)
       .catch(async e => {          // (15 Dec: a gate under load timed out here once; say what the page and the printer showed)
         const seen = await js(`({when:document.querySelector('#mfg-dock .mm-when')?.textContent,doing:document.querySelector('#mfg-dock .mm-doing')?.textContent,conn:document.querySelector('#mfg-dock .mm-conn')?.textContent})`).catch(() => null);
         const m = await mockState().catch(() => ({}));
@@ -342,7 +371,7 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     await page.until(`!document.getElementById('machine-panel')`, 'back on the methods', 15000);
     const card = '#mfg-dock .mfg-printside .mps-printer.mps-card';
     await page.until(`(()=>{const c=document.querySelector('${card}');return !!c && !c.hidden && c.getClientRects().length>0 && /^Printing$/.test(c.querySelector('strong').textContent)
-      && /^bed \\d+ · 30 %$/.test(c.querySelector('.mps-what span').textContent) && /^47 min left · ends \\d\\d:\\d\\d$/.test(c.querySelector('small').textContent);})()`, 'the printing card: Printing, bed, 30 %, the time left', 30000);
+      && /^bed \\d+ · 30 %$/.test(c.querySelector('.mps-what span').textContent) && /^47 min left · ends (?:[A-Z][a-z]{2} )?\\d\\d:\\d\\d$/.test(c.querySelector('small').textContent);})()`, 'the printing card: Printing, bed, 30 %, the time left', 30000);
     const look = await js(`(()=>{const c=document.querySelector('${card}'),m=c.querySelector('.mps-mini').getBoundingClientRect(),h=c.querySelector('.mps-mini .mps-head');
       return {what:c.querySelector('.mps-what span').textContent,mini:[Math.round(m.width),Math.round(m.height)],moving:getComputedStyle(h).animationName,bar:c.querySelector('.mm-bar i').style.width,
         part:+c.querySelector('.mps-part').getAttribute('height'),hold:c.querySelector('.mps-hold').getAttribute('aria-label'),stop:!c.querySelector('.mps-stop').hidden,
@@ -589,7 +618,7 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
       assert.ok(lay.split && lay.shown && lay.page <= 0, w + ' ' + theme + ': two halves, the buttons on screen, no page scroll: ' + JSON.stringify(lay));
       if (theme === 'dark') {
         const lum = await js(`(()=>{const l=s=>{const m=s.match(/\\d+(\\.\\d+)?/g).map(Number);return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;};const g=e=>getComputedStyle(document.querySelector(e));
-          return {bg:l(g('#machine-bed').backgroundColor),panel:l(g('#machine-panel .mm-slicing dd').color),name:l(g('#machine-panel .mm-name').color),doing:l(g('#mfg-dock .mm-doing').color)};})()`);
+          return {bg:l(g('#machine-bed').backgroundColor),panel:l(g('#machine-panel .sp-word').color),name:l(g('#machine-panel .mm-name').color),doing:l(g('#mfg-dock .mm-doing').color)};})()`);
         assert.ok(lum.bg < 0.1 && lum.panel > 0.5 && lum.name > 0.5 && lum.doing > 0.5, 'dark: ' + JSON.stringify(lum));
       }
       await page.shot('r8-printer-page-' + w + '-' + theme);
@@ -609,7 +638,7 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     await js(`localStorage.setItem('folding-board-theme','light')`);
   }],
   // ---- R7 ----
-  ['R7 the mock printer stops: the dot turns grey and says Offline, on the page and under the card (Connect replaces Check)', async () => {
+  ['R7 the mock printer stops: the dot turns grey and says Offline, on the page and under the card (Connect replaces Check); Slice and Enter still work', async () => {
     await open(TRAY); await method('printing');
     await page.until(`document.querySelector('${ROW()}')?.dataset.state==='on'`, 'connected', 20000);
     await enter();
@@ -621,10 +650,22 @@ with zipfile.ZipFile(sys.argv[1],'w') as z:
     const sl = await js(`(()=>{const s=document.querySelector('#mfg-dock .mm-slicer');return {text:s.textContent,state:s.dataset.state,label:s.closest('.mm-row').querySelector('.mm-lab').textContent};})()`);
     assert.ok(sl.label === 'Slicer' && !/offline|unavailable/i.test(sl.text) && ['idle', 'done'].includes(sl.state), 'the slicer row: its own state: ' + JSON.stringify(sl));
     await page.shot('r7-printer-offline');
+    // (20 Dec: slicing needs no printer) a bed not sliced yet (Strength changed): Slice, ready with the printer off, and no printer row
+    await js(`(()=>{const i=document.querySelector('#machine-panel .sp-row[data-row=strength] input');i.value='4';i.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await page.until(`fetch('${api(TRAY)}state',{cache:'no-store'}).then(r=>r.json()).then(s=>s.settings.strength===4)`, 'Strength 4 saved', 15000);
+    await page.until(`document.querySelector('#mfg-dock .mm-acts .mm-step')?.textContent==='Slice'`, 'Slice for the bed changed', 15000);
+    const c2 = await control();
+    assert.ok(!c2.step.off && !c2.printerShown && !c2.doingShown, 'Slice ready with the printer off, no printer row: ' + JSON.stringify(c2));
+    await press('#machine-panel .mm-reset', 'the reset');
+    await page.until(`fetch('${api(TRAY)}state',{cache:'no-store'}).then(r=>r.json()).then(s=>!Object.keys(s.settings).length)`, 'the design\'s settings again', 15000);
     await press('#machine-panel .mm-back', 'the back arrow');
     await page.until(`document.querySelector('${ROW()}')?.dataset.state==='off'`, 'its dot under the card: grey', 20000);
     const r = await js(`(()=>{const row=document.querySelector('${ROW()}');return {text:row.textContent,dot:getComputedStyle(row.querySelector('.mm-dot')).backgroundColor,check:row.querySelector('[data-check]').textContent,enter:row.querySelector('[data-enter]').hidden};})()`);
-    assert.ok(/Offline/.test(r.text) && r.dot !== await okColor() && r.check === 'Connect' && r.enter, 'Offline, grey, Connect, no Enter: ' + JSON.stringify(r));
+    // (20 Dec: slicing needs no printer) Enter stays: the page opens with the printer off, its Slicing there
+    assert.ok(/Offline/.test(r.text) && r.dot !== await okColor() && r.check === 'Connect' && !r.enter, 'Offline, grey, Connect, Enter still there: ' + JSON.stringify(r));
+    await press(`${ROW()} [data-enter]`, 'Enter, the printer off');
+    await page.until(`document.querySelector('#machine-panel .sp .sp-row') && document.querySelector('#machine-bed') && document.querySelector('#mfg-dock .mm-conn')?.dataset.state==='off'`, 'its page, offline', 30000);
+    await press('#machine-panel .mm-back', 'the back arrow');
   }],
   ['clean up: the tray\'s printing and selection put back, the test printer removed, the slicer put back, the mocks stopped', async () => {
     await open(TRAY);

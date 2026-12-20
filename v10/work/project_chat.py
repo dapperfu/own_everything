@@ -12,6 +12,7 @@ import time
 import projects as P
 import common as W
 import cad_history as cad
+import joint_model
 import project_positions as positions
 import project_brief
 
@@ -33,9 +34,11 @@ METHOD = (
     'ENGINEERING METHOD (follow it in this order; it overrides any habit of drawing first). Work like a senior engineer for a client: ask first, '
     'think in concepts, prove it is done, show your work. '
     '1 ASK FIRST. Before any CAD, list the facts only the owner can give: what they have in hand and can measure or read (a gap, a hole spacing, a '
-    'label), preferences that change the solution, where it will be bought and used (country and region only), quantity, budget, use and '
-    'environment. Ask at most 5 of them in ONE batch with questions (kinds number, choice, yesno, text, photo, location), each with a researched '
-    'fallback (assume: value, source, basis). If the destination is unknown, the batch asks for it. Never ask what you can research, read or decide '
+    'label), preferences that change the solution, quantity, budget, use and environment. Where the owner is (country and region only) matters '
+    'only when something will be bought or ordered: ask it only when turn.questions.destination says unknown, never when it gives the place or '
+    'says not needed or declined. '
+    'Ask at most 5 of them in ONE batch with questions (kinds number, choice, yesno, text, photo, location), each with a researched '
+    'fallback (assume: value, source, basis). Never ask what you can research, read or decide '
     'yourself. Then research everything else while the owner answers: answers arrive in your later tool results. If the concept or the CAD depends '
     'on the answers, end the turn with a short status: the batch\'s deadline, or the owner\'s answers, start the next turn, and the unanswered items '
     'become ASSUMED values with their source (record a value you research with questions assume). Otherwise continue on the fallbacks (blocking '
@@ -52,7 +55,7 @@ METHOD = (
     'Never invent geometry for a real product you could identify. If you cannot tell the exact model, design for the most likely one, say so, and '
     'ask the owner (step 1) to read the label or measure the deciding feature. '
     '3 CONCEPTS BEFORE CAD. Before the first CAD revision, record 2-3 concepts with concept: always "buy an existing product or the original spare '
-    'part" (the maker\'s spare parts and the shops serving the destination) and "the simplest single-part solution". Score part count, delivered '
+    'part" (the maker\'s spare parts and the shops serving the owner\'s place once it is known) and "the simplest single-part solution". Score part count, delivered '
     'cost (with its source), tools needed, sourcing risk and safety. Screen feasibility before choosing: the space and envelope the solution must '
     'fit, and a load sanity check with numbers (the real mass times a realistic factor against the part). Choose the simplest concept that passes; '
     'make it a choice question (askOwner) only when the owner\'s preference decides, otherwise state the choice and why in one line. Concepts make parts '
@@ -188,13 +191,14 @@ def project_tools(pid, mid, provider):
             def read():
                 import project_studies,fdm_recipe
                 studies=[dict(id=x['id'],part=x['part'],case=x['name'],metrics=[k for k,(unit,path) in project_studies.METRICS.items() if x.get(path.split('.')[0]) is not None]) for x in project_studies.summaries(pid,rid,doc['parts'])]
-                return dict(revision=rid,studies=studies,adjustments=doc.get('adjustments',[]),positions=positions.stations(doc.get('adjustments',[])),
+                return dict(revision=rid,studies=studies,joints=joint_model.of(doc),poses=positions.stations(joint_model.axes(doc)),positions=joint_model.positions_of(doc),
                             supportExample=dict(mode='support-stability',revision=rid,title='Loaded support',pose='riding',supportPlane=dict(pointMm=[0,0,0],normal=[0,0,1]),pull=dict(part='carriage',pointMm=[0,0,3],magnitudeN=2),masses=[dict(parts=['base'],densityKgM3=[7800,8000],basis='Documented stock density range'),dict(parts=['carriage'],massKg=.12,basis='Measured payload mass')]),
                             supportInstructions='List every physical occurrence exactly once, including modeled payloads. massKg is per occurrence; densityKgM3 converts the actual volume. Use a scalar or [min,max]. Optional centreBoundsMm gives two opposite local corners instead of a uniform centroid. Omit frictionLowerBound if static friction is unknown; supplying it requires frictionBasis. Use pose for one station or poses="all" to verify all stations together. A positive computed margin still needs a physical tug test.',
                             removeExample=dict(base=rid,message='Remove the obsolete spacer occurrences',removeComponents=['spacer-left','spacer-right']),
                             removal='For an owner-requested redesign, remove obsolete physical occurrences from the current product with removeComponents. One undoable revision preserves earlier solids and artifacts. Surviving references, assembly targets, mates, shared geometry and operating roots must be deliberately redirected first. Removing all selected dependent occurrences together is supported.',
-                            adjustmentExample=dict(base=rid,message='Save operating stations',adjustments=[dict(id='height',label='Height',kind='slide',axis=[0,0,1],roots=['carriage'],stations=[40,60,80],reference=40)]),
-                            adjustmentInstructions='For adjustable products, save all independent slide/pivot station axes through edit after the moving roots exist. Axis/pivot coordinates are in the authored assembly frame. A slide uses mm, a pivot uses degrees and pivot:[x,y,z]. Roots include all their placement descendants. List upstream axes first. Reference values correspond to the current assembled CAD; each other value displaces by its difference. All station combinations become viewer positions. Inspect positions in design and pass a pose ID to check.',
+                            jointExample=dict(base=rid,message='Save the moving joints',joints=[dict(id='height',name='Height',type='prismatic',parent='base',child=['carriage'],axis=[0,0,1],home=40,stations=[40,60,80])],
+                                              positions=[dict(id='raised',name='Raised',joints=dict(height=80))]),
+                            jointInstructions='For a product with moving parts, save every joint through edit once its moving components exist. A joint is prismatic (slides, mm) or revolute (turns, degrees, with origin:[x,y,z] on its axis); axis is a unit vector and coordinates are in the assembled frame. parent is the component it hangs from ("" for the assembly frame) and child its moving root components, each moving with its placement descendants. home is the value the CAD is drawn at; stations are 2 to 32 increasing values including home, each other value moving the child by its difference. List the joints that carry others first. Every combination of stations is a pose the checks run (poses in design: pose ID -> values); pass a pose ID to check. Name the useful combinations in positions ({id, name, joints: {joint ID: station}}); a later joints save without positions keeps the ones that still fit.',
                             parts=[dict(id=k,name=p['name'],policy=p.get('policy'),role=__import__('project_rules').role(p),**({'instanceOf':p['instanceOf']} if p.get('instanceOf') else {})) for k,p in doc['parts'].items()],
                             featureFields=cad.schema.field_guide(),
                             coordinates='mm, in the component frame. Without a plane: a block starts at (0,0,0), a cylinder is centered on local Z, profiles extrude closed XY rings along +Z (inner rings make cutouts), holes cut along local Z and top selects the +Z end (false: -Z). '
@@ -226,7 +230,7 @@ def project_tools(pid, mid, provider):
                                                 geometry=sorted(cad.GEOMETRY_BASES),urls='catalog, drawing and cad each take one HTTPS URL.',verified='YYYY-MM-DD'),
                             printSetup=dict(path='definition.manufacturing.print',example=dict(face='-Z',preset='Functional',reason='Selected component-local print orientation and load basis'),presets={p:fdm_recipe.describes(p) for p in fdm_recipe.PRESETS},
                                             overrides=dict(validKeys=[*fdm_recipe.BOUNDS,'infill_pattern'],patterns=fdm_recipe.PATTERNS),
-                                            instructions="For a custom recipe set print.overrides with the required Cura fields. Keep slicer recipes and packed coordinates out of drawing notes. print_plan returns the actual nozzle-specific recipe, orientations and arrangement. Other settings belong to the selected Cura profile.",
+                                            instructions="For a custom recipe set print.overrides with the required Cura fields. Keep slicer recipes and packed coordinates out of drawing notes. print_plan returns the actual nozzle-specific recipe, orientations and arrangement. A material's own values (nozzle and bed temperatures, fan, retraction, max flow) and every other slicer setting belong to the printer (Settings > Workshop > 3D printing > Your printers, the printer); supports and bed adhesion are the project's.",
                                             faces=['-Z','+Z','-Y','+Y','-X','+X']),
                             assembly='Every installed component needs a mate and a primary receiver. To keep the parametric coordinate parent independent of the installation sequence, identify one mate as primary=true; its part is the installation receiver. An axis points outward for the exploded start in receiver-local coordinates. Record tool face/axis in moving-part coordinates for driven hardware. Run review on the completed revision.',
                             loadAnchors='face is a planar extremum in local axes. For a seated load use contact:{part:otherPartId,pointMm:[x,y,z]} on the receiving body, force in N. Supply a point inside the actual receiving planar face in its local frame. Both solids must exist and meet. Analysis clips the two real bearing faces to show their overlap, centroid, load area and resultant in each station. This does not model elastic contact pressure. For a point on any real CAD surface, supply point in local mm or boundsPoint as three local AABB fractions instead. A point force supports force and moment checks. Set forceFrame to world for an assembly direction. Each load in one case acts simultaneously; give alternatives distinct case names. Use check mode load-case to see actual world directions and totals.',
@@ -249,7 +253,7 @@ def project_tools(pid, mid, provider):
     @tool('edit','Save a project CAD edit. Supply JSON containing base, component, message and definition or edit. Build each part from native 3D features placed where they physically are '
           '(plane: a face such as {"face":"+X"} or an origin and normal), with true cylinders, revolves, patterns and edge-selected fillets, or a CadQuery script feature with named parameters; '
           'never stack Z steps to imitate a round or sideways feature. After saving, call render on the new revision and look at it (and a section through bores and seats) before you reply. '
-          'For adjustable products save base, message and adjustments as listed by design. Remove obsolete occurrences with base, message and removeComponents. '
+          'For a product with moving parts save base, message and joints (and optional positions) as listed by design. Remove obsolete occurrences with base, message and removeComponents. '
           'Give the owner\'s things and anything modelled only to design around definition.role "reference" (a ghost: fit and clearance only); edit.kind=role changes a saved component\'s role.',{'json':str})
     async def edit(args):
         payload=json.loads(args['json'])
@@ -292,14 +296,14 @@ def project_tools(pid, mid, provider):
                 if args.get('printer'):
                     import planning_printer
                     planning_printer.save_researched(db,pid,json.loads(args['printer']))
-                state,_,machine=workshop.prepare(db,pid,args['revision'],'mine',owner_sources=project_brief.turn_sources(db,pid,mid))
+                state,_,machine=workshop.prepare(db,pid,args['revision'],'mine',owner_sources=project_brief.turn_sources(db,pid,mid),measure='wait')
                 rid=state['revision'];href=f'/p/{pid}/manufacturing?rev={rid}'
                 exports=[dict(bed=i,href=workshop.archive_bed(db,pid,state,machine,bed)) for i,bed in enumerate(state['beds'],1)]
                 db.commit()
                 for item in exports:attach_artifact(pid,mid,item['href'],f"Print bed {item['bed']} · R{rid}")
                 return dict(revision=rid,planningPrinter=state['planningPrinter'],planningOnly=state['planningOnly'],
                             printers=state['printers'],selected=state['printer'],beds=state['beds'],parts=state['rows'],href=href,downloads=exports,
-                            profileControlled=['temperatures','speeds','supports','bed adhesion','initial layer'],
+                            profileControlled=[f['label'] for f in workshop.shipped('slicer_settings.json').get('material') or []]+['every other setting: Settings > Workshop > 3D printing > Your printers, the printer'],
                             summary=f"{len(state['beds'])} print beds")
             return tracked('Plan print beds','check','manufacturing',plan,revision=args['revision'])
 
@@ -308,7 +312,7 @@ def project_tools(pid, mid, provider):
         import manufacturers
         with P.database() as db:
             def save():
-                return dict(destination=manufacturers.save_destination(db,pid,args))
+                return dict(destination=manufacturers.agent_destination(db,pid,args))
             return tracked('Set delivery location','script','manufacturing',save)
 
     @tool('approval','Queue for the owner what would leave this computer, or a decision only the owner may take, and keep working: never wait for it. '
@@ -377,7 +381,8 @@ def project_tools(pid, mid, provider):
                     return dict(result,revision=rid,version=version,summary=manufacturers.catalog_summary(result))
                 return tracked('Find shops for bought parts','check','manufacturing',shops_for_lines,[],rid)
             def lookup():
-                state=manufacturers.stores(db,pid,rid,'mine','frame',args['process'],args['component'])
+                state=manufacturers.stores(db,pid,rid,'mine','frame',args['process'],args['component'],measure='wait' if args['component'] else 'cached')
+                part=next((p for p in state['parts'] if p['id']==args['component']),{}) if args['component'] else {}
                 shops=[s for s in state['providers'] if not args['provider'] or s['id']==args['provider']]
                 excluded=[s for s in state['excludedProviders'] if not args['provider'] or s['id']==args['provider']]
                 if args['provider'] and not shops and not excluded:
@@ -389,6 +394,9 @@ def project_tools(pid, mid, provider):
                             projectRules=state['policy'],conflicts=state['policyIssues'],shops=records,excluded=excluded,
                             chosen={k:state['choice'][k] for k in ('mode','provider','name','reason','by')},          # (11 Dec 22:10) quote and order from this one
                             aims=state['aims']['aims'],
+                            **({'processRules':part['processRules']} if part.get('processRules') else {}),          # (the component's milling rules)
+                            **({'processRulesByShop':{k:v for k,v in part['processRulesByShop'].items() if not args['provider'] or k==args['provider']}}
+                               if part.get('processRulesByShop') else {}),
                             catalog='For bought parts, stock and print or cutting services call sourcing with process=catalog and need.')
             return tracked('Check manufacturing rules','check','manufacturing',lookup,[args['component']] if args['component'] else [],rid)
 
@@ -427,20 +435,42 @@ def project_tools(pid, mid, provider):
     # (14 Dec) printing can be driven from the chat too: the agent finds the components meant, places and turns them on the bed, picks the face
     # they lie on and sends them to print, with the printer's page's own actions (workshop.py change: print, part, settings; slice_bed, poll;
     # printer_action), so the chat and the page do the same
-    @tool('printing','3D print this project’s components on the owner’s printer, as the printer’s page does. JSON: {} lists the printers, the components '
-          '(id, name, on a bed or why not) and the beds; {"plan":{"components":[ids or names],"printer":"<its name or id>"}} puts exactly those on the beds '
-          '(code orients and packs them); {"part":"<id or name>","face":"auto|-Z|+Z|-Y|+Y|-X|+X","turn":0-359,"tilt":[0-359 about X,0-359 about Y],"scale":0.1-10,"at":[x,y],"on":true|false} changes one '
-          'part on its bed (only what you send; at: its middle on the plate in mm, where it prints; null for turn, scale or at gives it back to code); {"settings":{"layer_height","line_width","wall_line_count","top_layers","bottom_layers","infill_sparse_density","infill_pattern",'
-          '"bed_calibration":false}}; {"slice":<bed number from 1>} slices it and waits for it; {"print":<bed number from 1>} starts a sliced bed: ONLY when the '
-          'owner asked to print in this message (the builder refuses otherwise, and on a busy printer). Each sliced bed gives its printTime and filament (the sliced '
-          'file’s own figures, as the printer shows them: give these, never your own estimate); "printer" says what it prints now: bed, %, layer, time left, ends at. '
-          'Reply in one line: what is on which bed, sliced, printing.',{'json':str})          # (15 Dec: it once said the slicer gave no time)
+    # (16 Dec) the same for a printer's materials and any of its slicer settings: Settings > Workshop's own functions (material_action,
+    # printer_settings_action, find_settings), with their checks and their words. Those change the printer for every project printed on it, so
+    # the builder makes them only when the owner's message in this turn names what changes: the same hard rule as a print, not only words here
+    @tool('printing','3D print this project’s components on the owner’s printer, as the printer’s page does. JSON: {} lists the printers, the planned '
+          'printer’s materials (type, name, nozzle and bed °C, max flow, why one cannot slice yet), the components (id, name, on a bed or why not) and the beds '
+          '(material; materialLine: its name and temperatures; sliceBlock: why it cannot slice); {"plan":{"components":[ids or names],"printer":"<its name or id>"}} '
+          'puts exactly those on the beds (code orients and packs them); {"part":"<id or name>","face":"auto|-Z|+Z|-Y|+Y|-X|+X","turn":0-359,"tilt":[0-359 about X,'
+          '0-359 about Y],"scale":0.1-10,"at":[x,y],"on":true|false,"material":"PETG"|""} changes one part on its bed (only what you send; at: its middle on the '
+          'plate in mm, where it prints; null for turn, scale or at gives it back to code; material: printed as a prototype in one of the printer’s materials, '
+          '"" as designed); {"filament":{"bed":<bed number from 1>,"material":"PETG"}} prints every part on that bed in it, as the page’s Filament; '
+          '{"settings":{"detail":1-5,"strength":1-5,"layer_height","line_width","wall_line_count","top_layers","bottom_layers","infill_sparse_density",'
+          '"infill_pattern","support_enable","support_type":"buildplate|everywhere","adhesion_type","bed_calibration":false,"<any key of the page’s More '
+          'settings, as speed_print>":<value>,"materials":{"PLA":{"material_print_temperature":215}}}} sets this project’s slicing (null clears one; '
+          'detail: the layer height, strength: walls, top and bottom, infill, each 5 levels; a Functional part never prints under its own recipe; '
+          'materials: a material’s own settings (those Cura keeps per material: temperatures, flow, fan, retraction distance and speeds: only '
+          'here, never at the top; the builder says which when one is misplaced), for its beds only; '
+          'null for a material clears its own, "materials":null all of them); '
+          '{"materials":{}} the printer’s materials with their main values (label, key, value, unit) and what it can add; {"find":"z hop","material":"PETG"} '
+          'any slicer setting of the printer and of that material (else its first): its key, value and options, or where it is set when it is locked. '
+          'These change the printer for EVERY project, '
+          'so ONLY when the owner asks for that change in this message, naming the material or the setting (the builder refuses otherwise): {"material":'
+          '{"type":"PETG","add":"<library id or type>","replace":true}}; {"material":{"type":"PETG","set":{"<key>":<value, or null for its source’s>},'
+          '"name":"…","checked":true}} (checked: values it took from another material are confirmed); {"material":{"type":"PETG","reset":true}}; '
+          '{"prototypes":"PETG"}: the material prototypes print in; {"printerSettings":{"<key>":<value or null>}}; with "printer":"<its name or id>" for '
+          'another printer than the planned one. {"slice":<bed number from 1>} slices it and waits for it; {"print":<bed number from 1>} starts a sliced bed: '
+          'ONLY when the owner asked to print in this message (the builder refuses otherwise, and on a busy printer). Each sliced bed gives its printTime and '
+          'filament (the sliced file’s own figures, as the printer shows them: give these, never your own estimate); "printer" says what it prints now: bed, %, '
+          'layer, time left, ends at. Reply in one line: what is on which bed, sliced, printing.',{'json':str})          # (15 Dec: it once said the slicer gave no time)
     async def printing(args):
         import re as _re
         import time as _time
+        import print_beds
         import workshop as W
         request=json.loads(args['json'] or '{}')
         flat=lambda s:_re.sub(r'[^a-z0-9]','',str(s).lower())
+        words=lambda s:' '.join(_re.findall(r'[a-z0-9+]+',str(s).lower()))          # (whole words, case and punctuation aside: 'pla cf' is PLA-CF, 'cpe' not CPE+)
         with P.database() as db:
             state,items,machine=W.prepare(db,pid,None,'mine')
             rows={r['id']:r for r in state['rows']}
@@ -452,18 +482,88 @@ def project_tools(pid, mid, provider):
             def bed_of(n):
                 if type(n)!=int or not 1<=n<=len(state['beds']):raise ValueError('A bed from 1 to %d.' % len(state['beds']))
                 return n-1,state['beds'][n-1]
+            def printer_of(word):          # (the printer named, else the project's planned one, else the only one)
+                have=W.machines(db)
+                pick=([p for p in have if p['id']==word or flat(word) and (flat(word) in flat(p['name']) or flat(p['name']) in flat(word))] if word else
+                      [p for p in have if p['id']==state['printer']] or (have if len(have)==1 else []))
+                if len(pick)!=1:raise ValueError('Which printer? '+'; '.join(p['name'] for p in have) if have else 'Add a printer in Settings > Workshop first.')
+                return pick[0]
+            def shown(p,ws=None):          # (the printer as Settings shows it: its materials with their main values, what it can add, its changed settings)
+                card=next((x for x in (ws or W.workshop_state(db))['printers'] if x['id']==p['id']),None)
+                if not card:raise ValueError('Printer is no longer configured.')
+                return card
+            spelled=lambda s:_re.sub(r'[\s_-]+','',str(s).upper())          # (a type's spelling, spaces and hyphens aside: 'pla cf' is PLA-CF, CPE+ stays CPE+)
+            def type_of(word,among=()):          # (a material type in the planner's words: one of these spelled so, else what it names: 'TPU 95A' is TPU)
+                return (next((t for t in [*among,*print_beds.MATERIALS] if spelled(t)==spelled(word)),'') or print_beds.material_type(word)
+                        or ' '.join(str(word).upper().split()))
+            def material_of(p,word):
+                t=type_of(word,[m['type'] for m in p.get('materials') or []])
+                m=next((m for m in p.get('materials') or [] if m.get('type')==t),None)
+                if not m:raise ValueError('%s has no %s: its materials are %s.' % (p['name'],t,', '.join(x['type'] for x in p.get('materials') or []) or 'none yet'))
+                return m
+            def asked(p,what,names):
+                # (16 Dec) a change to a printer's materials or settings changes every project printed on it: made only when the owner's message
+                # in this turn names it (a material by its type or name; a setting as setting_names says), as a print only when it asks to print
+                said=(db.execute('SELECT text FROM project_message WHERE id=? AND project=?',(mid,pid)).fetchone() or [''])[0]
+                if not any(words(n) and ' %s ' % words(n) in ' %s ' % words(said) for n in names):
+                    raise ValueError('This changes %s on %s for every project: do it only when the owner asks for it in this message, naming %s. '
+                                     'Ask them first.' % (what,p['name'],names[0]))
+            def setting_names(key,label):
+                # a setting is named by its label, its key, or two words of its label in a row ('z hop' for Z Hop When Retracted); one word alone
+                # is not enough: print, speed or layer are in almost every request about a print
+                w=words(label).split()
+                return [label or key,key]+[' '.join(w[i:i+2]) for i in range(len(w)-1)]
+            def listed(card,full=False):
+                # a printer's materials: their type, name, temperatures, max flow and why one cannot slice yet; in full also every main value, its
+                # source and hand-set profile, the material prototypes print in (the first) and what the printer can add (from: what add takes)
+                main=lambda r,k:next((f.get('value') for f in r.get('main') or [] if f.get('key')==k),None)
+                have=card.get('materialRows') or []
+                out=[dict(type=r['type'],name=r['name'],nozzle=main(r,'default_material_print_temperature'),bed=main(r,'default_material_bed_temperature'),
+                          maxFlow=main(r,'material_max_flowrate'),why=r.get('why') or r.get('check') or '') for r in have]
+                if not full:return dict(materials=out)
+                for x,r in zip(out,have):          # (peakFlow: the most its profile's speeds push through the nozzle, mm³/s: what a max flow caps)
+                    x.update(source=r.get('sourceLabel') or '',main=[{k:f[k] for k in ('label','key','unit','value','own','min','max') if f.get(k) is not None}
+                                                                    for f in r.get('main') or []],**{k:r[k] for k in ('peakFlow',) if r.get(k) is not None},
+                             **({'profile':r['hand']} if r.get('hand') else {}))
+                return dict(materials=out,prototypes=out[0]['type'] if out else '',
+                            addable=[{'from':r.get('value'),'type':r.get('type'),'label':r.get('label'),**({'replaces':r['replaces']} if r.get('replaces') else {})}
+                                     for r in card.get('addable') or []])
+            def material_line(b,hand):          # (a bed's material as the printer's page names it: type, name and temperatures, or why it waits)
+                f=b.get('filament') or {}
+                t=f.get('type') or b['material']
+                temps=' / '.join('%g' % f[k] for k in ('nozzle','bed') if type(f.get(k)) in (int,float))
+                name='' if str(f.get('name') or '').upper()==t else f.get('name') or ''          # (a name that is its type, said once, as the pages say it)
+                line=[t,'profile '+hand[t]] if hand.get(t) else [t,f['check']] if f.get('check') else [t,name,temps+' °C' if temps else '']
+                return ' · '.join(x for x in line+(['prototype'] if b.get('prototype') else []) if x)
             def summary():
                 s,_,m=W.prepare(db,pid,None,'mine')
                 jobs={j['stamp']:j['state'] for j in reversed(s.get('jobs') or [])}
                 newest={j['stamp']:j for j in reversed(s.get('jobs') or []) if j['state'] not in ('failed','starting','slicing')}
                 now=W.printing_now(db,s)          # (15 Dec) what the printer prints now, a bed of this project: bed, %, layer, time left, ends at
+                card=next((x for x in W.workshop_state(db)['printers'] if x['id']==s['printer']),None)          # (16 Dec) its materials
+                hand={r['type']:r.get('hand') for r in (card or {}).get('materialRows') or []}
                 return dict(printers=[dict(id=p['id'],name=p['name'],volume=p['volume'],planned=p['id']==s['printer']) for p in s['printers']],
-                            **(dict(printer=now) if now else {}),
+                            **(dict(printer=now) if now else {}),**(listed(card) if card else {}),
                             components=[dict(id=r['id'],name=r['name'],onBed=r['selected'] and not r['reason'],why=r['reason'] or '',face=r['face'],turn=r.get('turn',0),tilt=r.get('tilt'),scale=r.get('scale',1),at=r.get('at')) for r in s['rows']],
-                            beds=[dict(bed=i+1,material=b['material'],parts=sorted({rows[q['id']]['name'] for q in b['placed'] if q['id'] in rows}),job=jobs.get(b['stamp'],''),**W.job_words(newest.get(b['stamp']))) for i,b in enumerate(s['beds'])],
+                            beds=[dict(bed=i+1,material=b['material'],materialLine=material_line(b,hand),**({'sliceBlock':b['sliceBlock']} if b.get('sliceBlock') else {}),
+                                       parts=sorted({rows[q['id']]['name'] for q in b['placed'] if q['id'] in rows}),job=jobs.get(b['stamp'],''),**W.job_words(newest.get(b['stamp']))) for i,b in enumerate(s['beds'])],
                             settings=s.get('settings') or {})
             if not request:
                 return output(summary())
+            # (16 Dec) Settings > Workshop's printer, read from the chat: its materials, and any setting found by its words
+            if 'materials' in request:
+                p=printer_of(request.get('printer'))
+                return output(dict(printer=p['name'],**listed(shown(p),True)))
+            if 'find' in request:
+                p=printer_of(request.get('printer'))
+                if not str(request['find'] or '').strip():raise ValueError('Find a setting by a few of its words, like {"find":"z hop"}.')
+                m=material_of(p,request['material']) if request.get('material') else next(iter(p.get('materials') or []),None)
+                found=[dict(r,level='printer') for r in W.find_settings(db,p['id'],'printer','',request['find'])['results']]
+                if m:          # (a material's own settings at its level, with its values; the printer's rows of those keys only say where they live)
+                    own=[dict(r,level='material',material=m['type']) for r in W.find_settings(db,p['id'],'material',m['id'],request['find'])['results']]
+                    found=own+[r for r in found if r['key'] not in {x['key'] for x in own}]
+                keep=('level','material','key','label','unit','type','options','value','own','min','max','enabled','locked')
+                return output(dict(printer=p['name'],results=[{k:r[k] for k in keep if r.get(k) not in (None,'',[],{})} for r in found]))
             if 'plan' in request:
                 plan=request['plan'] or {}
                 word=flat(plan.get('printer',''))
@@ -475,15 +575,99 @@ def project_tools(pid, mid, provider):
                 return output(summary())
             if 'part' in request:
                 k=part_of(request['part']);r=rows[k]
-                choice=dict(selected=bool(request.get('on',True)),prototype=bool(r['prototype']),qty=r['qty'],face=request.get('face',r['face']),preset=r['preset'],
-                            material=r['material'] if r['prototype'] else '',**{x:request[x] for x in ('turn','tilt','scale','at') if x in request})          # (15 Dec: what it leaves out is kept: workshop.change)
+                kept=dict(prototype=bool(r['prototype']),material=r['material'] if r['prototype'] else '')
+                if 'material' in request:          # (16 Dec) Manufacturing's Prototype filament: one of its printer's materials, or '' as designed
+                    t=type_of(request['material'],list(machine['profiles']) if machine else ()) if request['material'] else ''
+                    if t and machine and t not in machine['profiles']:
+                        raise ValueError('%s has no %s: its materials are %s.' % (machine['name'],t,', '.join(machine['profiles']) or 'none yet'))
+                    kept=dict(prototype=bool(t),material=t)
+                choice=dict(selected=bool(request.get('on',True)),qty=r['qty'],face=request.get('face',r['face']),preset=r['preset'],
+                            **kept,**{x:request[x] for x in ('turn','tilt','scale','at') if x in request})          # (15 Dec: what it leaves out is kept: workshop.change)
                 W.change(db,pid,'part',dict(version=state['partVersion'],part=k,choice=choice),state,items)
                 db.commit()
                 return output(summary())
-            if 'settings' in request:
-                W.change(db,pid,'settings',dict(version=state['version'],settings=dict(state.get('settings') or {},**(request['settings'] or {}))),state,items)
+            if 'filament' in request:          # (19 Dec) a bed's Filament, as the printer's page sets it: every part on it prints in that material
+                ask=request['filament'] or {}
+                n=ask.get('bed')
+                if type(n)!=int or not 1<=n<=len(state['beds']):raise ValueError('Which bed? From 1 to %d.' % len(state['beds']))
+                t=type_of(ask.get('material') or '',list(machine['profiles']) if machine else ())
+                W.change(db,pid,'filament',dict(bed=n-1,stamp=state['beds'][n-1]['stamp'],material=t,partVersion=state['partVersion']),state,items)
                 db.commit()
                 return output(summary())
+            if 'settings' in request:
+                ask=dict(request['settings'] or {})
+                merged=dict(state.get('settings') or {})
+                # (20 Dec, the review) a material's own settings merged per material (null clears one), never replacing the other materials';
+                # a material by the printer's own type for it (as Filament: 'petg' is PETG), one it lacks refused; materials null clears them all
+                mats={t:dict(x) for t,x in (merged.get('materials') or {}).items()}
+                said=ask.pop('materials') if 'materials' in ask else {}
+                if said is None:mats={}
+                if not isinstance(said,(dict,type(None))):raise ValueError('A material\'s own settings by its type: {"materials":{"PETG":{…}}}.')
+                for w,x in (said or {}).items():
+                    t=type_of(w,[*(machine['profiles'] if machine else ()),*mats])          # (the printer's type, else one kept from before)
+                    if x is not None and not isinstance(x,dict):raise ValueError('%s\'s own settings: {"setting": value}.' % t)
+                    new={k:v for k,v in {**mats.get(t,{}),**(x or {})}.items() if v is not None} if x is not None else {}          # (a material null: all its own cleared)
+                    if machine and t not in machine['profiles'] and new and new!=mats.get(t):          # (one kept for a material it lost: cleared or left, never changed)
+                        raise ValueError('%s has no %s: its materials are %s.' % (machine['name'],t,', '.join(machine['profiles']) or 'none yet'))
+                    mats[t]=new
+                    if not mats[t]:mats.pop(t)
+                # (as the printer's page: a level chosen gives its own settings back to it)
+                drives={'detail':('layer_height',),'strength':('wall_line_count','infill_sparse_density','top_layers','bottom_layers')}
+                for lv,keys in drives.items():
+                    if ask.get(lv) is not None:
+                        for k in keys:merged.pop(k,None)
+                merged.update(ask)
+                if mats:merged['materials']=mats
+                else:merged.pop('materials',None)          # (16 Dec: null clears one, back to the design's or the printer's)
+                said=W.change(db,pid,'settings',dict(version=state['version'],settings={k:v for k,v in merged.items() if v is not None}),state,items)
+                db.commit()
+                # (20 Dec, the fourth review) what the workshop said of the values saved (outside the usual range, or a value kept for another
+                # printer this one cannot take), as the page shows them under their rows; (the fifth) each by its key, the material's first
+                warned=['%s%s: %s' % (w['material']+' ' if w.get('material') else '',w['key'],w['text']) for w in (said or {}).get('warnings') or []]
+                return output(dict(summary(),**({'warnings':warned} if warned else {})))
+            # (16 Dec) printer-wide: each one only when the owner's message names it (asked)
+            if 'material' in request:
+                ask=request['material']
+                if not isinstance(ask,dict) or not ask.get('type'):raise ValueError('Name the material\'s type: {"material":{"type":"PETG", …}}.')
+                p=printer_of(request.get('printer'))
+                t=type_of(ask['type'])
+                if 'add' in ask:
+                    add=str(ask['add'] or t)
+                    row=next((r for r in shown(p).get('addable') or [] if r.get('value')==add),None)
+                    if row and row.get('type')!=t:          # (the owner named the type: the material added is of that type)
+                        raise ValueError('%s is %s, not %s.' % (add,row.get('type'),t))
+                    asked(p,t,[t])
+                    # (Cura's library ids are its file names, with underscores, as generic_petg_175; a type is a word, as PETG or PLA-CF)
+                    d=dict(op='add',replace=bool(ask.get('replace')),**({'from':add} if '_' in add else {'type':type_of(add)}))
+                else:
+                    m=material_of(p,t)
+                    asked(p,t,[t,m.get('name') or t])
+                    if ask.get('reset'):
+                        d=dict(op='reset',material=m['id'])
+                    elif any(k in ask for k in ('set','name','checked')):
+                        d=dict(op='set',material=m['id'],changes=ask.get('set') or {},**{k:ask[k] for k in ('name','checked') if k in ask})
+                    else:
+                        raise ValueError('Send add, set, name, checked or reset for the material.')
+                out=W.material_action(db,dict(d,id=p['id'],version=p['version']))
+                db.commit()
+                return output(dict(printer=p['name'],**listed(shown(p,out),True),saved=out.get('result') or {}))
+            if 'prototypes' in request:
+                p=printer_of(request.get('printer'))
+                m=material_of(p,request['prototypes'])
+                asked(p,'the material prototypes print in',[m['type'],m.get('name') or m['type']])
+                W.material_action(db,dict(op='prototypes',material=m['id'],id=p['id'],version=p['version']))
+                db.commit()
+                return output(dict(summary(),prototypes=m['type']))
+            if 'printerSettings' in request:
+                changes=request['printerSettings']
+                if not isinstance(changes,dict) or not changes:raise ValueError('Send {"printerSettings":{"<key>":<value or null>}}.')
+                p=printer_of(request.get('printer'))
+                for k in changes:          # (each one named by the owner: its label from the same search as the page's Find a setting)
+                    label=next((r.get('label') or '' for r in W.find_settings(db,p['id'],'printer','',k)['results'] if r.get('key')==k),'')
+                    asked(p,label or k,setting_names(k,label))
+                out=W.printer_settings_action(db,dict(id=p['id'],version=p['version'],changes=changes))
+                db.commit()
+                return output(dict(printer=p['name'],changed=shown(p,out).get('changed') or [],saved=out.get('result') or {}))
             if 'slice' in request:
                 i,b=bed_of(request['slice'])
                 jid=W.slice_bed(db,pid,dict(bed=i,stamp=b['stamp']),state,items,machine)['id']
@@ -506,7 +690,7 @@ def project_tools(pid, mid, provider):
                 component_progress.printer_hook(db,pid,d,state,result)
                 db.commit()
                 return output(dict(summary(),printing=dict(bed=i+1,result=result)))
-            raise ValueError('Unknown printing request: {}, plan, part, settings, slice or print.')
+            raise ValueError('Unknown printing request: {}, plan, part, settings, materials, find, material, prototypes, printerSettings, slice or print.')
 
     # (11 Dec 22:10) the supplier catalog (supplier_catalog.py): the project's sourcing aims, the installed suppliers, the agent's pick of each
     # method's supplier with its reason, and a supplier the owner asked to add (Manufacturing's Add supplier, through the chat)
@@ -530,11 +714,17 @@ def project_tools(pid, mid, provider):
             if 'add' in request:return output(S.add_local(db,pid,request['add']))
             raise ValueError('JSON: {}, aims, install, pick or add.')
 
-    @tool('check','Measure separation or applied moment on CAD. JSON keys: revision, first and second {part,anchor}, force [Fx,Fy,Fz] N applied at second about first, optional pose. Anchor is bounds-center or vertex:index. Zero force measures distance only. For the rectangular optical field use mode=field-of-view: revision, name, pose (or poses="all"), sensor part ID, originMm and unit direction and right in its local frame, full horizontalDeg and verticalDeg, targetPlane:{pointMm,normal,optional part} in the target frame or world. All native solids are checked; justify each excluded:[{part,reason}]. Use mode=installed-fit with revision to check every seated solid pair in all operating positions. Positive material intersections require correction or documented fit evidence. For closest native surfaces use mode=surface-clearance, revision, first and second {part}, and minimumMm (required clearance). Use mode=load-case with revision, case and optional aboutMm to resolve all simultaneous applied forces and resultant moments in world axes. Use mode=service-motion with revision, name, moving:[ids], offsetMm:[dx,dy,dz] in world axes, purpose=translate or remove, and optionally removed:[ids] plus removalBasis. For a path that changes direction, use waypointsMm:[[x,y,z],...] as successive cumulative offsets measured from the selected position, instead of offsetMm. Each straight leg is checked continuously against every remaining native part. For a declared slide, mode=adjustment-travel with revision, axis ID and optional releaseOffsetsMm (ordered cumulative XYZ unlock offsets in the authored frame, [] for straight travel) verifies each adjacent station pair with every other axis fixed in all its settings. Each passage reverses the release sequence to reseat. For a free-standing product use mode=support-stability as shown by design. To repeat an existing BOM service check use mode=saved-motion, revision and task from review. This repeats the recorded moving parts, temporary removals and original stroke exactly.',{'json':str})
+    @tool('check','Measure separation or applied moment on CAD. JSON keys: revision, first and second {part,anchor}, force [Fx,Fy,Fz] N applied at second about first, optional pose. Anchor is bounds-center or vertex:index. Zero force measures distance only. For the rectangular optical field use mode=field-of-view: revision, name, pose (or poses="all"), sensor part ID, originMm and unit direction and right in its local frame, full horizontalDeg and verticalDeg, targetPlane:{pointMm,normal,optional part} in the target frame or world. All native solids are checked; justify each excluded:[{part,reason}]. Use mode=installed-fit with revision to check every seated solid pair in all operating positions. Positive material intersections require correction or documented fit evidence. For closest native surfaces use mode=surface-clearance, revision, first and second {part}, and minimumMm (required clearance). Use mode=load-case with revision, case and optional aboutMm to resolve all simultaneous applied forces and resultant moments in world axes. Use mode=service-motion with revision, name, moving:[ids], offsetMm:[dx,dy,dz] in world axes, purpose=translate or remove, and optionally removed:[ids] plus removalBasis. For a path that changes direction, use waypointsMm:[[x,y,z],...] as successive cumulative offsets measured from the selected position, instead of offsetMm. Each straight leg is checked continuously against every remaining native part. For a prismatic joint, mode=adjustment-travel with revision, axis (the joint ID) and optional releaseOffsetsMm (ordered cumulative XYZ unlock offsets in the authored frame, [] for straight travel) verifies each adjacent station pair with every other joint fixed at each of its stations. Each passage reverses the release sequence to reseat. For a free-standing product use mode=support-stability as shown by design. To repeat an existing BOM service check use mode=saved-motion, revision and task from review. This repeats the recorded moving parts, temporary removals and original stroke exactly. For the manufacturing rules of 3D printing and CNC milling use mode=manufacturing-rules with revision and optional component, method (printing or cnc), technology (fdm, sla, sls or mjf, to judge a print for another process) and provider (a supplier id, for its own limits): each part measured (walls, pins, holes, gaps between parts, closed cavities and their escape holes, overhangs and bridges, internal corners against the smallest cutter, pocket and hole depth, surfaces no cutter reaches, size) and judged against published shop limits; each finding gives value, limit, unit, source, hint and place. Status ok, failed (at least one error) or not_checked (something could not be measured or decided; never read as ok).',{'json':str})
     async def check(args):
         import project_checks
         body=json.loads(args['json'])
         with P.database() as db:
+            if body.get('mode')=='manufacturing-rules':
+                def judge_parts():
+                    import process_check
+                    return process_check.check(db,pid,body.get('revision'),body.get('component') or '',body.get('method') or '',
+                                               provider=body.get('provider') or '',technology=body.get('technology') or '')
+                return tracked('Check manufacturing rules','check','manufacturing',judge_parts,[body['component']] if body.get('component') else [],body.get('revision'))
             if body.get('mode')=='installed-fit':
                 def inspect_installed():
                     result=cad_worker('installed_fit.py',[str(body['revision'])])
@@ -681,17 +871,38 @@ def project_tools(pid, mid, provider):
         return tracked('Inspect exported '+args['kind'],'check','assembly' if args['kind']=='assembly' else 'design',
                        inspect,ids,args['revision'],media=True)
 
-    @tool('static_study','Run a single-component linear-elastic study on the exact native solid. Provide JSON containing revision, part, case (already saved in loads), fixedFace (local +/-X/Y/Z), supportBasis, modulusMPa, poisson and materialSource (HTTPS). The saved case must apply a uniform resultant to one planar face. Use only if an actual clamp on the chosen planar face represents the physical support. Returns force equilibrium, two-mesh comparison, maximum displacement, area-mean loaded-face displacement along the force, midplane area/mean normal stress, and sampled peak von Mises stress. Excludes contact, large deflection, fatigue and certification.',{'json':str})
+    @tool('static_study','Linear-elastic stress study on the exact native solids. STUDY FORM (one or several touching parts, bonded where they touch): JSON with revision, name, '
+          'parts {"<id>": {"material": "6061-T6" | "5052-H32" | "S235" | {name, modulusMPa, poisson, yieldMPa, densityKgM3, source (HTTPS)}, meshSizeMm?}}, '
+          'supports [{type: fixed (held every way) | roller (held only across its faces), faces, basis (what physically holds them)}], '
+          'loads [{type: force, faces, forceN [x,y,z] total spread evenly, frame?: assembly | part} | {type: pressure, faces, pressureMPa (positive pushes in)} | '
+          '{type: gravity, g [x,y,z] in g} | {type: acceleration, g [x,y,z]: the product accelerating; parts feel -m a}], optional bondToleranceMm (0.01; gaps and '
+          'overlaps up to it are glued), meshSizeMm, convergence {peakChangePercent 5, movementChangePercent 2, refineBelowSafetyFactor 3, maxMeshes 4}. '
+          'faces: [{part, face: N or [N..]}] (numbers from {"revision": R, "listFaces": ["<id>", ...]}, which lists every face with its surface, area, centre, normal or axis), '
+          '{part, side: "+X".."-Z"} (outermost flat faces that way), or a query {part, surface, normal, axis, through [point on it], centre, areaMm2, radiusMm, count (default 1), '
+          'toleranceMm, angleDeg} that must match exactly count faces. Positions and normals are in the part\'s own coordinates; vectors in assembly coordinates. Mesh: curved '
+          '10-node tetrahedra, refined around stress peaks until the peak settles; reactions must balance the loads or nothing is saved. Returns per part the highest stress, '
+          'factor of safety (minimum yield / highest stress) and movement, the weakest part, the meshes and whether the result settled; the record (study.json) keeps '
+          'what was loaded, held and assumed. Not modelled: screws and preload, contact and friction, large deflection, buckling, fatigue. '
+          'OLD FORM (still accepted): revision, part, case (already saved in loads), fixedFace (local +/-X/Y/Z), supportBasis, modulusMPa, poisson and materialSource (HTTPS): '
+          'a uniform resultant on one planar face, one clamped planar face.',{'json':str})
     async def static_study(args):
         data=json.loads(args['json'])
+        # The study form and its face listing have their own worker; native_stress.py stays the old form's alone, so its
+        # saved studies keep their ids (the code is part of them). Activity shows only titles and lines it already uses.
+        worker='stress_study.py' if isinstance(data,dict) and data.keys()&{'parts','supports','loads','listFaces'} else 'native_stress.py'
+        if isinstance(data,dict) and 'listFaces' in data:
+            def list_faces():
+                return cad_worker(worker,[],data)
+            return tracked('Inspect component','script','analysis',list_faces,list(data['listFaces']) if isinstance(data['listFaces'],list) else [],data.get('revision'))
         def run_study():
-            summary=cad_worker('native_stress.py',[],data)
+            summary=cad_worker(worker,[],data)
             from urllib.parse import urlencode
             link='/p/'+pid+'/?'+urlencode({'rev':summary['revision']})+'#'+urlencode({'ws':'analysis','study':summary['id']})
             attach_artifact(pid,mid,link,'Analysis · '+summary['name']+' · R'+str(summary['revision']))
             return dict(revision=summary['revision'],viewerUrl=link,study={k:v for k,v in summary.items() if not k.endswith('RingsMm')},
                         summary=f"{summary['peakMPa']:.3g} MPa · {summary['displacementMm']:.3g} mm")
-        return tracked('Solve component stress','stress','analysis',run_study,[data['part']],data['revision'])
+        parts=list(data['parts']) if isinstance(data,dict) and isinstance(data.get('parts'),dict) else [data.get('part')] if isinstance(data,dict) else []
+        return tracked('Solve component stress','stress','analysis',run_study,[p for p in parts if isinstance(p,str)],data.get('revision') if isinstance(data,dict) else None)
 
     import project_render
     project_render.register(tool,tracked,cad_worker,pid,mid)   # render, zoom, web_image: the agent sees its CAD and images
@@ -754,6 +965,10 @@ async def respond(pid,mid):
         basis='enhanced' if working['requirements'] is not None else 'original'
         db.execute('UPDATE brief_turn SET basis=? WHERE project=? AND message=?',(basis,pid,mid))
         brief=P.detail(db,pid);messages=history(db,pid,through=mid)
+        import chat_views
+        attached=chat_views.read(db,pid,mid)          # (what the owner was looking at when they put parts on this message: render's viewpoint draws it)
+        for row in messages:
+            if row['id']==mid and attached:row['views']=attached
         inputs=working['inputs'];entry_ids={s['key'][6:] for s in inputs if s['key'].startswith('entry:')}
         brief['entries']=[r for r in brief['entries'] if r['id'] in entry_ids and (basis=='original' or r['kind']=='media')]
         # (9 Dec) the owner's questions, answers and ASSUMED values are this turn's context (turn.questions); answer values stay in the owner snapshot
@@ -793,6 +1008,8 @@ async def respond(pid,mid):
     instructions += ' Use workingBrief as the current project requirements. Its sources are the owner’s inputs; use brief_source to look up original wording or measurements, and reference for media. Apply the latest explicit owner correction. Requirements are owner instructions. The readings list contains the actual owner measurements pinned to this turn, with the original units. Items under open are interpretation questions and items under missing are decision inputs the owner has not given: ask the ones that matter (questions). Check the actual project evidence for status. Project activity, older replies and your design choices cannot change this brief. turn.questions holds the owner answers you have not seen yet, the questions still waiting and the ASSUMED values in force.'
     instructions += '\n\n' + playbook.instructions(modules)
     instructions += ' Verify additive jobs with print_plan against the current saved revision and the declared bed or selected machine.'
+    instructions += (' A message\'s views hold what the owner was looking at when they attached its parts (camera, revision, pose, hidden, '
+                     'isolated and cut parts): call render with viewpoint set to one of them to see that exact view before answering about it.')
     def research(query,title='Research manufacturer documentation'):
         # Web research is part of the visible work: one tagged job per search or page read.
         directory=Path(W.JOBS_DIR) if pid==P.BOARD else local_work/'jobs'

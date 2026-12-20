@@ -1747,7 +1747,7 @@
       closeComponentMenu(true);picker.click();return;
     }
     closeComponentMenu(cmd!=='remove' && cmd!=='findInTree');
-    if(cmd==='chat'){if(window.BoardWork && BoardWork.attachParts)BoardWork.attachParts(list.map(p=>p.id),n.label,list[0] && typeof groupPath==='function' ? groupPath(list[0]) : '');return;}
+    if(cmd==='chat'){if(window.BoardWork && BoardWork.attachParts)BoardWork.attachParts(list.map(p=>p.id),n.label,list[0] && typeof groupPath==='function' ? groupPath(list[0]) : '',seenView());return;}
     if(cmd==='fit')fitSelection(list);
     else if(cmd==='findInTree'){const p=list[0];if(p){if($('tree').classList.contains('folded'))setTree(true,true);reveal(p);const el=rowOf(p);if(el)focusRow(+el.dataset.r);}}
     else if(cmd==='xray' || cmd==='transparent' || cmd==='isolate' || cmd==='hide')rowAction(n,cmd);
@@ -2384,6 +2384,11 @@
              review: WS==='design' ? reviewState() : undefined,
              transparent: Object.keys(TR), xray: XR ? XR.id : null, xrayStress: XR && XRS ? true : undefined,
              units: PROJECT ? 'mm · '+(zUp()?'Z':'Y')+' up · project coordinates' : 'mm; y up; x from the rear axle towards the front; z to the right; riding pose' };
+  }
+  function seenView() {                                              // the view as the person sees it when parts go on a message: sent beside it (never shown), for the agent to draw again
+    const c = coverOf(), shift = (c.bottom - c.top) / c.H;          // (a docked panel moves the view's centre: coverShift)
+    return { view: viewpoint(), revision: reviewIdentity()[1], pose: PROJECT?.pose || undefined, canvas: [Math.round(cv.clientWidth), Math.round(cv.clientHeight)],
+             shift: shift ? Math.round(shift * 1000) / 1000 : undefined };
   }
   function dict(a, b) { for (var k in b) a[k] = b[k]; return a; }
   function setViewpoint(vp, opts={}) {                                // opts.keepSelection: a workspace's saved view comes back, the selection stays as it is
@@ -3956,11 +3961,11 @@
   }
   function refillMethod(){          // the model came after a method's rows: their source and prices (grouped: the list drawn again, in its groups)
     const list=$('print-parts');if(mfgView!=='method' || !MT || !bomModel || !list.querySelector('table.mfg-table'))return;
-    if(drawnMethod && !list.querySelector('tbody[data-group]')){showPrintParts(drawnMethod.ids,drawnMethod.describe,drawnMethod.name);return;}
+    if(drawnMethod && MT.groupBy()!=='none' && !list.querySelector('tbody[data-group]')){showPrintParts(drawnMethod.ids,drawnMethod.describe,drawnMethod.name);return;}          // (20 Dec: no groups by default: the rows filled in place)
     const plan=new Map((mfgState?.rows || []).map(r=>[r.id,r]));
     list.dataset.currency=bomModel.currency;
     for(const tr of list.querySelectorAll('tr.mfg-row')){const b=tr.querySelector('button[data-members]');if(b)MT.fill(tr,MT.instanceRow(bomModel,b.dataset.part,labelOf(byId[b.dataset.part]),plan.get(b.dataset.part)?.qty),bomModel.currency);}
-    const note=list.querySelector('.mfg-cur');if(note)note.textContent=bomModel.note;
+    const note=list.querySelector('.mfg-cur');if(note)note.textContent=bomModel.converted?bomModel.note:'';
     MT.totals(list);mfgFind();statusFilter();overview();
   }
   // a click anywhere on a row chooses its parts (its name is the row's button, the keyboard's stop); its links, chip and tool do their own
@@ -4047,7 +4052,7 @@
     viewMenu.style.left=Math.max(pad,Math.min(b.right-m.width,innerWidth-pad-m.width))+'px';viewMenu.style.top=top+'px';
   }
   function openViewMenu(){
-    groupSel.value=MT?MT.groupBy():'section';statusSel.value=mfgStatus;
+    groupSel.value=MT?MT.groupBy():'none';statusSel.value=mfgStatus;
     $('mfg-status-field').hidden=!mfgOnline();          // (the page opened from a file has no statuses)
     viewMenu.hidden=false;$('mfg-view').setAttribute('aria-expanded','true');placeViewMenu();
     viewOff=new AbortController();const o={capture:true,signal:viewOff.signal};
@@ -4384,7 +4389,7 @@
     if(!r.ok)throw Error(d.error || 'Could not read the delivery destination.');return d;
   }
   async function saveDestination(payload){
-    const r=await fetch(PROJECT_PATH+'manufacturing/destination',{method:'POST',headers:{'Content-Type':'application/json','X-Project-Token':await bomToken()},body:JSON.stringify(payload)});
+    const r=await fetch(PROJECT_PATH+'manufacturing/destination',{method:'POST',headers:{'Content-Type':'application/json','X-Project-Token':await bomToken()},body:JSON.stringify({...payload,profile:true})});          // (16 Dec: the person's own place, kept for every project; manufacturers.save_destination)
     const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error || 'Could not save the delivery destination.');
     bomPlace=await readDestination();resetBomModel();if(WS==='manufacturing')openManufacturing();          // (12 Dec: its currency, suppliers and prices follow)
     return bomPlace;

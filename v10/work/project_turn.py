@@ -24,11 +24,15 @@ QUESTIONS = ('Ask the owner FIRST, in one batch, and keep working; or record ASS
              'span\'s ends on the model in mm in that render\'s frame (drawn exactly on it): best when the owner has no picture of that part. '
              'Pick the frame where the part is clearest (look with reference first). Words: title 2-4 words ("Strip thickness"), instructions one '
              'short line or none, why one short line, the assumption\'s basis a few words. The picture explains; the text does not. '
-             '{"kind":"photo","title","instructions"} (the owner uploads one), {"kind":"location"} (country and region only), {"aim":"priority|quantity|reach|speed|special"} '
-             '(a sourcing aim the brief left open: the card is built for you and its answer sets the aim; answer the others from the brief with the suppliers tool); each with '
+             # (16 Dec) where the owner is, and the sourcing aims, only when something is bought or made by a supplier (project_questions.place_refusal)
+             '{"kind":"photo","title","instructions"} (the owner uploads one), {"kind":"location"} (country and region only; only while turn.questions.destination '
+             'says unknown: refused when known or not needed), {"aim":"priority|quantity|reach|speed|special"} '
+             '(a sourcing aim the brief left open, only when parts are bought or made by a supplier: the card is built for you and its answer sets the aim; '
+             'answer the others from the brief with the suppliers tool); each with '
              '"assume":{"value","unit","source":"https://...","basis"}: your researched fallback, used if unanswered. Only facts the owner alone can give, '
              'at most 5 per batch, never what you can research or decide. deadlineMin defaults to the owner\'s setting; blocking=false means you continue on '
-             'the fallbacks. A location question is added when the destination is unknown. Answers arrive in later tool results; at the deadline the '
+             'the fallbacks. A location question is added when something is bought or ordered and the owner\'s place is unknown. Answers arrive in later '
+             'tool results (the owner may also skip a question or answer in their own words); at the deadline the '
              'unanswered items become ASSUMED and the next turn starts. {"assume":[{"id","value","unit","source","basis"}]} records ASSUMED values (a new '
              'one: kind and title instead of id) the owner can still answer. {"list": true}: batches, answers, the assumptions register.')
 CONCEPT = ('Record the concept step (required before the first CAD revision). JSON {problem, concepts:[2-4 of {id, name, kind: buy|single-part|custom, parts, '
@@ -42,9 +46,9 @@ DELIVERABLES = ('The definition of done. {"check": true} runs it on the current 
                 'component whose drawing you inspected, an https source, an answered question id). {"bom":[{component, link, region (ES, EU, worldwide), '
                 'price:{amount, currency, per each|pack, source|basis, checked YYYY-MM-DD}, buyQty, packQty} or {component, made:{process, where}, price}]} '
                 'records the BOM lines (quantities cover the need plus spares). {"findings":[{id, status fixed|corrected|disputed|open, evidence}]} answers the '
-                'independent review.')
+                'independent review.')          # (requirements in numbers: the text held for the screen review is project_requirements.HELD)
 DESIGN_STEP = ('Save ONE design step as ONE revision covering every component it changes. JSON {base, message, changes:[{component, definition} | '
-               '{component, edit} | {removeComponents:[...]} | {adjustments:[...]}]}: each change as for edit, without base and message. All or nothing: a '
+               '{component, edit} | {removeComponents:[...]} | {joints:[...], positions:[...]}]}: each change as for edit, without base and message. All or nothing: a '
                'failing change is named and nothing is saved. A stale base is rebased when the revisions since then touched none of these components; '
                'otherwise the conflict names them.')
 ASSEMBLY_GUIDE = ('Author the assembly guide (10 Dec): the order of its chapters and steps and the words of each step. A chapter fits parts to its '
@@ -126,11 +130,16 @@ def tools(pid, mid, provider, ProjectTool, tracked, output):
         if request.get('list'):
             with P.database() as db:
                 return output(D.listing(db, pid, mid))
+        import project_requirements
+        if request.get('table') and not any(request.get(k) is not None for k in D.WRITES):
+            with P.database() as db:
+                return output(project_requirements.report(db, pid, mid))
 
         def run():
             with P.database() as db:
                 saved = D.record(db, pid, mid, request)
-            return dict(saved, summary='Recorded ' + ', '.join('%d %s' % (len(v), k) for k, v in saved.items()))
+                table = dict(table=project_requirements.report(db, pid, mid)) if request.get('table') else {}          # (asked with writes: read after them)
+            return dict(saved, summary='Recorded ' + ', '.join('%d %s' % (len(v), k) for k, v in saved.items()), **table)
         return tracked('Record deliverables', 'script', 'bom', run)
 
     async def design_step(args):

@@ -244,13 +244,15 @@ assert Q.safe_state(pid)['counts']['assumed'] >= 1 and woken == [pid], 'the read
 with P.database() as db:
     assert db.execute("SELECT count(*) FROM project_message WHERE project=? AND state='queued'", (pid,)).fetchone()[0] == 1
 
-# a project without a destination: the first batch asks for it (location added)
+# (16 Dec) where the owner is is asked once and kept for every project: the next project knows it from the first project's answer, so its
+# first batch asks nothing about it and its agent reads the place
 with P.database() as db:
     other = P.create(db, 'Dishwasher clip')
     P.entry(db, other, P.uid(), 'note', 'The rack clip broke.')
     mid = turn(db, other, 'Fix it', 'pending')
     got = Q.ask(db, other, mid, [dict(kind='yesno', title='Have a 3D printer?', instructions='Do you have one?')])
-    assert got['added'] == ['location'] and any(i['kind'] == 'location' for i in got['items']), got
+    assert got['added'] == [] and not any(i['kind'] == 'location' for i in got['items']), got
+    assert Q.turn_context(db, other, mid)['destination'] == {'country': 'ES', 'subdivision': 'ES-CT'}, 'the place of the earlier answer'
     db.commit()
     with mock.patch('manufacturers.destination_needed', create=True, side_effect=lambda dest_: None):
         third_project = P.create(db, 'Signal says no')

@@ -51,6 +51,7 @@ export async function launch({ width = 1440, height = 900, shots = process.env.U
   const profile = await mkdtemp(join(tmpdir(), 'ux-cdp-'));
   const child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--no-default-browser-check',
     '--disable-background-networking', '--disable-component-update', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+    '--mute-audio', '--disable-audio-output',          // (a check never opens the speakers: the fake microphone beeps, the test videos speak; muted alone, Chrome still opens them)
     ...(camera ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] : []), 'about:blank'], { stdio: 'ignore' });
   const stop = () => { try { child.kill('SIGKILL'); } catch {} };          // (a check that is stopped never leaves its Chrome running)
   process.once('exit', stop);
@@ -97,8 +98,9 @@ export async function launch({ width = 1440, height = 900, shots = process.env.U
   async function key(k, modifiers = 0, extra = {}) {
     const [vk, code, text] = KEYS[k] || [k.toUpperCase().charCodeAt(0), 'Key' + k.toUpperCase(), k];
     const t = text && !(modifiers & (CTRL | META | ALT)) ? { text, unmodifiedText: text } : {};
-    await send('Input.dispatchKeyEvent', { type: t.text ? 'keyDown' : 'rawKeyDown', key: k, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers, ...t, ...extra });
-    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers });
+    // (no native key code: with one, Chrome hands a key the page did not use to macOS, which plays its alert sound; --mute-audio does not cover it)
+    await send('Input.dispatchKeyEvent', { type: t.text ? 'keyDown' : 'rawKeyDown', key: k, code, windowsVirtualKeyCode: vk, modifiers, ...t, ...extra });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk, modifiers });
     await sleep(250);
   }
   const type = text => send('Input.insertText', { text });

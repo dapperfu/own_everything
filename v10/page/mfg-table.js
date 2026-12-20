@@ -13,8 +13,10 @@
   'use strict';
   const el = (t, x, c) => { const n = document.createElement(t); if (x != null) n.textContent = x; if (c) n.className = c; return n; };
   const REGION = new Intl.DisplayNames(['en'], { type: 'region' });
-  const GROUPS = [['section', 'Section'], ['method', 'Method'], ['region', 'Region']];
-  const GROUP_KEY = 'folding-board-mfg-group';
+  // (20 Dec: one calm list, no blocks) no groups by default; Section, Method or Region with their subtotals when chosen behind the sliders icon
+  // (a new key: a grouping remembered from before gives way once)
+  const GROUPS = [['none', 'None'], ['section', 'Section'], ['method', 'Method'], ['region', 'Region']];
+  const GROUP_KEY = 'folding-board-mfg-group-2';
   const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const day = iso => { try { return DAY.format(new Date(String(iso).slice(0, 10) + 'T12:00:00')); } catch { return iso || ''; } };
   const MADE = new Set(['printing', 'laser', 'bend', 'cnc', 'pcb', 'workshop']);
@@ -25,7 +27,7 @@
     pt: 'PT', ie: 'IE', no: 'NO', cn: 'CN', jp: 'JP', hk: 'HK', tw: 'TW', kr: 'KR', au: 'AU', ca: 'CA', us: 'US', eu: 'EU' };
   const FILE_RATES = /*ECB_RATES*/null;
 
-  function groupBy() { try { const g = localStorage.getItem(GROUP_KEY); return GROUPS.some(([k]) => k === g) ? g : 'section'; } catch { return 'section'; } }
+  function groupBy() { try { const g = localStorage.getItem(GROUP_KEY); return GROUPS.some(([k]) => k === g) ? g : 'none'; } catch { return 'none'; } }
   function keepGroup(g) { try { localStorage.setItem(GROUP_KEY, g); } catch {} }
 
   // ---------------- money: one currency, the delivery country's; the others converted with the ECB rates of a stated day ----------------
@@ -39,6 +41,7 @@
     const per = rates?.perEUR || {}, used = new Set();
     return {
       display,
+      converted: () => used.size > 0,
       convert(amount, cur) {
         if (amount == null || !isFinite(amount) || !cur) return null;
         if (cur === display) return amount;
@@ -140,7 +143,7 @@
       r.lead = leadDays(shopOf(data, r)?.leadTime);          // (13 Dec) its supplier's delivery, in days (the overview's)
       rows.push(r);
     }
-    return { rows, currency: cash.display, note: cash.note(), rates: data.rates, destination: data.destination, byId: new Map(rows.flatMap(r => r.ids.map(id => [id, r]))) };
+    return { rows, currency: cash.display, note: cash.note(), converted: cash.converted(), rates: data.rates, destination: data.destination, byId: new Map(rows.flatMap(r => r.ids.map(id => [id, r]))) };
   }
   // a method's row: one CAD instance, its share of its family's price (a printed part's copies count)
   function instanceRow(model, id, name, qty = 1) {
@@ -154,17 +157,27 @@
   // ---------------- the table ----------------
   // rows: the model's rows (All components) or one row per CAD instance (a method); opts: {group, footLabel, label, tools, describe, status (false: no
   // Status column, the page opened from a file has no progress records), onPlan}
+  // (20 Dec) one calm line per component: its name, how many, how it is had (an icon), its price where it has one, its
+  // status (a dot, its words on hover). The rest (its spec, its maker, who makes or sells it and from where, the price's basis, its files) shows
+  // under its name when its row is open: the one row chosen (a click on it), or a click on a row with no part of its own. The headings are for screen
+  // readers only; no blocks unless a grouping is chosen behind the sliders icon; the total once, the overview's (the foot shows when rows are hidden
+  // by Find or the status filter, or in a grouping with its subtotals)
   const COLS = [['Component', ''], ['Qty', 'num'], ['Source', ''], ['Unit', 'num mfg-unit'], ['Total', 'num'], ['Status', 'pg-head']];
+  // how a component is had, as the kit's icon (ui-kit.js): a method's own, else bought, owned, with its part, your workshop, not set
+  const HOW_ICON = { buy: 'cart', owned: 'check', included: 'attach', workshop: 'own', unknown: 'question' };
+  const howIcon = r => HOW_ICON[r.method] || methodIcon(r.method);
+  const BY_NAME = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
   function renderTable(host, rows, model, opts = {}) {
-    const cur = model?.currency || 'EUR', group = opts.group || null, status = opts.status !== false;
-    const wrap = el('div', null, 'mfg-bom'), table = el('table', null, 'mfg-table');
+    const cur = model?.currency || 'EUR', group = opts.group && opts.group !== 'none' ? opts.group : null, status = opts.status !== false;
+    if (!group) rows = [...rows].sort((a, b) => BY_NAME.compare(a.name || '', b.name || ''));          // (one list, no blocks: by name)
+    const wrap = el('div', null, 'mfg-bom'), table = el('table', null, 'mfg-table' + (group ? '' : ' mfg-flat'));
     table.setAttribute('aria-label', opts.label || 'Components');
     const head = el('thead'), hr = el('tr');
     for (const [name, cls] of COLS) {
       if (!status && name === 'Status') continue;
       const th = el('th', null, cls); th.scope = 'col';
       if (name === 'Component') { const all = el('input', null, 'mfg-check mfg-check-all'); all.type = 'checkbox'; all.setAttribute('aria-label', 'Select all of them'); th.append(all); }          // (14 Dec)
-      th.append(name); hr.append(th);
+      th.append(el('span', name, 'mfg-vh')); hr.append(th);
     }
     if (opts.tools) { const th = el('th', null, 'mfg-toolcol'); th.scope = 'col'; th.append(el('span', 'Actions', 'mfg-vh')); hr.append(th); }
     head.append(hr); table.append(head);
@@ -196,11 +209,38 @@
     fth.colSpan = 4; fth.scope = 'row';
     fth.append(label, el('small', null, 'mfg-gcount'));
     fr.append(fth, ...end()); foot.append(fr); table.append(foot);
-    wrap.append(table, el('p', model?.note || '', 'mfg-cur'));
+    wrap.append(table, el('p', model?.converted ? model.note : '', 'mfg-cur'));          // (the conversion said only when a price was converted)
     host.replaceChildren(wrap);
     host.dataset.currency = cur;
     totals(host);
+    watchOpen(host, table);
     return table;
+  }
+  // the row open: a row chosen alone opens (review8.js marks a chosen row's button .is-selected, from the list or the 3D view) and stays open while
+  // it is chosen (another row added with ⌘ or its box moves nothing under the pointer); a row no longer chosen closes, the row just chosen kept where
+  // it was on the screen; a row with no part of its own opens and closes on a click
+  const scrollerOf = el => { for (let a = el.parentElement; a; a = a.parentElement) if (/auto|scroll/.test(getComputedStyle(a).overflowY) && a.scrollHeight > a.clientHeight) return a; return document.scrollingElement; };
+  function watchOpen(host, table) {
+    host.__mfgOpen?.disconnect();
+    const sync = () => {
+      const chosen = [...table.querySelectorAll('tbody tr.mfg-row button[data-members].is-selected')].map(b => b.closest('tr')), one = chosen.length === 1 ? chosen[0] : null;
+      const stale = [...table.querySelectorAll('tbody tr.mfg-row.is-open')].filter(tr => tr.querySelector('button[data-members]') && !chosen.includes(tr));
+      if (!stale.length && (!one || one.classList.contains('is-open'))) return;
+      const top = one?.getBoundingClientRect().top;
+      for (const tr of stale) tr.classList.remove('is-open');
+      if (one) one.classList.add('is-open');
+      const moved = one ? one.getBoundingClientRect().top - top : 0;
+      if (Math.abs(moved) > 1) { const s = scrollerOf(table); if (s) s.scrollTop += moved; }
+    };
+    const watch = new MutationObserver(sync);
+    watch.observe(table, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    host.__mfgOpen = watch;
+    table.addEventListener('click', e => {
+      const tr = e.target.closest('tbody tr.mfg-row');
+      if (!tr || tr.querySelector('button[data-members]') || e.target.closest('a,button,input,select,summary')) return;
+      tr.classList.toggle('is-open');
+    });
+    sync();
   }
   // a link that opens in a new tab, only to an https page (a supplier's, a maker's); else its words
   function outLink(text, href) {
@@ -228,17 +268,23 @@
       const b = el('button', null, 'mfg-pick');
       b.type = 'button'; b.dataset.part = r.ids[0]; b.dataset.members = JSON.stringify(r.ids); b.setAttribute('aria-pressed', 'false');
       b.title = r.name + (r.spec ? ' · ' + r.spec : '');
-      if (opts.describe) b.textContent = r.name;          // (a method's row: workshop.js adds its details under the name)
-      else { b.append(el('span', r.name, 'mfg-name')); if (r.spec && !maker) b.append(el('small', r.spec, 'mfg-meta')); }
+      if (opts.describe) b.textContent = r.name;          // (a method's row: workshop.js adds its details under the name, shown when the row is open)
+      else b.append(el('span', r.name, 'mfg-name'));
       // (14 Dec: a checkbox to select more than one component) its box: the page's one selection, as a ⌘-click
       const box = el('input', null, 'mfg-check'); box.type = 'checkbox'; box.setAttribute('aria-label', 'Select ' + r.name);
       name.append(box, b);
     } else {
       const t = el('span', null, 'mfg-plain'); t.title = r.name + (r.spec ? ' · ' + r.spec : '');
-      t.append(el('span', r.name, 'mfg-name')); if (r.spec && !maker) t.append(el('small', r.spec, 'mfg-meta'));
+      t.append(el('span', r.name, 'mfg-name'));
       name.append(t);
     }
-    if (maker) name.append(makerLine(r));
+    // its details, under its name when its row is open: its spec (or its maker, the part number a link to the maker's page), who makes or sells it
+    // and from where, the price's basis (both filled by fill), its files
+    const more = el('div', null, 'mfg-more');
+    if (r.spec && !maker && !opts.describe) more.append(el('small', r.spec, 'mfg-meta'));
+    if (maker) more.append(makerLine(r));
+    more.append(el('small', null, 'mfg-srcmore'), el('small', null, 'mfg-pricemore'));
+    name.append(more);
     if (r.files?.length || (r.plan && opts.onPlan)) {
       const f = el('span', null, 'mfg-files');
       for (const x of r.files || []) {
@@ -251,7 +297,7 @@
         b.onclick = e => { e.stopPropagation(); opts.onPlan(r, b); };
         f.append(b);
       }
-      name.append(f);
+      more.append(f);
     }
     tr.append(name, el('td', null, 'num mfg-qty'), el('td', null, 'mfg-src'), el('td', null, 'num mfg-unit'), el('td', null, 'num mfg-total'));
     if (status) tr.append(el('td', null, 'pg-cell'));
@@ -269,28 +315,40 @@
     if (r.totalD != null) tr.dataset.total = String(r.totalD); else delete tr.dataset.total;
     if (r.estimate) tr.dataset.estimate = '1'; else delete tr.dataset.estimate;
     qty.textContent = r.qty != null ? String(r.qty) : '';
-    src.replaceChildren(el('span', r.methodLabel || '…', 'mfg-how'));
-    const who = el('small');
-    const vendor = s => { const n = outLink(s.name, s.url); n.classList.add('mfg-vendor'); n.title = s.pick || s.name; return n; };          // (not mfg-who: that is the supplier choice line's)
-    if (r.supplier?.name) who.append(vendor(r.supplier));
-    if (r.region && r.region !== 'local' && r.region !== 'owned') who.append(el('span', (who.childNodes.length ? ' · ' : '') + r.region, 'mfg-region'));
-    if (who.childNodes.length) src.append(who);
-    // (12 Dec, the checker: main listed every shop of a bought line) the line's other shops, one a line under the first (its region is the first's)
-    for (const s of r.shops || []) if (s.name) { const also = el('small', null, 'mfg-also'); also.append(vendor(s)); src.append(also); }
-    src.title = r.methodLabel ? r.methodLabel + ' · ' + regionName(r.region) : '';
-    unit.replaceChildren(); total.replaceChildren();
-    // (no cost of its own: said once, in its total; 'in line': an order line bought with another line of the same article, whose cost is counted there)
-    const word = r.method === 'owned' ? 'owned' : r.method === 'included' ? 'incl.' : r.orderKind === 'material' ? 'in material' : r.inLine ? 'in line' : null;
-    if (word && r.totalD === 0) total.append(el('span', word, 'mfg-word'));
-    else if (r.methodLabel) {
-      unit.textContent = money(r.unitD, cur, true);
-      total.append(document.createTextNode(money(r.totalD, cur)));
-      if (r.unitD != null && r.qty > 1) total.append(el('small', r.qty + ' × ' + money(r.unitD, cur, true), 'mfg-x'));
-      if (r.otherQuote && r.totalD != null) total.append(el('small', r.otherQuote + ' quote', 'mfg-x mfg-from'));          // (the Source names who makes it; this price is another's)
+    // how it is had: its icon (its words for screen readers; on hover with who makes or sells it and from where)
+    const how = el('span', null, 'mfg-how');
+    if (r.methodLabel) how.innerHTML = globalThis.UIKit?.icon(howIcon(r)) || '';
+    how.append(el('span', r.methodLabel || '…', 'mfg-vh'));
+    src.replaceChildren(how);
+    const far = r.region && r.region !== 'local' && r.region !== 'owned' ? regionName(r.region) : '';
+    src.title = r.methodLabel ? [r.methodLabel, r.supplier?.name, far].filter(Boolean).join(' · ') : '';
+    // its open row: who makes or sells it, from where, and (12 Dec, the checker: main listed every shop of a bought line) every other shop of its line
+    const who = tr.querySelector('.mfg-srcmore');
+    if (who) {
+      const vendor = s => { const n = outLink(s.name, s.url); n.classList.add('mfg-vendor'); n.title = s.pick || s.name; return n; };          // (not mfg-who: that is the supplier choice line's)
+      const bits = [r.methodLabel ? el('span', r.methodLabel, 'mfg-howword') : null, r.supplier?.name ? vendor(r.supplier) : null, far ? el('span', far, 'mfg-region') : null,
+        ...(r.shops || []).filter(s => s.name).map(vendor)].filter(Boolean);
+      who.replaceChildren();
+      bits.forEach((b, i) => who.append(...(i ? [' · ', b] : [b])));
     }
+    unit.replaceChildren(); total.replaceChildren();
+    // (no cost of its own: said in its open row; 'in line': an order line bought with another line of the same article, whose cost is counted there)
+    const word = r.method === 'owned' ? 'owned' : r.method === 'included' ? 'incl.' : r.orderKind === 'material' ? 'in material' : r.inLine ? 'in line' : null;
+    const free = !!word && r.totalD === 0;
+    if (r.methodLabel && !free) unit.textContent = money(r.unitD, cur, true);
+    if (r.totalD != null && !free) total.textContent = money(r.totalD, cur);          // (its price only where it has one: no dash)
+    total.classList.toggle('mfg-est', !!r.estimate && r.totalD != null && !free);
     const why = r.price ? r.price.basis + (r.price.currency !== cur && r.price.amount ? ' · ' + money(r.price.amount, r.price.currency) + ' for ' + r.qty : '') +
       (r.otherQuote ? ' · an estimate until ' + (r.supplier?.name || 'the chosen supplier') + ' quotes it' : '') : r.noPrice || (r.methodLabel ? 'No price yet' : '');
     unit.title = total.title = why;
+    // its open row: what it costs and why (the unit price for more than one, another supplier's quote, the basis), or why it costs nothing here
+    const pm = tr.querySelector('.mfg-pricemore');
+    if (pm) {
+      const bits = free ? [el('span', word, 'mfg-word')] : [r.unitD != null && r.qty > 1 && r.totalD != null ? el('span', r.qty + ' × ' + money(r.unitD, cur, true), 'mfg-x') : null,
+        r.otherQuote && r.totalD != null ? el('span', r.otherQuote + ' quote', 'mfg-x mfg-from') : null, why ? el('span', why, 'mfg-basis') : null].filter(Boolean);
+      pm.replaceChildren();
+      bits.forEach((b, i) => pm.append(...(i ? [' · ', b] : [b])));
+    }
   }
   // nothing priced: one rule for a group, the foot, the summary and the workbook. A total is "—" ("No prices yet" above the table) when none of its
   // rows costs anything and some are still to price: never a total of nothing. Rows that are known to cost nothing (owned, with its part, cut from its
@@ -317,6 +375,7 @@
       g.querySelector('.mfg-gcount').textContent = mine.length + (n ? ' · ' + n + ' to price' : '');
     }
     const f = table.tFoot.querySelector('tr'), filtered = vis.length !== all.length, n = unpriced(vis), label = f.querySelector('.mfg-gname');
+    table.tFoot.hidden = table.classList.contains('mfg-flat') && !filtered;          // (20 Dec: the whole total once, the overview's: the foot for the rows shown, or under groups)
     label.textContent = filtered ? 'Total · shown' : label.dataset.label;
     f.querySelector('.mfg-gcount').textContent = (filtered ? vis.length + ' of ' + all.length : all.length) + (all.length === 1 ? ' line' : ' lines') + (n ? ' · ' + n + ' to price' : '');
     put(f.querySelector('.mfg-sub'), vis);

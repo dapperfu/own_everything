@@ -122,13 +122,19 @@ class RecipeTest(unittest.TestCase):
                 self.assertIn('8 walls',next(r for r in blocked if r['id']=='standard')['reason'])
                 manual,manual_plans=print_beds.plan(db,items,{'parts':{'sample':{'preset':'Standard'}}},printer)
                 revised=next(r for r in manual if r['id']=='sample')
-                self.assertEqual(revised['recipe']['wall_line_count'],3)
+                # (20 Dec) a load-bearing part (Functional): Standard's own values (3 walls, 25 %), never under the design's (4 walls of 0.45 mm:
+                # 1.8 mm, so 5 of Standard's 0.4 mm lines; 6 top layers)
+                self.assertEqual(tuple(revised['recipe'][k] for k in ('wall_line_count','infill_sparse_density','top_layers')),(5,25,6))
+                # (its bed: printed as Standard, its floor named by the design's own load-bearing preset)
+                held=next(b for b in manual_plans if any(q['id']=='sample' for q in b['placed']))
+                self.assertEqual((held['preset'],held.get('floorPreset')),('Standard','Functional'))
                 items['sample'].update(designFace='+X',filamentColor='#443322',hold='First article required')
                 def prototype_choice(**choice):
                     prefs={'parts':{'sample':dict(prototype=True,**choice)}}
                     rows,beds=print_beds.plan(db,items,prefs,dict(printer,profiles={'PETG':'p','PLA':'q'}))
                     return next(r for r in rows if r['id']=='sample'),next(b for b in beds if b['prototype'])
                 sample,native=prototype_choice(material='PETG')
+                self.assertTrue(sample['hold'])          # (20 Dec: a prototype's row says its design is on hold: the part dialog reads it)
                 self.assertEqual((sample['face'],sample['filamentColor'],sample['recipe']),('+X','#443322',expected))
                 self.assertEqual(native['placed'][0]['face'],'+X')
                 explicit,_=prototype_choice(material='PETG',face='-Z')

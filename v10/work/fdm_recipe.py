@@ -3,9 +3,15 @@ import math
 import re
 
 PRESETS = {"Standard": (.50, 3, 25), "Fine detail": (.35, 3, 25), "Functional": (.45, 5, 40)}
-PATTERNS = ("gyroid", "grid", "lines", "cubic", "triangles", "zigzag", "concentric")
+# (19 Dec) every infill pattern the pinned CuraEngine prints (the printer page offers them all); the first seven are the ones a design note names
+PATTERNS = ("gyroid", "grid", "lines", "cubic", "triangles", "zigzag", "concentric", "trihexagon", "cubicsubdiv", "tetrahedral", "quarter_cubic",
+            "cross", "cross_3d", "lightning")
+STRENGTH_KEYS = ("wall_line_count", "infill_sparse_density", "top_layers", "bottom_layers")
 BOUNDS = {"layer_height": (.01, 5), "line_width": (.01, 10), "wall_line_count": (1, 100),
           "top_layers": (0, 100), "bottom_layers": (0, 100), "infill_sparse_density": (0, 100)}
+# the seven keys of a bed's recipe: what a project's settings may set over it, the fields a hand-set slicer profile takes per slice, and the
+# job values a made profile folds in (workshop.recipe_settings, workshop.profile_spec)
+RECIPE_KEYS = (*BOUNDS, "infill_pattern")
 PROFILE_FIELDS = ("Temperatures", "speeds", "supports", "bed adhesion", "initial layer")
 # Select only complete advisory recipe sentences. Never drop a fit, strength or inspection instruction
 # which happens to mention a wall, layer or percentage.
@@ -41,6 +47,80 @@ def fields(preset, nozzle=None, overrides=None, base=None):
                 infill_sparse_density=infill,infill_pattern="gyroid")
     values.update(validated(overrides or {}))
     return values
+
+def floor_source(preset, floor_preset=None, panel=None):
+    """(20 Dec) the load-bearing preset a part's floor holds (panel strength.floor): its design's own, else the one chosen for the print;
+    None for a part that carries no load"""
+    floors = ((panel or {}).get("strength") or {}).get("floor") or ()
+    return floor_preset if floor_preset in floors else preset if preset in floors else None
+
+
+def leveled(preset, nozzle=None, design=None, own=None, levels=None, panel=None, base=None, floor_preset=None, floor_design=None):
+    """(19 Dec) a part's recipe as the printer page sets it: the design's preset with the design's own overrides, then the project's Detail
+    and Strength levels (slicer_settings.json panel), then the project's own values. Detail sets the layer height (times the printer
+    profile's own, within the nozzle's bounds); Strength the walls, the infill and the top and bottom layers (its thickness in whole layers);
+    without a Strength level a new layer height keeps the recipe's top and bottom thickness. The floor: a load-bearing preset's recipe (panel
+    strength.floor) and any value the design itself prescribes are never gone under, by a level or by the project's own values (wall, top
+    and bottom thickness in mm, infill), nor printed with lightning infill (a load-bearing part's infill carries load). floor_preset: the
+    design's own preset (20 Dec: a lower preset chosen for the print never lowers it; a load-bearing one chosen holds as well), with
+    floor_design, the design's own values (its recipe as designed: a chosen preset drops them from the print, never from its floor). Top
+    and bottom layers stay within their bounds (a very thin layer gives the most layers allowed, never a plan that fails). Returns (recipe,
+    floor: {key: the least it holds this recipe to, at its layer height and line width})."""
+    design, own, levels, panel = dict(design or {}), dict(own or {}), dict(levels or {}), dict(panel or {})
+    recipe = fields(preset, nozzle, design, base)
+    lh0 = recipe["layer_height"]
+    floor, held = {}, None
+    source = floor_source(preset, floor_preset, panel)
+    if source:
+        held = fields(source, nozzle, dict(floor_design) if source == floor_preset and floor_design is not None else design, base)
+        floor = {k: held[k] for k in STRENGTH_KEYS}
+    floor.update({k: design[k] for k in STRENGTH_KEYS if k in design})
+    # (the floor's thicknesses in mm: top and bottom by its layer height; (20 Dec, the final review) its walls by its line width, so thinner
+    # lines never make thinner walls)
+    lhf, lwf = (held or recipe)["layer_height"], (held or recipe)["line_width"]
+    floor_mm = {k: floor[k] * lhf for k in ("top_layers", "bottom_layers") if k in floor and lhf}
+    if "wall_line_count" in floor and lwf:
+        floor_mm["wall_line_count"] = floor["wall_line_count"] * lwf
+    out = dict(recipe)
+    d, s = levels.get("detail"), levels.get("strength")
+    if d and panel.get("detail") and "layer_height" not in design:
+        spec = panel["detail"]
+        own_lh = (base or {}).get("layerHeight") or (nozzle * PRESETS["Standard"][0] if nozzle else None)
+        if own_lh:
+            lh = own_lh * spec["levels"][d - 1]["layer"]
+            if nozzle:
+                lh = min(max(lh, spec["min"] * nozzle), spec["max"] * nozzle)
+            out["layer_height"] = round(lh, 3)
+    lh = own.get("layer_height") or out["layer_height"]
+    if s and panel.get("strength"):
+        lv = panel["strength"]["levels"][s - 1]
+        skin = max(2, math.ceil(lv["skin"] / lh - 1e-6)) if lh else out["top_layers"]
+        out.update(wall_line_count=lv["walls"], infill_sparse_density=lv["infill"], top_layers=skin, bottom_layers=skin)
+    elif lh and lh0 and not math.isclose(lh, lh0):
+        for k in ("top_layers", "bottom_layers"):
+            out[k] = max(1, math.ceil(recipe[k] * lh0 / lh - 1e-6))
+    out.update(own)
+    holds = {}          # (what the floor holds this recipe to: its counts at this layer height and line width)
+    for k, least in floor.items():
+        step, was = (out.get("line_width"), lwf) if k == "wall_line_count" else (lh, lhf)
+        if k in floor_mm and step:
+            thick = math.ceil(floor_mm[k] / step - 1e-6)
+            # (20 Dec, the last review) walls keep the design's own count as well (its notes count walls); top and bottom follow the
+            # thickness alone
+            least = max(least, thick) if k == "wall_line_count" else max(least if math.isclose(step, was) else 0, thick)
+        if k in BOUNDS:
+            least = min(least, BOUNDS[k][1])          # (the most allowed: never a plan that fails)
+        holds[k] = least
+        if out.get(k) is not None and out[k] < least:
+            out[k] = least
+    if held is not None and out.get("infill_pattern") == "lightning":
+        out["infill_pattern"] = held["infill_pattern"]
+    for k in ("wall_line_count", "top_layers", "bottom_layers"):
+        if type(out.get(k)) is int:
+            out[k] = min(out[k], BOUNDS[k][1])
+    validated({k: v for k, v in out.items() if k in RECIPE_KEYS and v is not None})
+    return out, holds
+
 
 def describes(preset, overrides=None, nozzle=None):
     values=fields(preset,nozzle,overrides)

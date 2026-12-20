@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import re
+import sqlite3
 from urllib.parse import urlsplit
 
 import cad_history as cad
@@ -254,13 +255,59 @@ def destination(data):
     return result
 
 
+PERSON = 'ship-to'          # (16 Dec) where the person using this builder is: one record for every project, the country and region only
+
+
 def location(db, pid):
+    """-> (the version of the project's own place, 0 when it has none; its place). (16 Dec) A project with no place of its own takes the
+    example board's BOARD_SHIP_TO (local settings, the board only, 12 Dec), else where the person is (person): asked once, kept for every
+    project, with no postcode and an unspecified buyer (those stay with the project that set them)"""
     workshop.schema(db)
-    version, saved = workshop.config(db, 'ship-to/'+pid, dict(country=W.LS.ship_to() if pid==projects.BOARD else '', subdivision='', postcode=''))          # (12 Dec: the example board's default delivery country is BOARD_SHIP_TO, local settings)
+    version, saved = workshop.config(db, 'ship-to/'+pid, None)
+    if saved is None:
+        board = W.LS.ship_to() if pid==projects.BOARD else ''
+        place = {} if board else person(db)
+        saved = dict(country=board or place.get('country', ''), subdivision=place.get('subdivision', ''), postcode='')
     return version, dict(buyerType='unspecified') | saved
 
 
+def person(db):
+    """(16 Dec) where the person is, for every project: {country, subdivision}, or {} while unknown. The record PERSON (a location answer and
+    Settings > Delivery write it); before it exists, the newest location question answered with a country in any project (an answer in the
+    owner's own words is no place). It only reads"""
+    _, saved = workshop.config(db, PERSON, None)
+    if isinstance(saved, dict) and saved.get('country'):
+        return dict(country=saved['country'], subdivision=saved.get('subdivision') or '')
+    try:
+        rows = db.execute("SELECT answer FROM ask_item WHERE kind='location' AND answered IS NOT NULL AND answer IS NOT NULL ORDER BY answered DESC").fetchall()
+    except sqlite3.OperationalError:          # (a database without the questions' tables yet)
+        rows = []
+    for row in rows:
+        try:
+            answer = json.loads(row[0])
+        except ValueError:
+            continue
+        if isinstance(answer, dict) and answer.get('country') in COUNTRIES:
+            return dict(country=answer['country'], subdivision=answer.get('region') or '')
+    return {}
+
+
+def save_person(db, dest):
+    """(16 Dec) the person's place becomes this country and region (a postcode and Buying as stay with the project that set them)"""
+    place = dict(country=dest['country'], subdivision=dest.get('subdivision') or '')
+    for _ in range(2):          # (another device saved between the read and the write: read again once)
+        version, saved = workshop.config(db, PERSON, None)
+        if saved == place:
+            return
+        try:
+            return workshop.save(db, PERSON, version, place)
+        except projects.Conflict:
+            continue
+
+
 def save_destination(db, pid, data):
+    """the project's own place; (16 Dec) with profile: true (a location answer, Settings > Delivery) also where the person is, for every project
+    with no place of its own. The agent's destination tool goes through agent_destination"""
     _, previous = location(db, pid)
     fields = ('country', 'subdivision', 'postcode', 'buyerType')
     entered = {key: data[key] for key in fields if key in data}
@@ -268,7 +315,19 @@ def save_destination(db, pid, data):
         previous.update(subdivision='', postcode='')
     dest = destination(previous | entered)
     workshop.save(db, 'ship-to/'+pid, data.get('version'), dest)
+    if data.get('profile') is True and dest['country']:
+        save_person(db, dest)
     return dest
+
+
+def agent_destination(db, pid, args):
+    """the agent's destination tool: its project's place only (the agent never writes where the person is by itself), except a place the
+    person gave in words to a location question while no place is known for every project: that one is kept for every project too"""
+    import project_questions
+    data = {key: value for key, value in args.items() if key != 'profile'}
+    if project_questions.place_declined(db, pid) == 'words' and not person(db).get('country'):
+        data['profile'] = True
+    return save_destination(db, pid, data)
 
 
 def buyer_scope(pid, dest):
@@ -351,11 +410,13 @@ def route(text):
     return ''
 
 
-def historical_cut_topologies(jobs):
-    """Reuse completed CAD measurements across unchanged snapshots, placements and instances."""
+def historical_cut_topologies(jobs, project=None, revision=None):
+    """Reuse completed CAD measurements across unchanged snapshots, placements and instances. project and revision: what asks, named in
+    a kernel failure's record (kernel_log.py)."""
     if not jobs:
         return {}
-    folder = projects.ROOT/'guides'/'cut-topology'/str(cad.CUT_TOPOLOGY_VERSION)
+    import cad_engine, hashlib          # (measured by the kernel: another engine measures again)
+    folder = projects.ROOT/'guides'/'cut-topology'/(str(cad.CUT_TOPOLOGY_VERSION)+'-'+hashlib.sha256(cad_engine.stamp().encode()).hexdigest()[:12])
     folder.mkdir(parents=True, exist_ok=True)
     results, missing = {}, {}
     with ExitStack() as locks:
@@ -369,7 +430,7 @@ def historical_cut_topologies(jobs):
             else:
                 missing[key] = jobs[key]
         if missing:
-            for key, result in cad.kernel(missing, cut_topology=True).items():
+            for key, result in cad.kernel(missing, cut_topology=True, project=project, revision=revision).items():
                 with NamedTemporaryFile(dir=folder, delete=False) as out:
                     out.write(cad.encode(result))
                 Path(out.name).replace(folder/(key+'.json'))
@@ -445,7 +506,7 @@ def parts(db, pid, rid, kit, rear, router=None):
                 digest=hashlib.sha256(cad.encode(features)).hexdigest()
                 jobs[digest]=features
                 pending.append((row,digest,hole_features))
-    measured=historical_cut_topologies(jobs)
+    measured=historical_cut_topologies(jobs,project=pid,revision=revision)
     for row,digest,holes in pending:
         apply_cut_topology(row,measured[digest],holes)
     return revision,rows
@@ -848,7 +909,9 @@ def pcb_facts(provider, cap):
                 orderFiles=[dict(file=f['file'], assembly=f.get('assembly', False), **ref(f['source'])) for f in cap['orderFiles']])
 
 
-def stores(db, pid, rid, kit, rear, process, component=''):
+def stores(db, pid, rid, kit, rear, process, component='', measure='cached'):
+    """A method's parts and the shops that make them for this project. CNC parts carry processRules (process_check): the
+    manufacturing rules judged on what was measured (measure='wait' measures first, as the agent's lookup of one part does)."""
     own_method = None if process in PROCESSES else project_method(db, pid, process)          # (11 Dec) or one of the project's own methods
     if process not in PROCESSES and not own_method:
         raise ValueError(f'Unknown manufacturing process {process!r}: use one of '+', '.join(sorted(PROCESSES))+' or a method this project added (3D printing is planned with print_plan).')
@@ -884,6 +947,10 @@ def stores(db, pid, rid, kit, rear, process, component=''):
     policy=fabrication_policy(db,pid)
     shops=catalog_choices(dest)
     own_version,own=own_suppliers(db,pid)
+    if process=='cnc':          # each milled part against the published rules, and against each listed shop's own limits where it publishes them
+        import process_check
+        listed={c['id'] for c in choices}
+        process_check.cnc(db,pid,revision,rows,[p for p in directory() if p['id'] in listed],measure,only=component)
     return dict(revision=revision,parts=rows,providers=choices,excludedProviders=excluded,destination=dest,version=version,policy=policy,
                 **({'method':own_method} if own_method else {}),
                 **({'pcbSuppliers':[dict(id=p['id'],name=p['name'],listed=cap['stock'],**pcb_facts(p,cap)) for p in directory()          # (11 Dec) every PCB supplier's
@@ -898,6 +965,8 @@ def stores(db, pid, rid, kit, rear, process, component=''):
 def quote_scope(pid, rid, kit, rear, part, dest, quantity):
     if type(quantity) != int or not 1 <= quantity <= 100000:
         raise ValueError('Enter a positive whole quantity up to 100000.')
+    # the manufacturing rules' results are findings about the part, not what is quoted: a quote's scope stays as it was
+    part = {k: v for k, v in part.items() if k not in ('processRules', 'processRulesByShop')}
     # Keep historical quotes reachable for their original, unspecified buyer.
     if dest.get('buyerType') == 'unspecified':
         dest = {key: value for key, value in dest.items() if key != 'buyerType'}
@@ -958,10 +1027,73 @@ def context(db,pid):
     buyers = {p['id']: buyer_eligibility(p,dest,receipts) for p,area in candidates if area}
     delivery = {p['id']: area for p,area in candidates if area and buyers[p['id']]['status'] != 'ineligible'}
     labels={key:status for key,status in delivery.items() if status and status!='Set subdivision'}
-    return dict(destination=dest,destinationNeeded=destination_needed(dest),fabrication=fabrication_policy(db,pid),providers=list(labels),delivery=labels,buyerEligibility=buyers,
+    needed=destination_needed(dest)
+    if needed and pid!=projects.BOARD:
+        # (16 Dec) where the owner is is asked only when something here is bought or made by a supplier, and never after the owner declined it
+        # (project_questions.destination_needed: the same rule as the location question)
+        try:
+            import project_questions
+            if not project_questions.destination_needed(db,pid):needed=None
+        except Exception:
+            pass
+    return dict(destination=dest,destinationNeeded=needed,fabrication=fabrication_policy(db,pid),providers=list(labels),delivery=labels,buyerEligibility=buyers,
                 needsSubdivision=[key for key,status in delivery.items() if status=='Set subdivision'],processes=list(PROCESSES),
                 methods=dict(off=_methods_record(db,pid)[2],          # (14 Dec) the methods the owner or the agent turned off for this project
                              rule='Design only with the methods that are on. When the owner says to use only some methods, turn the others off.'))
+
+
+PRINTED = ('fdm', 'resin')          # (project_rules' process keys of 3D printing)
+
+
+def sourcing_needed(db, pid):
+    """(16 Dec) does where the owner is matter for this project: is anything here bought, or made by a supplier? It only reads (page reads
+    call it too: no write and no wait on the write lock). Always for the board. True when
+    (a) a part of the latest revision that is not a reference is bought (its role, a purchase, an order source or a supplier), made by a
+        supplier's process (route: circuit boards, bending, CNC, laser), or made from stock that is bought (a process that is not 3D printing:
+        wood, welding, sewing, hand tools);
+    (b) the chosen concept buys a product (the agent's choice, or the owner's pick in that concept's choice question);
+    (c) nothing is made or bought yet and the project's processes are unknown or go beyond 3D printing: the brief's, the owner's choices and the
+        workshop's printer, less the methods switched off; never the workshop's general tool list, which is the same for every project."""
+    if pid == projects.BOARD:
+        return True
+    import project_rules
+    _, doc = cad.rev(db, pid)
+    parts = [p for p in (doc.get('parts') or {}).values() if project_rules.role(p) != 'reference']
+    for part in parts:
+        spec = part.get('manufacturing') or {}
+        process = str(spec.get('process') or '')
+        keys = set(project_rules.canonical(process))
+        if (project_rules.role(part) == 'bought' or spec.get('purchase') or spec.get('orderSource') or spec.get('supplier') or route(process)
+                or (keys and not keys & set(PRINTED))):
+            return True
+    concept = chosen_concept(db, pid)
+    if concept and concept.get('kind') == 'buy':
+        return True
+    if parts:
+        return False
+    processes = set(project_rules.allowed(db, pid, owner_tools=False, pinned=False)['processes'])
+    return not processes or bool(processes - set(PRINTED))
+
+
+def chosen_concept(db, pid):
+    """(16 Dec) the concept the project goes with: the option the owner picked in its choice question, else the agent's choice; None before the
+    concept step. It only reads"""
+    import project_concepts
+    latest = project_concepts.latest(db, pid)
+    if not latest:
+        return None
+    concepts = latest.get('concepts') or []
+    if latest.get('question'):
+        row = db.execute('SELECT answer FROM ask_item WHERE project=? AND (id=? OR question=?) AND answered IS NOT NULL',
+                         (pid, latest['question'], latest['question'])).fetchone()
+        try:
+            picked = (json.loads(row[0]) or {}).get('choice') if row and row[0] else None
+        except (ValueError, AttributeError):
+            picked = None
+        concept = next((c for c in concepts if c.get('name') == picked), None)
+        if concept:
+            return concept
+    return next((c for c in concepts if c.get('id') == latest.get('chosen')), None)
 
 
 # Shop catalog (9 Dec 2026). A German clip project got UK hardware because the agent knew no German shop and the

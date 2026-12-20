@@ -3,7 +3,8 @@ saved records of the current revision:
   concept       the concept step was recorded (buy / simplest single part, scored, screened)
   questions     every READY question answered or ASSUMED with a source; the delivery destination known
   drawings      a drawing per made part, generated and inspected (inspect_export) on geometry equal to the current part
-  exports       STEP for every made part (inside its inspected drawing), DXF for flat parts, print beds for printed parts
+  exports       STEP for every made part (inside its inspected drawing), DXF for flat parts (a bent part's STEP when its solid has bends),
+                print beds for printed parts
   guide         the assembly guide built (not pending) with 0 holds, every part in it and text on every step
   bom           maker part numbers, live local links, prices, quantities with spares and totals (the agent's bom lines)
   requirements  every requirement of the turn's brief linked to its evidence: a calculation, check, drawing, study, answer or source
@@ -87,10 +88,12 @@ def record_inspection(db, pid, receipt, kind, component):
         if not part:
             return
         names = [a.get('name', '') for a in receipt.get('attachments') or []]
+        steps = [a for a in receipt.get('attachments') or [] if a.get('name', '').lower().endswith(('.step', '.stp'))]
         record_evidence(db, pid, 'drawing', component, rid, dict(
             signature=part_signature(part), pages=receipt.get('pages'), sha256=receipt.get('sha256'),
             step=any(n.lower().endswith(('.step', '.stp')) for n in names),
-            stepValid=all(a.get('valid') is not False for a in receipt.get('attachments') or [] if a.get('name', '').lower().endswith(('.step', '.stp'))),
+            stepValid=all(a.get('valid') is not False for a in steps),
+            bends=max((len(a.get('bends') or []) for a in steps), default=0),          # (the bends the inspection found in the STEP)
             dxf=any(n.lower().endswith('.dxf') for n in names), attachments=names[:12]))
     elif kind == 'assembly':
         record_evidence(db, pid, 'guide', '', rid, dict(pages=receipt.get('pages'), sha256=receipt.get('sha256')))
@@ -142,6 +145,15 @@ def flat(part):
     return bool(source.get('sheetStock')) or bool(FLAT.search(str(mfg(part).get('process') or '')))
 
 
+def bent(part):
+    """the process bends the sheet, read by the router the drawing reads (whose drawing then embeds no laser DXF): the shop quotes a bent
+    part from its 3D solid and develops the blank itself, so its STEP is its fabrication file (PCBWay,
+    https://www.pcbway.com/blog/Sheet_Metal/Sheet_Cutting_Design_Guidelines_b0e8981b.html: vector files for flat parts, a 3D solid for
+    bent parts, one sheet-metal body a file)"""
+    from manufacturers import route
+    return route(str(mfg(part).get('process') or '')) == 'bend'
+
+
 def masters(doc):
     """{key: part} of every physical kind of part to make or buy (an occurrence counts as its master; a reference object is neither)"""
     import project_rules
@@ -177,6 +189,12 @@ def requirements(db, pid, mid):
         prior = db.execute('SELECT synthesis,sources FROM brief_version WHERE project=? AND version<? AND synthesis IS NOT NULL ORDER BY version DESC LIMIT 1',
                            (pid, version)).fetchone()
         row = prior or row
+    return keyed(row)
+
+
+def keyed(row):
+    """[(key, text)] of one brief version row: the AI brief's requirements, else the owner's own notes and prompts (project_requirements
+    reads the newest row the same way without pinning a turn)"""
     if row['synthesis']:
         items = [r['text'] for r in json.loads(row['synthesis']).get('requirements', [])]
         prefix = 'R'
@@ -268,10 +286,19 @@ def clean_bom(db, pid, doc, raw):
     return out
 
 
+# the deliverables tool's writes, in the order record() makes them: a requirement first and its proofs last, so one call may save a
+# requirement, record the BOM lines and prove its cost by their total
+WRITES = ('requirements', 'links', 'bom', 'findings', 'proofs')
+
+
 def record(db, pid, mid, request):
-    """the deliverables tool's writes: links (requirement -> evidence), bom lines, findings (answers to the reviewer)"""
+    """the deliverables tool's writes: links (requirement -> evidence), bom lines, findings (answers to the reviewer); requirements as
+    numbers and the checks that prove them (project_requirements)"""
     ensure(db)
     out = {}
+    if request.get('requirements') is not None:
+        import project_requirements as RQ
+        out['requirements'] = RQ.save(db, pid, mid, request['requirements'])
     if request.get('links') is not None:
         known = dict(requirements(db, pid, mid))
         if not isinstance(request['links'], list) or len(request['links']) > 200:
@@ -306,6 +333,9 @@ def record(db, pid, mid, request):
                 raise ValueError(f"No finding {str(f.get('id'))[:20]} in this turn's review.")
             answered.append(f.get('id'))
         out['findings'] = answered
+    if request.get('proofs') is not None:
+        import project_requirements as RQ
+        out['proofs'] = RQ.prove(db, pid, mid, request['proofs'])
     return out
 
 
@@ -347,16 +377,14 @@ def check_questions(db, pid):
     state = Q.listing(db, pid)
     missing = [x for b in state['batches'] if b['state'] != 'open' for x in b['items'] if x['state'] == 'open']
     rows = ['%s [%s]: no answer and no ASSUMED value' % (x['title'], x['id']) for x in missing]
-    dest = None
-    if pid != P.BOARD:
-        try:
-            import manufacturers
-            _, dest = manufacturers.location(db, pid)
-        except Exception:
-            dest = None
+    for x in state['assumptions']:          # (16 Dec) the owner skipped it, or answered in words, and it has no value yet (a skipped place is never asked)
+        a = x['assumed'] or {}
+        if a.get('value') is None and x['kind'] != 'location':
+            rows.append('%s [%s]: %s' % (x['title'], x['id'], 'skipped by the owner, no value yet' if a.get('skipped') else 'answered in words, no value yet'))
     asked = any(x['kind'] == 'location' and x['state'] in ('open', 'assumed') for b in state['batches'] for x in b['items']) or any(
         x['kind'] == 'location' for x in state['assumptions'])
-    if dest is not None and not dest.get('country') and not asked:
+    # (16 Dec) only when it matters: something here is bought or made by a supplier, and the owner did not decline it (Q.destination_needed)
+    if pid != P.BOARD and not asked and Q.destination_needed(db, pid):
         rows.append('The delivery destination is unknown: ask for it (a location question) or record an ASSUMED one with its basis.')
     waiting = [x['title'] for b in state['batches'] if b['state'] == 'open' for x in b['items'] if x['state'] == 'open']
     detail = ('%d open question(s) wait for the owner until their deadline: %s. ' % (len(waiting), ', '.join(waiting)) if waiting else '') + \
@@ -392,7 +420,7 @@ def check_exports(db, pid, rid, doc, seen):
         hit = seen.get(key)
         if hit and not (hit['data'].get('step') and hit['data'].get('stepValid', True)):
             rows.append(key + ': no valid STEP in its drawing package')
-        if hit and flat(part) and not hit['data'].get('dxf'):
+        if hit and flat(part) and not hit['data'].get('dxf') and not (bent(part) and hit['data'].get('bends')):
             rows.append(key + ': a flat part without a 1:1 DXF')
     printable = {k: p for k, p in parts.items() if printed(p)}
     if printable:
@@ -498,25 +526,43 @@ def check_bom(db, pid, rid, doc):
                 rows=rows), totals
 
 
-def check_requirements(db, pid, mid):
+def check_requirements(db, pid, mid, rid=None):
+    import project_requirements as RQ
     known = requirements(db, pid, mid)
-    if not known:
+    # (the requirements saved as numbers, when there are any: each must be met by a check of the current design; a brief requirement
+    # one of them cites counts as linked, judged against this turn's brief like the keys above. A project without them reads exactly
+    # as before)
+    unreadable = ''
+    try:
+        measured = RQ.table(db, pid, rid, mid)['requirements'] if RQ.records(db, pid) else []
+    except Exception as exc:          # (a record that cannot be read keeps this item open with why; it never stops the definition of done)
+        measured, unreadable = [], 'the requirements in numbers could not be read (%s: %s)' % (type(exc).__name__, str(exc)[:160])
+    if not known and not measured and not unreadable:
         return item('requirements', 'Requirements linked to evidence', True, 'The brief has no requirement list yet.', na=True)
     ensure(db)
     links = {r['rkey']: json.loads(r['evidence']) for r in db.execute('SELECT * FROM requirement_link WHERE project=?', (pid,))}
+    cited = {r['source']['ref'] for r in measured if r['source']['kind'] == 'brief'}
     rows, opened = [], []
     for key, text in known:
         link = links.get(key)
-        if not link:
+        if not link and key not in cited:
             rows.append(f'{key}: {text[:90]}')
-        elif link['status'] == 'open':
+        elif link and link['status'] == 'open':
             opened.append(f'{key}: {text[:90]}')
+    unmet = ['%s: %s (%s)' % (r['id'], r['status'], r['reason'][:160]) for r in measured if r['status'] != 'met']
+    unproven = unmet + ([unreadable] if unreadable else [])
     ok = not rows
-    detail = ('%d of %d requirements have evidence.' % (len(known) - len(rows), len(known))) + (
-        ' Open by the agent\'s own account: ' + '; '.join(opened[:6]) if opened else '') + (' Unlinked: ' + '; '.join(rows[:6]) if rows else '')
-    return item('requirements', 'Requirements linked to evidence', ok and not opened, detail,
-                'Link each with deliverables {"links": [{requirement, status, evidence}]}; keys from deliverables {"list": true}.' if rows or opened else '',
-                rows=rows + opened)
+    detail = (('%d of %d requirements have evidence.' % (len(known) - len(rows), len(known))) + (
+        ' Open by the agent\'s own account: ' + '; '.join(opened[:6]) if opened else '') + (' Unlinked: ' + '; '.join(rows[:6]) if rows else '')) if known else ''
+    if measured:
+        detail = (detail + ' ' if detail else '') + '%d of %d requirements in numbers met by a check of this design.' % (len(measured) - len(unmet), len(measured)) + (
+            ' Not proven: ' + '; '.join(unmet[:6]) if unmet else '')
+    if unreadable:
+        detail = (detail + ' ' if detail else '') + unreadable[0].upper() + unreadable[1:] + '.'
+    fix = 'Link each with deliverables {"links": [{requirement, status, evidence}]}; keys from deliverables {"list": true}.' if rows or opened else ''
+    if unproven:
+        fix = (fix + ' ' if fix else '') + 'Check each again on this revision and set its proofs (deliverables {"table": true} says why each is not met).'
+    return item('requirements', 'Requirements linked to evidence', ok and not opened and not unproven, detail, fix, rows=rows + opened + unproven)
 
 
 def check_review(db, pid, rid):
@@ -600,7 +646,7 @@ def check(db, pid, mid=None, rid=None):
     drawings, seen = check_drawings(db, pid, rid, doc)
     items += [drawings, check_exports(db, pid, rid, doc, seen), check_guide(db, pid, rid, doc)]
     bom, totals = check_bom(db, pid, rid, doc)
-    items += [bom, check_requirements(db, pid, mid), check_review(db, pid, rid), check_jobs(pid, mid)] + check_rules(db, pid, mid, rid, doc)
+    items += [bom, check_requirements(db, pid, mid, rid), check_review(db, pid, rid), check_jobs(pid, mid)] + check_rules(db, pid, mid, rid, doc)
     failing = [x for x in items if not x['ok']]
     return dict(ok=not failing, revision=rid, items=items, failing=[x['key'] for x in failing], totals=totals,
                 summary='done' if not failing else '%d of %d open: %s' % (len(failing), len(items), ', '.join(x['label'] for x in failing)))

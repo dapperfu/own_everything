@@ -11,6 +11,7 @@ import tempfile
 from urllib.parse import urlencode
 
 import cad_history as cad
+import kernel_log
 import projects
 
 
@@ -27,6 +28,7 @@ def poppler(name, *args, timeout=60):
     return result.stdout
 
 
+@kernel_log.watched('drawing check', project='pid', revision='revision', part='component')
 def inspect(pid, revision, kind, component, page, *, retry=False, wait=120):          # (9 Dec: a 110-part guide takes minutes; the agent re-asks)
     if type(revision) is not int or revision<=0 or type(page) is not int or page<1:
         raise ValueError('Choose a saved revision and a page number starting at 1.')
@@ -64,8 +66,12 @@ def inspect(pid, revision, kind, component, page, *, retry=False, wait=120):    
             if ext in ('.step','.stp') and kind=='drawing':
                 saved=tmp/'fabrication.step'
                 poppler('pdfdetach','-save',int(index),'-o',saved,file)
-                solid=cq.importers.importStep(str(saved)).val();box=solid.BoundingBox()
-                item.update(solids=len(solid.Solids()),valid=solid.isValid(),sizeMm=[round(n,4) for n in (box.xlen,box.ylen,box.zlen)],volumeMm3=round(solid.Volume(),4))
+                try:solid=cq.importers.importStep(str(saved)).val();box=solid.BoundingBox()
+                except Exception as exc:          # (recorded here, while the drawing's STEP is still in its temporary folder)
+                    kernel_log.record(exc,operation='import',shapes=dict(step=saved));raise
+                from sheet_bends import bends
+                item.update(solids=len(solid.Solids()),valid=solid.isValid(),sizeMm=[round(n,4) for n in (box.xlen,box.ylen,box.zlen)],volumeMm3=round(solid.Volume(),4),
+                            bends=bends(solid))
             elif ext=='.dxf' and kind=='drawing':
                 import ezdxf
                 from ezdxf import bbox

@@ -63,7 +63,7 @@ def run(provider):
         assert core in instructions, 'the playbook core'
         assert W.playbook_module('fdm').split('-->', 1)[1].strip()[:200] in instructions, 'the FDM module: a printed part'
         assert 'For a gated joint, model the pin' not in instructions and 'Generate assembly wiring' not in instructions, 'not mechanisms or electrical'
-        assert 'OTHER PLAYBOOK MODULES' in instructions and 'mechanisms: Mechanisms and load-bearing joints' in instructions, 'an index of the others'
+        assert 'OTHER PLAYBOOK MODULES' in instructions and 'joints: Moving and load-bearing joints' in instructions, 'an index of the others'
         assert len(instructions) < len(W.cad_playbook()) + len(chat.METHOD), 'smaller than the whole playbook'
         assert '1 ASK FIRST' in instructions and '7 PROVE IT IS DONE' in instructions
         # (14 Dec: agents tend to write more text than needed) every reply instruction of the turn agrees: three short lines, never the

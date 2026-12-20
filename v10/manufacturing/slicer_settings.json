@@ -82,5 +82,117 @@
   "stack": {"quality_name": "quality", "quality_changes_name": "quality_changes"},
   "fixed": {"initial_extruder_nr": 0, "material_spool_weight": 0, "material_spool_cost": 0.0},
   "later": ["time", "date", "day", "jobname", "filament_cost", "print_time", "filament_amount", "filament_weight"]
+ },
+ "panel": {
+  "note": "The printer page's Slicing, per project: Filament (the bed's), Detail and Strength (each sets several of Cura's settings at once), and More settings (every row a Cura setting by its key, its label here; pics: a picture per option, from slice-pictures.js). detail: a layer height per level, times the printer profile's own (min and max: times the nozzle). strength: walls, top and bottom thickness (mm, in whole layers) and infill per level; floor: the design presets whose own recipe a level never goes under (a load-bearing part). drives: the settings that follow a row's change unless set themselves.",
+  "detail": {"label": "Detail", "icon": "detail", "min": 0.25, "max": 0.75, "levels": [
+    {"name": "Draft", "layer": 1.5},
+    {"name": "Low", "layer": 1.25},
+    {"name": "Standard", "layer": 1.0},
+    {"name": "Fine", "layer": 0.75},
+    {"name": "Ultra", "layer": 0.5}
+  ]},
+  "strength": {"label": "Strength", "icon": "strength", "floor": ["Functional"], "levels": [
+    {"name": "Light", "walls": 2, "skin": 0.6, "infill": 10},
+    {"name": "Low", "walls": 2, "skin": 0.8, "infill": 15},
+    {"name": "Standard", "walls": 3, "skin": 0.8, "infill": 25},
+    {"name": "Strong", "walls": 4, "skin": 1.0, "infill": 35},
+    {"name": "Max", "walls": 5, "skin": 1.2, "infill": 50}
+  ]},
+  "groups": [
+   {"id": "quality", "icon": "detail", "label": "Quality", "rows": [
+    {"key": "layer_height", "label": "Layer height", "step": 0.01, "by": "detail"},
+    {"key": "layer_height_0", "label": "Initial layer height", "step": 0.01},
+    {"key": "line_width", "label": "Line width", "step": 0.01},
+    {"key": "adaptive_layer_height_enabled", "label": "Adaptive layers"}
+   ]},
+   {"id": "walls", "icon": "walls", "label": "Walls", "rows": [
+    {"key": "wall_line_count", "label": "Wall line count", "step": 1, "by": "strength"},
+    {"key": "inset_direction", "label": "Wall ordering", "pics": {"inside_out": "wall-inside_out", "outside_in": "wall-outside_in"}},
+    {"key": "z_seam_type", "label": "Z seam alignment", "pics": {"sharpest_corner": "seam-sharpest_corner", "back": "seam-back", "shortest": "seam-shortest", "random": "seam-random"}},
+    {"key": "z_seam_position", "label": "Z seam position"},
+    {"key": "xy_offset", "label": "Horizontal expansion", "step": 0.01},
+    {"key": "xy_offset_layer_0", "label": "Initial layer horizontal expansion", "step": 0.01},
+    {"key": "hole_xy_offset", "label": "Hole horizontal expansion", "step": 0.01}
+   ]},
+   {"id": "topbottom", "icon": "topSkin", "label": "Top/bottom", "rows": [
+    {"key": "top_layers", "label": "Top layers", "step": 1, "by": "strength"},
+    {"key": "bottom_layers", "label": "Bottom layers", "step": 1, "by": "strength"},
+    {"key": "roofing_layer_count", "label": "Top surface skin layers", "step": 1},
+    {"key": "top_bottom_pattern", "label": "Top/bottom pattern", "pics": {"lines": "tb-lines", "concentric": "tb-concentric", "zigzag": "tb-zigzag"}},
+    {"key": "top_bottom_pattern_0", "label": "Bottom pattern initial layer", "pics": {"lines": "tb-lines", "concentric": "tb-concentric", "zigzag": "tb-zigzag"}},
+    {"key": "skin_monotonic", "label": "Monotonic top/bottom order"},
+    {"key": "ironing_enabled", "label": "Ironing"}
+   ]},
+   {"id": "infill", "icon": "infill", "label": "Infill", "rows": [
+    {"key": "infill_sparse_density", "label": "Infill density", "step": 1, "by": "strength"},
+    {"key": "infill_pattern", "label": "Infill pattern", "pics": {"grid": "fill-grid", "lines": "fill-lines", "triangles": "fill-triangles", "trihexagon": "fill-trihexagon", "cubic": "fill-cubic", "cubicsubdiv": "fill-cubicsubdiv", "tetrahedral": "fill-tetrahedral", "quarter_cubic": "fill-quarter_cubic", "concentric": "fill-concentric", "zigzag": "fill-zigzag", "cross": "fill-cross", "cross_3d": "fill-cross_3d", "gyroid": "fill-gyroid", "lightning": "fill-lightning"}, "grid": true},
+    {"key": "infill_overlap", "label": "Infill overlap", "step": 1},
+    {"key": "gradual_infill_steps", "label": "Gradual infill steps", "step": 1}
+   ]},
+   {"id": "material", "icon": "nozzle", "label": "Material", "rows": [
+    {"key": "material_print_temperature", "label": "Printing temperature", "step": 1, "drives": ["material_print_temperature_layer_0", "material_initial_print_temperature", "material_final_print_temperature"]},
+    {"key": "material_print_temperature_layer_0", "label": "Printing temperature initial layer", "step": 1},
+    {"key": "material_bed_temperature", "label": "Build plate temperature", "step": 1, "drives": ["material_bed_temperature_layer_0"]},
+    {"key": "material_bed_temperature_layer_0", "label": "Build plate temperature initial layer", "step": 1},
+    {"key": "material_flow", "label": "Flow", "step": 1},
+    {"key": "material_flow_layer_0", "label": "Initial layer flow", "step": 1}
+   ]},
+   {"id": "speed", "icon": "speed", "label": "Speed", "rows": [
+    {"key": "speed_print", "label": "Print speed", "step": 1},
+    {"key": "speed_wall_0", "label": "Outer wall speed", "step": 1},
+    {"key": "speed_wall_x", "label": "Inner wall speed", "step": 1},
+    {"key": "speed_topbottom", "label": "Top/bottom speed", "step": 1},
+    {"key": "speed_infill", "label": "Infill speed", "step": 1},
+    {"key": "speed_layer_0", "label": "Initial layer speed", "step": 1},
+    {"key": "speed_travel", "label": "Travel speed", "step": 1},
+    {"key": "acceleration_enabled", "label": "Acceleration control"},
+    {"key": "acceleration_print", "label": "Print acceleration", "step": 100},
+    {"key": "acceleration_travel", "label": "Travel acceleration", "step": 100}
+   ]},
+   {"id": "travel", "icon": "retract", "label": "Retraction", "rows": [
+    {"key": "retraction_enable", "label": "Retraction"},
+    {"key": "retraction_amount", "label": "Retraction distance", "step": 0.1},
+    {"key": "retraction_speed", "label": "Retraction speed", "step": 1},
+    {"key": "retraction_hop_enabled", "label": "Z hop when retracted"},
+    {"key": "retraction_hop", "label": "Z hop height", "step": 0.05},
+    {"key": "retraction_combing", "label": "Combing mode"},
+    {"key": "travel_avoid_distance", "label": "Travel avoid distance", "step": 0.1}
+   ]},
+   {"id": "cooling", "icon": "fan", "label": "Cooling", "rows": [
+    {"key": "cool_fan_enabled", "label": "Print cooling"},
+    {"key": "cool_fan_speed", "label": "Fan speed", "step": 1},
+    {"key": "cool_fan_speed_0", "label": "Initial fan speed", "step": 1},
+    {"key": "cool_min_layer_time", "label": "Minimum layer time", "step": 1},
+    {"key": "cool_min_speed", "label": "Minimum speed", "step": 1},
+    {"key": "cool_fan_full_layer", "label": "Regular fan speed at layer", "step": 1}
+   ]},
+   {"id": "support", "icon": "supports", "label": "Support", "rows": [
+    {"key": "support", "label": "Generate support", "pics": {"off": "sup-off", "buildplate": "sup-buildplate", "everywhere": "sup-everywhere"}},
+    {"key": "support_structure", "label": "Support structure", "pics": {"normal": "st-normal", "tree": "st-tree"}},
+    {"key": "support_angle", "label": "Support overhang angle", "step": 1},
+    {"key": "support_pattern", "label": "Support pattern", "pics": {"grid": "fill-grid", "lines": "fill-lines", "triangles": "fill-triangles", "concentric": "fill-concentric", "zigzag": "fill-zigzag", "cross": "fill-cross", "gyroid": "fill-gyroid"}},
+    {"key": "support_infill_rate", "label": "Support density", "step": 1},
+    {"key": "support_z_distance", "label": "Support Z distance", "step": 0.01},
+    {"key": "support_xy_distance", "label": "Support X/Y distance", "step": 0.1},
+    {"key": "support_offset", "label": "Support horizontal expansion", "step": 0.1},
+    {"key": "support_wall_count", "label": "Support wall line count", "step": 1},
+    {"key": "support_interface_enable", "label": "Support interface"},
+    {"key": "support_roof_enable", "label": "Support roof"},
+    {"key": "support_bottom_enable", "label": "Support floor"}
+   ]},
+   {"id": "adhesion", "icon": "adhesion", "label": "Adhesion", "rows": [
+    {"key": "adhesion_type", "label": "Build plate adhesion type", "pics": {"skirt": "ad-skirt", "brim": "ad-brim", "raft": "ad-raft", "none": "ad-none"}},
+    {"key": "skirt_line_count", "label": "Skirt line count", "step": 1},
+    {"key": "brim_width", "label": "Brim width", "step": 0.5},
+    {"key": "skirt_gap", "label": "Skirt distance", "step": 0.5},
+    {"key": "raft_margin", "label": "Raft extra margin", "step": 0.5},
+    {"key": "raft_airgap", "label": "Raft air gap", "step": 0.05},
+    {"key": "bed_calibration", "label": "Bed calibration"}
+   ]},
+   {"id": "special", "icon": "vase", "label": "Special", "rows": [
+    {"key": "magic_spiralize", "label": "Spiralize outer contour"}
+   ]}
+  ]
  }
 }

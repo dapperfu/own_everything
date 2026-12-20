@@ -18,6 +18,7 @@ B64 = lambda b: base64.b64encode(b).decode()
 sys.path.insert(0, os.path.join(ROOT, 'study'))
 import cad8, kin8, cad8_mid as MID, cad8_front as FR, cad8_rear as RE, cad8_latch as LATCH, sourcing8, screws8
 from design_hash import design_hash
+import board_joints
 PARTS = cad8.build(); kin8.set_lock(MID.LOCK_A, MID.LK['rel'], MID.LOCK_TWIST); kin8.set_latch(LATCH.LT['travel'], LATCH.LT['moves'])
 DES, parts, mass, coll = J('design.json'), J('parts.json'), J('mass8.json'), J('collision8.json')
 hand, holes, dfm, gaps, rules, leaf, stand, drw, prints = (J(n + '.json') for n in ('hand8', 'holes8', 'dfm8', 'gaps8', 'rules', 'leaf_joint', 'folded_stand8', 'drawings8', 'design_prints')); pub = J('public_kit.json')
@@ -203,7 +204,7 @@ todo = (([stale[0].upper() + stale[1:]] if stale else []) + ['%s: %s' % (c[0], c
 CLEARED = not todo
 
 # ---------------------------------------------------------------- motions, from the checked model
-bodies = sorted({p['body'] for p in parts['parts']}); F_, fold_, tilt_, steps = [], [], [], [dict(key='RIDE', **{'from': 0, 'n': 1})]
+bodies = sorted({p['body'] for p in parts['parts']}); F_, fold_, tilt_, steps = [], [], [], []
 
 
 def frame(s, tilt=0.0):
@@ -217,19 +218,7 @@ def step(key, states, tilts=None):
 
 
 lin = np.linspace; tl = stand['feet new tyres']['lean_deg']
-frame({})                                                                # step 0: riding
-A_ = dict(wheel=1)
-step('PULL THE LATCH UP', [dict(latch=float(k)) for k in lin(0, 1, 8)])
-step('THE WHEEL MOVES OUT', [dict(latch=1, wheel=float(k)) for k in lin(0, 1, 30)])
-step('LET GO: IT HOLDS', [dict(latch=float(k), **A_) for k in lin(1, kin8.lift(1.0), 6)])
-step('TWIST THE GRIP', [dict(hlock=float(k), **A_) for k in lin(0, 1, 8)])
-step('FOLD', [dict(hlock=1, fold=float(f), **A_) for f in lin(0, 180, 73)])
-step('LEAN IT BACK ON ITS FEET', [dict(hlock=1, fold=180, **A_)] * 16, list(lin(0, 1, 16)))
-step('UPRIGHT AGAIN', [dict(hlock=1, fold=180, **A_)] * 12, list(lin(1, 0, 12)))
-step('OPEN', [dict(hlock=1, fold=float(f), **A_) for f in lin(180, 0, 73)])
-step('TWIST BACK: LOCKED', [dict(hlock=float(k), **A_) for k in lin(1, 0, 8)])
-home_ = kin8.LATCH['home'] / kin8.SHIFT
-step('PUSH THE WHEEL HOME: IT CLICKS', [dict(wheel=float(k)) for k in lin(1, 0.004, 40)] + [dict(latch=float(k), wheel=home_) for k in lin(kin8.lift(0.004), 0, 5)] + [{}])
+for key_, states_, tilts_ in board_joints.steps(kin8): step(key_, states_, tilts_)          # (riding, then the fold and open: one list with the joints' motion)
 SEQ = np.array(F_, dtype=np.float32); F_.clear(); fold_seq, tilt_seq = fold_[:], tilt_[:]
 SMAX = float(DES['DELTA_MAX']); NSTEER = int(round(2 * SMAX / 2.0)) + 1          # (V9: 65 deg, a frame every 2 deg)
 for a in lin(-SMAX, SMAX, NSTEER): frame(dict(steer=float(a)))
@@ -707,7 +696,8 @@ if os.path.isdir(fd):
             fam = 'Gabarito' if m.group(1) == 'Gabarito' else 'JetBrains Mono'; w = m.group(2) or ('800' if fam == 'Gabarito' else '300'); ext = m.group(3)
             fonts += "@font-face{font-family:'%s';font-weight:%s;src:url(data:font/%s;base64,%s) format('%s')}" % (fam, w, ext, B64(open(os.path.join(fd, f), 'rb').read()), 'woff2' if ext == 'woff2' else 'truetype')
 
-DATA = dict(parts=parts, kin=dict(XH=kin8.XH, Y0=kin8.Y0, W=kin8.W, bodies=bodies, seq=B64(SEQ.tobytes()), steer=B64(STEER.tobytes()), steerFrom=-SMAX, steerStep=2.0 * SMAX / (NSTEER - 1), steps=steps, mech=MECH, fold=fold_seq, tilt=tilt_seq, LEAN=dict(tilt=float(tl))),
+DATA = dict(parts=parts, kin=dict(XH=kin8.XH, Y0=kin8.Y0, W=kin8.W, bodies=bodies, seq=B64(SEQ.tobytes()), steer=B64(STEER.tobytes()), steerFrom=-SMAX, steerStep=2.0 * SMAX / (NSTEER - 1), steps=steps, mech=MECH, fold=fold_seq, tilt=tilt_seq, LEAN=dict(tilt=float(tl)),
+                                 **board_joints.build(kin8, float(tl))),          # (the joints, positions, motions, springs and floor beside the frames)
             leanLimit=float(min(lean0)), stepText=TEXT, fea=None, feaMaps=[], feaPending=[h for h, (r, _) in FEA.items() if not r])
 page = open(os.path.join(HERE, 'page8.html')).read(); gz = lambda b: B64(gzip.compress(b, 9))
 for k, v in {'FONTS': '', 'TITLE': 'Folding Board V9 Final', 'LEDE': esc('Pull the latch up with two fingers through the front deck: a spring moves the front wheel aside, then you fold the board. Push the wheel back and it locks by itself. V9: nuts and bolts only (no threads cut in the metal, no grub screws), fewer tools, and it turns tighter. Bought parts and flat-cut or bent metal only, screwed together like flat-pack furniture.'),

@@ -364,8 +364,10 @@ def get(db, pid, revision, kit, *, check_assembly=False, requested_rear=None, la
     for requirement in clearance_tasks(db,pid,rid,doc['parts']):
         add(*requirement)
 
-    from installed_fit import read as read_fit
+    from installed_fit import read as read_fit,outdated as fit_outdated
     installed=read_fit(pid,rid) if rid and pid!=P.BOARD else None
+    if not installed and rid and pid!=P.BOARD and fit_outdated(pid,rid):          # (measured before by other code or another CAD engine only: never silently clear)
+        add('cad-installed-rerun','Full assembly','Verify installed solid fits','Check installed solid fits')
     if installed:
         if installed['status']=='unavailable':
             add('cad-installed-unavailable','Full assembly','Verify installed solid fits',installed['reason'])

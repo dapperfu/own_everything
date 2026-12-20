@@ -21,6 +21,7 @@ except ModuleNotFoundError:   # the conversation process only registers the tool
     np = None
 
 import cad_history as cad
+import kernel_log
 import projects as P
 
 INK = (23, 33, 38)
@@ -115,16 +116,27 @@ def cut_solid(shape, point, normal, size):
     return np.asarray(V, float), np.asarray(T, np.int64), np.asarray(cap, bool)
 
 
-def scene(db, pid, revision=None, component=None, section=None, hide=()):
+@kernel_log.watched('render', project='pid', revision='revision', part='component')
+def scene(db, pid, revision=None, component=None, section=None, hide=(), pose='riding'):
     rid, doc = cad.rev(db, pid, revision)
     parts = doc['parts']
     if component is not None and component not in parts:
         raise ValueError('Component not found in this revision. Read design for the component IDs.')
     keys = [component] if component else [k for k in parts if k not in set(hide or ())]
+    posed = None
+    if pose != 'riding' and not component:          # (a saved position other than the riding one: the parts where that position puts them)
+        import gzip
+        if pose not in cad.design_review(pid, rid, doc)['poses']:
+            raise ValueError('This revision has no position ' + str(pose) + '.')
+        posed = {m['id']: m for m in json.loads(gzip.decompress(cad.project_scene(db, pid, rid, pose)))}
     items = []
     for key in keys:
         part = parts[key]
-        mesh = stored_mesh(db, part.get('mesh')) if part.get('mesh') else None
+        if posed is not None:
+            moved = posed.get(key)
+            mesh = (np.asarray(moved['v'], float), np.asarray(moved['f'], np.int64)) if moved and moved['f'] else None
+        else:
+            mesh = stored_mesh(db, part.get('mesh')) if part.get('mesh') else None
         if mesh is None:
             continue
         V, F = mesh
@@ -142,11 +154,11 @@ def scene(db, pid, revision=None, component=None, section=None, hide=()):
         for item in items:
             part = parts[item['id']]
             solid = None
-            if part.get('features') and part.get('tip'):
+            if part.get('features') and part.get('tip') and posed is None:          # (a solid is cut where it rides; in another position its triangles are)
                 job = cad.resolve(parts, [item['id']])[item['id']]
                 if component:
                     job['frame'] = cad.IDENTITY
-                solid = feature_cad.make(job)
+                solid = feature_cad.make(job, part=item['id'])
             if solid is not None:
                 made = cut_solid(solid, point, normal, size)
                 if made:
@@ -278,16 +290,30 @@ def draw(items, view, W, H, *, window=None, scale=None, ss=2, margin=36, top=34)
     if scale is None:
         scale = min((W - 2 * margin) / span_x, (H - margin - top - 28) / span_y)
     ox = (W - span_x * scale) / 2; oy = top + (H - top - 28 - span_y * scale) / 2
+
+    def project(P3):
+        return np.stack([(ox + ((P3 @ right) - x0) * scale) * ss, (oy + (y1 - (P3 @ up)) * scale) * ss, -(P3 @ d)], -1)
+    image, labels = paint(items, project, lambda P3: d, (d, right, up), W, H, ss)
+    return image, dict(scale=scale, window=window, right=right, up=up, d=d, labels=labels, origin=(ox, oy))
+
+
+def paint(items, project, towards, axes, W, H, ss, depth_mm=None):
+    """Rasterize, shade and outline triangles. project(P3) puts each triangle's corners on the supersampled picture as
+    [x, y, depth] (larger depth is nearer); towards(P3) is the direction each triangle is seen along (normals are
+    turned to face the viewer); axes are the view's (direction, right, up) for the lights; depth_mm turns the depth
+    buffer into millimetres for the outlines (a perspective keeps 1 / distance there). Returns (image, labels)."""
+    from PIL import Image
+    d, right, up = axes
+    V = np.concatenate([i['V'] for i in items])
     Ws, Hs = W * ss, H * ss
-    tris, colors, normals, caps, owner = [], [], [], [], []
+    tris, normals, caps, owner = [], [], [], []
     for n_item, item in enumerate(items):
         P3 = item['V'][item['F']]
-        screen = np.stack([(ox + ((P3 @ right) - x0) * scale) * ss, (oy + (y1 - (P3 @ up)) * scale) * ss, -(P3 @ d)], -1)
-        tris.append(screen)
+        tris.append(project(P3))
         nrm = np.cross(P3[:, 1] - P3[:, 0], P3[:, 2] - P3[:, 0])
         length = np.linalg.norm(nrm, axis=1, keepdims=True); length[length == 0] = 1
         nrm = nrm / length
-        nrm[(nrm @ d) > 0] *= -1   # two-sided: face the viewer
+        nrm[np.einsum('ij,ij->i', nrm, np.broadcast_to(towards(P3), nrm.shape)) > 0] *= -1   # two-sided: face the viewer
         normals.append(nrm); caps.append(item['cap']); owner.append(np.full(len(P3), n_item))
     T = np.concatenate(tris); N = np.concatenate(normals); C = np.concatenate(caps); O = np.concatenate(owner)
     depth, index = rasterize(T, Ws, Hs)
@@ -309,12 +335,13 @@ def draw(items, view, W, H, *, window=None, scale=None, ss=2, margin=36, top=34)
     # Outlines where the part, the depth or the surface direction changes between neighbouring pixels.
     edge = np.zeros((Hs, Ws), bool)
     size = float(np.linalg.norm(V.max(0) - V.min(0))) or 1.
+    distance = depth if depth_mm is None else np.where(hit, depth_mm(np.where(hit, depth, 1.)), 0.)
     for axis in (0, 1):
         a = [slice(None)] * 2; b = [slice(None)] * 2
         a[axis] = slice(None, -1); b[axis] = slice(1, None)
         a, b = tuple(a), tuple(b)
         both = hit[a] & hit[b]
-        gap = np.abs(np.where(both, depth[a], 0.) - np.where(both, depth[b], 0.))
+        gap = np.abs(np.where(both, distance[a], 0.) - np.where(both, distance[b], 0.))
         jump = (part[a] != part[b]) | (both & (gap > .012 * size))
         jump |= both & (np.einsum('ijk,ijk->ij', nb[a], nb[b]) < .87)
         jump |= cap[a] != cap[b]
@@ -329,7 +356,56 @@ def draw(items, view, W, H, *, window=None, scale=None, ss=2, margin=36, top=34)
         ysel, xsel = np.nonzero(part == k)
         if len(xsel) > 40 * ss * ss:
             labels[k] = (float(xsel.mean()) / ss, float(ysel.mean()) / ss, len(xsel) / (ss * ss))
-    return image, dict(scale=scale, window=window, right=right, up=up, d=d, labels=labels, origin=(ox, oy))
+    return image, labels
+
+
+def view_axes(camera):
+    """(direction, right, up) of a BCF-style camera, made square to each other as the page's lookAt does."""
+    d = np.asarray(camera['camera_direction'], float); d /= np.linalg.norm(d)
+    up = np.asarray(camera['camera_up_vector'], float)
+    right = np.cross(d, up)
+    if np.linalg.norm(right) < 1e-9:          # (an up along the view: any square one)
+        right = np.cross(d, np.eye(3)[int(np.argmin(np.abs(d)))])
+    right /= np.linalg.norm(right)
+    return d, right, np.cross(right, d)
+
+
+def draw_camera(items, camera, W, H, *, shift=0.0, window=(-1., 1., -1., 1.), aspect=None, ss=2):
+    """The parts as a camera saw them (the page's viewpoint().camera): perspective with its vertical field of view, or
+    orthographic with its visible height, on a W x H picture of the page's shape. shift moves the centre up by that part of
+    half the height (a panel docked over the page's view); window is the part of the view to draw, in its -1..1
+    coordinates, and aspect the whole view's width / height (a zoom draws a part of an earlier picture)."""
+    d, right, up = view_axes(camera)
+    eye = np.asarray(camera['camera_view_point'], float)
+    perspective = 'field_of_view' in camera
+    aspect, (x0, x1, y0, y1) = aspect or W / H, window
+    if perspective:
+        focal = 1 / math.tan(math.radians(camera['field_of_view']) / 2)
+        V = np.concatenate([i['V'] for i in items])
+        near = max(1e-3, 1e-4 * float(np.linalg.norm(V.max(0) - V.min(0))))
+        seen = []
+        for item in items:          # (what lies behind the eye is not in the picture: triangles reaching there are left out)
+            ahead = (((item['V'][item['F']] - eye) @ d) > near).all(1)
+            if ahead.any():
+                seen.append(dict(item, F=item['F'][ahead], cap=item['cap'][ahead]))
+        items = seen
+        if not items:
+            raise ValueError('Nothing is in front of that camera.')
+    else:
+        half = camera['view_to_world_scale'] / 2
+
+    def project(P3):
+        rel = P3 - eye
+        z, x, y = rel @ d, rel @ right, rel @ up
+        if perspective:
+            xn, yn, depth = focal / aspect * x / z, focal * y / z + shift, 1 / z
+        else:
+            xn, yn, depth = x / (half * aspect), y / half + shift, -z
+        return np.stack([(xn - x0) / (x1 - x0) * W * ss, (y1 - yn) / (y1 - y0) * H * ss, depth], -1)
+    towards = (lambda P3: P3.mean(1) - eye) if perspective else (lambda P3: d)
+    image, labels = paint(items, project, towards, (d, right, up), W, H, ss, depth_mm=(lambda z: 1 / z) if perspective else None)
+    scale = None if perspective else H / (half * (y1 - y0))          # (pixels per mm: one in an orthographic view only)
+    return image, dict(scale=scale, right=right, up=up, d=d, labels=labels, items=items)
 
 
 def annotate(image, info, title, items, *, part_labels=True):
@@ -349,16 +425,17 @@ def annotate(image, info, title, items, *, part_labels=True):
         tip = origin + 24 * v
         canvas.line([*origin, *tip], fill=color, width=2)
         canvas.text(tuple(tip + 4 * v / np.linalg.norm(v) - [4, 7]), name, fill=color, font=font(12))
-    # Scale bar: a round length near a fifth of the width.
-    target = W / 5 / info['scale']
-    power = 10 ** math.floor(math.log10(target))
-    length = max(m * power for m in (1, 2, 5) if m * power <= target * 1.0001) if target >= power else power
-    px = length * info['scale']
-    x1, y = W - 16, H - 18
-    canvas.line([x1 - px, y, x1, y], fill=INK, width=2)
-    for x in (x1 - px, x1):
-        canvas.line([x, y - 5, x, y + 5], fill=INK, width=2)
-    canvas.text((x1 - px, y - 22), f'{length:g} mm', fill=INK, font=font(12))
+    # Scale bar: a round length near a fifth of the width (a perspective has no one scale: none there).
+    if info.get('scale'):
+        target = W / 5 / info['scale']
+        power = 10 ** math.floor(math.log10(target))
+        length = max(m * power for m in (1, 2, 5) if m * power <= target * 1.0001) if target >= power else power
+        px = length * info['scale']
+        x1, y = W - 16, H - 18
+        canvas.line([x1 - px, y, x1, y], fill=INK, width=2)
+        for x in (x1 - px, x1):
+            canvas.line([x, y - 5, x, y + 5], fill=INK, width=2)
+        canvas.text((x1 - px, y - 22), f'{length:g} mm', fill=INK, font=font(12))
     if part_labels and len(items) > 1:
         placed = []
         for k, (x, y, area) in sorted(info['labels'].items(), key=lambda kv: -kv[1][2])[:24]:
@@ -389,11 +466,101 @@ def png(image):
     out = io.BytesIO(); image.save(out, 'PNG', optimize=True); return out.getvalue()
 
 
+def attached_view(raw):
+    """One of the views a message carries (its views[] item), or a bare page viewpoint, as render draws it."""
+    import chat_views
+    item = raw if isinstance(raw, dict) and isinstance(raw.get('view'), dict) else {'view': raw}
+    kept = chat_views.clean([item])
+    if not kept:
+        raise ValueError('viewpoint: one of the views a message carries (an item of its views, with its camera).')
+    return kept[0]
+
+
+def exact_camera(view):
+    """The camera of a page view. Its orbit (app: yaw, pitch, distance, target, field of view) is exact; the camera
+    fields beside it are rounded to 0.001, about a pixel off. So the orbit is turned into the camera as the page draws
+    it (its axes: yaw and pitch in a Y-up frame, then into a Z-up model's axes), and the rounded camera is the fallback."""
+    app = view.get('app') or {}
+    if not all(k in app for k in ('yaw', 'pitch', 'dist', 'target', 'fov', 'upAxis')) or app['dist'] <= 0 or not 0 < app['fov'] < math.pi:
+        return view['camera']
+    yaw, pitch = app['yaw'], app['pitch']
+    towards = np.array([math.cos(pitch) * math.cos(yaw), math.sin(pitch), math.cos(pitch) * math.sin(yaw)])          # (from the target to the eye)
+    sign = 1 if pitch > 0 else -1
+    hint = np.array([-math.cos(yaw) * sign, 0, -math.sin(yaw) * sign]) if abs(pitch) > 1.56 else np.array([0., 1., 0.])
+    right = np.cross(hint, towards); right /= np.linalg.norm(right)
+    up = np.cross(towards, right)
+    if app['upAxis'] == 'Z':
+        towards, up = (np.array([v[0], -v[2], v[1]]) for v in (towards, up))
+    eye = np.asarray(app['target'], float) + towards * app['dist']
+    camera = dict(camera_view_point=eye.tolist(), camera_direction=(-towards).tolist(), camera_up_vector=up.tolist())
+    if app.get('ortho'):
+        camera.update(type='orthogonal', view_to_world_scale=2 * app['dist'] * math.tan(app['fov'] / 2))
+    else:
+        camera.update(type='perspective', field_of_view=math.degrees(app['fov']))
+    return camera
+
+
+def picture_size(canvas, longest=1200):
+    """The picture in the shape of the page's view (its canvas, CSS pixels), its longest side `longest` pixels."""
+    if not canvas:
+        return 1200, 900
+    k = longest / max(canvas)
+    return max(120, round(canvas[0] * k)), max(120, round(canvas[1] * k))
+
+
+def render_viewpoint(db, pid, request):
+    """What the owner saw when they attached parts: their camera, revision, position, hidden or isolated parts and cut."""
+    if request.get('component') or request.get('view') or request.get('section'):
+        raise ValueError('render with viewpoint draws the whole view the owner saw: leave out component, view and section.')
+    seen = attached_view(request['viewpoint'])
+    view = seen['view']
+    camera = exact_camera(view)
+    rid, doc = cad.rev(db, pid, request['revision'] if request.get('revision') is not None else seen.get('revision'))
+    hidden = set(view.get('hidden', [])) | set(request.get('hide') or ())
+    if view.get('isolated'):
+        hidden |= set(doc['parts']) - set(view['isolated'])
+    section, cut = None, (view.get('review') or {}).get('section')
+    if cut and cut['on']:          # (the page cuts away what lies past the plane along +axis, or -axis when flipped)
+        point = [0., 0., 0.]
+        point[cut['ax']] = cut['off']
+        section = dict(normal=('-' if cut['flip'] else '+') + 'XYZ'[cut['ax']], point=point)
+    pose = seen.get('pose') or 'riding'
+    rid, doc, items, cutting = scene(db, pid, rid, None, section, sorted(hidden), pose=pose)
+    W, H = picture_size(seen.get('canvas'))
+    image, info = draw_camera(items, camera, W, H, shift=seen.get('shift', 0.0))
+    kind = 'perspective' if 'field_of_view' in camera else 'orthographic'
+    annotate(image, info, '', info['items'])          # (no title drawn: a render can become a question's picture, and the text below says what it is)
+    shown = view.get('review') or {}          # (Design's display: an X-ray set or mode draws the other parts as ghosts, 'see' every part see-through)
+    left = [what for what, present in (
+        ('the motion position (fold, steering or wheel spin)', any(view.get(k) for k in ('fold', 'frame', 'steer', 'spin'))),
+        ('X-ray', bool(view.get('xray') or shown.get('xset') or shown.get('display') == 'xray')),
+        ('see-through parts (drawn solid here)', bool(view.get('transparent') or shown.get('display') == 'see')),
+        ('preview copies and moves', bool(shown.get('copies') or shown.get('adjustments'))))
+        if present]
+    ident = 'render-' + secrets.token_hex(8)
+    folder = render_folder(pid)
+    data = png(image)
+    (folder / (ident + '.png')).write_bytes(data)
+    (folder / (ident + '.json')).write_text(json.dumps(dict(id=ident, revision=rid, component=None, view='viewpoint', camera=camera,
+                                                            shift=seen.get('shift', 0.0), pose=pose, section=cutting, hide=sorted(hidden),
+                                                            ndc=[-1., 1., -1., 1.], size=[W, H], created=time.time())))
+    eye, d = camera['camera_view_point'], camera['camera_direction']
+    text = (f'Render {ident} · revision {rid} · the view the owner attached: a {kind} camera at ({", ".join(f"{v:g}" for v in eye)}) mm '
+            f'looking along ({", ".join(f"{v:g}" for v in d)}), {len(info["items"])} components drawn in assembly axes'
+            + (' and cut by the section plane through (' + ', '.join(f'{v:g}' for v in cutting['point']) + ')' if cutting else '')
+            + (f'; not drawn: {", ".join(left)}' if left else '') + '. Axis arrows: X red, Y green, Z blue'
+            + ('; the bar gives the scale' if info.get('scale') else '') + f'. Use zoom with id {ident} and a region [left, top, right, bottom] (0 to 1) to look closer.')
+    return dict(content=[dict(type='text', text=text), dict(type='image', mimeType='image/png', data=base64.b64encode(data).decode())],
+                summary=f'views render · R{rid}', revision=rid)          # (the words a render without a view gives: Activity shows them)
+
+
 def render(db, pid, request):
     """Render a revision (or one component in its own frame) and save it for later zooming."""
-    allowed = {'revision', 'component', 'view', 'section', 'hide', 'window', 'size'}
+    allowed = {'revision', 'component', 'view', 'section', 'hide', 'window', 'size', 'viewpoint'}
     if set(request) - allowed:
-        raise ValueError('render takes revision, component, view, section and hide.')
+        raise ValueError('render takes revision, component, view, section, hide and viewpoint.')
+    if request.get('viewpoint') is not None:
+        return render_viewpoint(db, pid, request)
     view = request.get('view') or 'views'
     if view not in MODES:
         raise ValueError('view is one of ' + ', '.join(MODES) + '.')
@@ -551,6 +718,19 @@ def zoom(db, pid, request):
         if not path.is_file() or not ident[7:].isalnum():
             raise ValueError('Unknown render id for this project.')
         record = json.loads(path.read_text())
+        if record.get('camera'):          # (the owner's view: the region's part of the same camera, drawn again at full size)
+            image = Image.open(folder / (ident + '.png'))
+            box = region_box(region, *image.size)
+            W, H = record['size']; x0, x1, y0, y1 = record['ndc']
+            window = (x0 + box[0] / W * (x1 - x0), x0 + box[2] / W * (x1 - x0), y1 - box[3] / H * (y1 - y0), y1 - box[1] / H * (y1 - y0))
+            rid, doc, items, _ = scene(db, pid, record['revision'], None, record['section'], record['hide'], pose=record.get('pose', 'riding'))
+            picture, info = draw_camera(items, record['camera'], *picture_size([box[2] - box[0], box[3] - box[1]]), shift=record['shift'],
+                                        window=window, aspect=W / H)
+            annotate(picture, info, f'Zoom of {ident} · region {region}', info['items'])
+            data = png(picture)
+            text = f'Zoom of render {ident} (revision {rid}), the owner\'s view drawn again at full detail for region {region}.'
+            return dict(content=[dict(type='text', text=text), dict(type='image', mimeType='image/png', data=base64.b64encode(data).decode())],
+                        summary='Zoom · ' + ident, revision=rid)
         if 'window' in record:
             # Draw the region again at full size: real detail, not enlarged pixels.
             image = Image.open(folder / (ident + '.png'))
@@ -686,13 +866,16 @@ def register(tool, tracked, worker, pid, mid):
                     'view "views" (default: a sheet with iso, front, right, top, iso from below, back, left, bottom), one view (iso, iso-under, front, back, left, right, top, bottom), '
                     '"exploded" (iso with the parts pulled apart and labelled) or "section" (cut by a plane, cut faces hatched; section.normal +X..-Z, optional point and offset). '
                     'Optional revision (default latest) and hide (component IDs). Look after every geometry change before replying: round features must look round, '
-                    'every feature must be on the intended face, nothing floating or intersecting. Zoom into the returned render id for detail.',
+                    'every feature must be on the intended face, nothing floating or intersecting. Zoom into the returned render id for detail. '
+                    'viewpoint: one of the views a message carries (an item of its views, as given), to draw exactly what the owner was looking at when they '
+                    'attached parts: their camera (perspective or orthographic), revision, position, hidden or isolated parts and section; with revision too, '
+                    'the same view of another revision (for example the one you just saved).',
           {'revision': int, 'component': str, 'view': {'type': 'string', 'enum': MODES}, 'section': SECTION,
-           'hide': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 200}},
-          optional=('revision', 'component', 'view', 'section', 'hide'))
+           'hide': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 200}, 'viewpoint': {'type': 'object'}},
+          optional=('revision', 'component', 'view', 'section', 'hide', 'viewpoint'))
     async def render_tool(args):
         ids = [args['component']] if args.get('component') else []
-        return media(tracked('Render CAD · ' + (args.get('view') or 'views'), 'check', 'design',
+        return media(tracked('Render CAD · ' + (args.get('view') or 'views'), 'check', 'design',          # (a view's render too: the words Activity always showed)
                              lambda: worker('project_render.py', ['render'], dict(args)), ids, args.get('revision'), media=True))
 
     @tool('zoom', 'Look closer at any project image at full resolution: an owner photo or video frame (entry id, seconds for video), a web image id from web_image, '

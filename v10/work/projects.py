@@ -212,15 +212,28 @@ def projects(db):
         (SELECT id FROM entry WHERE project=p.id AND kind!='frame' AND mime LIKE 'image/%' ORDER BY created DESC LIMIT 1) AS preview,
         (SELECT count(*) FROM question WHERE project=p.id AND value IS NULL) AS pending
         FROM project p ORDER BY created DESC""")]
-    typed = {}
-    try:          # (9 Dec) typed questions waiting for the owner count as pending too
-        typed = dict(db.execute("SELECT project,count(*) FROM ask_item WHERE kind<>'number' AND answered IS NULL GROUP BY project").fetchall())
+    try:          # (16 Dec) what waits for the owner, as NEEDS YOU counts it: the open questions of open batches and the cards asked outside a batch
+        waiting = dict(db.execute(WAITING).fetchall())
     except sqlite3.Error:
-        pass
+        waiting = None
+    typed = {}
+    if waiting is None:
+        try:          # (9 Dec) typed questions waiting for the owner count as pending too
+            typed = dict(db.execute("SELECT project,count(*) FROM ask_item WHERE kind<>'number' AND answered IS NULL GROUP BY project").fetchall())
+        except sqlite3.Error:
+            pass
     for item in rows:
         item['modelPreview'] = preview_url(item['id'], item['revision'])
-        item['pending'] += typed.get(item['id'], 0)
+        item['pending'] = waiting.get(item['id'], 0) if waiting is not None else item['pending'] + typed.get(item['id'], 0)
     return rows
+
+
+WAITING = """SELECT project,count(*) FROM (
+    SELECT q.project FROM question q WHERE q.value IS NULL AND NOT EXISTS (SELECT 1 FROM ask_item i WHERE i.question=q.id)
+    UNION ALL
+    SELECT i.project FROM ask_item i JOIN ask_batch b ON b.id=i.batch
+    WHERE b.state='open' AND i.answered IS NULL AND i.assumed IS NULL AND (i.kind<>'number' OR (SELECT value FROM question WHERE id=i.question) IS NULL)
+) GROUP BY project"""
 
 
 def project(db, pid):
@@ -491,6 +504,9 @@ def main():
             result = archive(db, args.project, not args.restore)
         else:
             result = {'id': ask(db, args.project, args.title, args.instructions, args.guide, args.unit, args.photo, args.points)}
+    if args.command == 'ask':
+        import project_questions          # (16 Dec) the new card moves the questions' change marker: open pages show it at once
+        project_questions.touch(args.project)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

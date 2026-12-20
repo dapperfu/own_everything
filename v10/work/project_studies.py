@@ -18,6 +18,9 @@ def summaries(pid, revision, parts):
         if (item['project']!=pid or item['revision']!=revision or item['id']!=file.parent.name
                 or item['mesh']!=parts.get(item['part'],{}).get('mesh')):
             continue
+        # A study of several parts holds only while every one of them keeps its solved geometry.
+        if any(parts.get(key,{}).get('mesh')!=mesh for key,mesh in item.get('partMeshes',{}).items()):
+            continue
         studies.append(dict(item,fieldUrl=f'/p/{pid}/history/stress?'+urlencode({'rev':revision,'study':item['id']})))
     return studies
 

@@ -7,6 +7,8 @@ import tempfile
 from urllib.parse import urlencode
 
 import cad_history as cad
+import joint_model
+import kernel_log
 import project_positions as positions
 import projects
 
@@ -14,7 +16,8 @@ VOLUME_RESOLUTION_MM3=1e-6
 
 
 def output_file(pid,revision):
-    version=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    import cad_engine          # (the overlaps come from the kernel: another engine measures again)
+    version=hashlib.sha256(Path(__file__).read_bytes()+cad_engine.stamp().encode()).hexdigest()[:12]
     return cad.review_folder(pid,revision)/('installed-fit-'+version+'.json')
 
 
@@ -23,6 +26,13 @@ def read(pid,revision):
     return json.loads(path.read_bytes()) if path.is_file() else None
 
 
+def outdated(pid,revision):
+    """This revision was measured, but only by other code or another CAD engine: its findings no longer hold, the check runs again."""
+    path=output_file(pid,revision)
+    return not path.is_file() and any(path.parent.glob('installed-fit-*.json'))
+
+
+@kernel_log.watched('installed fit',project='pid',revision='revision')
 def measure(db,pid,revision):
     import cadquery as cq
     import numpy as np
@@ -30,7 +40,7 @@ def measure(db,pid,revision):
     from feature_cad import make
     if type(revision) is not int or revision<1:raise ValueError('Choose a saved CAD revision.')
     rid,doc=cad.rev(db,pid,revision);parts=doc['parts']
-    poses=list(positions.stations(doc.get('adjustments',[]))) or ['riding']
+    poses=list(positions.stations(joint_model.axes(doc))) or ['riding']
     missing=[key for key,part in parts.items() if not part.get('tip')]
     result=dict(kind='installed-fit',revision=rid,poses=poses,parts=len(parts),pairsPerPose=len(parts)*(len(parts)-1)//2,
                 volumeResolutionMm3=VOLUME_RESOLUTION_MM3,overlaps=[],unavailable=missing)
@@ -38,7 +48,7 @@ def measure(db,pid,revision):
         result.update(status='unavailable',reason='Every occurrence and selected position needs a native solid.')
         return result
     native=cad.resolve(parts,list(parts))
-    shapes={key:make(value) for key,value in native.items()}
+    shapes={key:make(value,part=key) for key,value in native.items()}
     volumes={};areas={};findings={};fits={};squeeze,designed=cad.squeeze,cad.designed
     for pose in poses:
         matrices=positions.transforms(doc,pose);entries=[]
@@ -63,10 +73,15 @@ def measure(db,pid,revision):
                 pose_key=() if apos==bpos else (apos,bpos) if a==keys[0] else (bpos,apos)
                 identity=(keys,pose_key)
                 if identity not in volumes:
-                    common=first.intersect(second)
+                    given=dict(shapes=dict(first=first,second=second),inputs=dict(components={k:native[k] for k in (a,b)},pose=pose))
+                    try:common=first.intersect(second)
+                    except Exception as exc:
+                        kernel_log.attach(exc,**given);raise
                     volume=abs(common.Volume())
                     if not np.isfinite(volume) or (volume>VOLUME_RESOLUTION_MM3 and not common.isValid()):
-                        raise ValueError('An exact intersection could not be verified for '+' / '.join(keys)+'.')
+                        raise kernel_log.attach(kernel_log.geometry_failure('An exact intersection could not be verified for '+' / '.join(keys)+'.',
+                                                                           'boolean common','not finite' if not np.isfinite(volume) else 'invalid',
+                                                                           'An exact intersection could not be verified.'),**given)
                     volumes[identity]=volume
                     areas[identity]=abs(common.Area()) if volume>VOLUME_RESOLUTION_MM3 else 0.
                 volume=volumes[identity]

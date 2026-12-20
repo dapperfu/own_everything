@@ -696,7 +696,7 @@ body.in-assembly.ew-on.ew-top.as-part-on .view:has(>#ew-dock) #ew-legend3d{botto
 <header class="bar">
   <div class="bar-l"><span class="logo" role="img" aria-label="Own Everything"></span><a href="/projects" class="projects-menu" aria-label="Projects"><svg data-icon="back"></svg><span>Projects</span></a></div>
   <div class="bar-c" id="ptitle"><h1><span class="t1">Folding Board </span>V9</h1>
-  <button type="button" id="brief-open" aria-label="Project brief" title="Project brief" aria-haspopup="dialog" hidden><svg data-icon="brief"></svg><span id="brief-line">Brief</span></button></div>
+  <button type="button" id="brief-open" aria-label="Project brief" aria-haspopup="dialog" hidden><svg data-icon="brief"></svg><span id="brief-line">Brief</span></button></div>
   <div class="bar-r"><div class="find"><input id="q" type="search" placeholder="FIND A PART" aria-label="Find a part" autocomplete="off" spellcheck="false"><div class="drop" id="qres" hidden></div></div>
   <button class="ib pgear" id="psetb" type="button" title="Settings" aria-label="Settings" aria-pressed="false"><svg data-icon="settings"></svg></button></div>
   <div class="drop" id="open" hidden></div>
@@ -774,7 +774,7 @@ body.in-assembly.ew-on.ew-top.as-part-on .view:has(>#ew-dock) #ew-legend3d{botto
         <button type="button" class="ib" id="mfg-view" aria-haspopup="true" aria-expanded="false" aria-controls="mfg-viewmenu" title="Group by and status" aria-label="Group by and status"><svg data-icon="filter"></svg></button>
         <a class="ib" id="mfg-xlsx" aria-disabled="true" aria-label="Download the bill of materials as an Excel workbook" title="Preparing the bill of materials…"><svg data-icon="download"></svg></a></header>
       <div class="mfg-viewmenu" id="mfg-viewmenu" role="group" aria-label="Group by and status" hidden>
-        <label><span>Group by</span><select id="mfg-group"><option value="section">Section</option><option value="method">Method</option><option value="region">Region</option></select></label>
+        <label><span>Group by</span><select id="mfg-group"><option value="none">None</option><option value="section">Section</option><option value="method">Method</option><option value="region">Region</option></select></label>
         <label id="mfg-status-field"><span>Status</span><select id="mfg-status"><option value="">All</option><option value="needed">Needed</option><option value="stock">In stock</option></select></label></div>
       <div class="mfg-scroll"><div id="print-parts"></div><div class="mfg-bomend" data-mfg="end" hidden></div></div>
       <aside class="mfg-printside" id="mfg-printside" aria-label="Print or buy the selected components"></aside><!-- (14 Dec: its Print and Buy, filled by workshop.js; here from the start, the table is laid out once at its width) -->

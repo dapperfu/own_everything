@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import cad_history as cad
+import joint_model
 import projects
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'page'))
@@ -67,16 +68,20 @@ def document(raw):
     if not parts:return None
     kin = data['kin']
     names = kin['bodies']
-    frames = len(kin['fold'])
+    framed = 'fold' in kin or 'joints' not in kin          # (18 Dec: an export may carry joints beside its frames, or joints only)
+    frames = len(kin['fold']) if framed else 1
     if (not isinstance(names, list) or not names or not all(isinstance(n,str) for n in names)
             or len(set(names)) != len(names) or set(bodies.values()) - set(names)
-            or not frames or len(kin['tilt']) != frames):
+            or not frames or (framed and len(kin['tilt']) != frames)):
         raise ValueError('The export motion does not match the saved meshes.')
-    stride = 48 * len(names)
-    sequence = base64.b64decode(kin['seq'], validate=True)
-    steer = base64.b64decode(kin['steer'], validate=True)
-    if len(sequence) != stride * frames or not steer or len(steer) % stride:
-        raise ValueError('A saved motion sequence is incomplete.')
+    if framed:
+        stride = 48 * len(names)
+        sequence = base64.b64decode(kin['seq'], validate=True)
+        steer = base64.b64decode(kin['steer'], validate=True)
+        if len(sequence) != stride * frames or not steer or len(steer) % stride:
+            raise ValueError('A saved motion sequence is incomplete.')
+    if 'joints' in kin:
+        joint_model.validate_model(kin)
     project=data.get('project') or {}
     up_axis=project.get('upAxis','Y')
     if up_axis not in ('Y','Z'):

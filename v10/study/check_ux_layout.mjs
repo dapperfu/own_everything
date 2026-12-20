@@ -77,16 +77,17 @@ const railLine = () => js(`(()=>{const l=document.querySelector('.tl-label'),m=l
 
 const tests = [
   // ---- L1: the header ----
-  ['L1 the header: the project title in the middle, the brief\'s one line beside it, no arrow and no link to a brief page', async () => {
+  ['L1 the header: the project title in the middle, Brief and its icon beside it, no arrow and no link to a brief page', async () => {
     await page.goto(url(TRAY));
-    const d = await fetchJSON('/p/' + TRAY + '/detail'), note = d.entries.filter(e => e.kind === 'note').at(-1);
+    const d = await fetchJSON('/p/' + TRAY + '/detail');
     const h = await js(`(()=>{const h=document.querySelector('header h1'),r=h.getBoundingClientRect(),c=document.getElementById('ptitle').getBoundingClientRect(),b=document.getElementById('brief-open');
       return {text:h.textContent,links:h.querySelectorAll('a').length,arrow:/▾/.test(document.querySelector('header').textContent),mid:(c.left+c.right)/2,w:innerWidth,
         line:document.getElementById('brief-line').textContent,shown:!b.hidden&&b.getBoundingClientRect().width>0,briefLinks:[...document.querySelectorAll('a[href]')].filter(a=>/\\/brief(\\b|$)/.test(new URL(a.href).pathname)).length};})()`);
     assert.equal(h.text, d.name, 'the title is the project name');
     assert.equal(h.links, 0, 'the title links nowhere'); assert.equal(h.arrow, false, 'no ▾ arrow');
     assert.ok(Math.abs(h.mid - h.w / 2) < 40, 'the title block is centred: ' + h.mid + ' of ' + h.w);
-    assert.ok(h.shown && note.content.startsWith(h.line.replace(/…$/, '')), 'the brief line is the first sentence of the description: ' + h.line);
+    // (20 Dec) the header says Brief and its icon, nothing more: the brief itself is one click away
+    assert.ok(h.shown && h.line === 'Brief', 'Brief beside the title: ' + h.line);
     assert.equal(h.briefLinks, 0, 'no link to a /brief page anywhere');
   }],
   ['L1 a click on the brief line opens the brief as a pop-up on this page; Esc closes it and the focus comes back', async () => {
@@ -98,14 +99,14 @@ const tests = [
     await closeBrief();
     assert.equal(await js('document.activeElement?.id'), 'brief-open', 'the focus is back on the brief line');
   }],
-  ['L1 a brief spoken into a video is a brief: the header shows it (never "Add the brief"), the pop-up shows it with Add note (never the empty form)', async () => {
+  ['L1 a brief spoken into a video is a brief: the header says Brief (not the empty style), the pop-up shows it with Add note (never the empty form)', async () => {
     await at(TRAY);          // (the requests below go from a dashboard page)
     const id = await newProject('Layout check · video brief ' + Date.now());
     await uploadVideo(id, 'spoken-brief.mp4');
     await page.goto(url(id), plain + ` && document.getElementById('brief-line')?.dataset.ready`);
     const h = await js(`({line:document.getElementById('brief-line').textContent,empty:document.getElementById('brief-open').classList.contains('empty')})`);
     assert.equal(h.empty, false, 'not the empty, dashed style: ' + JSON.stringify(h));
-    assert.notEqual(h.line, 'Add the brief'); assert.match(h.line, /1 video/, 'the line says what the brief is');
+    assert.equal(h.line, 'Brief', 'Brief, as for every project');
     await press('#brief-open', 'the brief line');
     await page.until(`document.getElementById('project-brief-drawer')?.open && document.querySelector('.bp-body .bp-desc')`, 'the pop-up', 20000);
     const s = await js(`({heading:document.querySelector('.bp-desc h3').textContent,form:!!document.querySelector('.bp-desc .bp-note'),add:!!document.querySelector('.bp-desc .bp-addnote:not([hidden])'),
@@ -113,14 +114,14 @@ const tests = [
     assert.equal(s.heading, 'Description', 'not "What are you building?"'); assert.equal(s.form, false, 'no empty description form');
     assert.ok(s.add, 'Add note'); assert.equal(s.tiles, 1, 'the video'); assert.match(s.says, /the brief is in the video/i);
     await closeBrief();
-    // a recorded brief with the owner's message in the chat and the AI working brief (no typed description): the line is the owner's first message
+    // a recorded brief with the owner's message in the chat and the AI working brief (no typed description): Brief, and the pop-up the owner's words
     const rec = await js(`fetch('/p/${SPOKEN}/brief/record').then(r=>r.ok?r.json():null)`);
     if (!rec || !rec.sources?.length) { console.log('  (no spoken-brief fixture ' + SPOKEN + ' in this data)'); return; }
     const d = await fetchJSON('/p/' + SPOKEN + '/detail'), said = rec.sources.find(s => s.kind === 'prompt' && s.text.trim());
     assert.ok(!d.entries.some(e => e.kind === 'note') && said, 'the fixture: no typed description, a message');
     await page.goto(url(SPOKEN), plain + ` && document.getElementById('brief-line')?.dataset.ready`);
     const line = await js(`document.getElementById('brief-line').textContent`);
-    assert.ok(line.length > 10 && said.text.startsWith(line.replace(/…$/, '')), 'the first message\'s first sentence: ' + line);
+    assert.equal(line, 'Brief', 'Brief: ' + line);
     await openBrief();
     assert.ok((await js(`document.querySelector('.bp-desc .bp-text').textContent`)).startsWith(said.text.slice(0, 40)), 'the pop-up shows the owner\'s words');
     await closeBrief();
@@ -544,7 +545,7 @@ const tests = [
     await page.until(`document.getElementById('project-brief-drawer')?.open`, 'the board\'s brief pop-up', 30000);
     assert.ok(/Folding Board/i.test(await js(`document.querySelector('header h1').textContent`)), 'the board title');
     await closeBrief();
-    assert.ok((await js(`document.getElementById('brief-line').textContent`)).length > 10, 'the board\'s brief line');
+    assert.equal(await js(`document.getElementById('brief-line').textContent`), 'Brief', 'the board\'s header: Brief');
     await railOn(); await track('revisions');
     await page.until(`document.querySelectorAll('.tl-marks button').length>1 && /^r\\d+ · .+ · .+ · /.test(document.querySelector('.tl-marks button').title)`, 'the board\'s revisions with who and when', 30000);
   }],

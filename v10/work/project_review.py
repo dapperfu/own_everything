@@ -32,8 +32,14 @@ def records(db, pid, mid, gate=None):
             jobs.append(dict(ref=j['id'], title=j.get('title'), kind=j.get('kind'), state=j.get('state'), result=j.get('result'), revision=j.get('revision'),
                              check={k: v for k, v in (j.get('geometryCheck') or {}).items() if k in ('kind', 'title', 'value', 'unit', 'status', 'expression', 'inputs', 'revision', 'distanceMm', 'minimumMm')} or None))
     listing = D.listing(db, pid, mid)
-    import project_rules
-    return dict(revision=rid, components=[dict(id=k, name=p['name'], role=project_rules.role(p), process=(p.get('manufacturing') or {}).get('process'),
+    import project_requirements, project_rules
+    # (a claimed margin is read against the computed one: each requirement in numbers with its proofs, results and freshness, judged on
+    # this turn's brief as the agent and the definition of done read it)
+    try:
+        measured = dict(requirementTable=project_requirements.report(db, pid, mid)) if project_requirements.records(db, pid) else {}
+    except Exception as exc:          # (the review reads on without it, and says so)
+        measured = dict(requirementTable=dict(error='could not be read (%s: %s)' % (type(exc).__name__, str(exc)[:160])))
+    return dict(measured, revision=rid, components=[dict(id=k, name=p['name'], role=project_rules.role(p), process=(p.get('manufacturing') or {}).get('process'),
                                                material=(p.get('manufacturing') or {}).get('material'), purchase=(p.get('manufacturing') or {}).get('purchase'),
                                                instanceOf=p.get('instanceOf')) for k, p in doc['parts'].items()][:120],
                 allowedProcesses=project_rules.allowed(db, pid, mid), staircases=project_rules.staircases(doc),

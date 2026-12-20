@@ -3,10 +3,9 @@
    under its card: workshop.css) above the chosen method's overview (what it costs, when its suppliers deliver, what is still needed); in the centre the 3D view above the COMPONENTS
    dock (the electronics dock's edge and title row: wiring.css .ew-sash, .ew-dh), the bill of materials' table in it (mfg-table.js). On a phone the
    three stack in the panel: the methods, the overview, the components.
-   (12 Dec: the BOM view merged into Manufacturing, as a table) the table: a row per component, a header row per group with
-   its subtotal, the unit's total in its foot. A method's components: the same table, with the row's tool. Always a table under its header row: 600 px
-   and more, the six columns; narrower, the unit price folds under the total ("4 × €0.03"); under 470 px each row's status goes under its name; under
-   380 px each row a small card. ---------------- */
+   (12 Dec: the BOM view merged into Manufacturing, as a table; 20 Dec: one calm line per component) the table: a line per component, its details
+   when its row is open; a header row per group with its subtotal only when a grouping is chosen. A method's components: the same table, with the
+   row's tool. The same line from a desk to a phone. ---------------- */
 /* the left panel: the methods on top (they scroll when there are many), the overview at the bottom */
 #ws-manufacturing:not([hidden]){display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden;overflow-wrap:anywhere}
 #ws-manufacturing .mfg-methods{flex:1 1 auto;min-height:96px;overflow:auto;overscroll-behavior:contain;padding:10px 12px 10px}
@@ -70,19 +69,32 @@ body.in-manufacturing .view:has(>#mfg-dock) #triad{bottom:calc(var(--mfg-h,25%) 
   #ws-manufacturing #mfg-dock .ew-sash{display:none}
   #ws-manufacturing #mfg-dock .ew-dh{cursor:auto;user-select:auto;touch-action:pan-y}
   #ws-manufacturing #mfg-dock .mfg-scroll{overflow:visible;padding:0 12px 14px}
+  /* (20 Dec) the list the whole width; Print and Buy for what is selected under it, kept in view at the bottom while it shows (nothing selected:
+     nothing there) */
+  body.in-manufacturing #ws-manufacturing #mfg-dock.mfg-has-print:not(.mm-on):not(.folded){grid-template-columns:minmax(0,1fr)}
+  #ws-manufacturing #mfg-dock.mfg-has-print:not(.mm-on):not(.folded)>.mfg-printside{grid-column:1;grid-row:4;position:sticky;bottom:0;z-index:4;flex-direction:row;flex-wrap:wrap;
+    align-items:center;border-left:0;border-top:1px solid var(--line);background:var(--bg)}
+  #ws-manufacturing #mfg-dock .mfg-printside:not(:has(>:not([hidden]))){display:none}
+  #ws-manufacturing #mfg-dock .mfg-printside .mm-step{width:auto;flex:1 1 120px}
 }
-/* the table: six columns */
+/* (20 Dec: one calm list) the table: a line per component: its box and name, how many, how it is had (an icon), its price where it has one, its
+   status (a dot), a method's tool. The headings for screen readers only (the header row keeps the box that selects them all); who makes or sells
+   it, the price's basis, its files: under its name when its row is open (mfg-table.js). No blocks unless a grouping is chosen: then a header row per
+   group with its subtotal, the total in the foot. The same line from a desk to a phone. */
+#mfg-dock .mfg-vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 #mfg-dock .mfg-bom{container-type:inline-size;min-width:0}
-#mfg-dock .mfg-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;line-height:1.35;color:var(--ink)}
-#mfg-dock .mfg-table :is(th,td){padding:5px 6px;vertical-align:top;text-align:left;font-weight:300;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-#mfg-dock .mfg-table thead th{position:sticky;top:0;z-index:2;padding:8px 6px 6px;background:var(--bg);color:var(--muted);font:500 9.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink);overflow-wrap:normal}
-#mfg-dock .mfg-table thead th:nth-child(2){width:40px}
-#mfg-dock .mfg-table thead th:nth-child(3){width:22%}
-#mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(3){width:20%}          /* (a method's rows: its name is the title's) */
-#mfg-dock .mfg-table thead th:nth-child(4){width:72px}
-#mfg-dock .mfg-table thead th:nth-child(5){width:84px}
-#mfg-dock .mfg-table thead th.pg-head{width:90px;padding-left:4px}
+#mfg-dock .mfg-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.35;color:var(--ink)}
+#mfg-dock .mfg-table :is(th,td){padding:7px 6px;vertical-align:top;text-align:left;font-weight:300;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,var(--bg));overflow-wrap:anywhere}
+#mfg-dock .mfg-table thead th{position:sticky;top:0;z-index:2;height:28px;padding:0 6px;vertical-align:middle;background:var(--bg);border-bottom:1px solid var(--line);overflow-wrap:normal}
+#mfg-dock .mfg-table thead th:nth-child(2){width:46px}
+#mfg-dock .mfg-table thead th:nth-child(3){width:34px}
+#mfg-dock .mfg-table thead th:nth-child(4){width:0;padding:0}
+#mfg-dock .mfg-table thead th:nth-child(5){width:86px}
+#mfg-dock .mfg-table thead th.pg-head{width:34px;padding:0}
 #mfg-dock .mfg-table thead th.mfg-toolcol{width:40px}
+#mfg-dock .mfg-table .mfg-unit{padding-left:0;padding-right:0;overflow:hidden;visibility:hidden}          /* (the unit price: in the open row) */
+#mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(3){width:0;padding:0}          /* (a method's rows: the method is the title's) */
+#mfg-dock .mfg-table:has(th.mfg-toolcol) td.mfg-src{padding:0;overflow:hidden;visibility:hidden}
 #mfg-dock .mfg-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
 #mfg-dock .mfg-table tbody tr.mfg-row{cursor:pointer}
 #mfg-dock .mfg-table tbody tr.mfg-row>*{background:var(--bg)}
@@ -93,30 +105,44 @@ body.in-manufacturing .view:has(>#mfg-dock) #triad{bottom:calc(var(--mfg-h,25%) 
 #mfg-dock .mfg-table tbody tr.mfg-row[hidden],#mfg-dock .mfg-table tbody tr.mfg-row.pg-out{display:none}
 #mfg-dock .mfg-pick{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 #mfg-dock .mfg-pick:focus-visible{outline:2px solid var(--sel-edge);outline-offset:1px}
-#mfg-dock .mfg-table :is(.mfg-pick,.mfg-plain) .mfg-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}          /* (300 as the body; a chosen row 500: the shared row look) */
-#mfg-dock .mfg-table tr.is-lit .mfg-name::before{content:'';display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:#ed621e;vertical-align:middle}
-#mfg-dock .mfg-table .mfg-meta{display:block;color:var(--muted);font-size:10px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mfg-dock .mfg-table .mfg-maker a{color:var(--link);text-decoration:none}          /* (a bought part's number: its maker's page) */
-#mfg-dock .mfg-table .mfg-maker a:hover{text-decoration:underline}
-#mfg-dock .mfg-files{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
-#mfg-dock .mfg-src .mfg-how{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mfg-dock .mfg-src small{display:flex;min-width:0;color:var(--muted);font-size:10px;white-space:nowrap}
-#mfg-dock .mfg-src small>*{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#mfg-dock .mfg-src small>.mfg-region{flex:none;white-space:pre}          /* (the supplier shortened, never past its cell; its country always shown) */
-#mfg-dock .mfg-src a{color:var(--link);text-decoration:none}
-#mfg-dock .mfg-src a:hover{text-decoration:underline}
-#mfg-dock .mfg-table:has(th.mfg-toolcol) .mfg-src:has(small) .mfg-how{display:none}          /* (a method's rows: the method is the title's; its supplier and country are what the row adds) */
-#mfg-dock .mfg-table:has(th.mfg-toolcol) .mfg-src small{color:var(--ink);font-size:11px}
-#mfg-dock .mfg-table:has(th.mfg-toolcol) .mfg-src small>.mfg-region{color:var(--muted)}
-#mfg-dock .mfg-total .mfg-x{display:block;color:var(--muted);font-size:9.5px}
-#mfg-dock .mfg-total .mfg-x:not(.mfg-from){display:none}          /* (the unit price has its column; folded under the total where it has none) */
-#mfg-dock .mfg-total .mfg-from{font-style:italic}          /* (another supplier's quote than the one in Source: an estimate) */
-#mfg-dock .mfg-word{color:var(--muted);font-size:10px}
-#mfg-dock .mfg-table td.pg-cell{padding-left:4px;padding-right:0;white-space:nowrap;overflow-wrap:normal}
-#mfg-dock .mfg-table td.pg-cell .pg-status{flex-wrap:wrap}
+#mfg-dock .mfg-table :is(.mfg-pick,.mfg-plain) .mfg-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}          /* (one line; 300 as the body; a chosen row 500: the shared row look) */
+#mfg-dock .mfg-table tr.is-open :is(.mfg-pick,.mfg-plain) .mfg-name{white-space:normal}
+#mfg-dock .mfg-table .mfg-pick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}          /* (a name written as the button's text alone: one line too) */
+#mfg-dock .mfg-table tr.is-open .mfg-pick{white-space:normal}
+#mfg-dock .mfg-table tr.is-lit .mfg-name::before{content:'';display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:#ed621e;vertical-align:middle}
+/* how many: × and the number; how it is had: its icon; its price where it has one (an estimate: ≈) */
+#mfg-dock .mfg-table td.mfg-qty{color:var(--muted)}
+#mfg-dock .mfg-table td.mfg-qty:not(:empty)::before{content:'×'}
+#mfg-dock .mfg-table td.mfg-src{padding:6px 4px;text-align:center}
+#mfg-dock .mfg-src .mfg-how{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;color:var(--muted)}
+#mfg-dock .mfg-src .mfg-how svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#mfg-dock .mfg-table tbody tr.mfg-row:is(:hover,.is-open) .mfg-how{color:var(--ink)}
+#mfg-dock .mfg-table .mfg-total.mfg-est::before{content:'≈ ';color:var(--muted)}
+/* its status: the chip's dot alone (its words on hover and for screen readers: component-progress.js); Received: its tick */
+#mfg-dock .mfg-table td.pg-cell{position:relative;padding:4px 4px 0;white-space:nowrap;overflow-wrap:normal;text-align:center}
+#mfg-dock .mfg-table td.pg-cell .pg-status{flex-wrap:nowrap;justify-content:center;gap:2px}
+#print-parts .mfg-table .pg-status .pg-chip{width:24px;min-height:24px;padding:0;gap:0;justify-content:center;font-size:0;border-color:transparent;background:transparent}
+#print-parts .mfg-table .pg-status .pg-chip:hover,#print-parts .mfg-table .pg-status .pg-chip[aria-expanded=true]{border-color:var(--line)}
+#print-parts .mfg-table .pg-status .pg-chip[data-status]::before{width:8px;height:8px;border-radius:50%;background:var(--pg);box-shadow:none}          /* (a dot, filled: a hollow square read as a second checkbox) */
+#print-parts .mfg-table .pg-status .pg-received{min-height:24px;padding:0 5px;gap:0;font-size:0}
+#print-parts .mfg-table .pg-status .pg-received svg{width:12px;height:12px}
+#print-parts .mfg-table .pg-status .pg-error{position:absolute;right:0;top:100%;z-index:3;padding:2px 6px;border:1px solid var(--bad);border-radius:2px;background:var(--bg);font-size:10px;white-space:nowrap}
 #mfg-dock .mfg-table td.mfg-tools{padding:3px 4px;text-align:right}
-/* a group: its name, its rows (and those to price), its subtotal in the Total column; the foot: the unit's total */
-#mfg-dock .mfg-table tbody[hidden]{display:none}
+/* an open row: under its name, its spec or maker, who makes or sells it and from where, what it costs and why, its files */
+#mfg-dock .mfg-more{display:none}
+#mfg-dock tr.is-open .mfg-more{display:flex;flex-direction:column;gap:2px;margin:3px 0 1px}
+#mfg-dock .mfg-more>*{display:block;min-height:0;margin:0;padding:0;color:var(--muted);font-size:10.5px;font-weight:300;line-height:1.45;white-space:normal}
+#mfg-dock .mfg-more>.mfg-maker{display:block;min-height:0;padding:0}          /* (on a phone the dock is in the panel: not a maker's row there) */
+#mfg-dock .mfg-more>:empty{display:none}
+#mfg-dock .mfg-more a{color:var(--link);text-decoration:none}
+#mfg-dock .mfg-more a:hover{text-decoration:underline}
+#mfg-dock .mfg-more .mfg-from{font-style:italic}          /* (another supplier's quote than the one who makes it: an estimate) */
+#mfg-dock .mfg-more .mfg-files{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+#mfg-dock .mfg-table .mfg-pick .mfg-meta{display:block;color:var(--muted);font-size:10.5px;font-weight:300;white-space:normal}          /* (a method's row: its details, open) */
+#mfg-dock .mfg-table tr.mfg-row:not(.is-open) .mfg-pick .mfg-meta{display:none}
+/* a group (when one is chosen): its name, its rows (and those to price), its subtotal in the Total column; the foot: the unit's total, or the rows
+   shown */
+#mfg-dock .mfg-table :is(tbody,tfoot)[hidden]{display:none}
 #mfg-dock .mfg-table .mfg-grouprow>*{padding:14px 6px 5px;border-bottom:1px solid var(--ink);background:var(--bg)}
 #mfg-dock .mfg-table .mfg-grouprow .mfg-gname{font:800 11px/1.2 Gabarito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 #mfg-dock .mfg-table .mfg-gcount{margin-left:8px;color:var(--muted);font-size:10px;letter-spacing:0;text-transform:none}
@@ -129,70 +155,43 @@ body.in-manufacturing .view:has(>#mfg-dock) #triad{bottom:calc(var(--mfg-h,25%) 
 /* below the All components table: the automatic status items folded under one Status line, with the resolved records (a project: its wires to cut) */
 #mfg-dock .mfg-bomend{margin-top:14px}
 #mfg-dock .mfg-bomend[hidden]{display:none}
-/* under 600 px: the unit price under the total, its column kept at no width (never removed: the group and foot rows span the columns before it) */
-@container (max-width:599px){
-  #mfg-dock .mfg-table thead th.mfg-unit{width:0}
-  #mfg-dock .mfg-table .mfg-unit{padding-left:0;padding-right:0;overflow:hidden;visibility:hidden}
-  #mfg-dock .mfg-table thead th:nth-child(2){width:36px}
-  #mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(3){width:18%}
-  #mfg-dock .mfg-table thead th:nth-child(5){width:80px}
-  #mfg-dock .mfg-table thead th.pg-head{width:86px}
-  #mfg-dock .mfg-table thead th.mfg-toolcol{width:34px}
-  #mfg-dock .mfg-total .mfg-x:not(.mfg-from){display:block}
+/* narrower: the same line, its columns closer */
+@container (max-width:479px){
+  #mfg-dock .mfg-table :is(th,td){padding-left:4px;padding-right:4px}
+  #mfg-dock .mfg-table thead th:nth-child(2){width:38px}
+  #mfg-dock .mfg-table thead th:nth-child(3){width:28px}
+  #mfg-dock .mfg-table thead th:nth-child(4){width:0;padding:0}
+  #mfg-dock .mfg-table thead th:nth-child(5){width:74px}
+  #mfg-dock .mfg-table thead th.pg-head{width:30px;padding:0}
+  #mfg-dock .mfg-table thead th.mfg-toolcol{width:36px}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(3){width:0;padding:0}
 }
-/* under 470 px: the same header row and columns on a grid; each row's status under its name */
-@container (max-width:469px){
-  #mfg-dock .mfg-table,#mfg-dock .mfg-table :is(thead,tbody,tfoot){display:block}
-  #mfg-dock .mfg-table tr{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,26%) 82px}
-  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr{grid-template-columns:minmax(0,1fr) 34px minmax(0,22%) 82px 36px}
-  #mfg-dock .mfg-table thead{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ink)}
-  #mfg-dock .mfg-table thead th:nth-child(n),#mfg-dock .mfg-table:has(th.mfg-toolcol) thead th:nth-child(n){position:static;width:auto;border-bottom:0}          /* (the grid's columns size them; the head row sticks as one) */
-  #mfg-dock .mfg-table thead tr{grid-template-areas:"name qty src total"}
-  #mfg-dock .mfg-table:has(th.mfg-toolcol) thead tr{grid-template-areas:"name qty src total tools"}
-  #mfg-dock .mfg-table thead th:nth-child(1){grid-area:name}
-  #mfg-dock .mfg-table thead th:nth-child(2){grid-area:qty}
-  #mfg-dock .mfg-table thead th:nth-child(3){grid-area:src}
-  #mfg-dock .mfg-table thead th:nth-child(5){grid-area:total}
-  #mfg-dock .mfg-table thead th.mfg-toolcol{grid-area:tools}
-  #mfg-dock .mfg-table :is(thead th.mfg-unit,thead th.pg-head,tr.mfg-row>.mfg-unit){display:none}          /* (the status: under each name) */
-  #mfg-dock .mfg-table tr.mfg-row{grid-template-areas:"name qty src total" "st qty src total";border-bottom:1px solid var(--line)}
-  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr.mfg-row{grid-template-areas:"name qty src total tools" "st qty src total tools"}
-  #mfg-dock .mfg-table tr.mfg-row>*{border-bottom:0}
-  #mfg-dock .mfg-table tr.mfg-row>th{grid-area:name}
-  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty{grid-area:qty}
-  #mfg-dock .mfg-table tr.mfg-row>.mfg-src{grid-area:src}
-  #mfg-dock .mfg-table tr.mfg-row>.mfg-total{grid-area:total}
-  #mfg-dock .mfg-table tr.mfg-row>.mfg-tools{grid-area:tools}
-  #mfg-dock .mfg-table tr.mfg-row>.pg-cell{grid-area:st;padding:0 6px 6px}
-  #mfg-dock .mfg-table tr.mfg-row:has(.pg-cell .pg-status)>th{padding-bottom:4px}
-  #mfg-dock .mfg-table tbody tr.mfg-row:is([hidden],.pg-out){display:none}
-  #mfg-dock .mfg-table tbody tr.mfg-row:has(button.menu-target)>*{box-shadow:none}
-  #mfg-dock .mfg-table tbody tr.mfg-row:has(button.menu-target){outline:1px solid var(--sel-edge);outline-offset:-1px}
-  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr){grid-template-areas:"g g g sub"}
-  #mfg-dock .mfg-table:has(th.mfg-toolcol) :is(.mfg-grouprow,tfoot>tr){grid-template-areas:"g g g sub ."}
-  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>th{grid-area:g}
-  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>.mfg-sub{grid-area:sub}
-  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>td:not(.mfg-sub){display:none}
-  #mfg-dock .mfg-table .mfg-grouprow>*{border-bottom:0}
-  #mfg-dock .mfg-table .mfg-grouprow{border-bottom:1px solid var(--ink)}
-  #mfg-dock .mfg-table tfoot>tr>*{border-top:0}
-  #mfg-dock .mfg-table tfoot>tr{border-top:2px solid var(--ink)}
-}
-/* a phone (under 380 px): each row a small card: its name and status, then its quantity, source and total */
+/* a phone, a narrow panel (under 380 px): its name on the first line, whole; how many, how it is had and its price under it; its status at the
+   right of its name */
 @container (max-width:379px){
-  #mfg-dock .mfg-table thead{display:none}
-  #mfg-dock .mfg-table tr.mfg-row{grid-template-columns:30px minmax(0,1fr) auto auto;grid-template-areas:"name name st tools" "qty src total total";gap:2px 8px;padding:7px 0}
-  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr.mfg-row{grid-template-columns:30px minmax(0,1fr) auto auto;grid-template-areas:"name name st tools" "qty src total total"}
-  #mfg-dock .mfg-table tr.mfg-row>*{padding:0;border:0;min-width:0}
-  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty{text-align:left;color:var(--muted)}
-  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty::before{content:'×'}
-  #mfg-dock .mfg-table tr.mfg-row>.pg-cell{text-align:right;padding:0}
+  #mfg-dock .mfg-table,#mfg-dock .mfg-table :is(thead,tbody,tfoot){display:block}
+  #mfg-dock .mfg-table thead tr{display:flex}
+  #mfg-dock .mfg-table thead th{display:none}
+  #mfg-dock .mfg-table thead th:first-child{display:flex;align-items:center;flex:1 1 auto;width:auto}
+  #mfg-dock .mfg-table tr.mfg-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto 30px;grid-template-areas:"name name name name st" ". qty src total .";
+    border-bottom:1px solid color-mix(in srgb,var(--line) 65%,var(--bg))}
+  #mfg-dock .mfg-table:has(th.mfg-toolcol) tr.mfg-row{grid-template-columns:minmax(0,1fr) auto auto 30px 36px;grid-template-areas:"name name name st tools" ". qty total . tools"}
+  #mfg-dock .mfg-table tr.mfg-row>*{border-bottom:0;padding-top:4px;padding-bottom:4px}
+  #mfg-dock .mfg-table tr.mfg-row>th{grid-area:name;padding-bottom:0}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-qty{grid-area:qty;padding-top:0}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-src{grid-area:src;padding-top:0}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-unit,#mfg-dock .mfg-table:has(th.mfg-toolcol) tr.mfg-row>.mfg-src{display:none}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-total{grid-area:total;min-width:64px;padding-top:0}
+  #mfg-dock .mfg-table tr.mfg-row>.pg-cell{grid-area:st}
+  #mfg-dock .mfg-table tr.mfg-row>.mfg-tools{grid-area:tools}
+  #mfg-dock .mfg-table tbody tr.mfg-row:is([hidden],.pg-out){display:none}
   #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr){display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>:empty{display:none}
+  #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>td:not(.mfg-sub){display:none}
   #mfg-dock .mfg-table :is(.mfg-grouprow,tfoot>tr)>th{flex:1 1 auto;min-width:0}
 }
-/* (14 Dec: checkboxes to select several components) a row's box, the header's for all of them */
+/* (14 Dec: checkboxes to select several components) a row's box, the header's for all of them, on the name's first line */
 #print-parts .mfg-check{width:14px;height:14px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--ink);cursor:pointer}
-#print-parts th .mfg-check-all{margin-right:8px}
-#print-parts tbody th[scope=row]:has(>.mfg-check){position:relative;padding-left:24px}
-#print-parts tbody th[scope=row]>.mfg-check{position:absolute;left:3px;top:50%;margin:-7px 0 0}
+#print-parts th .mfg-check-all{margin:0 8px 0 0}
+#print-parts thead th:first-child{padding-left:3px}
+#print-parts tbody th[scope=row]{position:relative;padding-left:24px}          /* (a line with no part of its own, no box: its name in line with the others) */
+#print-parts tbody th[scope=row]>.mfg-check{position:absolute;left:3px;top:8px;margin:0}

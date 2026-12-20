@@ -210,31 +210,58 @@ def remaining(t, estimate=None):
 
 def gcode_facts(path):
     """(15 Dec) what a sliced file says: the print's time (s) and its filament (m), from the header finish_gcode wrote (Cura's ;TIME: and
-    ;Filament used:, the figures the printer's own screen shows); {} for a file without them"""
+    ;Filament used:, the figures the printer's own screen shows); (19 Dec) its layers (CuraEngine's ;LAYER_COUNT:, after the start G-code);
+    {} for a file without them"""
     try:
         with open(path, "rb") as f:
-            head = f.read(16384)
+            head = f.read(65536)
     except OSError:
         return {}
     out = {}
-    for line in head.splitlines()[:150]:
+    lines = head.splitlines()
+    for line in lines[:150]:
         key, _, value = line.partition(b":")
         if key == b";TIME" and "time" not in out:
             out["time"] = _count(value.strip().decode("ascii", "replace"))
         elif key == b";Filament used" and "filament" not in out:          # (one figure per extruder: "1.2m, 0m")
             metres = [_seconds(x.strip().rstrip(b"m").decode("ascii", "replace")) for x in value.split(b",")]
             out["filament"] = round(sum(m for m in metres if m), 3) if any(metres) else None
+    count = next((line[len(b";LAYER_COUNT:"):].strip() for line in lines if line.startswith(b";LAYER_COUNT:")), b"")
+    if count.isdigit():
+        out["layers"] = int(count)
     return {k: v for k, v in out.items() if v}
 
 
 DENSITY = {"PLA": 1.24, "PETG": 1.27, "PET": 1.27, "ABS": 1.04, "ASA": 1.07, "TPU": 1.21, "PA": 1.14, "NYLON": 1.14, "PC": 1.2, "PVA": 1.23, "HIPS": 1.04}
 
 
-def grams(metres, material="", diameter=1.75):
-    """(15 Dec) a filament length's weight in g: its cross-section times its material's density (PLA's when the material is not known)"""
-    name = re.sub(r"[^A-Z]", "", str(material or "").upper())
-    density = next((d for k, d in sorted(DENSITY.items(), key=lambda kv: -len(kv[0])) if name.startswith(k)), DENSITY["PLA"])
+def grams(metres, material="", diameter=1.75, density=None):
+    """(15 Dec) a filament length's weight in g: its cross-section (the printer's filament diameter) times the material's own density when its
+    record has one, else a density by its name (PLA's when the material is not known)"""
+    if not (type(density) in (int, float) and math.isfinite(density) and density > 0):
+        name = re.sub(r"[^A-Z]", "", str(material or "").upper())
+        density = next((d for k, d in sorted(DENSITY.items(), key=lambda kv: -len(kv[0])) if name.startswith(k)), DENSITY["PLA"])
+    if not (type(diameter) in (int, float) and math.isfinite(diameter) and diameter > 0):
+        diameter = 1.75
     return round(metres * 1000 * math.pi * (diameter / 2) ** 2 / 1000 * density, 1)
+
+
+def limits(machine):
+    """a printer's heater limits in °C, {'nozzle': .., 'bed': ..}, each None when unknown: its maker's published maximum for its model
+    (manufacturing/printers.json), else what its Klipper reports less 10 (Klipper's max_temp is where it shuts the heater down, not a printing
+    temperature)"""
+    found = (machine or {}).get("found") or {}
+    ser = series((machine or {}).get("series", "")) or {}
+    spec = next((m for m in ser.get("models", []) if m["name"] == ((machine or {}).get("model") or found.get("model"))), {})
+    out = {}
+    for heater, key in (("nozzle", "maxNozzleC"), ("bed", "maxBedC")):
+        if type(spec.get(key)) in (int, float):
+            out[heater] = float(spec[key])
+        elif type(found.get(key)) in (int, float) and math.isfinite(found[key]):
+            out[heater] = float(found[key]) - 10
+        else:
+            out[heater] = None
+    return out
 
 
 def send(machine, name, data):
@@ -278,7 +305,9 @@ def control(machine, action):
 # ---- (12 Dec) print-ready G-code: what the sliced file does, measured in one pass (measure), its header filled after slicing as Cura's front end
 # fills it (finish_gcode), and what the workshop refuses to send (validate_gcode), each with a plain reason. 'expect' is what the slice asked for,
 # kept with the job: {layer: the layer height in mm, startMacro: the printer's start macro ('START_PRINT'), startTemps: its start G-code passes
-# the temperatures to the printer}.
+# the temperatures to the printer}; a slice from a profile the workshop made adds what the slicer stored (workshop.ensure_profile's read-back):
+# {profile, material: {type, name, density, diameter}, temps: {nozzle0, nozzle, bed0, bed, coolMin}, startLines: [{template, keys, values}],
+# maxFlow}.
 TEMP_CMD = re.compile(rb"^M(104|109|140|190)$")
 PREPEND = re.compile(rb"^M(104|105|109|140|190)\b")
 MACRO_WORD = re.compile(rb"^[A-Z][A-Z0-9_]{2,}$")
@@ -290,16 +319,21 @@ _SENTINEL = 2.0e6                                                     # (CuraEng
 def measure(data, machine=None):
     """One pass over the G-code: the height of each layer, the extruded box, the filament (mm), the print time (s), the start macro and what
     heats before it, and the first move off the machine's volume (machine: its volume and origin). Inside the layers every move is checked, and
-    every extrusion anywhere; the printer's own start code may travel off the bed (a purge position), as its maker wrote it."""
+    every extrusion anywhere; the printer's own start code may travel off the bed (a purge position), as its maker wrote it.
+    Also: every heater command's value with the layer it is in (temps: (layer, 'M104', °C, line); layer -1 is the start section, 0 the first
+    layer CuraEngine prints, a raft's base included, whatever number it gives it), the start section's lines (start: (line, code)), the lines
+    whose code still has a brace (braces: (line, code), the first 50), and the fastest filament feed of an extrusion move of 1 mm or more
+    after the start section (peak: (mm of filament per s, line), F carried from move to move as the firmware does)."""
     if b"\0" in data:
         raise ValueError("The slicer returned a damaged file (binary data in the G-code). Slice again.")
     out = dict(layers=[], box=None, filament=0.0, time=None, macro=None, macroLine=b"", heatBefore=[], outside=None, extruded=False,
-               header={}, generated=None, arcs=False)
+               header={}, generated=None, arcs=False, temps=[], start=[], braces=[], peak=None)
     limits = machine["volume"] if machine else None
     low = [-v / 2 if i < 2 and machine["origin"] == "center" else 0 for i, v in enumerate(limits)] if machine else None
     position = [None, None, None]
     absolute, relative_e, e = True, False, 0.0
     active, layer_z = False, None
+    ordinal, feed = -1, None
     box = [[math.inf] * 3, [-math.inf] * 3]
     for n, raw in enumerate(data.splitlines()):
         if raw.startswith(b";"):
@@ -307,6 +341,7 @@ def measure(data, machine=None):
                 if layer_z is not None:
                     out["layers"].append(layer_z)
                 layer_z, active = None, True
+                ordinal += 1
             elif raw.startswith(b";TIME_ELAPSED:"):
                 try:
                     out["time"] = float(raw.split(b":", 1)[1])
@@ -318,10 +353,19 @@ def measure(data, machine=None):
                 k, _, v = raw[1:].partition(b":")
                 out["header"].setdefault(k.decode("ascii", "replace").strip(), v.decode("ascii", "replace").strip())
             continue
-        code = raw.partition(b";")[0].strip().split(None, 1)
+        text = raw.partition(b";")[0]
+        code = text.strip().split(None, 1)
         if not code:
             continue
         op = code[0]
+        if (b"{" in text or b"}" in text) and len(out["braces"]) < 50:
+            out["braces"].append((n + 1, text.strip().decode("ascii", "replace")))
+        if not active:
+            out["start"].append((n + 1, text.strip().decode("ascii", "replace")))
+        if TEMP_CMD.match(op):
+            s = re.search(rb"\s[SR]([0-9]+(?:\.[0-9]*)?|\.[0-9]+)", text)
+            if s:
+                out["temps"].append((ordinal, op.decode(), float(s.group(1)), n + 1))
         if not active and out["macro"] is None:
             if MACRO_WORD.match(op) and not re.match(rb"^[GMT][0-9]", op):
                 out["macro"], out["macroLine"] = op.decode("ascii", "replace"), raw.strip()
@@ -341,6 +385,8 @@ def measure(data, machine=None):
             out["arcs"] = True
         elif op in (b"G92", b"G0", b"G00", b"G1", b"G01") and len(code) > 1:
             vals = {k: float(v) for k, v in _TOKEN.findall(code[1])}
+            if b"F" in vals and op != b"G92":
+                feed = vals[b"F"]
             before = position.copy()
             for i, k in enumerate((b"X", b"Y", b"Z")):
                 if k in vals:
@@ -374,6 +420,11 @@ def measure(data, machine=None):
                 for p in (before, position):
                     for i in range(3):
                         box[0][i], box[1][i] = min(box[0][i], p[i]), max(box[1][i], p[i])
+                length = math.dist(before, position)
+                if length >= 1 and feed and feed > 0:
+                    rate = delta * feed / 60 / length
+                    if out["peak"] is None or rate > out["peak"][0]:
+                        out["peak"] = (rate, n + 1)
     if layer_z is not None:
         out["layers"].append(layer_z)
     if out["extruded"]:
@@ -434,8 +485,9 @@ def finish_gcode(data, expect=None):
 def validate_gcode(data, machine, expect=None):
     """(12 Dec) Refuse, with a plain reason, G-code that is not ready for this printer: no layers or no extrusion, arcs or inches, a move off its
     volume, the slicer's placeholder header, a layer height other than the one the slice asked for (the printer profile's), heating and waiting
-    before the printer's start macro when that macro takes the temperatures, or no start macro when the printer's profile has one. Every
-    problem found is named, in one message."""
+    before the printer's start macro when that macro takes the temperatures, or no start macro when the printer's profile has one; also what
+    _material_problems finds (the material's temperatures and flow, braces left unexpanded, a heater over its limit). Every problem found is
+    named, in one message."""
     expect = expect or {}
     if b";LAYER:" not in data:
         raise ValueError("The slicer returned no layered G-code. Slice again.")
@@ -475,10 +527,131 @@ def validate_gcode(data, machine, expect=None):
                                                                                     # owner's own heating before a macro without them, is a valid Klipper start
         problems.append("It heats and waits (%s) before %s, which heats the printer itself: a nozzle that probes the bed would ooze onto it."
                         % (", ".join(m["heatBefore"][:4]), m["macro"]))
+    problems += _material_problems(m, machine, expect)
     if problems:
         profile = any(x in " ".join(problems) for x in ("layers;", "start macro", "heats and waits"))
         raise ValueError("Not ready to print. " + " ".join(problems) + (" Import the printer's Cura profile again (Settings > Workshop), then "
                          "slice again." if profile else " Slice again."))
+
+
+PLACEHOLDER = re.compile(r"\{\s*(\w+)\s*(?:,\s*-?\d+\s*)?\}")
+
+
+def _loose(chunk):
+    """a literal piece of a start line as a pattern that ignores how much white space separates its words"""
+    words = chunk.split()
+    if not words:
+        return r"\s*"
+    return (r"\s*" if chunk[0].isspace() else "") + r"\s+".join(map(re.escape, words)) + (r"\s*" if chunk[-1].isspace() else "")
+
+
+def start_line_pattern(template, values):
+    """a start G-code line with {key} or {key, n} placeholders as a pattern that captures what each one became; its keys and, for each, the
+    word before it (EXTRUDER_TEMP, or 'M109 S')"""
+    line = template.split(";", 1)[0].strip()
+    parts, keys, words, pos = [], [], [], 0
+    for mt in PLACEHOLDER.finditer(line):
+        before = line[pos:mt.start()]
+        parts.append(_loose(before))
+        v = values.get(mt.group(1))
+        number = type(v) in (int, float)
+        parts.append(r"(-?[0-9]+(?:\.[0-9]*)?)" if number else "(" + re.escape(str(v)) + ")")
+        last = (before.split() or [""])[-1].rstrip("=")
+        words.append(last if len(last) > 1 else (line.split() or [""])[0] + " " + last)
+        keys.append(mt.group(1))
+        pos = mt.end()
+    parts.append(_loose(line[pos:]))
+    return re.compile(r"\s*" + "".join(parts) + r"\s*$"), keys, words
+
+
+def _heater(key):
+    """'nozzle' or 'bed' for a setting a heater prints at (slicer_settings.json heaters), else ''"""
+    import cura_settings
+    return cura_settings.heater_of(key)
+
+
+def _material_problems(m, machine, expect):
+    """What a made profile promised that the file must show (expect from the slicer's read-back, workshop.ensure_profile): the start lines with
+    the material's temperatures, the heating before the first layer when the start code takes none, the change after the first layer (a short
+    layer may print cooler, down to cool_min_temperature), the peak volumetric flow against the material's max flow. Whatever the profile:
+    none of Cura's template syntax left unexpanded (cura_profile.unexpanded: the printer would get it as it is; a RepRap firmware works out
+    its own {expressions}), and no heater over the printer's limit (limits)."""
+    problems = []
+    mat = expect.get("material") or {}
+    what = mat.get("type") or "This material"
+    if m["braces"]:          # (only Cura's own template syntax: a RepRap firmware works out its {expressions} itself)
+        import cura_profile
+        left = cura_profile.unexpanded("\n".join(code for _, code in m["braces"]), m["header"].get("FLAVOR", ""))
+        if left:
+            problems.append("The printer's start or end G-code still has {…} the slicer could not fill (line %d): change it in Cura's Machine "
+                            "Settings and replace its .3mf." % m["braces"][left[0][0] - 1][0])
+    top = limits(machine) if machine else {}
+    over = {}
+    for layer, op, value, line in m["temps"]:
+        heater = "bed" if op in ("M140", "M190") else "nozzle"
+        if top.get(heater) is not None and value > top[heater] + 0.5 and heater not in over:
+            over[heater] = "It heats the %s to %g °C (line %d); this printer's %s takes up to %g °C." % (heater, value, line, heater, top[heater])
+    temps = expect.get("temps") or {}
+    lines = expect.get("startLines") or []
+    taken = set()
+    for entry in lines:
+        values = dict(zip(entry.get("keys") or [], entry.get("values") or []))
+        pattern, keys, words = start_line_pattern(entry.get("template") or "", values)
+        if not keys:
+            continue
+        taken.update(_heater(k) for k in keys)
+        found = [(n, pattern.match(code)) for n, code in m["start"]]
+        found = [(n, x) for n, x in found if x]
+        if not found:
+            problems.append("The start line %s is not in the file." % " ".join(entry["template"].split(";", 1)[0].split()[:1] + ["…"]))
+            continue
+        wrong = None
+        for n, x in found:
+            bad = []
+            for key, word, got in zip(keys, words, x.groups()):
+                want = values.get(key)
+                if type(want) in (int, float):
+                    value = float(got)
+                    heater = _heater(key)
+                    if heater and top.get(heater) is not None and value > top[heater] + 0.5 and heater not in over:
+                        over[heater] = "It heats the %s to %g °C (%s, line %d); this printer's %s takes up to %g °C." % (
+                            heater, value, word, n, heater, top[heater])
+                    if abs(value - want) > 0.5:
+                        bad.append("It heats the %s to %g °C (%s); %s on this printer is set to %g °C." % (heater, value, word, what, want)
+                                   if heater else "Its start line has %g for %s; the profile has %g." % (value, key, want))
+            if not bad:
+                wrong = None
+                break
+            wrong = wrong or bad
+        if wrong:
+            problems += wrong
+    problems += over.values()
+    if temps:
+        before = [t for t in m["temps"] if t[0] == -1]
+        for heater, ops, first, then in (("nozzle", ("M104", "M109"), "nozzle0", "nozzle"), ("bed", ("M140", "M190"), "bed0", "bed")):
+            if first not in temps:
+                continue
+            if heater not in taken:
+                last = next((t for t in reversed(before) if t[1] in ops), None)
+                if last is None and temps[first]:
+                    problems.append("It does not heat the %s before the first layer; %s on this printer is set to %g °C." % (heater, what, temps[first]))
+                elif last is not None and abs(last[2] - temps[first]) > 0.5:
+                    problems.append("It heats the %s to %g °C before the first layer (line %d); %s on this printer is set to %g °C."
+                                    % (heater, last[2], last[3], what, temps[first]))
+            want = temps.get(then)
+            if want is not None and abs(want - temps[first]) > 0.5:
+                low = min(temps.get("coolMin", want), want) if heater == "nozzle" else want
+                if not any(t[0] in (0, 1) and t[1] in ops and low - 0.5 <= t[2] <= want + 0.5 for t in m["temps"]):
+                    problems.append("It never sets the %s to %g °C after the first layer; %s on this printer is set to %g °C."
+                                    % (heater, want, what, want))
+    max_flow = expect.get("maxFlow")
+    if max_flow and m["peak"]:
+        diameter = mat.get("diameter") or (machine or {}).get("diameter") or 1.75
+        rate, line = m["peak"]
+        flow = rate * math.pi * (float(diameter) / 2) ** 2
+        if flow > float(max_flow) * 1.05:
+            problems.append("It extrudes %s at %.1f mm³/s (line %d); its max flow is %g." % (what, flow, line, float(max_flow)))
+    return problems
 
 
 # ---- (11 Dec) connecting a printer: the series the workshop knows (manufacturing/printers.json), finding one on this network, reading what it

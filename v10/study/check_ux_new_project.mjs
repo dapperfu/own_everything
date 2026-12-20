@@ -196,7 +196,8 @@ const failed = await runTests(page, [
     const file = await js(`(async()=>{const r=await fetch('/p/${pid}/media/'+${JSON.stringify(d.entries.find(e => e.kind === 'file').id)});return {ok:r.ok,disp:r.headers.get('content-disposition')}})()`);
     assert.ok(file.ok && /^attachment; filename\*=UTF-8''bracket-datasheet\.pdf$/.test(file.disp), 'the file is kept under its own name: ' + JSON.stringify(file));
     await page.key('Escape');
-    await until(`!document.getElementById('project-brief-drawer')?.open && document.getElementById('brief-line').textContent==='Preparing the brief…'`, 'the page\'s header says it too', 15000);
+    // (20 Dec: the header says Brief and its icon, nothing more) being prepared: its icon pulses
+    await until(`!document.getElementById('project-brief-drawer')?.open && document.getElementById('brief-open').classList.contains('preparing') && document.getElementById('brief-line').textContent==='Brief'`, 'the page\'s header says it too', 15000);
   }],
   ['N6 the name the preparation writes shows at once; the owner renames it with a click on the title; a later name from the preparation never replaces the owner\'s', async () => {
     scratchData(pid);

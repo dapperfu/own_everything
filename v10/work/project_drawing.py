@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 import cad_history as cad
+import kernel_log
 import projects as P
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'page'))
@@ -180,6 +181,7 @@ def placed_rows(features,notes,sketches,meta,raw,feature,history,i,authored,box,
         notes.append(f"{fid} · base {kind} on the plane through {point_text(info['origin'])} normal {face_name(info['normal'])}")
 
 
+@kernel_log.watched('drawing',project='pid',revision='revision',part='key')
 def drawing(db,pid,revision,key):
     rid,doc=cad.rev(db,pid,revision);part=doc['parts'].get(key)
     if not part:raise ValueError('Component unavailable for this revision.')
@@ -189,6 +191,7 @@ def drawing(db,pid,revision,key):
     if not part.get('tip') or not part.get('features'):
         raise ValueError('This revision has no editable solid. Use its published supplier or fabrication drawing.')
     kernel=cad.resolve(doc['parts'],[key])[key];kernel['frame']=cad.IDENTITY
+    kernel_log.note(component=kernel)
     solid=None;cone_mouth={};pad_planes={};history=[]
     for i,feature in enumerate(kernel['features'][:kernel['tip']]):
         legacy=not schema.is_new(feature)
@@ -297,7 +300,8 @@ def drawing(db,pid,revision,key):
             face={'top':'+Z','bottom':'−Z','right':'+X','left':'−X','back':'+Y','front':'−Y'}[a['face']]
             notes.append(f"{raw['id']} · {face} face edges in the STEP frame · "+('R'+n(a['size']) if kind=='fillet' else n(a['size'])+' × 45°'))
     inputs=[Path(__file__),Path(cad.__file__),ROOT/'work/feature_schema.py',ROOT/'work/cad_script.py',ROOT/'work/manufacturers.py',ROOT/'page/part_drawing.py',ROOT/'page/cut_profile.py',ROOT/'page/profile_sheet.py',ROOT/'page/channel_sheet.py',ROOT/'page/solid_dimensions.py',ROOT/'work/feature_cad.py',ROOT/'work/blank_topology.py',ROOT/'work/conical_relief.py',ROOT/'work/drawing_notes.py',ROOT/'work/print_beds.py',Path(fdm_recipe.__file__),Path(shop_note_review.__file__)]
-    sig=hashlib.sha256(b''.join(p.read_bytes() for p in inputs)+cad.encode(labels)).hexdigest()[:16]
+    import cad_engine          # (its STEP, DXF and views come from the kernel: another engine draws it again)
+    sig=hashlib.sha256(b''.join(p.read_bytes() for p in inputs)+cad.encode(labels)+cad_engine.local_stamp().encode()).hexdigest()[:16]
     path=P.ROOT/'guides'/pid/str(rid)/sig/(key+'.pdf');path.parent.mkdir(parents=True,exist_ok=True)
     with P.guide_lock(path):
         if not path.exists():

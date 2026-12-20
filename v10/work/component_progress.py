@@ -245,6 +245,8 @@ def _ask_printers(pid, jobs):
         try:
             with P.database() as db:
                 machine = W.find_machine(db, printer)
+            if not machine.get("url") or not dev.may_read(machine["url"]):
+                continue                       # (a scratch copy of the dashboard reads printers on this computer only, as workshop.status does)
             actual = dev.telemetry(machine)
             with P.database() as db:
                 job_status(db, pid, job, actual)

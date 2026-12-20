@@ -16,6 +16,23 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'model'))
 import cadlib
 import cad_history as cad
 import feature_schema as schema
+import kernel_log
+
+BOOLEANS={'cut':'boolean cut','fuse':'boolean fuse','intersect':'boolean common'}
+
+
+def broken(*shapes):
+    """Whether a boolean was given a null or invalid solid: then the kernel made a bad solid before it, and the placement is not at fault."""
+    try:return any(s is None or s.wrapped.IsNull() or not s.isValid() for s in shapes)
+    except Exception:return False
+
+
+def missed(message,op,*operands):
+    """The error for a boolean that changed no material or split the part: the same ValueError, marked as the kernel's failure when an
+    operand was broken (kernel_log.geometry_failure), else the placement's."""
+    if broken(*operands):
+        return kernel_log.attach(kernel_log.geometry_failure(message,BOOLEANS[op],'broken input'),shapes=dict(zip(('solid','tool'),operands)))
+    return ValueError(message)
 
 
 def positive(args,name):
@@ -48,9 +65,9 @@ def apply_feature(solid,feature,history=None):
         else:
             bounds=solid.BoundingBox()
             prism=prism.translate((0,0,bounds.zmax if a['top'] else bounds.zmin-t))
-            before=solid.Volume();solid=solid.fuse(prism)
+            base=solid;before=solid.Volume();solid=solid.fuse(prism)
             if solid.Volume()<=before+1e-7 or len(solid.Solids())!=1:
-                raise ValueError('The sketch pad must meet the selected end face and produce one connected solid.')
+                raise missed('The sketch pad must meet the selected end face and produce one connected solid.','fuse',base,prism)
             entry.update(op='fuse',items=[item('fuse',prism)])
     elif f in ('boss','counterbore'):
         # top selects the current extreme of the local solid along its Z axis.
@@ -62,10 +79,10 @@ def apply_feature(solid,feature,history=None):
         if not adding and height>=bounds.zlen:
             raise ValueError('A counterbore must stop within the part thickness. Use a hole for a through cut.')
         tool=cq.Solid.makeCylinder(positive(a,'diameter')/2,height,(a['x'],a['y'],face),(0,0,side if adding else -side))
-        before=solid.Volume()
+        base=solid;before=solid.Volume()
         solid=solid.fuse(tool) if adding else solid.cut(tool)
         if abs(solid.Volume()-before)<1e-7 or len(solid.Solids())!=1:
-            raise ValueError('The feature must meet a solid face and change the material in a single connected part.')
+            raise missed('The feature must meet a solid face and change the material in a single connected part.','fuse' if adding else 'cut',base,tool)
         op='fuse' if adding else 'cut'
         entry.update(op=op,items=[item(op,tool,mark=dict(kind=f,point=[a['x'],a['y'],face],normal=[0,0,side],diameter=a['diameter'],
                                                          **({'height':height} if adding else {'depth':height})))])
@@ -82,8 +99,8 @@ def apply_feature(solid,feature,history=None):
             if r<h: raise ValueError('Countersink depth exceeds its radius.')
             tool=cq.Solid.makeCone(r+.5,r-h,h+.5,(a['x'],a['y'],face-sign*.5),(0,0,sign))
             made=item('cut',tool,mark=dict(kind='countersink',point=[a['x'],a['y'],face],normal=[0,0,-sign],diameter=a['diameter'],depth=h))
-        before=solid.Volume();solid=solid.cut(tool)
-        if before-solid.Volume()<1e-7: raise ValueError('The cut misses the solid or removes no material.')
+        base=solid;before=solid.Volume();solid=solid.cut(tool)
+        if before-solid.Volume()<1e-7: raise missed('The cut misses the solid or removes no material.','cut',base,tool)
         entry.update(op='cut',items=[made])
     elif f in ('chamfer','fillet'):
         value=positive(a,'size')
@@ -215,11 +232,13 @@ def thickness_along(solid,n):
 def change(solid,tool,op,what):
     """Apply a boolean and insist it changed the material and left one connected solid."""
     before=solid.Volume()
-    result={'cut':solid.cut,'fuse':solid.fuse,'intersect':solid.intersect}[op](tool)
+    try:result={'cut':solid.cut,'fuse':solid.fuse,'intersect':solid.intersect}[op](tool)
+    except Exception as exc:
+        kernel_log.attach(exc,shapes=dict(solid=solid,tool=tool));raise
     if result.Volume()<=0 or abs(result.Volume()-before)<1e-7:
-        raise ValueError(f'{what} misses the solid or changes no material.')
+        raise missed(f'{what} misses the solid or changes no material.',op,solid,tool)
     if len(result.Solids())!=1:
-        raise ValueError(f'{what} must leave one connected solid; it makes {len(result.Solids())}.')
+        raise missed(f'{what} must leave one connected solid; it makes {len(result.Solids())}.',op,solid,tool)
     return result
 
 
@@ -242,7 +261,9 @@ def revolved(F,rings,angle):
     body=cadlib.profile_wp(wp,[[max(p[0],0.),p[1]] for p in rings[0]]).revolve(angle,(0,0,0),(0,1,0)).val()
     for ring in rings[1:]:
         body=body.cut(cadlib.profile_wp(wp,ring).revolve(angle,(0,0,0),(0,1,0)).val())
-    if not body.isValid() or body.Volume()<=1e-9:raise ValueError('The revolve profile makes no valid solid.')
+    if not body.isValid() or body.Volume()<=1e-9:
+        raise kernel_log.attach(kernel_log.geometry_failure('The revolve profile makes no valid solid.','revolve','empty' if body.isValid() else 'invalid'),
+                                shapes=dict(result=body))
     return body
 
 
@@ -290,7 +311,9 @@ def swept(feature):
         outer,inner=wires[0],wires[1:]
     body=cq.Solid.sweep(outer,inner,path,True,False,None,'round' if not a.get('bendRadius') else 'right')
     body=body.Solids()[0] if body.Solids() else body
-    if not body.isValid() or body.Volume()<=1e-9:raise ValueError('The sweep makes no valid solid: check the section size against the bends.')
+    if not body.isValid() or body.Volume()<=1e-9:
+        raise kernel_log.attach(kernel_log.geometry_failure('The sweep makes no valid solid: check the section size against the bends.','sweep',
+                                                           'empty' if body.isValid() else 'invalid'),shapes=dict(result=body))
     return body
 
 
@@ -487,6 +510,42 @@ def repeat(solid,feature,history,entry):
 
 
 # ------------------------------------------------------------------------------------------------
+# A script's solid, kept per CAD engine
+
+def script_key(source,params):
+    """The key of a script's kept solid: the script runner's own key (the script, its parameters, the runner) and the CAD
+    engine, so another engine (a new CadQuery or OCP) runs the script again instead of reading the old engine's solid."""
+    import hashlib,cad_engine,cad_script
+    return hashlib.sha256((cad_script.cache_key(source,params)+' · '+cad_engine.local_stamp()).encode()).hexdigest()
+
+
+def script_solid(source,params):
+    """The script's validated solid: run in its sandbox once per script_key, then read back from the data folder."""
+    import os,tempfile,cad_script
+    cad_script.check_source(source,params)
+    script=dict(script=source,params=params)          # (the agent's script and its parameters: what a logged failure is made again from)
+    folder=cad_script.cache_folder()
+    if folder is None:
+        try:return cad_script.solid(source,params,cache=False)
+        except Exception as exc:kernel_log.attach(exc,inputs=script);raise
+    key=script_key(source,params);kept=folder/key[:2]/(key+'.brep')
+    if kept.is_file():
+        try:return cad_script.validated(cq.Shape.importBrep(str(kept)))
+        except Exception as exc:
+            kernel_log.record(exc,during='agent script',operation='import',inputs=script)
+            kept.unlink(missing_ok=True)
+    try:body=cad_script.solid(source,params,cache=False)
+    except Exception as exc:kernel_log.attach(exc,inputs=script);raise
+    kept.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=kept.parent,delete=False,suffix='.part') as out:stage=out.name
+    try:
+        body.exportBrep(stage);os.replace(stage,kept)
+    finally:
+        if os.path.exists(stage):os.unlink(stage)
+    return body
+
+
+# ------------------------------------------------------------------------------------------------
 # The 3D features
 
 def feature3d(solid,feature,history):
@@ -566,8 +625,7 @@ def feature3d(solid,feature,history):
         return combine_result(solid,tool,feature,entry,'The sweep')
 
     if kind=='script':
-        import cad_script
-        body=cad_script.solid(feature['source'],a)
+        body=script_solid(feature['source'],a)
         if plane:body=frame(solid,plane).place(body)
         entry['info']=dict(parameters=dict(a))
         return combine_result(solid,body,feature,entry,'The script body')
@@ -593,10 +651,14 @@ def feature3d(solid,feature,history):
         faces=select_faces(solid,feature['faces'],history)
         before=solid.Volume()
         try:result=cq.Shape.cast(solid.hollow(faces,-t).wrapped)
-        except Exception as exc:raise ValueError(f'The shell of {t:g} mm failed ({type(exc).__name__}); try a thinner wall or other faces.') from exc
+        except Exception as exc:
+            kernel_log.attach(exc,shapes=dict(solid=solid))
+            raise ValueError(f'The shell of {t:g} mm failed ({type(exc).__name__}); try a thinner wall or other faces.') from exc
         solids=result.Solids()
         if len(solids)!=1 or not solids[0].isValid() or not 0<solids[0].Volume()<before-1e-7:
-            raise ValueError(f'The shell of {t:g} mm makes no valid single solid; try a thinner wall or other faces.')
+            problem='null' if not solids else 'empty' if len(solids)==1 and solids[0].isValid() and solids[0].Volume()<=0 else 'invalid'
+            raise kernel_log.attach(kernel_log.geometry_failure(f'The shell of {t:g} mm makes no valid single solid; try a thinner wall or other faces.',
+                                                               'shell',problem),shapes=dict(solid=solid))
         entry['info']=dict(thickness=t,openFaces=len(faces))
         return solids[0],entry
 
@@ -619,8 +681,11 @@ def feature3d(solid,feature,history):
         try:
             result=solid.fillet(size,edges) if kind=='fillet' else solid.chamfer(size,None,edges)
         except Exception as exc:
+            kernel_log.attach(exc,shapes=dict(solid=solid))
             raise ValueError(f'The {kind} of {size:g} mm on {len(edges)} edges failed ({type(exc).__name__}); try a smaller size or fewer edges.') from exc
-        if not result.isValid():raise ValueError(f'The {kind} of {size:g} mm makes an invalid solid; try a smaller size.')
+        if not result.isValid():
+            raise kernel_log.attach(kernel_log.geometry_failure(f'The {kind} of {size:g} mm makes an invalid solid; try a smaller size.',kind),
+                                    shapes=dict(solid=solid))
         entry['info']=dict(size=size,edges=len(edges),selectors=feature['edges'])
         entry['edges']=len(edges)
         return result,entry
@@ -643,8 +708,10 @@ def combine_result(solid,tool,feature,entry,what):
 def build(features):
     """Replay resolved features; return the local solid and what each feature made."""
     solid=None;history=[]
-    for feature in features:
-        solid=apply_feature(solid,feature,history)
+    for index,feature in enumerate(features,1):
+        try:solid=apply_feature(solid,feature,history)
+        except Exception as exc:
+            kernel_log.attach(exc,feature=dict(index=index,id=feature.get('id'),type=feature.get('type')));raise
     return solid,history
 
 
@@ -652,14 +719,21 @@ def placed_solid(solid,frame):
     if solid is None: return None
     solid=solid.clean()
     if not solid.isValid() or len(solid.Solids())!=1 or solid.Volume()<=1e-8:
-        raise ValueError('The features must produce one valid solid.')
+        message='The features must produce one valid solid.'
+        if not solid.isValid():raise kernel_log.attach(kernel_log.geometry_failure(message,'validity check'),shapes=dict(result=solid))
+        if solid.Volume()<=1e-8:raise kernel_log.geometry_failure(message,'null or empty result','empty')
+        raise ValueError(message)
     tr=gp_Trsf();tr.SetValues(*[v for row in frame[:3] for v in row])
     return solid.moved(cq.Location(tr))
 
 
-def make(component):
-    solid,_=build(component['features'][:component['tip']])
-    return placed_solid(solid,component['frame'])
+def make(component,part=None):
+    """The component's solid where its frame places it. part: its key, named in a kernel failure's record (kernel_log.py)."""
+    try:
+        solid,_=build(component['features'][:component['tip']])
+        return placed_solid(solid,component['frame'])
+    except Exception as exc:
+        kernel_log.attach(exc,inputs=dict(component=component),part=part);raise
 
 
 def fabrication_metrics(component):
@@ -677,10 +751,14 @@ def surface_clearance(job):
     """Measure finished solids in their saved world frames and retain the actual witness points."""
     from OCP.BRepExtrema import BRepExtrema_DistShapeShape
     first, second = [make(component) for component in job]
-    contact = first.intersect(second)
+    try:
+        contact = first.intersect(second)
+    except Exception as exc:
+        kernel_log.attach(exc, shapes=dict(first=first, second=second)); raise
     volume = sum(solid.Volume() for solid in contact.Solids())
     if not math.isfinite(volume) or volume < 0:
-        raise ValueError('Could not measure the common material.')
+        raise kernel_log.attach(kernel_log.geometry_failure('Could not measure the common material.', 'boolean common',
+                                                           'not finite' if not math.isfinite(volume) else 'invalid'), shapes=dict(first=first, second=second))
     if volume > 1e-8:
         common = max(contact.Solids(), key=lambda solid:solid.Volume())
         point = list(common.Vertices()[0].Center().toTuple())
@@ -688,7 +766,8 @@ def surface_clearance(job):
     closest = BRepExtrema_DistShapeShape(first.wrapped, second.wrapped)
     closest.Perform()
     if not closest.IsDone() or not closest.NbSolution():
-        raise ValueError('The CAD kernel found no closest points.')
+        raise kernel_log.attach(kernel_log.geometry_failure('The CAD kernel found no closest points.', 'other', 'not done'),
+                                shapes=dict(first=first, second=second))
     points = [closest.PointOnShape1(1), closest.PointOnShape2(1)]
     return dict(pointsMm=[[p.X(),p.Y(),p.Z()] for p in points],
                 distanceMm=float(closest.Value()), overlapMm3=0.0)
@@ -711,20 +790,24 @@ def rebuild(job):
             if shape is not None:
                 out[key]['fabricationMetrics'] = fabrication_metrics(component)
         except Exception as exc:
+            kernel_log.attach(exc,part=key)
             raise ValueError(key+' · '+str(exc)) from exc
     return out
 
 
 if __name__=='__main__':
+    mode=sys.argv[1:]
     try:
-        job=json.load(sys.stdin)
-        if sys.argv[1:]==['--surface-clearance']:
-            out=surface_clearance(job)
-        elif sys.argv[1:]==['--cut-topology']:
-            from blank_topology import setup
-            out={key:setup(features) for key,features in job.items()}
-        else:
-            out=rebuild(job)
+        with kernel_log.watch('surface clearance' if mode==['--surface-clearance'] else 'cut topology' if mode==['--cut-topology'] else 'rebuild'):
+            job=json.load(sys.stdin)
+            kernel_log.note(job=job)
+            if mode==['--surface-clearance']:
+                out=surface_clearance(job)
+            elif mode==['--cut-topology']:
+                from blank_topology import setup
+                out={key:setup(features) for key,features in job.items()}
+            else:
+                out=rebuild(job)
         json.dump(out,sys.stdout,allow_nan=False,separators=(',',':'))
     except Exception as exc:
         print(str(exc),file=sys.stderr);sys.exit(1)

@@ -12,7 +12,9 @@ import sys
 import tempfile
 
 import cad_history as cad
+import joint_model
 import projects
+import project_positions
 import project_rules
 from print_beds import is_additive
 
@@ -105,6 +107,19 @@ def model_up_axis(pid,doc,folder):
     return doc.get('upAxis') or ('Y' if doc.get('attached_export') or doc.get('release') or (folder/'motion.json').is_file() else 'Z')
 
 
+def still(bodies):
+    """the page's kinematics for parts that stay where they are drawn: one identity frame per body, no sequence, no joints"""
+    frame = base64.b64encode(struct.pack('<12f', 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0) * len(bodies)).decode()
+    return dict(XH=0, Y0=0, W=100, bodies=list(bodies), seq=frame, steer=frame, steerFrom=0, steerStep=1, steps=[], mech=[], joints=[],
+                fold=[0], tilt=[0], LEAN={'tilt': 0})
+
+
+def served_positions(doc, axes):
+    """the named positions with the server pose each one is (riding, or position-i-j: every value is one of its joint's stations)"""
+    return [dict(p, pose=project_positions.position_id(axes, [p['joints'].get(a['id'], a['reference']) for a in axes]))
+            for p in joint_model.positions_of(doc)]
+
+
 def document(db, pid, wanted, pose):
     project = projects.project(db, pid)
     revision, doc = cad.rev(db, pid, wanted)
@@ -119,25 +134,29 @@ def document(db, pid, wanted, pose):
     view_parts=dict(doc['parts'])
     extra_bodies={}
     model, packed = pack(meshes, view_parts, appearance=appearance)
-    kin = dict(XH=0, Y0=0, W=100, bodies=['project'], seq=IDENTITY, steer=IDENTITY, steerFrom=0,
-               steerStep=1, steps=[], mech=[], fold=[0], tilt=[0], LEAN={'tilt': 0})
+    kin = still(['project'])
     motion = folder / 'motion.json'
     if pose == 'riding' and motion.is_file():
         saved = json.loads(motion.read_text())
         groups, sequence = dict(saved['bodies'],**extra_bodies), saved['kin']
         ids = {part['id'] for part in model['parts']}
-        frames, bodies = len(sequence['fold']), sequence['bodies']
-        if (set(groups) != ids or not frames or len(sequence['tilt']) != frames
+        framed, bodies = 'fold' in sequence or 'joints' not in sequence, sequence['bodies']
+        frames = len(sequence['fold']) if framed else 1
+        if (set(groups) != ids or not frames or (framed and len(sequence['tilt']) != frames)
                 or len(set(bodies)) != len(bodies) or set(groups.values()) - set(bodies)):
             raise ValueError('Saved motion does not match the components in this revision.')
-        stride = len(bodies) * 12 * 4
-        timeline = base64.b64decode(sequence['seq'], validate=True)
-        steering = base64.b64decode(sequence['steer'], validate=True)
-        if not stride or len(timeline) != frames * stride or not steering or len(steering) % stride:
-            raise ValueError('Saved motion has an incomplete transform sequence.')
+        if framed:
+            stride = len(bodies) * 12 * 4
+            timeline = base64.b64decode(sequence['seq'], validate=True)
+            steering = base64.b64decode(sequence['steer'], validate=True)
+            if not stride or len(timeline) != frames * stride or not steering or len(steering) % stride:
+                raise ValueError('Saved motion has an incomplete transform sequence.')
+        if 'joints' in sequence:          # (18 Dec: an export's joints; one without frames is served still, with its joints beside)
+            try:joint_model.validate_model(sequence)
+            except (KeyError, TypeError, IndexError) as exc:raise ValueError('Saved motion has incomplete joints.') from exc
         for part in model['parts']:
             part['body'] = groups[part['id']]
-        kin = sequence
+        kin = sequence if framed else dict(still(bodies), **{k: sequence[k] for k in ('joints', 'positions', 'motions', 'springs', 'base') if k in sequence})
     revisions = [{k: row[k] for k in ('id', 'message')} for row in reversed(head)]
     up_axis=model_up_axis(pid,doc,folder)
     from cut_stock import group_cuts, group_sheets
@@ -145,6 +164,7 @@ def document(db, pid, wanted, pose):
     wiring=wiring_summary(folder/'wiring')
     if wiring:project['wiring']=wiring          # (9 Dec) this revision's wiring solve: its wires to cut and its files
     project.update(linearStock=group_cuts(doc['parts']),sheetStock=group_sheets(doc['parts']),navigation=cad.navigation(db,pid,head[0]['id'] if head else 0),upAxis=up_axis,revision=revision, head=head[0]['id'] if head else 0, history=revisions, pose=pose, poses=info['poses'], adjustments=info['adjustments'],
+                   joints=joint_model.of(doc), positions=served_positions(doc, info['adjustments']),
                    drafter=info['drafter'], working=bool(doc.get('working')))
     review = dict(confirm=[], design=f'r{revision}', status=dict(ok=False, open=[], plain=True), loads={}, evidence={},
                   runs=stress_runs(folder, pid, revision, doc['parts']), maps=[], lines=[], plines=[], made={}, pi={}, how={})
@@ -161,7 +181,7 @@ def run():
     args = parser.parse_args()
     folder = projects.ROOT / 'workspaces' / args.project
     folder.mkdir(parents=True, exist_ok=True)
-    paths = (Path(__file__), ROOT / 'page' / 'viewer_mesh.py', ROOT / 'page' / 'material_appearance.py', ROOT / 'work' / 'cad_history.py', ROOT / 'work' / 'project_positions.py', ROOT / 'work' / 'cut_stock.py', ROOT / 'work' / 'project_rules.py', ROOT / 'page' / 'wiring_guide.py')
+    paths = (Path(__file__), ROOT / 'page' / 'viewer_mesh.py', ROOT / 'page' / 'material_appearance.py', ROOT / 'work' / 'cad_history.py', ROOT / 'work' / 'project_positions.py', ROOT / 'work' / 'joint_model.py', ROOT / 'work' / 'cut_stock.py', ROOT / 'work' / 'project_rules.py', ROOT / 'page' / 'wiring_guide.py')
     source_stamp = hashlib.sha256(b''.join(p.read_bytes() for p in paths)).hexdigest()[:12]
     file = folder / 'document.json'
     with projects.guide_lock(file):

@@ -73,33 +73,20 @@ def settings(h, url, secret):
             if not version.isdigit():
                 raise ValueError("Reload these settings.")
             return h._send(200, W.import_printer_profile(db, query.get("id", [""])[0], int(version), h.rfile.read(n)))
-        if post and action == "import-profile":
+        if post and action == "import-material":          # (16 Dec) a Cura material file (.xml.fdm_material) as one of a printer's materials
             n = int(h.headers.get("Content-Length") or 0)
-            if not 0 < n <= 32 * 1024**2:
-                raise ValueError("Choose a Cura 3MF under 32 MB.")
+            if not 0 < n <= 2 * 1024**2:
+                raise ValueError("Choose a Cura material file (.xml.fdm_material) under 2 MB.")
             query = parse_qs(url.query)
-            name = P.clean(query.get("name", [""])[0], 80, "a profile name")
-            nozzle = W.scalar(float(query.get("nozzle", [".4"])[0]), 0.1, 2.4, "nozzle")
-            data = h.rfile.read(n)
-            try:
-                with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                    entries = archive.infolist()
-                    if len(entries) > 1500 or sum(e.file_size for e in entries) > 256 * 1024**2:
-                        raise ValueError("Export a smaller Cura profile project.")
-                    if any(
-                        Path(e.filename).is_absolute() or ".." in Path(e.filename).parts
-                        for e in entries
-                    ):
-                        raise ValueError("Invalid archive paths in the Cura project.")
-                    if not any("Cura" in Path(e.filename).parts for e in entries):
-                        raise ValueError(
-                            "Choose a project exported from Cura with its printer profile."
-                        )
-            except zipfile.BadZipFile as exc:
-                raise ValueError("Choose a valid Cura project saved as 3MF.") from exc
-            # (12 Dec) Cura's whole stack folded in first (cura_profile.fold): the API alone loses the quality and material containers
-            pid = W.engine_profile(W.enabled_engine(db), data, "profile", name, nozzle)
-            return h._send(201, {"id": pid})
+            version = query.get("version", [""])[0]
+            if not version.isdigit():
+                raise ValueError("Reload these settings.")
+            return h._send(200, W.import_material(db, query.get("id", [""])[0], int(version), h.rfile.read(n),
+                                                  replace=query.get("replace", ["0"])[0] == "1", file=query.get("file", [""])[0]))
+        if not post and action == "settings":          # (16 Dec) Find a setting: a printer's or one of its materials' settings by their words
+            query = parse_qs(url.query)
+            return h._send(200, W.find_settings(db, query.get("id", [""])[0], query.get("level", ["printer"])[0],
+                                                query.get("material", [""])[0], query.get("q", [""])[0]))
         if post:
             d = body(h)
             result = W.setup(db, action, d)
@@ -376,10 +363,10 @@ def project(h, db, pid, action, query, token, full):
         return bed_download(h,db,items,W.exported_bed(db,pid,state["revision"],kit,bed["stamp"]))
     if sub == "state" and not post:
         return h._send(200, state)
-    if sub in ("preferences", "part", "settings", "print", "place") and post:          # (14 Dec: the components' Print, the slicing settings; 15 Dec: places on a bed)
-        W.change(db, pid, sub, d, state, items)
+    if sub in ("preferences", "part", "settings", "print", "place", "filament") and post:          # (14 Dec: the components' Print, the slicing settings; 15 Dec: places on a bed; 19 Dec: a bed's Filament)
+        result = W.change(db, pid, sub, d, state, items)
         db.commit()          # (14 Dec: saved before the answer: the page reads it back at once; a reply sent before the commit let it read the old plan and build its next change on it)
-        return h._send(200, {"ok": True})
+        return h._send(200, dict(ok=True, **(result or {})))          # (16 Dec: a setting outside Cura's usual range is saved with its warning)
     if sub == "slice" and post:
         return h._send(202, W.slice_bed(db, pid, d, state, items, machine))
     if sub == "printer" and post:

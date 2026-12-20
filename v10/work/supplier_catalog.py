@@ -1,6 +1,6 @@
 """The supplier catalog and a project's sourcing aims (11 Dec 2026; 12 Dec: one source, the catalog's own repository).
 
-THE CATALOG. Suppliers live in their own repository, github.com/makermate/own_everything_public_suppliers_list (private for now), laid out as
+THE CATALOG. Suppliers live in their own public repository, github.com/makermate/own_everything_public_suppliers_list, laid out as
 index.json (one line per supplier: id, processes, items it sells, where it is based, the countries it delivers to), schema.json (the manifest's
 format) and one folder per supplier with its manifest supplier.json and the add-ons it names: provider.json (a maker's design rules, stock, PCB
 rules, delivery and buyer evidence and how it quotes: manufacturers.py reads it) and shop.json (what a shop sells and its terms: the shop
@@ -10,8 +10,8 @@ catalog for bought parts). Suppliers add and change themselves there by pull req
 WHERE THE BUILDER READS IT (12 Dec, NEXT 2.4). From a copy of the repository on this computer, outside the builder (cache_root(): macOS
 ~/Library/Application Support/Own Everything/suppliers, Windows %LOCALAPPDATA%\\Own Everything\\suppliers, Linux $XDG_DATA_HOME/own-everything/
 suppliers; BOARD_SUPPLIER_CACHE: another folder). It is the newest commit of the repository's main (BOARD_SUPPLIER_CATALOG_REF: another branch
-or commit) as a .tar.gz from GitHub's API, no git needed. It is asked for anonymously first, so nothing else is needed once the repository is
-public. While it is private: with a token the builder is given (BOARD_SUPPLIER_CATALOG_TOKEN, GH_TOKEN or GITHUB_TOKEN), sent only to GitHub's
+or commit) as a .tar.gz from GitHub's API, no git needed. It is asked for anonymously first, which is all the public repository needs. Only
+when GitHub refuses that (401, 403 or 404, for example its rate limit): with a token the builder is given (BOARD_SUPPLIER_CATALOG_TOKEN, GH_TOKEN or GITHUB_TOKEN), sent only to GitHub's
 API, never to the download address; else through the GitHub CLI's own sign-in (gh api), which keeps its token to itself: the builder never
 reads a saved token (12 Dec: the login guard refuses code that has gh hand one out). It is fetched on first use, on demand (log.py suppliers
 refresh) and on a schedule: when the copy was last checked more than a day ago (BOARD_SUPPLIER_CATALOG_MAX_AGE_H), at the next read, in the

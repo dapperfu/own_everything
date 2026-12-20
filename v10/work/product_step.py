@@ -3,12 +3,17 @@ from pathlib import Path
 import sys
 import cadquery as cq
 import numpy as np
+import kernel_log
 
 
+@kernel_log.watched('import')
 def inspect(file,preview):
-    solid=cq.importers.importStep(str(file)).val()
+    try:solid=cq.importers.importStep(str(file)).val()
+    except Exception as exc:
+        kernel_log.attach(exc,shapes=dict(step=file));raise
     if not solid or not solid.isValid() or not solid.Solids():
-        raise ValueError('The STEP contains no valid solid.')
+        if not solid or not solid.Solids():raise ValueError('The STEP contains no valid solid.')          # (a file of surfaces only)
+        raise kernel_log.attach(kernel_log.geometry_failure('The STEP contains no valid solid.','import'),shapes=dict(step=file))
     box=solid.BoundingBox()
     measures={k:round(v,8) for k,v in zip(('bounds.X','bounds.Y','bounds.Z'),(box.xlen,box.ylen,box.zlen))}
     cylinder_data=set()

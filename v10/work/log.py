@@ -59,6 +59,13 @@ def _png(path):
 def _xyz(p): return '(%.1f, %.1f, %.1f)' % tuple(p)
 
 
+def _joints(vp):
+    """(18 Dec) a saved view's named position and joint values, when it carries them; '' for a view that carries only its fold"""
+    named = ['position %s' % vp['position']] if vp.get('position') else []
+    if isinstance(vp.get('joints'), dict) and vp['joints']: named.append('joints ' + ', '.join('%s %s' % kv for kv in sorted(vp['joints'].items())))
+    return ' · '.join(named)
+
+
 def _ago(t):
     s = max(0, time.time() - t)
     return 'just now' if s < 60 else '%d min ago' % (s // 60) if s < 3600 else '%d h %d min ago' % (s // 3600, s % 3600 // 60)
@@ -89,7 +96,7 @@ def sel():
     print(i + (' · ' + name if name else ''))
     if s.get('at'): print('at %s mm (CAD frame: x from the rear axle forward, y up, z to the right; riding pose)' % _xyz(s['at']))
     vp = s.get('vp') or {}
-    print('view: %s · fold %.2f%s' % (vp.get('view') or 'free', float(vp.get('fold') or 0), (' · isolated ' + ', '.join(vp['isolated'][:12])) if vp.get('isolated') else ''))
+    print('view: %s · %s%s' % (vp.get('view') or 'free', _joints(vp) or 'fold %.2f' % float(vp.get('fold') or 0), (' · isolated ' + ', '.join(vp['isolated'][:12])) if vp.get('isolated') else ''))
     try: files = sorted(f for f, ids in W.part_map().items() if base in ids)
     except (OSError, ValueError): files = []
     print('CAD file: ' + (', '.join(files) if files else 'not in the part map (data/cad_parts.json)'))
@@ -237,7 +244,7 @@ def main(argv=None):
         if T['description']: print('\n' + T['description'])
         if q['components']['selection']: print('\nparts: ' + ', '.join(q['components']['selection']))
         vp = q.get('viewpoint') or {}
-        print('view: %s · fold %s · kit %s · rear %s · colour %s%s' % (vp.get('view') or 'free', vp.get('fold'), vp.get('kit'), vp.get('rear'), vp.get('col'), (' · isolated ' + ', '.join(vp['isolated'])) if vp.get('isolated') else ''))
+        print('view: %s · %s · kit %s · rear %s · colour %s%s' % (vp.get('view') or 'free', _joints(vp) or 'fold %s' % vp.get('fold'), vp.get('kit'), vp.get('rear'), vp.get('col'), (' · isolated ' + ', '.join(vp['isolated'])) if vp.get('isolated') else ''))
         mk = q.get('markup') or {}; print('markup: %d strokes on the view, %d on the model; snapshot: %s' % (len(mk.get('strokes2d', [])), len(mk.get('strokes3d', [])), W.issue_path(q['id'], q['snapshot']) if q.get('snapshot') else 'none'))
         for line in marks(mk): print('  ' + line)
         for c in q['comments']: print('\n%s · %s%s\n  %s' % (c['author'], c['date'][:16].replace('T', ' '), ' · ' + W.issue_path(q['id'], c['snapshot']) if c.get('snapshot') else '', c['comment']))

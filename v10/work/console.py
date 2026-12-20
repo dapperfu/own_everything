@@ -505,6 +505,8 @@ def board_server(con):
             with P.database() as db:
                 qid = P.ask(db, args['project'], args['title'], args['instructions'], args['guide'],
                             args.get('unit','mm'), args.get('photo'), args.get('points'))
+            import project_questions          # (16 Dec) the new card moves the questions' change marker: the board's stream shows it at once
+            project_questions.touch(args['project'])
             return txt('Published measurement ' + qid)
         except (ValueError, LookupError) as exc: return txt(str(exc), True)
 
