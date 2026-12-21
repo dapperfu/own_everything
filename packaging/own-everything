@@ -1,0 +1,14 @@
+#!/bin/sh
+# own-everything : starts the dashboard installed in /opt/own_everything (the .deb puts it there and links this to /usr/bin)
+#   own-everything [serve.py options]       e.g. --port 8800 --no-lan ; --help lists them
+# /opt is read-only for you, so your projects and the dashboard's log live in $XDG_DATA_HOME/own_everything (default ~/.local/share/own_everything);
+# set BOARD_WORK_DATA / BOARD_WORK_EVENTS to put them elsewhere.
+# Reference: plans/20261220_204311_makefile-and-deb-package.md (launcher TODO)
+set -e
+ROOT=${OWN_EVERYTHING_ROOT:-/opt/own_everything}
+STATE=${XDG_DATA_HOME:-$HOME/.local/share}/own_everything
+: "${BOARD_WORK_DATA:=$STATE/data}" "${BOARD_WORK_EVENTS:=$STATE/events.jsonl}"
+export BOARD_WORK_DATA BOARD_WORK_EVENTS
+mkdir -p "$BOARD_WORK_DATA"
+cd "$ROOT"
+exec "${PYTHON:-python3}" "$ROOT/v10/work/serve.py" "$@"
