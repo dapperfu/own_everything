@@ -96,6 +96,25 @@ describes. To use Codex instead, install the Codex command line, sign in to it, 
 On Linux the agent's CAD scripts run with resource limits only; on macOS they also run in the system sandbox ([SECURITY.md](SECURITY.md)). This first
 release was tested on macOS; the Linux steps use the same tools but have not been run end to end yet.
 
+### With make, and as a Debian package
+
+`make help` lists every target. The usual ones: `make run` (the dashboard; `PORT=8800`, `ARGS=--no-lan`), `make venvs` (both Python 3.12
+environments above), `make check` (the example's check round), `make ui-checks`, `make page`, `make service`.
+
+`make deb` builds `build/deb/own-everything[-<tag>]~git<date>.<commit>[.dirty].deb` from the tracked files (it needs `git`, `dpkg-deb` and
+`fakeroot`); `make install-deb` builds it and installs it with apt. It installs into `/opt/own_everything` and adds the command
+`own-everything`, which starts the dashboard and keeps your projects in `~/.local/share/own_everything` (`/opt` is read-only for you).
+The rebuild targets (`check`, `page`) write into `v10/`, so run them in a checkout, not in `/opt`. The Python environments are not in the
+package: build the CAD one with `make cad-venv`, and the agent's one as root with
+`sudo python3.12 -m venv /opt/own_everything/v10/work/.venv && sudo /opt/own_everything/v10/work/.venv/bin/pip install claude-agent-sdk==0.2.190`.
+
+| Package relation | Debian packages |
+|---|---|
+| Depends | `python3 (>= 3.9)` |
+| Recommends | `python3.12`, `python3.12-venv`, `poppler-utils`, `chromium` or `google-chrome-stable`, `nodejs (>= 22)`, `ffmpeg` |
+| Suggests | `docker.io` (the slicer) |
+| To build it | `git`, `dpkg-dev`, `fakeroot`, `make` |
+
 ## The example
 
 Universal Commuter is the folding board in `v10/model` (its CAD), `v10/study` (its checks and studies) and `v10/out` (their results), with

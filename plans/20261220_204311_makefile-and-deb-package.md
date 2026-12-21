@@ -9,7 +9,7 @@ Prompt: "makefile to run everything. 'make deb' target to install into /opt/own_
 - [x] `packaging/test_deb_name.sh`: tests for the four filename rows, ancestor tag, several tags, missing Git
 - [x] `packaging/own-everything`: launcher that runs the dashboard from `/opt/own_everything`, data in `~/.local/share/own_everything`
 - [x] `Makefile`: `run`, `venvs`, `check`, `ui-checks`, `page`, `service`, `deb`, `test`, `clean`, `help`
-- [ ] README: `make` targets, the package and its Debian dependencies
+- [x] README: `make` targets, the package and its Debian dependencies
 
 ## Questions (answered with defaults; the user asked for the work, not a review)
 
