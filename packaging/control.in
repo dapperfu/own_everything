@@ -1,0 +1,16 @@
+Package: own-everything
+Version: @VERSION@
+Section: misc
+Priority: optional
+Architecture: all
+Installed-Size: @SIZE@
+Maintainer: Own Everything <noreply@localhost>
+Depends: python3 (>= 3.9)
+Recommends: python3.12, python3.12-venv, poppler-utils, chromium | google-chrome-stable, nodejs (>= 22), ffmpeg
+Suggests: docker.io
+Homepage: https://github.com/makermate/own_everything
+Description: design things with an AI agent and get everything to make them
+ A local dashboard (/opt/own_everything, command own-everything) where an agent
+ writes the CAD, runs the checks and stress tests, and makes the parts list,
+ shop drawings and assembly guide. Projects are kept per user in
+ ~/.local/share/own_everything.
