@@ -49,3 +49,6 @@ config.env
 *.jpeg.json
 *.webp.json
 *.svg.json
+
+# make deb output
+build/
