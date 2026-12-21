@@ -5,8 +5,8 @@ Prompt: "makefile to run everything. 'make deb' target to install into /opt/own_
 ## TODO
 
 - [x] Save this plan to `plans/` and commit it
-- [ ] `packaging/deb_name.sh`: the `.deb` filename from Git (`<name>[-<tag>]~git<YYYYMMDD>.<commit>[.dirty].deb`, packaging rule)
-- [ ] `packaging/test_deb_name.sh`: tests for the four filename rows, ancestor tag, several tags, missing Git
+- [x] `packaging/deb_name.sh`: the `.deb` filename from Git (`<name>[-<tag>]~git<YYYYMMDD>.<commit>[.dirty].deb`, packaging rule)
+- [x] `packaging/test_deb_name.sh`: tests for the four filename rows, ancestor tag, several tags, missing Git
 - [ ] `packaging/own-everything`: launcher that runs the dashboard from `/opt/own_everything`, data in `~/.local/share/own_everything`
 - [ ] `Makefile`: `run`, `venvs`, `check`, `ui-checks`, `page`, `service`, `deb`, `test`, `clean`, `help`
 - [ ] README: `make` targets, the package and its Debian dependencies
